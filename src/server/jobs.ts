@@ -8,6 +8,7 @@ import { noteServerError } from './error-log.ts';
 import { SERVER_FEATURES } from './features.gen.ts';
 import { assembleJobs, assembleStarts } from './game/assemble.ts';
 import type { Ctx } from './game/context.ts';
+import { DUE_JOBS } from './game/due-jobs.ts';
 import type { JobEnv, ServerJob, StartEnv } from './game/feature.ts';
 
 // The failure of a push delivery, where server.ts re-exports it for the tests (#614).
@@ -55,6 +56,7 @@ function walk(
   const environment: JobEnv = {
     context,
     report: (action) => jobFailure(context, logger, action, version),
+    dueJobs: DUE_JOBS,
     ...(sweepApp && { sweepApp }),
   };
   for (const entry of jobs)

@@ -6,6 +6,7 @@ import { claim } from '../claim.ts';
 import type { Action } from './actions.ts';
 import { switchOn } from '../../core/round.ts';
 import type {
+  DueJobHandlers,
   FeatureSwitch,
   ServerJob,
   ServerStart,
@@ -158,4 +159,16 @@ export function assembleStarts(features: Listed): readonly ServerStart[] {
       starts.push(part);
     }
   return starts.toSorted((first, second) => first.order - second.order);
+}
+
+/** The handlers of the due jobs of all `features` by kind, each kind once (#377). */
+export function assembleDueJobs(features: Listed): DueJobHandlers {
+  const handlers = new Map<string, DueJobHandlers[string]>();
+  const owners = new Map<string, string>();
+  for (const [name, feature] of features)
+    for (const [kind, handler] of Object.entries(feature.dueJobs ?? {})) {
+      claim('due job kind', owners, kind, fileOf(name));
+      handlers.set(kind, handler);
+    }
+  return Object.fromEntries(handlers);
 }

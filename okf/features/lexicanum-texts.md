@@ -271,7 +271,7 @@ code and here in the same pull request.
 
 ### Auspex-Sondierung (`sonar`)
 
-* **[V]** Prose (#747): „Die Stufe bestimmt, wie lange ein Auspex-Sondenschiff auf seiner Position wacht: Stufe 1 50 Stunden, Stufe 5 schon 150. Spähschädel und Promethium an Bord reichen dabei genau so lange, dann fliegt das Schiff heim. Die Reichweite wächst wie beim Mond-Scan im Quadrat: Stufe 5 erfasst 24 Systeme in jede Richtung.“ The formula and the table column come from `runHours`. Its short and its long text are [V] of the entry, not drafts of this list.
+* **[V]** Prose (#747): „Die Stufe bestimmt, wie lange ein Auspex-Sondenschiff auf seiner Position wacht: Stufe 1 50 Stunden, Stufe 5 schon 150. Spähschädel und Promethium an Bord reichen dabei genau so lange, dann fliegt das Schiff heim. Die Reichweite wächst wie beim Mond-Scan im Quadrat: Stufe 5 erfasst 24 Systeme in jede Richtung. Der Admin kann das Auspex-Sondenschiff pro Runde ein- und ausschalten; standardmäßig ist es aus.“ The formula and the table column come from `runHours`. Its short and its long text are [V] of the entry, not drafts of this list.
 * **[V]** Keywords: Wache, scannen, abfangen, Reichweite
 
 ## Schiffe
@@ -348,7 +348,7 @@ code and here in the same pull request.
 
 ### Auspex-Sondenschiff (`sonarship`)
 
-* **[V]** Prose (#747): „Das Schiff steht auf einer freien Position, einmal je Position, und zeigt dir alle Flüge im Umkreis. Es nimmt 50 Spähschädel und 100.000 Promethium mit; beides verbraucht sich gleichmäßig und ist zur gleichen Zeit leer, dann fliegt es heim. Nachladen geht nicht.“ Its short and its long text are [V] of the entry, not drafts of this list.
+* **[V]** Prose (#747): „Das Schiff steht auf einer freien Position, einmal je Position, und zeigt dir alle Flüge im Umkreis. Es nimmt 50 Spähschädel und 100.000 Promethium mit; beides verbraucht sich gleichmäßig und ist zur gleichen Zeit leer, dann fliegt es heim. Nachladen geht nicht. Der Admin kann das Auspex-Sondenschiff pro Runde ein- und ausschalten; standardmäßig ist es aus.“ Its short and its long text are [V] of the entry, not drafts of this list.
 * **[V]** Keywords: Wache, scannen, abfangen, Flotten
 
 ## Verteidigung
@@ -459,6 +459,11 @@ code and here in the same pull request.
 
 * **[V]** Mission text (#93): „Am Ziel, der Expeditionsposition am Rand jedes Systems, bleibt die Flotte so viele Stunden, wie du beim Start wählst, höchstens so viele wie die Stufe deiner Kreuzzugs-Kartografie (mindestens 1; der Admin kann die Stunden je Stufe für die Runde ändern und festlegen, dass das Tempo des Universums sie teilt). Dort lässt sich nichts besiedeln. Nach dem Aufenthalt entscheidet der Zufall, in etwa 84 % der Expeditionen bringen etwas: Rohstoffe oder Schiffe, die sich der Flotte anschließen, einen Kampf gegen Piraten oder Aliens, den Verlust der ganzen Flotte oder eine frühere oder spätere Heimkehr. Zerstörte Schiffe eines Kampfes hinterlassen ein Trümmerfeld an der Expeditionsposition, das eine Bergung einsammeln kann. Eine Expedition belegt einen Flottenslot und einen Expeditionsplatz.“ The 84 % is `EVENT_CHANCE`; the events are on since 2026-11-19 with the shares of [Expeditions](/features/expeditions.md).
 * **[V]** Keywords: Expedition, erkunden, entdecken, Abenteuer, Rand
+
+### Auspex-Sondenschiff stationieren (`mission-sonar`)
+
+* **[V]** Mission text (#747): „Am Ziel bleibt das Auspex-Sondenschiff allein auf der freien Position stehen. Beim Start nimmt es 50 Spähschädel und 100.000 Promethium vom Planeten mit; später lässt sich nichts nachladen. Solange es steht, zeigt es alle Flüge im Bereich der Auspex-Sondierung, und Spähschädel und Promethium nehmen gleichmäßig ab. Sind beide aufgebraucht oder wird es zurückgerufen, fliegt es heim und bringt den Rest mit. An einer Position steht höchstens ein Auspex-Sondenschiff.“
+* **[V]** Keywords: stationieren, beobachten, Flotten, Position
 
 ## Regeln
 
@@ -955,17 +960,18 @@ code and here in the same pull request.
 ### Fair spielen (`rule-fair`)
 
 The rule of #181 (owner, 2026-11-21, D5): the game must not be played by an
-AI or a program, and the Spielleitung can check it; no player is told when
-the check is on for them. D5 adjusted by #540 (owner, 2026-12-01): the
+AI or a program, and the Spielleitung can check it. D5 adjusted by #540 (owner, 2026-12-01): the
 players are told that the Spielleitung can check shared connections and
-simultaneous sign-ins (the section on accounts of this page); still no
-player is told when a check concerns them. The section on accounts is the owner's text of
+simultaneous sign-ins (the section on accounts of this page). Since the
+owner's decision of 2026-11-30 (D5) a player is told when the check is
+switched on for them: one sentence on this page and a report
+(`CHECK_REPORT`). The section on accounts is the owner's text of
 #540 (2026-11-30): one account per person, no sharing, a shared connection
 is reported in the options.
 
 * **[V]** Line: „Wer das Spiel bedienen darf.“
 * **[V]** Heading: „Selbst spielen“
-* **[V]** Text: „Das Spiel darf nicht von einer KI oder einem Programm bedient werden: Jede Aktion kommt von dir. Die Spielleitung kann das für einzelne Spieler prüfen.“
+* **[V]** Text: „Das Spiel darf nicht von einer KI oder einem Programm bedient werden: Jede Aktion kommt von dir. Die Spielleitung kann das für einzelne Spieler prüfen. Wird die Prüfung für dich eingeschaltet, bekommst du einen Hinweis.“
 * **[V]** Heading: „Ein Konto, eine Person“
 * **[E]** Text: „Ein Konto gehört einer Person. Du darfst dein Konto nicht mit anderen teilen und nur ein Konto spielen. Teilst du einen Internetanschluss mit anderen Spielern, melde das in den Optionen. Die Spielleitung kann gemeinsame Anschlüsse und gleichzeitige Anmeldungen prüfen.“ (owner, 2026-11-30, #540)
 * **[V]** Keywords: KI, Bot, Programm, Automatisierung, Regeln, Konto, Mehrfachkonten, Internetanschluss
