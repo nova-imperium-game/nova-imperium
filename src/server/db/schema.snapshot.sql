@@ -27,6 +27,8 @@ CREATE INDEX audit_target ON audit_events(target, id);
 
 CREATE INDEX audit_time ON audit_events(time);
 
+CREATE INDEX due_jobs_due ON due_jobs(due_at, id);
+
 CREATE INDEX error_events_player ON error_events(player, kind, time);
 
 CREATE INDEX error_events_time ON error_events(time);
@@ -216,6 +218,13 @@ CREATE TABLE debris (
     UNIQUE (g, s, p)
   ) STRICT;
 
+CREATE TABLE due_jobs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kind TEXT NOT NULL,
+      due_at INTEGER NOT NULL,
+      data TEXT NOT NULL DEFAULT 'null'
+    ) STRICT;
+
 CREATE TABLE error_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kind TEXT NOT NULL CHECK (kind IN ('server', 'client', 'report')),
@@ -251,7 +260,7 @@ CREATE TABLE fleets (
       to_g INTEGER NOT NULL,
       to_s INTEGER NOT NULL,
       to_p INTEGER NOT NULL,
-      mission TEXT NOT NULL CHECK (mission IN ('attack', 'transport', 'spy', 'colonize', 'deploy', 'harvest', 'hold', 'moonbreak', 'survey', 'missile', 'expedition')),
+      mission TEXT NOT NULL CHECK (mission IN ('attack', 'transport', 'spy', 'colonize', 'deploy', 'harvest', 'hold', 'moonbreak', 'survey', 'missile', 'expedition', 'sonar')),
       cargo_m REAL NOT NULL,
       cargo_c REAL NOT NULL,
       cargo_d REAL NOT NULL,
@@ -263,8 +272,11 @@ CREATE TABLE fleets (
       fuel INTEGER NOT NULL DEFAULT 0,
       gift INTEGER NOT NULL DEFAULT 0 CHECK (gift IN (0, 1)),
       hold INTEGER NOT NULL DEFAULT 0 CHECK (hold >= 0),
-      aim TEXT
-    , union_id TEXT, seq INTEGER NOT NULL DEFAULT 0 CHECK (seq >= 0), due INTEGER NOT NULL DEFAULT 0) STRICT;
+      aim TEXT,
+      union_id TEXT,
+      seq INTEGER NOT NULL DEFAULT 0 CHECK (seq >= 0),
+      due INTEGER NOT NULL DEFAULT 0
+    ) STRICT;
 
 CREATE TABLE friendships (
       requester TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

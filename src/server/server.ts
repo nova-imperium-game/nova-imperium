@@ -19,6 +19,7 @@ import { openDatabase } from './db/database.ts';
 import { noteServerError } from './error-log.ts';
 import { Store } from './db/store.ts';
 import { tick } from './game/arrival.ts';
+import { DUE_JOBS } from './game/due-jobs.ts';
 import { purgeSurveys } from './game/surveys.ts';
 import { type Ctx, createCtx } from './game/context.ts';
 import { createApp } from './http/app.ts';
@@ -32,7 +33,7 @@ import { announceUpdate, type News } from './news.ts';
 import { startPushDelivery } from './web-push.ts';
 import { scoreBeat } from './game/scores.ts';
 import { dailyBeat } from './game/achievements.ts';
-import { recheckHolds } from './game/holding.ts';
+import { recheckRunning } from './game/holding.ts';
 
 export const DB_FILE = 'nova.sqlite';
 const TICK_MS = 1000;
@@ -89,7 +90,7 @@ export function jobFailure(
 export function clockBeat(ctx: Ctx, log: Log, version: string | null): void {
   ctx.admin.noticeOtherWriters();
   try {
-    tick(ctx, jobFailure(ctx, log, 'arrival', version));
+    tick(ctx, jobFailure(ctx, log, 'arrival', version), DUE_JOBS);
   } catch (e) {
     jobFailure(ctx, log, 'tick', version)('Tick failed', e);
   }
@@ -270,7 +271,7 @@ function openGame(
   // the beat that lands what came due during the downtime, so a hold that
   // arrived meanwhile ends at its arrival (4a), not at the start.
   clockBeat(ctx, log, news.version);
-  ctx.tx(() => recheckHolds(ctx));
+  ctx.tx(() => recheckRunning(ctx));
   const app = createApp({
     ctx,
     cfg: o.cfg,
