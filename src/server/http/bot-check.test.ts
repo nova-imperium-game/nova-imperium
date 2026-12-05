@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { gameDayStartOf } from '../../core/game-day.ts';
 import { asAdmin, start } from '../../test/http.ts';
 import { record } from '../audit.ts';
 import { deleteAccount } from '../delete-account.ts';
@@ -93,7 +94,7 @@ describe('POST /api/admin/bot-check (#181)', () => {
     expect(botCheck.since).toBe(on);
     expect(botCheck.days).toEqual([
       {
-        day: on - (on % DAY),
+        day: gameDayStartOf(on),
         actions: 2,
         outsidePlay: 2,
         limitHits: 1,
