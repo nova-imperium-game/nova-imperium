@@ -1398,6 +1398,36 @@ modules that were still missing in the study.
   jump gates and trade routes with the galaxy, the page of the sectors
   when the realm outgrows one hand. The career of the ruler lets a
   governor carry more.
-* **[U]** Not yet connected in the study: the administration of a sector
-  does not change the shown yields of a world; the decisions of the guide
-  change only part of the state behind the windows.
+* **[V]** Connected since section 53: the administration of a sector
+  changes the shown yields, and the decisions of the guide change the
+  state behind the windows.
+
+## 53. The gaps are filled: one number in every place
+
+* **[E]** (owner, 2026-12-06) The gaps named after the guided round shall
+  be filled: the administration of sectors did not change the shown
+  yields, the guide changed only part of the state behind the windows,
+  sectors were not drawn on the map, and many buttons had no tooltip.
+* **[V]** The administration of a world multiplies its yield. The same
+  number stands in the bar at the top, in the window of the world and on
+  the page of the sectors; that page has a table per world with who
+  administers it, the administration in percent, the yield per hour and
+  what is lost. A greedy governor keeps his share visibly.
+* **[V]** Sectors are drawn on the map: a ring in the colour of the sector
+  around each of its worlds, a soft band between them, a label with name,
+  governor and administration. Worlds in the player's own hand have a
+  dashed golden ring. An overloaded sector pulses red. The label is a
+  thing: a click opens its card with the way to the page of the sectors.
+* **[V]** Each decision of the guide changes what the windows show: the
+  yields of the home world, the fighters in orbit and the battle report
+  after the first attack, the membership in the guild, the mood of worlds
+  with its entry in the chronicle, the membership in the gate guild, the
+  delivery to the monument, the shared clues. Worlds that secede leave
+  the list of worlds and stand on the map under their new owner. Each
+  step names under the result what changed in the game. A new round of
+  the guide takes all of it back.
+* **[V]** Every button that acts says on hover or focus what it does: a
+  title and one sentence with the consequence. Buttons that only exist
+  in the study say so.
+* **[U]** Still not changed by the guide: the research tree, the
+  buildings of the home world and the prices at the exchange.

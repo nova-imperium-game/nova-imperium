@@ -55,6 +55,7 @@ values.
 | 31 | **Everything on the map is a thing** | Every element can be clicked, has a card with its actions and opens in the close 3D view, from the card or by scrolling in | [Ideas of the study](/features/v3-study-ideas.md), section 49 |
 | 32 | **Staying with a line pays** | The standard is free; a change is developed and gives experience in its line; the player may switch, the old line fades | [Ideas of the study](/features/v3-study-ideas.md), section 50 |
 | 33 | **Events unfold, windows do not jump** | What happens in the universe stands in the sheet with cause and consequences; a window opens only when the player asks | [Ideas of the study](/features/v3-study-ideas.md), section 51 |
+| 34 | **One number in every place** | A value that one system changes shows the changed value everywhere it is shown, and each place can say what it is made of | [Ideas of the study](/features/v3-study-ideas.md), section 53 |
 
 Sources of the owner behind single lines:
 
