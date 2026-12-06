@@ -31,6 +31,8 @@ const FOREIGN = { g: 1, s: 2, p: 6 };
 const FREE = { g: 1, s: 4, p: 8 };
 // The position after the last planet position of the universe, 15 by default (#93).
 const EXPEDITION = { g: 1, s: 4, p: 16 };
+// A free position where Bert's Auspex-Sondenschiff stands (#782).
+const SHIP = { g: 1, s: 3, p: 9 };
 
 /** A target that fits each kind, and one that does not. */
 const FITS: Record<TargetKind, Coords> = {
@@ -45,6 +47,7 @@ const FITS: Record<TargetKind, Coords> = {
   // Bert is in Anna's guild (#55).
   ally: FOREIGN,
   expedition: EXPEDITION,
+  ship: SHIP,
 };
 const MISFITS: Record<TargetKind, Coords[]> = {
   own: [FOREIGN, FREE],
@@ -57,6 +60,8 @@ const MISFITS: Record<TargetKind, Coords[]> = {
   ally: [COLONY, FREE],
   // A planet position and a position beyond the expedition position (#93).
   expedition: [COLONY, FREE, { ...EXPEDITION, p: 17 }],
+  // A planet, and a free position without a ship (#782).
+  ship: [COLONY, FREE],
 };
 
 const id = (c: Coords): string => `p${c.g}_${c.s}_${c.p}`;
@@ -94,6 +99,25 @@ function setup() {
   ctx.guilds.create('g1', 'GLD', 'Gilde', '', anna.id);
   ctx.guilds.apply('u_Bert', 'g1');
   ctx.guilds.accept('u_Bert');
+  ctx.admin.putSettings([['roundSonarOn', 1]]);
+  ctx.fleets.save({
+    id: 'ship1',
+    owner: 'u_Bert',
+    from: id(FOREIGN),
+    fromC: FOREIGN,
+    to: id(SHIP),
+    toC: SHIP,
+    mission: 'sonar',
+    ships: { sonarship: 1, probe: 50 },
+    cargo: { m: 0, c: 0, d: 100_000 },
+    dep: ctx.now() - 2_000_000,
+    arr: ctx.now() - 1_000_000,
+    ret: ctx.now() + 10_000_000,
+    hold: 100 * 3_600_000,
+    state: 'hold',
+    recalled: false,
+    fuel: 1,
+  });
   return { ctx, anna };
 }
 
@@ -199,7 +223,7 @@ describe('the server part of every mission (contract)', () => {
           pct: 10,
         }),
       ).toThrow('Unbekannter Auftrag.');
-      expect(ctx.fleets.all()).toEqual([]);
+      expect(ctx.fleets.all().map((entry) => entry.id)).toEqual(['ship1']);
       return;
     }
     // A Sondenschiff takes no cargo of the player but loads its tank and probes;
@@ -228,7 +252,7 @@ describe('the server part of every mission (contract)', () => {
       } catch {
         continue;
       }
-      sent.push(ctx.fleets.all()[0]!);
+      sent.push(ctx.fleets.all().find((entry) => entry.id !== 'ship1')!);
     }
     expect(sent.length, m).toBeGreaterThan(0);
     for (const f of sent)

@@ -164,6 +164,8 @@ export const MISSIONS = {
   expedition: { classic: 'Expedition', name: 'Expedition' },
   // #747: an own mission without a classic name; the name is [V] of the builder.
   sonar: { classic: null, name: 'Auspex-Sondenschiff stationieren' },
+  // #782: the attack on a standing ship, an own mission; the name is [V] of the builder.
+  sonarstrike: { classic: null, name: 'Auspex-Sondenschiff angreifen' },
 } as const;
 
 /**

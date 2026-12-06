@@ -108,12 +108,13 @@ only id, owner and position, never probes or run time. The free position says
 „Auspex-Sondenschiff von <owner>“ in its note. A ship on its way, one that flew
 home and any ship while the switch is off are not listed.
 
-Attacking a standing ship [E] (owner, 2026-12-04: attackable, 0 defense) is not
-built yet [U]: an attack aims at a planet today, and its battle, loot, debris and
-rebuilding all read the planet. Proposal [V]: a target kind „Position mit
-Sondenschiff“ for the attack, a battle of the fleet against the ship alone (no
-loot, no debris, the ship and its probes are destroyed or survive by the normal
-battle), a report to both sides.
+Attacking a standing ship [E] (owner, 2026-12-04: attackable, 0 defense; owner, 2026-12-06: „passt“ to the design below; built #782):
+
+* **Mission „Sondenschiff angreifen“** (`sonarstrike`, `src/features/missions/sonarstrike/`) with its own target kind `ship`: the position where a ship **stands** (not one that is still on its way). It is offered and sent only there, and only while the switch of the round is on; the browser knows the ship only through `sonarShips` (Auspex-Kartographie), the server decides.
+* **The battle** is the fleet against the ship alone (`sonarship` and the probes it has left at that moment, `afterStation`), no defense, no planet: **no loot, no Trümmerfeld, nothing rebuilt**. A ship that falls is gone with its probes and Promethium; a ship that survives stands on unharmed: what it has left follows its run time, not the battle [V]. The fleet flies home with its survivors.
+* **Reports**: a battle report for both owners (the attacker „Kampfbericht“, the ship's owner „Feindkontakt!“ with the topic „attacked“), both players in `participants`. An audit entry `battle` names the ship.
+* A ship that is gone when the fleet arrives sends it home with the report „Flotte kehrt um“. The mission is stored in `fleets.mission` (migration `20261206T0400-sonarstrike-mission`).
+* Not part of the launch: the Schnellwahl of the last hostile targets (it remembers the owner of a planet), the card „Achtung“ for the target (it has no planet) and the noob protection (the ship belongs to nobody's planet) [V].
 
 ## Open questions
 

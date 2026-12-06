@@ -23,12 +23,13 @@ import { type Ctx, addReport, coords, resLine, universe } from './context.ts';
 import { dueAt } from '../../core/holding.ts';
 import type { DueJob } from '../db/repos/due-jobs.ts';
 import { endHold } from './holding.ts';
+import { sonarFacts } from './sonar.ts';
 import { dropPlanned, startPlanned } from './union-start.ts';
 import { type MissionServer, land, playerOf, turnBack } from './missions.ts';
 import { lockedUntil } from './position-lock.ts';
 import { beginCause, dropCause, fleetBefore, journalFleet } from './journal.ts';
 import { EVENT_KIND } from '../../core/round-events.ts';
-import type { DueJobHandlers } from './feature.ts';
+import type { DueJobHandlers, ServerFeature } from './feature.ts';
 
 // The formulas of the espionage (src/core/spy.ts, #285) and of the battle
 // (with its mission and the shared battle of #175) are exported here as
@@ -94,6 +95,7 @@ function fits(ctx: Ctx, kind: TargetKind, f: Fleet, t: Planet | null): boolean {
   if (!suits(kind, f.owner, t, kind === 'debris' && !!ctx.debris.get(f.to)))
     return false;
   if (kind === 'expedition') return isExpeditionPlace(f.toC, universe(ctx));
+  if (kind === 'ship') return sonarFacts(ctx, f.to).sonarStands;
   if (kind !== 'free') return true;
   return (
     inUniverse(f.toC, universe(ctx)) && lockedUntil(ctx, f.toC, f.arr) === null
@@ -437,3 +439,26 @@ function failedStart(
     ctx.unions.delete(id);
   }
 }
+
+export const serverFeature = {
+  jobs: [
+    {
+      every: 'beat',
+      order: 10,
+      name: 'arrivals',
+      action: 'tick',
+      failure: 'Tick failed',
+      perform: ({ context, report, dueJobs }) =>
+        void tick(context, report('arrival'), dueJobs),
+    },
+  ],
+  // The start beat lands what came due during the downtime, before the check
+  // of the running holds (#440, 4a; #614).
+  starts: [
+    {
+      order: 20,
+      name: 'startup beat',
+      start: (environment) => environment.beat(),
+    },
+  ],
+} satisfies ServerFeature;

@@ -43,8 +43,8 @@ const KINDS: TargetKind[] = [
   'foreignMoon',
   'ally',
 ];
-/** Every target kind: the six above and the expedition position (#93). */
-const TARGETS: TargetKind[] = [...KINDS, 'expedition'];
+/** Every target kind: the six above, the expedition position (#93) and the position of a ship (#782). */
+const TARGETS: TargetKind[] = [...KINDS, 'expedition', 'ship'];
 const CODES: SendError[] = [
   'occupied',
   'locked',
@@ -76,6 +76,7 @@ const CODES: SendError[] = [
   'sonarShip',
   'sonarLocked',
   'sonarTaken',
+  'sonarNone',
 ];
 const FIELDS = [
   'alertsGuild',
@@ -107,6 +108,7 @@ describe('mission names', () => {
       'missile',
       'expedition',
       'sonar',
+      'sonarstrike',
     ]);
   });
 
@@ -171,6 +173,7 @@ describe('the rules of every mission (contract)', () => {
       'missile',
       'moonbreak',
       'sonar',
+      'sonarstrike',
       'spy',
       'survey',
       'transport',
@@ -637,6 +640,64 @@ describe('the target kind (#116)', () => {
     expect(sendError(own, fleet, at(home))).toBe('samePlanet');
     expect(sendError(own, fleet, at(foreign, true))).toBe('protected');
     expect(sendError(own, fleet, at(foreign))).toBe('probesOnly');
+  });
+});
+
+describe('the position of a standing ship (#782)', () => {
+  const fleet: SendFleet = { owner: 'a', from: 'p1', ships: { dstar: 1 } };
+  const ship: MissionRules = {
+    order: 10,
+    target: 'ship',
+    cargo: false,
+    returns: true,
+    silent: false,
+    alertsGuild: false,
+    holds: false,
+    canSend: () => undefined,
+  };
+  const free: SendTarget = {
+    planet: null,
+    debris: false,
+    protects: () => false,
+    vacation: () => false,
+  };
+
+  it('suits an empty place only, never a planet', () => {
+    expect(suits('ship', 'a', null)).toBe(true);
+    expect(suits('ship', 'a', { owner: 'b' })).toBe(false);
+    expect(suits('ship', 'a', { owner: 'a' })).toBe(false);
+  });
+
+  it('flies where a ship stands and nowhere else, whoever the ship belongs to', () => {
+    expect(
+      sendError(ship, fleet, { ...free, sonarShip: true }),
+    ).toBeUndefined();
+    expect(sendError(ship, fleet, free)).toBe('sonarNone');
+    expect(sendError(ship, fleet, { ...free, sonarShip: false })).toBe(
+      'sonarNone',
+    );
+    // A planet is no ship, and a ship that only flies there is none that stands.
+    expect(
+      sendError(ship, fleet, {
+        ...free,
+        planet: { id: 'p2', owner: 'b' },
+        sonarTaken: true,
+      }),
+    ).toBe('sonarNone');
+  });
+
+  it('is never a moon and no noob protection or vacation asks', () => {
+    expect(
+      sendError(ship, fleet, { ...free, sonarShip: true, moon: true }),
+    ).toBe('moonTarget');
+    expect(
+      sendError(ship, fleet, {
+        ...free,
+        sonarShip: true,
+        protects: () => true,
+        vacation: () => true,
+      }),
+    ).toBeUndefined();
   });
 });
 
