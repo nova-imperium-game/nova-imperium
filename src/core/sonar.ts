@@ -13,6 +13,7 @@ import { SONAR_NAME } from './feature-names.ts';
 import { switchSetting } from './live-switch.ts';
 import type { RoundSetting } from './round.ts';
 import { SONAR_SWITCH_EXPLAIN } from './sonar-texts.ts';
+import type { Universe } from './types.ts';
 
 /** Spähschädel in the hold of a ship when it is placed (owner, 2026-12-04). */
 export const SONAR_PROBES = 50;
@@ -74,3 +75,7 @@ export const roundSettings = [
 
 /** Whether the Auspex-Sondenschiff is on in the round: off unless the admin turned it on. */
 export const sonarOpen = sonarSwitch.isOn;
+
+/** The same from the universe, whose live rows carry the switch (`roundSonarOn`): the research and the ship are offered only while it is on (#375). */
+export const sonarOfferedIn = (universe: Universe): boolean =>
+  sonarOpen({ sonarOn: universe.roundSonarOn });

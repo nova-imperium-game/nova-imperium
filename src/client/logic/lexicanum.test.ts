@@ -99,7 +99,10 @@ describe('the pages of the Lexicanum', () => {
     const list = page(listId('research'), view());
     if (list.t !== 'list') throw new Error(list.t);
     expect(list.title).toBe('Forschung');
-    expect(list.items.map((i) => i.id)).toEqual(Object.keys(RES));
+    // The Auspex-Sondierung is listed only in a round with the Sondenschiff (#747).
+    expect(list.items.map((i) => i.id)).toEqual(
+      Object.keys(RES).filter((k) => k !== 'sonar'),
+    );
     expect(list.items.find((i) => i.id === 'spy')).toEqual({
       id: 'spy',
       title: 'Auspex-Lehre',
@@ -113,8 +116,8 @@ describe('the pages of the Lexicanum', () => {
     const az = page(AZ, view());
     if (az.t !== 'list') throw new Error(az.t);
     expect(az.title).toBe('Begriffe A–Z');
-    // The articles of the two Auspex-Sondenschiff missions are hidden while their switch is off, the default (#747, #782).
-    expect(az.items).toHaveLength(ARTICLES.length - 2);
+    // The research, the ship and the two missions of the Auspex-Sondenschiff are hidden while its switch is off, the default (#747, #782).
+    expect(az.items).toHaveLength(ARTICLES.length - 4);
     const titles = az.items.map((i) => i.title);
     expect(titles).toEqual(
       [...titles].sort((a, b) => a.localeCompare(b, 'de')),
@@ -168,7 +171,9 @@ describe('an article of a catalog entry', () => {
       ['used', 'Wird gebraucht für'],
       ['see', 'Siehe auch'],
     ]);
-    expect(a.siblings.map((s) => s.id)).toEqual(Object.keys(RES));
+    expect(a.siblings.map((s) => s.id)).toEqual(
+      Object.keys(RES).filter((k) => k !== 'sonar'),
+    );
   });
 
   it('computes „Was die Stufen bringen“ of the Auspex-Lehre from the rules', () => {
@@ -855,6 +860,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       roundColonyResearch: 1,
       roundColonyBase: 6,
       ...('marketOn' in round && { roundMarketOn: Number(round.marketOn) }),
+      ...('sonarOn' in round && { roundSonarOn: Number(round.sonarOn) }),
     };
     const v = view({}, {}, universe);
     return {
@@ -951,7 +957,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
         // Every other article stays.
         expect(page(AZ, v)).toMatchObject({ t: 'list' });
         expect(ids(page(AZ, v))).toHaveLength(
-          ARTICLES.length - 3 - also.length,
+          ARTICLES.length - 5 - also.length,
         );
       }
   });
@@ -967,7 +973,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       expect(page(id, v)).toEqual(page('nope', v));
       expect(linked(art('rule-allies', v))).not.toContain(id);
       expect(hits('Wache stellen', v)).not.toContain(id);
-      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 3);
+      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 5);
     }
   });
 
@@ -977,6 +983,13 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
     expect(opens(inRound({ sonarOn: 0 }))(id)).toBe(false);
     expect(opens(inRound({ sonarOn: 1 }))(id)).toBe(true);
     expect(ids(page(AZ, inRound({ sonarOn: 1 })))).toContain(id);
+    // The research and the ship go with it (owner, 2026-12-06).
+    for (const entry of ['sonar', 'sonarship', 'mission-sonarstrike']) {
+      expect(opens(inRound({}))(entry), entry).toBe(false);
+      expect(opens(inRound({ sonarOn: 1 }))(entry), entry).toBe(true);
+      expect(ids(page(AZ, inRound({})))).not.toContain(entry);
+      expect(ids(page(AZ, inRound({ sonarOn: 1 })))).toContain(entry);
+    }
     expect(page(id, inRound({}))).toEqual(page('nope', inRound({})));
   });
 
