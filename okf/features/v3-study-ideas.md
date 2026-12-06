@@ -1258,3 +1258,25 @@ modules that were still missing in the study.
 * **[U]** The flight time of single fleets is still taken from their
   order and not computed from the way. Whether a blockade can be set by
   players, and what a pilot of the guild earns.
+
+## 47. Decisions say what is done
+
+* **[E]** (owner, 2026-12-06) Decisions in missions, council and
+  politics must be worded so that it is clear what they mean and what
+  their order is. The player must not be surprised by what was done. The
+  consequences may be unforeseen, because they follow from the other
+  systems; the action itself must be recognisable from the text. In the
+  proposal of the chamberlain the expectation was clear, the context and
+  the question "what do I decide here?" were not.
+* **[V]** Every decision names three things: the occasion (why it lies
+  before the player now), what is done (who does what, with which means
+  and at which price) and what is expected. A mission step also names the
+  question that is decided. The button carries the verb of the action,
+  not a general "do it".
+* **[V]** What a button at court does is written under the buttons and
+  not only in a tooltip, once per page for equal buttons: laws, war and
+  peace, measures per world, forms of rule, succession, education of
+  heirs, actions towards persons and peoples.
+* **[U]** Whether a decision with a high price asks once more before it
+  is carried out, and whether a decision can be taken back within a short
+  time.
