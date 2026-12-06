@@ -75,12 +75,18 @@ describe('startError', () => {
 
 describe('holdTimeError', () => {
   it('asks a holding time of a Halten only', () => {
-    for (const h of HOLD_HOURS)
-      expect(holdTimeError({ holds: true }, h)).toBeNull();
+    for (const h of HOLD_HOURS.filter((hours) => hours >= 2))
+      expect(holdTimeError({ holds: true }, h, 2)).toBeNull();
     for (const h of [0, 1, 3, -1, '1', null, undefined, 0.5])
-      expect(holdTimeError({ holds: true }, h)).toBe('holdTime');
+      expect(holdTimeError({ holds: true }, h, 2)).toBe('holdTime');
     for (const h of [0, 3, undefined, 1])
-      expect(holdTimeError({ holds: false }, h)).toBeNull();
+      expect(holdTimeError({ holds: false }, h, 2)).toBeNull();
+  });
+
+  it('lets a round with the shortest time of 1 hour take 1 hour, and a round of 2 refuse it (#518)', () => {
+    expect(holdTimeError({ holds: true }, 1, 1)).toBeNull();
+    expect(holdTimeError({ holds: true }, 1, 2)).toBe('holdTime');
+    expect(holdTimeError({ holds: true }, 0, 1)).toBe('holdTime');
   });
 });
 

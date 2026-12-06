@@ -41,6 +41,14 @@ The battle with several parties is built with #55
   with the flight fuel (owiki „Treibstoff“ and „Allianzkampfsystem“).
 * **[E]** New holding orders allow 2, 4, 8, 16 or 32 hours (owner,
   2026-11-29). Existing zero- and one-hour orders run to completion.
+* **[E]** The shortest holding time is a setting of the round, „Kürzeste
+  Haltezeit bei „Wache stellen“ (Stunden)“, `roundHoldMin`, live in the admin
+  panel and in „Neue Runde“ (#518, owner, 2026-12-06): 2 hours by default,
+  1 hour for the classic game; the times are 1, 2, 4, 8, 16 and 32 hours and
+  the round offers those from its shortest up. 0 hours is not offered any
+  more. A change applies to orders that start afterwards; running holds end
+  as planned. Words of the setting [V]: `HOLD_MIN_TEXT` in
+  `src/core/hold-texts.ts`.
 * **[E]** At most four different players and 15 fleets can hold per planet,
   besides the owner's own fleet (owner, 2026-11-16, classic values verified,
   owiki „Allianzkampfsystem“).

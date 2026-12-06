@@ -615,7 +615,7 @@ src/core/highscore-categories.ts 11
 src/core/highscore-passes.test.ts 18
 src/core/highscore-passes.ts 15
 src/core/holding.test.ts 44
-src/core/holding.ts 19
+src/core/holding.ts 18
 src/core/jump-gate.test.ts 54
 src/core/jump-gate.ts 8
 src/core/lab.test.ts 14
