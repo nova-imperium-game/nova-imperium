@@ -465,6 +465,11 @@ code and here in the same pull request.
 * **[V]** Mission text (#747): „Am Ziel bleibt das Auspex-Sondenschiff allein auf der freien Position stehen. Beim Start nimmt es 50 Spähschädel und 100.000 Promethium vom Planeten mit; später lässt sich nichts nachladen. Solange es steht, zeigt es alle Flüge im Bereich der Auspex-Sondierung, und Spähschädel und Promethium nehmen gleichmäßig ab. Sind beide aufgebraucht oder wird es zurückgerufen, fliegt es heim und bringt den Rest mit. An einer Position steht höchstens ein Auspex-Sondenschiff.“
 * **[V]** Keywords: stationieren, beobachten, Flotten, Position
 
+### Auspex-Sondenschiff angreifen (`mission-sonarstrike`)
+
+* **[V]** Mission text (#782): „Am Ziel kämpft die Flotte nur gegen das Auspex-Sondenschiff, das dort steht, und gegen die Spähschädel, die es noch an Bord hat. Es gibt keine Beute und kein Trümmerfeld. Fällt das Schiff, ist es mit seinen Spähschädeln verloren; übersteht es den Kampf, bleibt es stehen. Beide Seiten bekommen einen Kampfbericht. Ist das Schiff beim Eintreffen nicht mehr da, kehrt die Flotte um.“
+* **[V]** Keywords: angreifen, abschießen, Position
+
 ## Regeln
 
 ### Kampf (`rule-battle`)
@@ -960,17 +965,18 @@ code and here in the same pull request.
 ### Fair spielen (`rule-fair`)
 
 The rule of #181 (owner, 2026-11-21, D5): the game must not be played by an
-AI or a program, and the Spielleitung can check it; no player is told when
-the check is on for them. D5 adjusted by #540 (owner, 2026-12-01): the
+AI or a program, and the Spielleitung can check it. D5 adjusted by #540 (owner, 2026-12-01): the
 players are told that the Spielleitung can check shared connections and
-simultaneous sign-ins (the section on accounts of this page); still no
-player is told when a check concerns them. The section on accounts is the owner's text of
+simultaneous sign-ins (the section on accounts of this page). Since the
+owner's decision of 2026-11-30 (D5) a player is told when the check is
+switched on for them: one sentence on this page and a report
+(`CHECK_REPORT`). The section on accounts is the owner's text of
 #540 (2026-11-30): one account per person, no sharing, a shared connection
 is reported in the options.
 
 * **[V]** Line: „Wer das Spiel bedienen darf.“
 * **[V]** Heading: „Selbst spielen“
-* **[V]** Text: „Das Spiel darf nicht von einer KI oder einem Programm bedient werden: Jede Aktion kommt von dir. Die Spielleitung kann das für einzelne Spieler prüfen.“
+* **[V]** Text: „Das Spiel darf nicht von einer KI oder einem Programm bedient werden: Jede Aktion kommt von dir. Die Spielleitung kann das für einzelne Spieler prüfen. Wird die Prüfung für dich eingeschaltet, bekommst du einen Hinweis.“
 * **[V]** Heading: „Ein Konto, eine Person“
 * **[E]** Text: „Ein Konto gehört einer Person. Du darfst dein Konto nicht mit anderen teilen und nur ein Konto spielen. Teilst du einen Internetanschluss mit anderen Spielern, melde das in den Optionen. Die Spielleitung kann gemeinsame Anschlüsse und gleichzeitige Anmeldungen prüfen.“ (owner, 2026-11-30, #540)
 * **[V]** Keywords: KI, Bot, Programm, Automatisierung, Regeln, Konto, Mehrfachkonten, Internetanschluss

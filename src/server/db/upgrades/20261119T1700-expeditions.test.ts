@@ -95,8 +95,11 @@ describe(`upgrade to migration ${ID}`, () => {
     expect(columns).toEqual(
       expect.arrayContaining(['gift', 'aim', 'fuel', 'hold']),
     );
-    // The missions of later migrations (the Sondenschiff, #747) are not in the CHECK of this one.
-    const ids = Object.keys(MISSION).filter((mission) => mission !== 'sonar');
+    // The missions of later migrations (the Sondenschiff, #747, and its attack, #782) are not in the CHECK of this one.
+    const later = ['sonar', 'sonarstrike'];
+    const ids = Object.keys(MISSION).filter(
+      (mission) => !later.includes(mission),
+    );
     expect(ids).toContain('expedition');
     for (const mission of ids)
       db.prepare(

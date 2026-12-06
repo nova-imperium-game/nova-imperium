@@ -567,7 +567,7 @@ src/core/components/storage.ts 6
 src/core/components/unit.test.ts 7
 src/core/components/unit.ts 2
 src/core/daily-reward.test.ts 51
-src/core/daily-reward.ts 18
+src/core/daily-reward.ts 15
 src/core/debris.test.ts 31
 src/core/debris.ts 12
 src/core/demolition.test.ts 127
@@ -711,8 +711,8 @@ src/core/place.ts 2
 src/core/planet-name.test.ts 1
 src/core/planet-type.test.ts 11
 src/core/planet-type.ts 7
-src/core/playtime.test.ts 153
-src/core/playtime.ts 26
+src/core/playtime.test.ts 152
+src/core/playtime.ts 25
 src/core/power.ts 1
 src/core/private-messages.test.ts 12
 src/core/private-messages.ts 5
@@ -1074,7 +1074,7 @@ src/server/game/admin-state.ts 5
 src/server/game/admin.test.ts 86
 src/server/game/admin.ts 24
 src/server/game/arrival.test.ts 99
-src/server/game/arrival.ts 53
+src/server/game/arrival.ts 50
 src/server/game/assemble.ts 10
 src/server/game/bot-check.ts 8
 src/server/game/bot-settings.ts 10
@@ -1211,7 +1211,7 @@ src/server/http/app.ts 82
 src/server/http/authenticator.test.ts 40
 src/server/http/authenticator.ts 9
 src/server/http/bot-brake.test.ts 60
-src/server/http/bot-check.test.ts 28
+src/server/http/bot-check.test.ts 26
 src/server/http/build.test.ts 6
 src/server/http/build.ts 1
 src/server/http/contracts/activity.ts 1
@@ -1261,7 +1261,7 @@ src/server/seal-stored.ts 14
 src/server/sealed-secrets.test.ts 34
 src/server/security-619.test.ts 23
 src/server/server.test.ts 49
-src/server/server.ts 39
+src/server/server.ts 26
 src/server/start.test.ts 16
 src/server/test-helpers.test.ts 12
 src/server/test-helpers.ts 29

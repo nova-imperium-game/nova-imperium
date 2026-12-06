@@ -8,6 +8,7 @@ export const SONAR_SEND_ERROR = {
     'Auspex-Sondenschiff stationieren nur mit genau einem Auspex-Sondenschiff.',
   sonarLocked: 'Auspex-Sondenschiff stationieren erst mit Auspex-Sondierung 1.',
   sonarTaken: 'An dieser Position steht bereits ein Auspex-Sondenschiff.',
+  sonarNone: 'An dieser Position steht kein Auspex-Sondenschiff.',
 } as const;
 
 /** The refusals of the load of an Auspex-Sondenschiff, by code. */
@@ -79,4 +80,21 @@ export const SONAR_PANEL = {
   none: 'Keine Flüge erfasst.',
   scan: 'Scan',
   close: 'Schließen',
+} as const;
+
+/** The note of a free position on the Sternenkarte where an Auspex-Sondenschiff stands (#782). */
+export const SONAR_STARMAP = {
+  note: (owner: string): string => `Auspex-Sondenschiff von ${owner}`,
+} as const;
+
+/** The reports of the attack on a standing ship (#782), `outcome` as in the title of every battle report. */
+export const SONAR_STRIKE = {
+  /** The place of the battle in the report. */
+  place: 'Auspex-Sondenschiff',
+  /** The title for the attacker. */
+  attack: (place: string, outcome: string): string =>
+    `Kampfbericht ${place} – ${outcome}`,
+  /** The title for the owner of the ship. */
+  contact: (place: string, attacker: string): string =>
+    `Feindkontakt! Auspex-Sondenschiff ${place} wird von ${attacker} angegriffen`,
 } as const;

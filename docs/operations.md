@@ -94,7 +94,7 @@ players can still act; their actions are taken at the frozen game time and
 run on after `resume`, which continues from the moment of the pause, so
 nobody loses time. `advance <duration>` (`90s`, `15m`, `3h`, `2d`, `1h30m`,
 at most one year; no rewind) is refused unless the instance was started with
-`NOVA_INSTANCE=demo` or `test` (`compose.demo.yaml` sets `demo`; `compose.yaml` passes `NOVA_INSTANCE` from `.env`, production unless set). The state is stored in the database; the
+`TZ` (`compose.yaml` passes `TZ` from `.env`, `Europe/Berlin` unless set, as the night protection always held in Berlin; the server without Compose and without `TZ` runs in UTC) is the time zone of the server: the hours of the night protection hold exactly in it, also across a change of daylight saving time, and the admin panel shows it next to them (#519). `NOVA_INSTANCE=demo` or `test` (`compose.demo.yaml` sets `demo`; `compose.yaml` passes `NOVA_INSTANCE` from `.env`, production unless set). The state is stored in the database; the
 running server notices it at its next request or beat. Every change is
 written to the audit log as `source: operator`.
 
@@ -397,6 +397,21 @@ the last 7 days); the file contains player names and its download is
 recorded in the audit log. The entries are kept for 30 days like the audit
 log. A failing write of the error log shows up in the console as
 `Error log write failed`.
+
+### Sending the error log with a problem report
+
+If you run a server and want the developers to look at an error, export the
+log yourself and attach it to an issue of this repository
+(<https://github.com/nova-imperium-game/nova-imperium/issues>, form
+„Error report“). Nothing is sent automatically.
+
+1. Download the ZIP in the admin tab „Fehler“, or run
+   `docker compose exec app nova errors export --days 30`.
+2. Open the ZIP and read it. **You are responsible for what you upload.** The
+   files can contain player names, ids, coordinates and addresses. Remove or
+   replace what must not become public before you attach the file; an issue on
+   GitHub may be public.
+3. Attach the file to the issue and name the version you run.
 
 The login screen's “Login auf diesem Gerät speichern” option makes the session
 cookie persistent for the configured session lifetime after authentication.
