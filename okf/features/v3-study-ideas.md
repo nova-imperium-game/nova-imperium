@@ -1116,3 +1116,145 @@ modules that were still missing in the study.
 * **[U]** Who may take over a gate against the will of its keeper, and
   whether a wreck can be claimed by several players.
 
+
+## 38. Jump gates are rare; anomalies carry the long ways
+
+* **[E]** (owner, 2026-12-06) Jump gates shall be rare and expensive and
+  not stand everywhere. The guilds of navigators shall prefer natural
+  anomalies such as the dark matter between galaxies. Between galaxies
+  that have such an alternative there shall be no jump gates, so that
+  gates keep their meaning.
+* **[V]** Built: the home galaxy has four gate links instead of a net over
+  every neighbour. The cost of a new gate is raised. A gate between two
+  galaxies is refused where the dark matter stream carries the way; routes
+  between galaxies run through the stream, a wormhole or the slingshot of
+  a black hole. Where no gate path exists a fleet cruises.
+* **[U]** How many gates a galaxy may hold, and whether an anomaly can be
+  closed or claimed.
+
+## 39. The jump on the star map takes time
+
+* **[E]** (owner, 2026-12-06) The jump on the star map shall work like the
+  jump in the close view: with a loss of time, as in the game Freelancer.
+* **[V]** Built: on the map a fleet or convoy stops at the gate, a ring
+  fills ("lädt n %"), the passage is fast and not instant, and after the
+  exit the drive cools down before the ship moves on. A worn gate doubles
+  the charging time. The close view and the map use the same phases.
+* **[U]** Whether an enemy may strike a fleet while it charges, and
+  whether several ships queue at one gate.
+
+## 40. The guild of navigators is a career of players
+
+* **[E]** (owner, 2026-12-06) The guild of navigators are players, or AI
+  players if no player does it. It is a specialisation one can pursue,
+  like the military one, trade (compare the Hansa of Crusader Kings 3) or
+  the adventurer.
+* **[E]** (owner, 2026-12-06) Careers are done, not chosen. The system
+  gives hints what to do, and activities bring the player into a career.
+  He may change at any time. He loses his specialisation not as a
+  penalty, but because he cannot keep it up without staying after it: who
+  founds the guild of navigators and later turns to the military neglects
+  the infrastructure.
+* **[V]** Built: a career "Raumfahrer" beside the others. Paying or taking
+  over the maintenance of a gate, building a gate and salvaging a wreck
+  count towards it. Changing costs nothing at once. Each career has things
+  that hang on it (gates and pilots, fleets and their experience, routes
+  and workshops, maps and laboratories). A career without attention for
+  four weeks is neglected: its level sinks slowly and its things decay, for
+  the navigator the own gates, down to the wreck. A time lapse of four
+  weeks in one career shows what is left lying meanwhile. Keepers of gates
+  are named as players or AI players.
+* **[U]** How fast a career fades, what a navigator earns from fees, and
+  how an AI player hands a guild over to a player.
+
+## 41. Seamless zoom and a menu in six groups
+
+* **[E]** (owner, 2026-12-06) Zooming into the mother ship shall be as
+  smooth as into the other things. The menu is overfull and cannot be
+  scrolled; its categories shall be spread more evenly.
+* **[V]** Built: the close view starts from the pose of the map (same
+  place, same size, same angle) and eases into its own camera, without a
+  cut. The menu has six groups of similar length (play, fleet and ways,
+  realm, trade and guild, knowledge, me) and scrolls when the screen is
+  too small.
+
+## 42. Every anomaly has a close view
+
+* **[E]** (owner, 2026-12-06) The eye of the universe shall be zoomable
+  like the other anomalies, and the black holes too.
+* **[V]** Built: the close view exists for the eye of the universe, the
+  black hole between the galaxies, the core of each galaxy (a supermassive
+  black hole with stars in fast orbits), the dark matter stream, the
+  supernova remnant and the far galaxy with Dyson spheres. Zooming in on
+  the map leads there, as with ships and gates.
+
+## 43. The power from outside comes from outside
+
+* **[E]** (owner, 2026-12-06) At the widest zoom the power from outside
+  sat in the middle of the galaxy clusters, and the far galaxy with Dyson
+  spheres sat close to the local group. Both are wrong.
+* **[V]** Built: the power from outside stands on the border of the known
+  and its fleets point inwards; only the clusters next to it fall first.
+  The eye of the universe lies far out on the opposite side. The far
+  galaxy with Dyson spheres lies among the outer galaxies of the local
+  group, and the border of the known at the highest level of astronomy
+  reaches it.
+
+## 44. Construction kit: a base pattern, freely changed
+
+* **[E]** (owner, 2026-12-06) The construction kit shall give more
+  freedom: the player decides where wings, engines and the other parts
+  lie. The whole craft shall be editable from the ground up, and it shall
+  always have a base pattern.
+* **[V]** Built: every hull class is a base pattern. Its form can be
+  stretched (length, width, height, bow, stern). Every part has a place
+  on the hull: it is dragged over the model, mirrored to the other side,
+  and weapons point forward, sideways or backward. Wings are parts with a
+  free size. The place has an effect: engines beside the centre of mass
+  pull the ship aside and cost speed, engines far apart turn it faster, a
+  centre of mass far forward or aft makes it sluggish, a larger hull
+  carries more and is hit more easily. The model shows the centre of
+  mass. One button returns to the base pattern.
+* **[U]** Whether parts may shadow each other's field of fire, whether
+  the side of the armour counts in battle, and limits against absurd
+  forms.
+
+## 45. Check of all requirements against the study
+
+* **[E]** (owner, 2026-12-06) All requirements shall be gone through
+  again, to see whether everything is properly in the demo.
+* **[V]** Done on 2026-12-06: the owner lines of sections 1 to 44 were
+  listed, every stage, every window and every clickable kind of thing on
+  the map was opened on desktop and phone without an error, and single
+  points were searched in the built page. Closed gaps: background music
+  (generated in the device, quiet, switchable in the options, section
+  10); tactics that are locked until a research or battle experience
+  unlocks them (section 14); the changing universe on the map, with two
+  galaxies falling into each other late in the round and a place that is
+  nearly used up (section 7); the opening view of the late stages, which
+  still pointed at the old place of the power from outside.
+* **[V]** The points that were shown as text only or not at all at the
+  time of the check are built in section 46.
+
+## 46. The open points of the check, built
+
+* **[E]** (owner, 2026-12-06) For V3 the study shall not ask much and
+  take its own recommendations as the starting point.
+* **[V]** On this standing guidance the study built the open points of
+  the check without asking again; the owner has not yet seen them.
+* **[V]** Built: blockades and obstacles between the galaxies (a blockade
+  of a foreign fleet, a debris field, an ion storm) as things on the map
+  with actions: break, pay, clear, wait, or take a pilot of the guild of
+  navigators. Two worlds that collided, with a ring of debris that is
+  salvaged or becomes a moon. Technologies from mission chains, sold to
+  another player (much money, the lead is gone) or licensed (little money,
+  revocable). The answers at the eye follow the round: the main career,
+  what was built, shared knowledge, battles against the power from
+  outside and the customs policy; what the player did not do he cannot
+  answer. The flight time of a route is computed from its legs (in the
+  system, in the jump, charging and cooling, cruise) plus the obstacle on
+  the way. Reputation is kept per owner and moves with customs, controls
+  and seizures.
+* **[U]** The flight time of single fleets is still taken from their
+  order and not computed from the way. Whether a blockade can be set by
+  players, and what a pilot of the guild earns.

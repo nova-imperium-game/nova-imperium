@@ -46,6 +46,10 @@ values.
 | 22 | **Travel has a tempo** | Slow inside a system, fast between gates, never instant | [Ideas of the study](/features/v3-study-ideas.md), section 35 |
 | 23 | **Knowledge is earned through systems** | What the player knows about foreign traffic follows from his customs policy, his auspex and his patrols, and each has a price | [Ideas of the study](/features/v3-study-ideas.md), section 36 |
 | 24 | **What nobody maintains decays** | Shared structures such as gates need upkeep, fall apart without it and remain as wrecks | [Ideas of the study](/features/v3-study-ideas.md), section 37 |
+| 25 | **Gates are rare** | A jump gate is expensive and stands only where no anomaly carries the way; between galaxies the stream, a wormhole or a black hole carries | [Ideas of the study](/features/v3-study-ideas.md), section 38 |
+| 26 | **A jump costs time** | Charging, a fast passage and cooling down look the same on the map and in the close view | [Ideas of the study](/features/v3-study-ideas.md), section 39 |
+| 27 | **Careers are done, not chosen** | Activities bring the player into a career, the guild of navigators included; what he no longer looks after is neglected and decays | [Ideas of the study](/features/v3-study-ideas.md), section 40 |
+| 28 | **A base pattern, freely changed** | Things the player designs start from a pattern and can be changed in form and layout; the layout has effects | [Ideas of the study](/features/v3-study-ideas.md), section 44 |
 
 Sources of the owner behind single lines:
 
