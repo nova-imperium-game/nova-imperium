@@ -1116,3 +1116,105 @@ modules that were still missing in the study.
 * **[U]** Who may take over a gate against the will of its keeper, and
   whether a wreck can be claimed by several players.
 
+
+## 38. Jump gates are rare; anomalies carry the long ways
+
+* **[E]** (owner, 2026-12-06) Jump gates shall be rare and expensive and
+  not stand everywhere. The guilds of navigators shall prefer natural
+  anomalies such as the dark matter between galaxies. Between galaxies
+  that have such an alternative there shall be no jump gates, so that
+  gates keep their meaning.
+* **[V]** Built: the home galaxy has four gate links instead of a net over
+  every neighbour. The cost of a new gate is raised. A gate between two
+  galaxies is refused where the dark matter stream carries the way; routes
+  between galaxies run through the stream, a wormhole or the slingshot of
+  a black hole. Where no gate path exists a fleet cruises.
+* **[U]** How many gates a galaxy may hold, and whether an anomaly can be
+  closed or claimed.
+
+## 39. The jump on the star map takes time
+
+* **[E]** (owner, 2026-12-06) The jump on the star map shall work like the
+  jump in the close view: with a loss of time, as in the game Freelancer.
+* **[V]** Built: on the map a fleet or convoy stops at the gate, a ring
+  fills ("lädt n %"), the passage is fast and not instant, and after the
+  exit the drive cools down before the ship moves on. A worn gate doubles
+  the charging time. The close view and the map use the same phases.
+* **[U]** Whether an enemy may strike a fleet while it charges, and
+  whether several ships queue at one gate.
+
+## 40. The guild of navigators is a career of players
+
+* **[E]** (owner, 2026-12-06) The guild of navigators are players, or AI
+  players if no player does it. It is a specialisation one can pursue,
+  like the military one, trade (compare the Hansa of Crusader Kings 3) or
+  the adventurer.
+* **[E]** (owner, 2026-12-06) Careers are done, not chosen. The system
+  gives hints what to do, and activities bring the player into a career.
+  He may change at any time. He loses his specialisation not as a
+  penalty, but because he cannot keep it up without staying after it: who
+  founds the guild of navigators and later turns to the military neglects
+  the infrastructure.
+* **[V]** Built: a career "Raumfahrer" beside the others. Paying or taking
+  over the maintenance of a gate, building a gate and salvaging a wreck
+  count towards it. Changing costs nothing at once. Each career has things
+  that hang on it (gates and pilots, fleets and their experience, routes
+  and workshops, maps and laboratories). A career without attention for
+  four weeks is neglected: its level sinks slowly and its things decay, for
+  the navigator the own gates, down to the wreck. A time lapse of four
+  weeks in one career shows what is left lying meanwhile. Keepers of gates
+  are named as players or AI players.
+* **[U]** How fast a career fades, what a navigator earns from fees, and
+  how an AI player hands a guild over to a player.
+
+## 41. Seamless zoom and a menu in six groups
+
+* **[E]** (owner, 2026-12-06) Zooming into the mother ship shall be as
+  smooth as into the other things. The menu is overfull and cannot be
+  scrolled; its categories shall be spread more evenly.
+* **[V]** Built: the close view starts from the pose of the map (same
+  place, same size, same angle) and eases into its own camera, without a
+  cut. The menu has six groups of similar length (play, fleet and ways,
+  realm, trade and guild, knowledge, me) and scrolls when the screen is
+  too small.
+
+## 42. Every anomaly has a close view
+
+* **[E]** (owner, 2026-12-06) The eye of the universe shall be zoomable
+  like the other anomalies, and the black holes too.
+* **[V]** Built: the close view exists for the eye of the universe, the
+  black hole between the galaxies, the core of each galaxy (a supermassive
+  black hole with stars in fast orbits), the dark matter stream, the
+  supernova remnant and the far galaxy with Dyson spheres. Zooming in on
+  the map leads there, as with ships and gates.
+
+## 43. The power from outside comes from outside
+
+* **[E]** (owner, 2026-12-06) At the widest zoom the power from outside
+  sat in the middle of the galaxy clusters, and the far galaxy with Dyson
+  spheres sat close to the local group. Both are wrong.
+* **[V]** Built: the power from outside stands on the border of the known
+  and its fleets point inwards; only the clusters next to it fall first.
+  The eye of the universe lies far out on the opposite side. The far
+  galaxy with Dyson spheres lies among the outer galaxies of the local
+  group, and the border of the known at the highest level of astronomy
+  reaches it.
+
+## 44. Construction kit: a base pattern, freely changed
+
+* **[E]** (owner, 2026-12-06) The construction kit shall give more
+  freedom: the player decides where wings, engines and the other parts
+  lie. The whole craft shall be editable from the ground up, and it shall
+  always have a base pattern.
+* **[V]** Built: every hull class is a base pattern. Its form can be
+  stretched (length, width, height, bow, stern). Every part has a place
+  on the hull: it is dragged over the model, mirrored to the other side,
+  and weapons point forward, sideways or backward. Wings are parts with a
+  free size. The place has an effect: engines beside the centre of mass
+  pull the ship aside and cost speed, engines far apart turn it faster, a
+  centre of mass far forward or aft makes it sluggish, a larger hull
+  carries more and is hit more easily. The model shows the centre of
+  mass. One button returns to the base pattern.
+* **[U]** Whether parts may shadow each other's field of fire, whether
+  the side of the armour counts in battle, and limits against absurd
+  forms.
