@@ -8,7 +8,7 @@ status: draft
 
 # V3 overall concept
 
-**[E]** Peter asked on 2026-12-06 (thread „V3-Gesamtkonzept aus Vorbildern
+**[E]** (owner, 2026-12-06) Peter asked on 2026-12-06 (thread „V3-Gesamtkonzept aus Vorbildern
 erarbeiten“): research games that mix what v3 wants to be - Homeworld,
 Stellaris, Heroes of Might and Magic, Crusader Kings 3, an economy
 simulation of the Hansa kind, politics with interplay between missions,

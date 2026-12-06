@@ -46,7 +46,7 @@ the encyclopedia - the same three layers.
 * **[V]** Depth can be lowered at any time without loss. The settings of a
   deeper level stay stored; at a lower depth they run as a policy
   (the delegation ladder of [Advisors and court](/features/v3-advisors-court.md)).
-* **[V]** The option „Alles zeigen“ (decided, [E]) shows every system at
+* **[V]** The option „Alles zeigen“ (decided, owner, 2026-12-05) shows every system at
   Master depth, greyed where its stage is missing, with a tooltip naming
   what opens it. It is a per-player option; the switch from one interface
   to the other (see [Classic and modern](/features/v3-mode-switch.md)) keeps it.
