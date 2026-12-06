@@ -282,6 +282,21 @@ describe('sending a fleet to hold', () => {
       );
     }
   });
+  it('lets the admin set the shortest holding time: 1 hour in a classic round, 2 hours by default (#518)', () => {
+    const classic = setup();
+    classic.admin.putSettings([['roundHoldMin', 1]]);
+    send(classic, user(classic, 'Anna'), hold({ hold: 1 }));
+    expect(classic.fleets.all()[0]!.hold).toBe(HOUR_MS);
+    const again = setup();
+    again.admin.putSettings([['roundHoldMin', 1]]);
+    expect(() => send(again, user(again, 'Anna'), hold({ hold: 0 }))).toThrow(
+      'Bitte eine Haltezeit auswählen.',
+    );
+    const standard = setup();
+    expect(() =>
+      send(standard, user(standard, 'Anna'), hold({ hold: 1 })),
+    ).toThrow('Bitte eine Haltezeit auswählen.');
+  });
   it('gives no other mission a holding time', () => {
     const ctx = setup();
     send(ctx, user(ctx, 'Anna'), hold({ mission: 'transport', hold: 32 }));

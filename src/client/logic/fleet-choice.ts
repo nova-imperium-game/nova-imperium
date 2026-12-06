@@ -4,7 +4,7 @@
 // shows one thing and sends another. A field nobody touched shows what the
 // page says (the shortcuts of the Sternenkarte, a union, the shown planet).
 import { stayHint } from '../../core/fleet-checks.ts';
-import { HOLD_HOURS } from '../../core/holding.ts';
+import { holdHoursFrom } from '../../core/holding.ts';
 import { missionRules } from '../../core/missions.ts';
 import type { V } from '../views/common.ts';
 import { colonyNote } from './colony-limit.ts';
@@ -65,6 +65,8 @@ export interface FleetChoice {
   real: string;
   /** The holding time shown, in hours. */
   hold: string;
+  /** The holding times the round allows (#518). */
+  holdHours: readonly number[];
 }
 
 /** The position the fields show, kept to the universe, and the kind of target asked for. */
@@ -97,6 +99,7 @@ function unionOf(v: FleetSeen, draft: FleetDraft, mission: string): string {
 function timeOf(v: FleetSeen, mission: string, draft: FleetDraft) {
   const stays = staysAt(mission);
   const stay = draft.stay ?? '1';
+  const holdHours = holdHoursFrom(v.s.round.holdMin);
   const stayMost = stays
     ? Math.max(1, maxStay(mission, v.R.research, v.s.cfg))
     : 0;
@@ -107,7 +110,8 @@ function timeOf(v: FleetSeen, mission: string, draft: FleetDraft) {
     stayHint: stays ? stayHint(stayMost) : '',
     stay,
     real: stays ? realStay(Number(stay), v.s.cfg) : '',
-    hold: draft.hold ?? String(HOLD_HOURS[0]!),
+    hold: draft.hold ?? String(holdHours[0]!),
+    holdHours,
   };
 }
 

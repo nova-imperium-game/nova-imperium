@@ -50,8 +50,9 @@ export function startError(
 export const holdTimeError = (
   rules: Pick<MissionRules, 'holds'>,
   hours: unknown,
+  least: number,
 ): 'holdTime' | null =>
-  rules.holds && !isHoldHours(hours) ? 'holdTime' : null;
+  rules.holds && !isHoldHours(hours, least) ? 'holdTime' : null;
 
 /** `send`, after the holding time: the stay chosen at most the hours allowed (#93). */
 export const stayError = (chosen: number, most: number): 'stay' | null =>

@@ -358,7 +358,7 @@ const LOOPS: Record<string, string[]> = {
     'form.quick as place (place.id)',
     'choice.missions as option (option.value)',
     'form.unions as union (union.value)',
-    'HOLD_HOURS as hours (hours)',
+    'choice.holdHours as hours (hours)',
     'SPEEDS as speed (speed.value)',
     'CARGO_FIELDS as field, i (field.key)',
     'page.jump.targets as place (place.value)',

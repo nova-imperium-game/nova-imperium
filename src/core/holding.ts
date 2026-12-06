@@ -8,16 +8,27 @@ import { switchSetting } from './live-switch.ts';
 import type { RoundSetting, SettingExplain } from './round.ts';
 import type { Fleet, Levels } from './types.ts';
 import { HOLD_NAME } from './feature-names.ts';
+import { HOLD_MIN_TEXT } from './hold-texts.ts';
 
 /** One hour in milliseconds; the holding time runs in real time [V]. */
 export const HOUR_MS = 3_600_000;
 
-/** The holding times a player can choose, in hours (owner, 2026-11-29). */
-export const HOLD_HOURS: readonly number[] = [2, 4, 8, 16, 32];
+/** The holding times the game knows, in hours (owner, 2026-12-06: 1, 2, 4, 8, 16, 32). */
+export const HOLD_HOURS: readonly number[] = [1, 2, 4, 8, 16, 32];
 
-/** Whether `hours` is a holding time a player can choose. */
-export const isHoldHours = (hours: unknown): hours is number =>
-  HOLD_HOURS.includes(hours as number);
+/**
+ * The shortest holding time the round allows, a setting of the admin (#518,
+ * owner, 2026-12-06): at least 2 hours, 1 hour for the classic game.
+ */
+export const HOLD_MIN = { lowest: 1, highest: 2, default: 2 } as const;
+
+/** The holding times a player can choose when the round allows `least` hours at the shortest. */
+export const holdHoursFrom = (least: number): readonly number[] =>
+  HOLD_HOURS.filter((hours) => hours >= least);
+
+/** Whether `hours` is a holding time a player can choose in a round whose shortest is `least`. */
+export const isHoldHours = (hours: unknown, least: number): hours is number =>
+  holdHoursFrom(least).includes(hours as number);
 
 /**
  * At most four different players and 15 fleets hold at one planet, besides
@@ -134,6 +145,23 @@ export const roundSettings = [
     refusal: `Bitte für „${HELD_SPY_LABEL}“ eine ganze Zahl von ${HELD_SPY.min} bis ${HELD_SPY.max} angeben.`,
     live: true,
   },
+  {
+    kind: 'number',
+    key: 'roundHoldMin',
+    explain: { text: HOLD_MIN_TEXT.explain },
+    name: 'holdMin',
+    label: HOLD_MIN_TEXT.label,
+    order: 115,
+    min: HOLD_MIN.lowest,
+    max: HOLD_MIN.highest,
+    def: HOLD_MIN.default,
+    refusal: HOLD_MIN_TEXT.refusal,
+    choices: [
+      { value: 1, label: HOLD_MIN_TEXT.classic },
+      { value: 2, label: HOLD_MIN_TEXT.standard },
+    ],
+    live: true,
+  },
   // The switch of the feature (#440; switchSetting, #579). Last in the
   // list, so the places of the two before stay (the Lexicanum reads them).
   holdSwitch.setting,
@@ -183,8 +211,8 @@ export function holdLimitError(
 }
 
 /** When a fleet that holds flies home: its arrival plus its holding time. */
-export const holdEnd = (f: Pick<Fleet, 'arr' | 'hold'>): number =>
-  f.arr + (f.hold ?? 0);
+export const holdEnd = (fleet: Pick<Fleet, 'arr' | 'hold'>): number =>
+  fleet.arr + (fleet.hold ?? 0);
 
 /**
  * When a fleet that holds, or arrives to hold, is home if it turns back at
@@ -192,9 +220,9 @@ export const holdEnd = (f: Pick<Fleet, 'arr' | 'hold'>): number =>
  * holding time is over already left at its end.
  */
 export const homeAt = (
-  f: Pick<Fleet, 'dep' | 'arr' | 'hold'>,
-  t: number,
-): number => Math.min(t, holdEnd(f)) + (f.arr - f.dep);
+  fleet: Pick<Fleet, 'dep' | 'arr' | 'hold'>,
+  time: number,
+): number => Math.min(time, holdEnd(fleet)) + (fleet.arr - fleet.dep);
 
 /**
  * How a hold turns home at `at`, from where it is (#440): one that holds, or
