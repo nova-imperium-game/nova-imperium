@@ -1011,3 +1011,108 @@ modules that were still missing in the study.
 * **[U]** The list of what is still only text is in section 2 of the
   concepts page. Expedition sites keep their drawn pictures; towers are
   models in the battle and on the defence ring, not yet on the surface.
+
+## 32. Zooming into the thing: the close view
+
+* **[E]** (owner, 2026-12-06) Bug: the mother ship vanished when zooming
+  in. Wish: zooming in shall lead to a view like a fleet battle, in which
+  one turns freely around the ships or the fleet, and with a director.
+  Everywhere one should be able to zoom down into the „windows“.
+* **[V]** Built: no thing disappears when zooming in any more (mother
+  ship, wormholes and the wanderer's station had an upper limit). Whoever
+  keeps zooming on a mother ship, a fleet, a convoy, a market station, a
+  jump gate or a wormhole enters the close view: the thing and what
+  belongs to it as models in space. The director leads the camera through
+  changing shots; dragging or zooming takes over (turn freely, approach, a
+  click selects one ship). Zooming in to the end opens the window of the
+  thing, zooming out to the end returns to the map. Every card has the
+  entry „Aus der Nähe ansehen“. The card with the actions stays open.
+* **[U]** Research, politics and the guild have no thing on the map to
+  zoom into. Battles keep their own, older view.
+
+## 33. One scale for all ships
+
+* **[E]** (owner, 2026-12-06) The proportions do not fit: fighters are too
+  large compared with capital ships, a supply fleet is far too large. The
+  colloquial name used for capital ships must not appear in the game.
+* **[V]** One table sets the length of every class relative to the
+  cathedral ship (fighter about an eighth, frigate two fifths, cruiser two
+  thirds, mother ship three and a half times) and is used on the map, in
+  orbit and in the close view. Fighters appear as groups of three. A fleet
+  under way shows its real classes: a supply flight is freighters. Fleets
+  are smaller than planets. The order is called „Großkampfschiffe
+  zuerst“.
+* **[U]** The battle view still uses its own lengths.
+
+## 34. The border of the known
+
+* **[E]** (owner, 2026-12-06) The border of the known must match what is
+  shown: at astronomy 6 no galaxies beyond it, and it grows only by moving
+  the time slider. Zooming into the other galaxies must show details like
+  in galaxies 1, 2 and 3 and not much later.
+* **[V]** The border encloses everything the map shows; a sector appears
+  only with the astronomy level and the stage that reveal it, and the
+  border names what comes next. The layout of the far galaxies is
+  stretched so that each has the size of galaxy 1; systems, numbers,
+  orbits and planets appear at the same scales.
+
+## 35. Travel tempo
+
+* **[E]** (owner, 2026-12-06) Speeds were the same throughout. Ships shall
+  move slowly inside a system, fast between the jump gates (not instant)
+  and slowly again, so that it feels real. An animation shall show how
+  gates, black holes and anomalies are used for travel.
+* **[V]** A flight is a path of legs: planet to gate (slow), gate to
+  counter-gate (nine times as fast, with a streak), gate to planet (slow);
+  several gates in a row if needed. Without a usable gate a fleet cruises
+  at three times system speed. Trade convoys and foreign traffic use the
+  same rule. The close view shows the jump (approach, charge, dash, flash;
+  arrivals decelerate), the passage through a wormhole, and the swing
+  around the black hole.
+* **[U]** Whether flight time is computed from these legs or only drawn
+  that way. The numbers.
+
+## 36. Routes, customs and what the player knows
+
+* **[E]** (owner, 2026-12-06) Routes shall be clickable to see where they
+  come from, where they go and what their order is. A route must not end
+  in the sun; a target planet belongs there. The player does not know what
+  really moves on a route. With a customs policy he learns it from the
+  declared papers; this gives more information about the universe and
+  annoys the others or raises their costs. Without customs his reputation
+  may gain, and he sees less: perhaps the target planet in his system, not
+  the origin. Customs may have to be enforced by intercepting and
+  controlling fleets. What he does not know he must find out by auspex or
+  by controls of the military (police).
+* **[V]** Built: every trade route starts and ends at a market or a planet
+  and can be clicked on its line (from, to, order, way). Foreign convoys
+  cross the home system. Three policies: free passage (nothing declared,
+  good reputation), transit customs (origin, target, cargo and owner from
+  the papers, income, lower reputation) and customs with controls (a
+  customs guard at the gates, the true cargo, six frigates bound, lowest
+  reputation). Without customs the card shows only what happens in the
+  own system: the gate a convoy came through and its target there. The
+  auspex reveals origin and owner of one convoy, not the cargo. A control
+  reveals the truth; without customs law it counts as an assault. Papers
+  can lie: one convoy declares ore and carries weapons for the fleet that
+  attacks a world of the player, one declares nothing and is a scout.
+  Contraband can be seized. Unknown convoys are grey with a question mark,
+  known ones carry colour and cargo.
+* **[U]** Effects on standing per owner, smuggling as a career, customs
+  between allies, and how far papers reach beyond the own system.
+
+## 37. Maintenance of jump gates
+
+* **[E]** (owner, 2026-12-06) Gates shall need maintenance by the guilds
+  that agreed to keep them up; without it they break, stand broken in
+  space, and their resources may be salvaged.
+* **[V]** Built: every gate has a condition and a keeper. Worn (below 60):
+  it flickers and jumps take twice as long. Dilapidated (below 30): the
+  guild lets nobody through. Zero: the ring breaks and stays as a wreck;
+  fleets must cruise or take another way. The player can pay the
+  maintenance, take it over (weekly cost, the gate fee is his), remind the
+  guild that promised it, salvage a wreck with a mother ship, or have a
+  new gate built. A time lapse shows the decay.
+* **[U]** Who may take over a gate against the will of its keeper, and
+  whether a wreck can be claimed by several players.
+
