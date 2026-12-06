@@ -23,6 +23,7 @@ import { type Ctx, addReport, coords, resLine, universe } from './context.ts';
 import { dueAt } from '../../core/holding.ts';
 import type { DueJob } from '../db/repos/due-jobs.ts';
 import { endHold } from './holding.ts';
+import { sonarFacts } from './sonar.ts';
 import { dropPlanned, startPlanned } from './union-start.ts';
 import { type MissionServer, land, playerOf, turnBack } from './missions.ts';
 import { lockedUntil } from './position-lock.ts';
@@ -94,6 +95,7 @@ function fits(ctx: Ctx, kind: TargetKind, f: Fleet, t: Planet | null): boolean {
   if (!suits(kind, f.owner, t, kind === 'debris' && !!ctx.debris.get(f.to)))
     return false;
   if (kind === 'expedition') return isExpeditionPlace(f.toC, universe(ctx));
+  if (kind === 'ship') return sonarFacts(ctx, f.to).sonarStands;
   if (kind !== 'free') return true;
   return (
     inUniverse(f.toC, universe(ctx)) && lockedUntil(ctx, f.toC, f.arr) === null

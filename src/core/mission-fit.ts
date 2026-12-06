@@ -21,7 +21,7 @@ import type { Mission } from './types.ts';
  */
 export type FitTarget = Pick<
   SendTarget,
-  'planet' | 'debris' | 'moon' | 'locked' | 'expedition' | 'round'
+  'planet' | 'debris' | 'moon' | 'locked' | 'expedition' | 'round' | 'sonarShip'
 >;
 
 /**
