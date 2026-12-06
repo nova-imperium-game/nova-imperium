@@ -1218,3 +1218,24 @@ modules that were still missing in the study.
 * **[U]** Whether parts may shadow each other's field of fire, whether
   the side of the armour counts in battle, and limits against absurd
   forms.
+
+## 45. Check of all requirements against the study
+
+* **[E]** (owner, 2026-12-06) All requirements shall be gone through
+  again, to see whether everything is properly in the demo.
+* **[V]** Done on 2026-12-06: the owner lines of sections 1 to 44 were
+  listed, every stage, every window and every clickable kind of thing on
+  the map was opened on desktop and phone without an error, and single
+  points were searched in the built page. Closed gaps: background music
+  (generated in the device, quiet, switchable in the options, section
+  10); tactics that are locked until a research or battle experience
+  unlocks them (section 14); the changing universe on the map, with two
+  galaxies falling into each other late in the round and a place that is
+  nearly used up (section 7); the opening view of the late stages, which
+  still pointed at the old place of the power from outside.
+* **[U]** Shown as text only or not at all: blockades in interstellar
+  space (section 16), planets that collide on the map (section 7),
+  technologies from mission chains sold to other players (section 7),
+  the answers at the eye generated from the real course of a round
+  (section 19). The flight time is drawn from the legs of a route and
+  not computed, and reputation is not kept per owner.
