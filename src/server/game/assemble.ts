@@ -8,6 +8,8 @@ import { switchOn } from '../../core/round.ts';
 import type {
   DueJobHandlers,
   FeatureSwitch,
+  ServerJob,
+  ServerStart,
   Gate,
   Handlers,
   ServerFeature,
@@ -123,6 +125,41 @@ export const gatedBy = (
   off: string,
 ): ReadonlySet<string> =>
   new Set([...gates].filter(([, gate]) => gate.off === off).map(([t]) => t));
+
+/**
+ * The jobs of all `features` that run `every`, by ascending order. A name used
+ * twice, or an order used twice among the jobs of one interval, stops the
+ * start with both files named (#614).
+ */
+export function assembleJobs(
+  features: Listed,
+  every: ServerJob['every'],
+): readonly ServerJob[] {
+  const names = new Map<string, string>();
+  const orders = new Map<string, string>();
+  const jobs: ServerJob[] = [];
+  for (const [name, feature] of features)
+    for (const entry of feature.jobs ?? []) {
+      claim('job name', names, entry.name, fileOf(name));
+      claim('job order', orders, `${entry.every} ${entry.order}`, fileOf(name));
+      if (entry.every === every) jobs.push(entry);
+    }
+  return jobs.toSorted((first, second) => first.order - second.order);
+}
+
+/** The parts of the start of all `features` by ascending order, each name and order once (#614). */
+export function assembleStarts(features: Listed): readonly ServerStart[] {
+  const names = new Map<string, string>();
+  const orders = new Map<string, string>();
+  const starts: ServerStart[] = [];
+  for (const [name, feature] of features)
+    for (const part of feature.starts ?? []) {
+      claim('start name', names, part.name, fileOf(name));
+      claim('start order', orders, String(part.order), fileOf(name));
+      starts.push(part);
+    }
+  return starts.toSorted((first, second) => first.order - second.order);
+}
 
 /** The handlers of the due jobs of all `features` by kind, each kind once (#377). */
 export function assembleDueJobs(features: Listed): DueJobHandlers {
