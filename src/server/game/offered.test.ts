@@ -73,6 +73,54 @@ describe('a research the round no longer offers (#375)', () => {
   });
 });
 
+describe('the research and the ship of the Auspex-Sondenschiff (#747; owner, 2026-12-06)', () => {
+  const ready = (enabled: boolean) => {
+    const context = testCtx();
+    const anna = addUser(context, 'Anna', {
+      research: { ['spy']: 6, carto: 2, impulse: 5, sonar: 1 },
+    });
+    addPlanet(context, anna.id, {
+      ['b']: { ['lab']: 5, yard: 8 },
+      ['res']: rich,
+    });
+    if (enabled) settings(context, { roundSonarOn: 1 });
+    return { context, anna, planet: context.planets.home(anna.id)! };
+  };
+
+  it('refuses the research and the ship while the switch is off, the default, and changes nothing', () => {
+    const { context, anna, planet } = ready(false);
+    const player = context.players.get(anna.id)!;
+    expect(() =>
+      dispatch(context, anna.id, {
+        type: 'research',
+        key: 'sonar',
+        planet: planet.id,
+      }),
+    ).toThrow('Diese Forschung gibt es in dieser Runde nicht.');
+    expect(() =>
+      dispatch(context, anna.id, { type: 'order', key: 'sonarship', n: 1 }),
+    ).toThrow('Diese Einheit gibt es in dieser Runde nicht.');
+    expect(context.planets.home(anna.id)).toEqual(planet);
+    expect(context.players.get(anna.id)).toEqual(player);
+  });
+
+  it('offers both once the admin turns it on, and refuses them again when it is turned off', () => {
+    const { context, anna, planet } = ready(true);
+    dispatch(context, anna.id, {
+      type: 'research',
+      key: 'sonar',
+      planet: planet.id,
+    });
+    expect(context.players.get(anna.id)!.rq).not.toBeNull();
+    dispatch(context, anna.id, { type: 'order', key: 'sonarship', n: 1 });
+    expect(context.planets.home(anna.id)).not.toEqual(planet);
+    settings(context, { roundSonarOn: 0 });
+    expect(() =>
+      dispatch(context, anna.id, { type: 'order', key: 'sonarship', n: 1 }),
+    ).toThrow('Diese Einheit gibt es in dieser Runde nicht.');
+  });
+});
+
 describe('a mission the round no longer offers (#375)', () => {
   it('refuses a hold after Wache stellen was switched off, and keeps ships and fleets', () => {
     const context = testCtx();

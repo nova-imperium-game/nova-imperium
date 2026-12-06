@@ -1,7 +1,7 @@
 ---
 type: feature
 title: Auspex-Sondenschiff (stationary scan ship)
-description: Stationary ship that consumes Spähschädel to scan the flights of its range like an Auspex-Phalanx, without a moon; placed on a free position, very slow. Core and server built (#747, parts 1 and 2), client open; an admin switch of the round, off by default.
+description: Stationary ship that consumes Spähschädel to scan the flights of its range like an Auspex-Phalanx, without a moon; placed on a free position, very slow. Built (#747, #782); an admin switch of the round, off by default.
 ---
 
 # Auspex-Sondenschiff
@@ -10,7 +10,7 @@ Wish of the owner (Peter, 2026-12-04). Status: **core and server built** (#747, 
 
 ## Switch of the round [E] (owner, 2026-12-04)
 
-* **[E]** The ship is a **customization the admin can turn off** ([A switch for every feature](/ops/feature-switches.md)): `roundSonarOn`, label „Auspex-Sondenschiff“, **off by default**, in a running universe too (the owner, 2026-12-04: „default ist aus“). Off: the mission is not offered, a launch and the action `sonarScan` are refused, and every ship on its way or standing flies home at once with what it has left, and its owner gets a report. The ship and the research stay in the catalog. The Lexicanum article of the mission is hidden while it is off.
+* **[E]** The ship is a **customization the admin can turn off** ([A switch for every feature](/ops/feature-switches.md)): `roundSonarOn`, label „Auspex-Sondenschiff“, **off by default**, in a running universe too (the owner, 2026-12-04: „default ist aus“). Off: the mission is not offered, a launch and the action `sonarScan` are refused, and every ship on its way or standing flies home at once with what it has left, and its owner gets a report. The research „Auspex-Sondierung“ and the ship are **not offered** either [E] (owner, 2026-12-06: „ja dann: passt“): not in the lists of the research and of the shipyard, not orderable, and their Lexicanum articles and the two mission articles are hidden (the rule `offered`, `sonarOfferedIn` in `src/core/sonar.ts`; #375). What a player already has stays stored and visible in their own views, with no effect; switched on again, it is all there.
 * **[V]** Built as in the log [2026-12-04 Auspex-Sondenschiff, server](/log/2026-12-04-auspex-sonar-server.md): the mission `sonar`, load at the launch, run time in real time, use computed from the hours (no tick), the scan `sonarScan` with `data.watch`.
 
 ## Today (checked in the code, 2026-12-04)

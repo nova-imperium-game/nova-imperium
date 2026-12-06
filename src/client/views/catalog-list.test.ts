@@ -36,8 +36,9 @@ afterEach(() => (client.shown = null));
 const ENTRIES: Record<CatalogKind, string[]> = {
   building: Object.keys(BUILD).filter((k) => buildable(k, 'planet')),
   // The Kolonialverwaltung only in a round that has it (#237, below).
-  research: Object.keys(RES).filter((k) => k !== 'colonial'),
-  ship: Object.keys(SHIPS),
+  // The Auspex-Sondierung and its ship only in a round with them (#747, below).
+  research: Object.keys(RES).filter((k) => k !== 'colonial' && k !== 'sonar'),
+  ship: Object.keys(SHIPS).filter((k) => k !== 'sonarship'),
   defense: Object.keys(DEF),
 };
 
