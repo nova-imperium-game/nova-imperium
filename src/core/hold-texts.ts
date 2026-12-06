@@ -47,3 +47,13 @@ export const HOLD_LEXICON = {
 
 /** The title of the box of „Keine Wachen annehmen“ in „Optionen“ (230b). */
 export const HOLD_OPTION_TITLE = 'Wachen';
+
+/** The setting of the shortest holding time (#518, owner, 2026-12-06) [V]. */
+export const HOLD_MIN_TEXT = {
+  label: 'Kürzeste Haltezeit bei „Wache stellen“ (Stunden)',
+  explain:
+    'Die kürzeste Haltezeit beim Start einer Wache: standardmäßig zwei Stunden, im klassischen Spiel eine. Gilt für neue Wachen.',
+  refusal: 'Bitte für die kürzeste Haltezeit 1 oder 2 Stunden wählen.',
+  classic: '1 Stunde (Klassisch)',
+  standard: '2 Stunden (Standard)',
+} as const;

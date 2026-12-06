@@ -18,6 +18,8 @@ import {
   holdLimitError,
   homeAt,
   isAlly,
+  HOLD_MIN,
+  holdHoursFrom,
   isHoldHours,
 } from './holding.ts';
 import {
@@ -98,28 +100,19 @@ describe('a hold that turns home (#440, 231a, 4a)', () => {
 });
 
 describe('holding times', () => {
-  it('are 2, 4, 8, 16 and 32 hours', () => {
-    expect(HOLD_HOURS).toEqual([2, 4, 8, 16, 32]);
+  it('are 1, 2, 4, 8, 16 and 32 hours, the shortest one set by the round (#518)', () => {
+    expect(HOLD_HOURS).toEqual([1, 2, 4, 8, 16, 32]);
     expect(HOUR_MS).toBe(3_600_000);
-    for (const h of HOLD_HOURS) expect(isHoldHours(h)).toBe(true);
+    expect(holdHoursFrom(1)).toEqual([1, 2, 4, 8, 16, 32]);
+    expect(holdHoursFrom(2)).toEqual([2, 4, 8, 16, 32]);
+    expect(HOLD_MIN.default).toBe(2);
+    for (const h of holdHoursFrom(2)) expect(isHoldHours(h, 2)).toBe(true);
+    expect(isHoldHours(1, 1)).toBe(true);
+    expect(isHoldHours(1, 2)).toBe(false);
   });
   it('refuse any other value', () => {
-    for (const h of [
-      -1,
-      0,
-      1,
-      3,
-      5,
-      31,
-      33,
-      64,
-      0.5,
-      NaN,
-      '1',
-      null,
-      undefined,
-    ])
-      expect(isHoldHours(h)).toBe(false);
+    for (const h of [-1, 0, 3, 5, 31, 33, 64, 0.5, NaN, '1', null, undefined])
+      expect(isHoldHours(h, 1)).toBe(false);
   });
 });
 

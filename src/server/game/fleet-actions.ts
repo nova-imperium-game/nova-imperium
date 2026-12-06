@@ -382,7 +382,7 @@ function plan(ctx: Ctx, u: User, p: Planet, d: Wire<'send'>): Plan {
     targetOwner: toField ? null : (occupied?.owner ?? null),
     cargo: loadCargo(p, rules, d.cargo),
     pct: int(d.pct, 1, 10),
-    hours: holdHours(rules, d.hold),
+    hours: holdHours(ctx, rules, d.hold),
     stay: chosenStay(ctx, u, rules, d.stay),
     station: stationMs(ctx, u, rules),
   };
@@ -393,8 +393,8 @@ const stationMs = (game: Ctx, user: User, rules: MissionRules): number =>
   rules.station ? rules.station(researchOf(game, user).research) * HOUR_MS : 0;
 
 /** The holding time a Halten asks for, in hours (#55); none for the others. */
-function holdHours(rules: MissionRules, raw: unknown): number {
-  refuse(holdTimeError(rules, raw));
+function holdHours(game: Ctx, rules: MissionRules, raw: unknown): number {
+  refuse(holdTimeError(rules, raw, roundRules(game).holdMin));
   return rules.holds ? (raw as number) : 0;
 }
 

@@ -23,11 +23,11 @@
     "updateBytes": 3629256
   },
   "bundle": {
-    "app.js": 181200,
+    "app.js": 181700,
     "assets/LevelOverview.js": 703,
     "assets/LevelTable.js": 54098,
-    "assets/LexicanumArticle.js": 2087,
-    "assets/LexicanumPage.js": 2518,
+    "assets/LexicanumArticle.js": 2130,
+    "assets/LexicanumPage.js": 2530,
     "assets/LexicanumPanel.js": 795,
     "assets/qrcode.js": 7223,
     "assets/webauthn-library.js": 2783,
