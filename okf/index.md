@@ -28,6 +28,16 @@ okf_version: "0.2"
 * [The first hours](/features/v3-first-hours.md) - the owner's ideas on leading a player in: research opens coordinates, space flight, messages and the guild in turn, the interface grows; stages of the study [V]
 * [Politics, peoples and vassals](/features/v3-politics.md) - the owner's ideas on succession, democratisation, tyranny, native species and vassals; collected, not yet designed
 * [The long game](/features/v3-long-game.md) - proposal [V]: how the ideas of the study become one game - six epochs, four threads, careers, sectors, battles on the map, time scale
+* [V3 overall concept](/features/v3-concept.md) - proposal [V] of 2026-12-06: one map, one court, one ledger; ten rules, the layers of the interface, the hand-over to the design study and the requirements
+* [Reference games for V3](/features/v3-reference-games.md) - research: what Homeworld, Stellaris, Heroes of Might and Magic, Crusader Kings 3, Silk & Silver, Dwarf Fortress, RimWorld, Civilization and others teach
+* [Progressive disclosure](/features/v3-progressive-disclosure.md) - stage and focus: Glance, Manage, Master, triggers, the concept budget, nothing harmful hidden
+* [Advisors and court](/features/v3-advisors-court.md) - the Rat with five seats, the delegation ladder, characters, schemes with a shown chance
+* [The ledger](/features/v3-systemic-interplay.md) - one record of facts that all systems write and rules read, the event director, „Warum?“, the coupling matrix
+* [Economy and trade in v3](/features/v3-economy-hansa.md) - three depths of trade, price memory, convoys, couplings, the loops to close
+* [Fleets and commanders](/features/v3-fleets-commanders.md) - three levels of command, the commander, supply
+* [Classic and modern](/features/v3-mode-switch.md) - rule set per round, interface per player, list form, presets, what carries over
+* [Lexicanum for V3](/features/v3-lexicanum-concept.md) - three layers, article types generated from data, stubs, coverage tests
+* [V3 gaps](/features/v3-gaps.md) - missing concepts, holes in the logic and useful additions, each with a recommendation
 * [Ideas of the interface study V3](/features/v3-study-ideas.md) - what the owner asked for on 2026-12-05: macropolis and pit, star types, black holes, Dyson sphere and astrophage, missions, inventory, experience; proposals of the study [V]
 * [Interface v2 and planet types](/features/interface.md) - icon set, phone navigation, animated planets, planet type rule
 * [Requirements list](/features/requirements.md) - all unmet requirements, startable ones with a button
@@ -94,6 +104,7 @@ okf_version: "0.2"
 * [v3](/ops/v3.md) - the foundation to main in normal releases, the features on a v3 branch released together, test features in the admin panel (#351)
 * [Release loop](/ops/loop.md) - the Claude Projects coordinator with `.claude/loop.md` and at most two issue threads (brief: `.claude/memory.md`): plan with the owner, clarify, build, make the release ready, keep it ready until the owner merges it
 * [Pilot "Map the fog"](/ops/fog-pilot.md) - larger features: map the unknowns before „Geklärt“, slice by verifiable behaviour, audit the decisions made while building; worked example: the attack union
+* [Abuse review](/ops/abuse-review.md) - before a feature goes in, check its abuse potential alone and combined with other features (hiding fleets, loops, multi-accounts); mandatory section on every feature page, a ratchet for the old pages (owner, 2026-12-05)
 * [Briefs for subagents](/ops/subagent-briefs.md) - what a task for a building subagent contains, the rules to state every time, and what went wrong before
 * [Languages](/ops/language.md) - development in English, game interface in German
 * [Defaults stay inside](/ops/defaults.md) - a fresh instance is closed and talks to nobody
