@@ -1,5 +1,6 @@
 // The time zone of the night protection (#519): the zone of the server,
 // from `TZ`, UTC without it; the state carries it and the refusal uses it.
+import { Worker } from 'node:worker_threads';
 import { afterEach, describe, expect, it } from 'vitest';
 import { addPlanet, addUser, testCtx } from '../test-helpers.ts';
 import { nightOrderRefusal } from './round.ts';
@@ -21,6 +22,32 @@ describe('the zone of the night protection (#519)', () => {
     expect(serverZone()).toBe('UTC');
     process.env['TZ'] = 'Europe/Berlin';
     expect(serverZone()).toBe('Europe/Berlin');
+  });
+
+  it('follows TZ in a worker thread too, where the runtime keeps its first zone (#827)', async () => {
+    const source = `
+      const { parentPort, workerData } = require('node:worker_threads');
+      process.env.TZ = 'Europe/Berlin';
+      import(workerData.module).then((mod) =>
+        parentPort.postMessage(mod.serverZone()));
+    `;
+    const worker = new Worker(source, {
+      eval: true,
+      workerData: {
+        module: new URL('./night-protection.ts', import.meta.url).href,
+      },
+    });
+    const zone = await new Promise((done, fail) => {
+      worker.once('message', done);
+      worker.once('error', fail);
+    });
+    await worker.terminate();
+    expect(zone).toBe('Europe/Berlin');
+  });
+
+  it('falls back to UTC when TZ names no zone', () => {
+    process.env['TZ'] = 'Nowhere/Nothing';
+    expect(serverZone()).toBe('UTC');
   });
 
   it('decides a refusal in that zone, with the zone named in it', () => {
