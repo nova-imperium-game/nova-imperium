@@ -155,6 +155,7 @@ scripts/trivy-gate.ts 5
 scripts/type-escapes.ts 10
 src/client/api.ts 2
 src/client/boot.test.ts 16
+src/client/boot.ts 17
 src/client/clock.ts 7
 src/client/completions.test.ts 15
 src/client/dispatch.ts 11
