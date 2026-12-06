@@ -144,6 +144,9 @@ list form beside every card, and a headless simulation to test balance.
 The reference games and what each one gives are in
 [Reference games](/features/v3-reference-games.md).
 
+The guiding concepts of v3 at a glance (show, don't tell, the zoom levels, and
+the pointers to these pages) are in [V3 principles](/features/v3-principles.md).
+
 ## Abuse potential
 
 Combined review of the concept (individual pages carry their own).
