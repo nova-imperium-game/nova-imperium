@@ -175,4 +175,4 @@ description: 'Server actions as commands, their checks in pure functions of the 
 
 * `src/core/economy-checks.test.ts`: the checks of the actions as pure functions.
 * `src/server/game/action-contract.test.ts`: the answers of the actions.
-* The guard of #544 (not built yet).
+* `scripts/pattern-structure.ts`, ratchet `ratchets/pattern-07-actions.txt`: an action of `ACTIONS` that [Checks of the server actions](/architecture/action-checks.md) does not name (#824). The audit of every one is still open; the guard of #544 (the check at the server) is not built yet.

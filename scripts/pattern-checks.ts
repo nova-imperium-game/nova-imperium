@@ -33,6 +33,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'svelte/compiler';
 import typescript from 'typescript';
+import { structureRatchets } from './pattern-structure.ts';
 import {
   type Counts,
   type Ratchet,
@@ -415,7 +416,7 @@ export function ratchets(): Ratchet[] {
     if (found?.root !== root) found = { root, everything: findAll(root) };
     return found.everything.get(number)!;
   };
-  return PATTERNS.map((pattern) => ({
+  const ofCode: Ratchet[] = PATTERNS.map((pattern) => ({
     file: pattern.file,
     what: pattern.what,
     header: [
@@ -424,6 +425,7 @@ export function ratchets(): Ratchet[] {
     ],
     find: (root) => findingsOf(root, pattern.number),
   }));
+  return [...ofCode, ...structureRatchets()];
 }
 
 /** The command: checks (or lowers) every ratchet of the patterns. */
