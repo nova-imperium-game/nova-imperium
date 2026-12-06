@@ -1238,9 +1238,10 @@ modules that were still missing in the study.
 
 ## 46. The open points of the check, built
 
-* **[E]** (owner, 2026-12-06) For V3 the study shall not ask much, take
-  its own recommendations as the starting point and build on; the open
-  points of the check are to be built.
+* **[E]** (owner, 2026-12-06) For V3 the study shall not ask much and
+  take its own recommendations as the starting point.
+* **[V]** On this standing guidance the study built the open points of
+  the check without asking again; the owner has not yet seen them.
 * **[V]** Built: blockades and obstacles between the galaxies (a blockade
   of a foreign fleet, a debris field, an ion storm) as things on the map
   with actions: break, pay, clear, wait, or take a pilot of the guild of
