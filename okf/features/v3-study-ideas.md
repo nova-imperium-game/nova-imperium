@@ -1321,3 +1321,83 @@ modules that were still missing in the study.
 * **[U]** Whether sectors later hold systems and galaxies instead of
   worlds, how they are drawn on the map, whether a governor may be
   another player, and which other buttons still lack an explanation.
+
+## 49. Everything on the map is a thing
+
+* **[E]** (owner, 2026-12-06) Every element on the map must be clickable
+  and must open in the close 3D view, from its card or by scrolling in.
+  The wandering planet could not be zoomed; this is important for the
+  feeling of the game and is needed for the game itself.
+* **[V]** Things that were only a keyword of the lexicon became things
+  with a card and a scene: the wandering planet, the wandering wormhole,
+  the shield gate, the asteroid belt, the space dock, the power from
+  outside, the bridge between two galaxies. Types that had a card but no
+  scene got one: blockade, debris field, ion storm, collision, defence
+  ring, free position, foreign world, siege, clue, ring world.
+* **[U]** Pure signs stay without a scene: the player's own flags, the
+  sign of the exchange, labels. Whether a foreign world shows more than
+  the last report knows.
+
+## 50. Designs: the standard is free, a change is developed
+
+* **[E]** (owner, 2026-12-06) The first designs of a ship type are free
+  or cheap: taking the standard design costs nothing. Changing it costs
+  resources, decisions and time. Design decisions give experience: many
+  weapons make it cheaper to build many weapons into the next design and
+  to distribute the energy for them; strong shield energy also benefits
+  the structure. Uniform design decisions earn such advantages and
+  motivate to stay with a design, but the player can switch.
+* **[E]** (owner, 2026-12-06) There shall be an option to adapt all
+  ships to a template: the fleet has to come in and is refitted. The
+  costs are higher because of the conversions.
+* **[V]** A changed design must be developed before it may be built;
+  price and time grow with every change. Every developed design gives
+  experience to the lines it relies on (weapons, shield, drive, armour).
+  A level makes development in that line cheaper and the ships better; a
+  line the designs no longer rely on fades slowly.
+* **[V]** A new design first holds for new ships only; the fleet is mixed
+  and fights with the weaker speed. Refitting sends all ships of the hull
+  to the dock, costs more than the parts alone and takes time; afterwards
+  the fleet is pure.
+* **[U]** The numbers of the lines, whether single fleets can be refitted
+  instead of all ships, and what a mixed fleet loses exactly.
+
+## 51. Events of the universe in the sheet at the bottom
+
+* **[E]** (owner, 2026-12-06) Under the slider at the bottom the events
+  of the universe shall be shown, instead of some window simply opening,
+  for example for attacks. This may be very detailed about consequences.
+* **[V]** The sheet has a tab "Universum". A click on an event unfolds
+  what happened and its consequences, each named with the system it
+  touches (trade, politics, fleets, designs). Rows of the timeline and of
+  the reports unfold the same way. A window opens only through an
+  explicit button.
+* **[U]** Which events a player sees at all (knowledge and fog), and how
+  many the sheet keeps.
+
+## 52. A guided round through the stages
+
+* **[E]** (owner, 2026-12-06) The study shall check whether the
+  interface is reduced according to the stage of the game and logically
+  built, and whether the systems are connected in a meaningful way. Best
+  as a click guide that leads through the game with decisions, skips days
+  to months of game time, shows the stages clearly and simulates a
+  realistic sequence of decisions. The systems need not be finished but
+  shall give a good feeling for how decisions affect the game. The guide
+  need not show every element.
+* **[V]** The guide has twelve steps, one per stage, from the landing to
+  the storm. Each step switches the study to its stage, names what is new
+  in the menu, asks one decision and then skips time. Later steps know
+  earlier ones: the economy shapes research, the design decides the first
+  battle, the form of rule decides who helps in defence, the governor
+  decides the fate of the sector, shared clues decide the end. It ends
+  with a review of the round.
+* **[V]** Found in the check and changed: the second world opened eleven
+  menu entries at once; council and chronicle now open with the fourth
+  world, the list "what needs you" and the fleets with the second world,
+  jump gates and trade routes with the galaxy, the page of the sectors
+  when the realm outgrows one hand. The career of the ruler lets a
+  governor carry more.
+* **[U]** Not yet connected in the study: the administration of a sector
+  does not change the shown yields of a world; the decisions of the guide
+  change only part of the state behind the windows.

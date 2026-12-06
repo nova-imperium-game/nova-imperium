@@ -52,6 +52,9 @@ values.
 | 28 | **A base pattern, freely changed** | Things the player designs start from a pattern and can be changed in form and layout; the layout has effects | [Ideas of the study](/features/v3-study-ideas.md), section 44 |
 | 29 | **Decisions say what is done** | Every decision names its occasion, the action and the expectation; consequences may surprise, the action never; expensive ones are confirmed in a modal window | [Ideas of the study](/features/v3-study-ideas.md), section 47 |
 | 30 | **Delegation has a limit** | The player cuts his realm into sectors himself; a person carries only so much, more with the right traits, and a large sector makes its governor powerful | [Ideas of the study](/features/v3-study-ideas.md), section 48 |
+| 31 | **Everything on the map is a thing** | Every element can be clicked, has a card with its actions and opens in the close 3D view, from the card or by scrolling in | [Ideas of the study](/features/v3-study-ideas.md), section 49 |
+| 32 | **Staying with a line pays** | The standard is free; a change is developed and gives experience in its line; the player may switch, the old line fades | [Ideas of the study](/features/v3-study-ideas.md), section 50 |
+| 33 | **Events unfold, windows do not jump** | What happens in the universe stands in the sheet with cause and consequences; a window opens only when the player asks | [Ideas of the study](/features/v3-study-ideas.md), section 51 |
 
 Sources of the owner behind single lines:
 
