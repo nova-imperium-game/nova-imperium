@@ -29,6 +29,7 @@ okf_version: "0.2"
 * [Politics, peoples and vassals](/features/v3-politics.md) - the owner's ideas on succession, democratisation, tyranny, native species and vassals; collected, not yet designed
 * [The long game](/features/v3-long-game.md) - proposal [V]: how the ideas of the study become one game - six epochs, four threads, careers, sectors, battles on the map, time scale
 * [V3 overall concept](/features/v3-concept.md) - proposal [V] of 2026-12-06: one map, one court, one ledger; ten rules, the layers of the interface, the hand-over to the design study and the requirements
+* [V3 guiding concepts](/features/v3-principles.md) - the short list of central concepts [V] of 2026-12-06: show, don't tell, zoom levels, and the other rules every feature is checked against.
 * [Reference games for V3](/features/v3-reference-games.md) - research: what Homeworld, Stellaris, Heroes of Might and Magic, Crusader Kings 3, Silk & Silver, Dwarf Fortress, RimWorld, Civilization and others teach
 * [Progressive disclosure](/features/v3-progressive-disclosure.md) - stage and focus: Glance, Manage, Master, triggers, the concept budget, nothing harmful hidden
 * [Advisors and court](/features/v3-advisors-court.md) - the Rat with five seats, the delegation ladder, characters, schemes with a shown chance

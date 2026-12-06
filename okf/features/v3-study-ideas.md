@@ -990,3 +990,24 @@ modules that were still missing in the study.
 * **[U]** Prices, build times and the charge rule; whether a gate can be
   disabled and for how long; bridges into another galaxy; how the guild
   decides between two players who want the same route.
+
+## 31. Show, don't tell on the map
+
+* **[E]** (owner, 2026-12-06) Stations, towers and sites shall become
+  models too. The rule is „show, don't tell“: everything that can be read
+  should be visible at its zoom level.
+* **[V]** The rule and the zoom levels are on their own page,
+  [V3 guiding concepts](/features/v3-principles.md). Built in the study
+  after it: markets as stations whose number of freighters follows their
+  prosperity, the own trading post as a module beside a foreign market,
+  convoys on every trade route (escort beside them, a raider behind a
+  plundered one, a cross on a blocked one), jump gates as ring models,
+  a gate under construction as a partial ring with the guild's builders,
+  a red bar on a closed gate, fleets in the orbit of own worlds by class,
+  landing craft at a siege, fires on restless worlds, dark ships over a
+  garrisoned world, and outpost, post, guard and mother ship in far
+  systems. Market, route and building site have their own cards with
+  actions.
+* **[U]** The list of what is still only text is in section 2 of the
+  concepts page. Expedition sites keep their drawn pictures; towers are
+  models in the battle and on the defence ring, not yet on the surface.
