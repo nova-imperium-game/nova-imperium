@@ -843,3 +843,150 @@ modules that were still missing in the study.
 * **[U]** Not built yet: tooltips inside tooltips, depth offered by
   practice and career, the Lage list fed by the council, a chronicle for
   persons, list forms for the new windows, generated Lexicanum articles.
+
+## 27. Actions on every thing of the map
+
+* **[E]** (owner, 2026-12-06) The interface is not intuitive enough yet:
+  a click on a system must offer, by context, what can happen there. A
+  right click may open quick actions, and the left click has to open an
+  understandable card as well, because that is what a phone does. The
+  whole interface is to be checked for such places with lists.
+* **[V]** Inventory of the study: 19 kinds of things can be hit on the
+  map (planet, system, free position, moon, defence ring, jump gate,
+  fleet, battle, siege, market sign, monument and horizon, galaxy, far
+  galaxy, far system, sector label, expedition site, ring world, mother
+  ship, the eye). Before this pass eight of them acted at once on a
+  click (opened a window or moved the map) and six showed a card without
+  actions of their own. A far system offered only „Ins System“ and „Zur
+  Galaxie“.
+* **[V]** One rule for all: a left click or a tap selects and shows the
+  card „Was kann ich hier tun?“. The usual action is first and
+  highlighted, each row says cost, duration or effect in one line, and
+  an action that is not possible stays visible, greyed, with its reason.
+  A right click shows the same rows as a menu at the pointer, with the
+  digits 1 to 9 as keys. A long press does the same on touch; on a phone
+  the card at the bottom is the menu.
+* **[V]** Actions follow the state of the thing. A far system: unknown
+  (Erkunden), explored and unclaimed (Anspruch erheben, Handelsposten),
+  own (Statthalter anweisen, Mutterschiff rufen, Route legen, Wache),
+  foreign (Ausspähen and Verbandsangriff, or Wache and Handelsroute, or
+  Gesandter, by owner). A fleet: own (Kommandozentrale, Zurückrufen),
+  hostile (Verteidigung, Verbündete, Ausspähen), union.
+* **[V]** Added on the way: „Merken“ sets a flag on any place, and a
+  right click or long press into empty space lists the flags with „Alles
+  zeigen“ and „Freie Sicht“; a right click on a world in the strip or on
+  a world name in a text opens its quick actions; the breadcrumb names
+  sector and galaxy when the map is inside a far galaxy; the layer
+  buttons say what they switch on devices without a pointer.
+* **[V]** A check of all 34 windows by script (every button pressed
+  once) found no button without an effect, none without a label and no
+  lock without a reason.
+* **[U]** Whether a double click runs the first action; whether the
+  quick menu needs a setting for players who expect the browser menu;
+  the actions on far systems are example effects, the rules behind
+  claim, post and guard are not designed.
+
+## 28. Game systems of the OKF built into the study
+
+* **[E]** (owner, 2026-12-06) The same structured pass is wanted for the
+  game systems that were worked out and recorded in the OKF: check them
+  one by one and build them into the demo.
+* **[V]** Compared page by page. Already in the study: stages of the
+  first hours, politics with missions and means, depth, council,
+  chronicle, ruleset per round, battles as places, mother ships, trade
+  on routes. Missing until now: everything of
+  [Fleets and commanders](/features/v3-fleets-commanders.md), the careers
+  of [The long game](/features/v3-long-game.md), the Lage list (gap G5
+  of [V3 gaps](/features/v3-gaps.md)), and from
+  [Economy and trade](/features/v3-economy-hansa.md) the state of a
+  route, the price memory and the standing in a market.
+* **[V]** Fleets and commanders: a window with the doctrine of the
+  Marschall, and per fleet a stance (Halten, Geleit, Raubzug, Belagern),
+  a target priority and the supply state. A fleet has a commander with a
+  way of fighting, a level, and a loyalty that opens into its facts with
+  „Warum?“. At a level-up the player picks one of three offered skills,
+  each with a price. Honouring one commander is a decision of the day
+  and is remembered by the ambitious ones beside him. A fleet without
+  commander is led by the Marschall. Under the classic ruleset only
+  stances remain. Supply ranges can be shown on the map.
+* **[V]** Careers: five bars (Herrscher, Kriegsherr, Erforscher, Händler
+  und Schmied, Nomade) that grow from the actions on the map and in the
+  windows. The strongest one moves its lines up in the Lage list.
+* **[V]** „Was dich braucht“: the Lage as a list of at most seven lines,
+  ranked by urgency and career, with a chip on the map. Each line has
+  „Ansehen“ and, unless it can do harm, „Dem Rat überlassen“ (the seat
+  takes the safe choice and the ledger notes it). Urgent lines can only
+  be handled by the player.
+* **[V]** Trade: every route has a state (running, plundered, stopped,
+  price falling), a price memory with „Ware wechseln“, a form to draw a
+  new route, a standing order for the Kämmerer and a standing per
+  foreign market with its facts.
+* **[U]** Still not in the study: tooltips inside tooltips, a chronicle
+  for persons as its own view, list forms of the new windows, monopolies
+  and commission routes, energy in battle (G17), pollution and the court
+  (G16), joining late (G7). Open in the design: the list of commander
+  skills and their prices, the supply range, what counts as one decision
+  of the day.
+
+## 29. 3D models for everything that flies, and the fleet construction kit
+
+* **[E]** (owner, 2026-12-06) All things such as the mother ship and
+  fleet movements shall be shown with 3D models. There shall be a
+  construction kit in which the player assembles the models himself, and
+  the assembly sets properties such as energy use and shield strength: an
+  interceptor with twenty blasters has little energy left for the drive,
+  is heavy and therefore not agile. This must be visible in battles.
+* **[V]** A design is a hull (Abfangjäger, Fregatte, Jagdkreuzer,
+  Kathedralschiff, Mutterschiff) and a count per part (Blaster,
+  Lichtlanze, Raketenwerfer, Flak, Reaktor, Triebwerk, Schildgenerator,
+  Panzerplatten, Auspex-Mast, Frachtraum, Hangar). Every part has a mass
+  and an energy value; parts scale with the hull class.
+* **[V]** Rules of the study: the reactor output is shared in an order
+  the player sets (weapons, shield or drive first); what gets no energy
+  runs weaker or not at all. Thrust over mass gives speed, thrust over
+  mass and hull length gives agility. A hull has a fixed number of
+  mounts; more parts can be flanged on, their struts add mass and weaken
+  the hull. Every value is shown against the standard design of the hull,
+  and every problem is said in a plain sentence.
+* **[V]** The design is the model: the 3D model is generated from the
+  parts (engines at the stern, reactors as bulges, shield domes, armour
+  plates, every gun as a barrel), so a ship shows what it can do.
+* **[V]** In battle the own ships of a class use the active design:
+  damage, hull, shield, speed of movement and the chance to be hit
+  follow from it, squadrons lose more craft when they are sluggish, and
+  the battle view draws the generated model.
+* **[V]** On the map fleets are drawn as small 3D formations and the
+  mother ship as a 3D model from the system zoom on; further out the
+  flat signs stay for legibility.
+* **[U]** The part list and all numbers; whether designs cost research
+  or blueprints; how the server validates a design (the kit is a place
+  for exploits, the rules must be computed on the server from the part
+  counts only); limits per hull against degenerate designs; whether
+  opponents see the parts of a design or only its silhouette; stations,
+  towers and sites are not yet 3D models on the map.
+
+## 30. Jump gates: an example, built by the guild of navigators
+
+* **[E]** (owner, 2026-12-06) An example shall show how jump gates will
+  work. New gates should be built by the guild of navigators
+  (Raumfahrergilde) described earlier, not by the player himself.
+* **[V]** A window shows one jump as a scene in four steps: approach
+  under own drive (the fleet can be intercepted), charging by mass (one
+  minute per 60 t, so heavy designs of the construction kit wait
+  longer), the jump without flight time with a toll of 2 % of the cargo
+  to the guild, and arrival, after which shield and weapons need five
+  minutes and the gate cools down.
+* **[V]** A new gate is commissioned: the player picks a target, the
+  owner at the other end must tolerate it, a standing of 40 with the
+  guild is needed, and the player delivers the material in two convoys
+  that run as routes and can be raided. The guild surveys, sets the
+  anchors, joins the ring and tunes the pair; the tuning phase is
+  vulnerable. The finished gate belongs to the guild; the player flies
+  free, gets a quarter of the toll and may close it while he holds the
+  system. Closing gates, sheltering smugglers or disabling a gate costs
+  standing; below 40 the guild stops building. This replaces the earlier
+  line that gates cannot be built at all: the old network was there, new
+  gates come from the guild.
+* **[U]** Prices, build times and the charge rule; whether a gate can be
+  disabled and for how long; bridges into another galaxy; how the guild
+  decides between two players who want the same route.

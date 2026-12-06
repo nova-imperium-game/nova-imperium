@@ -86,7 +86,7 @@ but nothing that can hurt him is ever hidden.
 | Layer | What it is | Reference | Always there? |
 |---|---|---|---|
 | **Karte** | the one place: worlds, fleets, battles, routes, sectors; semantic zoom | Stellaris, Homeworld, Sins | yes |
-| **Karte-Aktionen** | the card „Was kann ich hier tun?“ on every thing | Stellaris right click | yes |
+| **Karte-Aktionen** | the card „Was kann ich hier tun?“ on every thing | Stellaris right click | yes (built in the study, section 27 of the study ideas) |
 | **Kommando** | next good step, at most two further hints, the tutorial voice | CK3 hints and Issues, Civ advisor | yes, slimmed by stage |
 | **Lage** | list of what deviates and needs a decision, ranked, capped | CK3 alerts, Stellaris situation log, management by exception | from stage 3 |
 | **Hof** | persons: Rat (advisors), heirs, governors, commanders | CK3 council, Old World, Terra Invicta | from stage 4 |
