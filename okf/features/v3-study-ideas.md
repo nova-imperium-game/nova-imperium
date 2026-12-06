@@ -1290,3 +1290,34 @@ modules that were still missing in the study.
 * **[U]** Where exactly the line between expensive and small lies, and
   whether a player may switch the question off for single kinds of
   decisions.
+
+## 48. Sectors: the player cuts them, the governor carries them
+
+* **[E]** (owner, 2026-12-06) The player himself shall set which sectors
+  a governor administers. The larger the seat, the worse the appointed
+  persons become, unless they have special traits.
+* **[V]** A sector is a set of own worlds with one governor. Every world
+  is a load: an ordinary world 1, a world that elects its own leaders
+  0.5, a tyranny 1.5, an unruly world 0.5 more. The player himself
+  carries 3 points, a person 2. Every point above costs 15 % of the
+  administration, and the mood of the worlds sinks week by week. A sector
+  without a governor runs at half.
+* **[V]** Traits change what a person carries: a talent for organisation
+  2 more, thorough 1 more, slow 1 less; who already holds an office at
+  court 1 less; after four weeks in office 1 more. Other traits show in
+  other ways: the greedy keeps a share that grows with every world, the
+  proud is offended by a sector of one world, the popular keeps the mood
+  under overload. A governor of three worlds has a power base; an
+  ambitious one may break away with the sector, a loyal one does not.
+* **[V]** The page shows the worlds as circles with the frame of their
+  sector, the load as a bar with the mark of what the person carries, and
+  every line of the sum. Appointing and dismissing is remembered by the
+  person.
+* **[E]** (owner, 2026-12-06) Buttons whose meaning is not clear from the
+  label, such as "four weeks as warlord", need a tooltip or a question
+  mark that opens the lexicon.
+* **[V]** The time-lapse buttons of the study say that they exist only in
+  the study, carry a tooltip and a question mark to a lexicon entry.
+* **[U]** Whether sectors later hold systems and galaxies instead of
+  worlds, how they are drawn on the map, whether a governor may be
+  another player, and which other buttons still lack an explanation.
