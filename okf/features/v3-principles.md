@@ -50,7 +50,7 @@ values.
 | 26 | **A jump costs time** | Charging, a fast passage and cooling down look the same on the map and in the close view | [Ideas of the study](/features/v3-study-ideas.md), section 39 |
 | 27 | **Careers are done, not chosen** | Activities bring the player into a career, the guild of navigators included; what he no longer looks after is neglected and decays | [Ideas of the study](/features/v3-study-ideas.md), section 40 |
 | 28 | **A base pattern, freely changed** | Things the player designs start from a pattern and can be changed in form and layout; the layout has effects | [Ideas of the study](/features/v3-study-ideas.md), section 44 |
-| 29 | **Decisions say what is done** | Every decision names its occasion, the action and the expectation; consequences may surprise, the action never | [Ideas of the study](/features/v3-study-ideas.md), section 47 |
+| 29 | **Decisions say what is done** | Every decision names its occasion, the action and the expectation; consequences may surprise, the action never; expensive ones are confirmed in a modal window | [Ideas of the study](/features/v3-study-ideas.md), section 47 |
 
 Sources of the owner behind single lines:
 

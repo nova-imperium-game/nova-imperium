@@ -1277,6 +1277,16 @@ modules that were still missing in the study.
   not only in a tooltip, once per page for equal buttons: laws, war and
   peace, measures per world, forms of rule, succession, education of
   heirs, actions towards persons and peoples.
-* **[U]** Whether a decision with a high price asks once more before it
-  is carried out, and whether a decision can be taken back within a short
-  time.
+* **[E]** (owner, 2026-12-06) Expensive decisions must be confirmed in a
+  modal window that asks once more.
+* **[V]** The window names whom the decision concerns, what is done, what
+  is expected, the price and whether it can be taken back. Only "Ja"
+  carries it out; "Abbrechen", Escape or a click beside the window leaves
+  everything as it was. It asks for choices in missions, proposals of the
+  council and the court, war and peace, laws, forms of rule, the
+  succession, marriages, intrigues, feasts and garrisons, the sale of a
+  technology and hard steps against persons and peoples. Small things
+  like a praise do not ask.
+* **[U]** Where exactly the line between expensive and small lies, and
+  whether a player may switch the question off for single kinds of
+  decisions.
