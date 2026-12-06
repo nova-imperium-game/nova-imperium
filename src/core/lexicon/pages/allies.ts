@@ -11,7 +11,7 @@ import { holdFuel } from '../../flight.ts';
 import { HOLD_LEXICON } from '../../hold-texts.ts';
 import {
   HELD_SPY,
-  HOLD_HOURS,
+  holdHoursFrom,
   HOLD_LIMITS,
   roundSettings as holdSettings,
 } from '../../holding.ts';
@@ -44,8 +44,10 @@ const alliesWords = (u: Universe): string => {
 };
 
 /** The holding times as a list of words: „0, 1, 2 und 4“. */
-const holdingTimes = (): string =>
-  `${HOLD_HOURS.slice(0, -1).map(number).join(', ')} oder ${number(HOLD_HOURS[HOLD_HOURS.length - 1]!)}`;
+const holdingTimes = (universe: Universe): string => {
+  const hours = holdHoursFrom(value(universe, 'roundHoldMin'));
+  return `${hours.slice(0, -1).map(number).join(', ')} oder ${number(hours[hours.length - 1]!)}`;
+};
 
 const fuelFormula = (): Block =>
   formulas({
@@ -83,7 +85,7 @@ const guardWho = (s: LexState): PageSection =>
     say(
       'Die Haltezeit beträgt {times} Stunden. Sie läuft in Echtzeit, das Tempo des Universums teilt sie nicht. Den Treibstoff für die Haltezeit zahlst du beim Start zusammen mit dem für den Flug: ein Zehntel des Grundverbrauchs der Flotte je Stunde, mindestens {least} Promethium. An einem Planeten halten höchstens {players} verschiedene Spieler mit zusammen höchstens {fleets} Flotten, die eigene Flotte des Besitzers nicht mitgerechnet; gezählt werden auch Flotten, die noch unterwegs sind. Solange eine Flotte Wache hält, kannst du sie zurückrufen; sie ist dann nach so langer Zeit zu Hause, wie ihr Hinflug gedauert hat.',
       {
-        times: holdingTimes(),
+        times: holdingTimes(s.u),
         least: number(holdFuel({}, 0)),
         players: number(HOLD_LIMITS.players),
         fleets: number(HOLD_LIMITS.fleets),

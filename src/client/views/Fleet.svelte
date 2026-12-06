@@ -9,7 +9,6 @@
   // `value` with `oninput` (a select `selected` with `onchange`), so a
   // half-typed number is never written over. What the lists and the row of the
   // time show for that state is worked out by logic/fleet-choice.ts.
-  import { HOLD_HOURS } from '../../core/holding.ts';
   import { typedCargo } from '../../core/cargo-fill.ts';
   import { fleetForm } from '../logic/fleet-form.svelte.ts';
   import { hoursLabel } from '../logic/fleet-time.ts';
@@ -274,7 +273,7 @@
                   id="t_h"
                   onchange={(e) => (fleetForm.hold = e.currentTarget.value)}
                 >
-                  {#each HOLD_HOURS as hours (hours)}<option
+                  {#each choice.holdHours as hours (hours)}<option
                       value={String(hours)}
                       selected={choice.hold === String(hours)}
                     >
