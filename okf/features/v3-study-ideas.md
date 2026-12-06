@@ -819,3 +819,27 @@ modules that were still missing in the study.
   aligned: two button shapes (cut corner for actions, square for
   choices) need a written rule; ageing of knowledge is shown by colour
   only.
+
+## 26. The overall concept in the study: depth, council, chronicle
+
+* **[V]** The study takes up the overall concept (PR #811, entry
+  `features/v3-concept.md`) in a second pass. Everything here is a
+  proposal with example values.
+* **[V]** Depth per system: the windows court and politics, trade,
+  inventory, mother ships, missions and clue map carry a switch Blick,
+  Lenken, Meistern. Blick shows one tile, the advisor who runs the
+  system and an alert for whatever still needs the player. Lenken shows
+  the usual tabs, Meistern all of them. Switching loses nothing.
+* **[V]** The council: a window with five seats (Kämmerer, Marschall,
+  Späherin, Astronomin, Sprecher des Herolds). Each seat has the ladder
+  Rat, Politik, Hand with its margin (15 %, 5 %, none) and sets the
+  depth of its systems. Each seat makes one proposal with the buttons
+  Tun, Später, Nie wieder and Warum?.
+* **[V]** The chronicle: a ledger of facts per world. The mood of a
+  world shows its sum (base value plus every memory after the traits of
+  the world), each fact names actor, kind, means and weight.
+* **[V]** The option for the classic table is now called "Oberfläche:
+  Seiten statt Karte" and says that it is separate from the ruleset.
+* **[U]** Not built yet: tooltips inside tooltips, depth offered by
+  practice and career, the Lage list fed by the council, a chronicle for
+  persons, list forms for the new windows, generated Lexicanum articles.
