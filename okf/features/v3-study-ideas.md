@@ -794,3 +794,52 @@ modules that were still missing in the study.
   change combat values yet.
 * **[U]** Whether the ring adds to the defence values of a battle; sound
   for ground combat.
+
+## 25. One design language and the ruleset per round
+
+* **[E]** (owner, 2026-12-06) Everything in the study shall follow one
+  design language. The first galaxies are too prominent when zoomed out.
+  It must be possible to switch between classic and modern from round to
+  round.
+* **[V]** Prominence follows the zoom level: far out the first three
+  galaxies are drawn like every other galaxy, one sign per galaxy. Their
+  stars, fleets, markers and places fade out and can no longer be
+  clicked there.
+* **[V]** Aligned in the study: choice buttons use the look of the
+  segmented control, the warning colour is one token, titles on the clue
+  map fit their boxes.
+* **[V]** Ruleset per round: the game master picks classic or modern
+  when starting the next round. A chip on the map shows round and
+  ruleset. Under classic the modern systems (court and politics, realm,
+  mother ships, trade routes, clue map, missions, inventory, siege) are
+  greyed out with the reason. The view (map or table) stays a setting of
+  the player, separate from the ruleset.
+* **[U]** Which systems belong to classic in the end; what happens to
+  running modern content when a round switches; found but not yet
+  aligned: two button shapes (cut corner for actions, square for
+  choices) need a written rule; ageing of knowledge is shown by colour
+  only.
+
+## 26. The overall concept in the study: depth, council, chronicle
+
+* **[V]** The study takes up the overall concept (PR #811, entry
+  `features/v3-concept.md`) in a second pass. Everything here is a
+  proposal with example values.
+* **[V]** Depth per system: the windows court and politics, trade,
+  inventory, mother ships, missions and clue map carry a switch Blick,
+  Lenken, Meistern. Blick shows one tile, the advisor who runs the
+  system and an alert for whatever still needs the player. Lenken shows
+  the usual tabs, Meistern all of them. Switching loses nothing.
+* **[V]** The council: a window with five seats (Kämmerer, Marschall,
+  Späherin, Astronomin, Sprecher des Herolds). Each seat has the ladder
+  Rat, Politik, Hand with its margin (15 %, 5 %, none) and sets the
+  depth of its systems. Each seat makes one proposal with the buttons
+  Tun, Später, Nie wieder and Warum?.
+* **[V]** The chronicle: a ledger of facts per world. The mood of a
+  world shows its sum (base value plus every memory after the traits of
+  the world), each fact names actor, kind, means and weight.
+* **[V]** The option for the classic table is now called "Oberfläche:
+  Seiten statt Karte" and says that it is separate from the ruleset.
+* **[U]** Not built yet: tooltips inside tooltips, depth offered by
+  practice and career, the Lage list fed by the council, a chronicle for
+  persons, list forms for the new windows, generated Lexicanum articles.
