@@ -465,6 +465,11 @@ code and here in the same pull request.
 * **[V]** Mission text (#747): „Am Ziel bleibt das Auspex-Sondenschiff allein auf der freien Position stehen. Beim Start nimmt es 50 Spähschädel und 100.000 Promethium vom Planeten mit; später lässt sich nichts nachladen. Solange es steht, zeigt es alle Flüge im Bereich der Auspex-Sondierung, und Spähschädel und Promethium nehmen gleichmäßig ab. Sind beide aufgebraucht oder wird es zurückgerufen, fliegt es heim und bringt den Rest mit. An einer Position steht höchstens ein Auspex-Sondenschiff.“
 * **[V]** Keywords: stationieren, beobachten, Flotten, Position
 
+### Auspex-Sondenschiff angreifen (`mission-sonarstrike`)
+
+* **[V]** Mission text (#782): „Am Ziel kämpft die Flotte nur gegen das Auspex-Sondenschiff, das dort steht, und gegen die Spähschädel, die es noch an Bord hat. Es gibt keine Beute und kein Trümmerfeld. Fällt das Schiff, ist es mit seinen Spähschädeln verloren; übersteht es den Kampf, bleibt es stehen. Beide Seiten bekommen einen Kampfbericht. Ist das Schiff beim Eintreffen nicht mehr da, kehrt die Flotte um.“
+* **[V]** Keywords: angreifen, abschießen, Position
+
 ## Regeln
 
 ### Kampf (`rule-battle`)

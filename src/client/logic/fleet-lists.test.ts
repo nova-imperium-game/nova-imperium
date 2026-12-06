@@ -57,7 +57,16 @@ describe('what the browser knows of the target', () => {
       moon: false,
       locked: false,
       expedition: false,
+      sonarShip: false,
     });
+    // A ship the state shows stands at [1:2:11] (#782); the position of a free spot without one has none.
+    const seen = state({
+      sonarShips: [{ id: 'f9', owner: 'u2', g: 1, s: 2, p: 11 }],
+    });
+    expect(fitTarget(seen, to(1, 2, 11), NOW).sonarShip).toBe(true);
+    expect(fitTarget(seen, to(1, 2, 12), NOW).sonarShip).toBe(false);
+    expect(fitTarget(seen, to(2, 2, 11), NOW).sonarShip).toBe(false);
+    expect(fitTarget(seen, to(1, 3, 11), NOW).sonarShip).toBe(false);
     expect(fitTarget(s, to(1, 2, 9), NOW)).toMatchObject({
       planet: null,
       debris: false,
@@ -94,6 +103,21 @@ describe('the missions offered for a target', () => {
     expect(offeredMissions(state(), 'p1_1_5', to(1, 2, 16), 0)).toEqual([
       'expedition',
     ]);
+  });
+
+  it('add the attack on a ship only where the state shows one standing (#782)', () => {
+    const seen = state({
+      sonarShips: [{ id: 'f9', owner: 'u2', g: 1, s: 2, p: 11 }],
+    });
+    expect(offeredMissions(seen, 'p1_1_5', to(1, 2, 11), 0)).toContain(
+      'sonarstrike',
+    );
+    expect(offeredMissions(seen, 'p1_1_5', to(1, 2, 12), 0)).not.toContain(
+      'sonarstrike',
+    );
+    expect(offeredMissions(state(), 'p1_1_5', to(1, 2, 11), 0)).not.toContain(
+      'sonarstrike',
+    );
   });
 
   it('are none while the target is the planet the form starts from', () => {
