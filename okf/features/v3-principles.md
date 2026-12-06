@@ -1,0 +1,135 @@
+---
+type: Specification
+title: V3 guiding concepts - show, do not tell, zoom levels and the other rules every feature follows
+description: The short list of central concepts of v3 in one place - show do not tell, semantic zoom levels, one map one court one ledger, actions on every thing, three depths, the delegation ladder, explainable numbers, form follows function, two switches, one design language - each with its source and the page that works it out.
+tags: [v3, design, concept, principles, proposal]
+status: draft
+---
+
+# V3 guiding concepts
+
+**[E]** (owner, 2026-12-06) The rule shall be „show, don't tell“:
+everything that can be read somewhere should be visible on the map at the
+zoom level it belongs to. An OKF page shall name the central concepts such
+as show don't tell and the zoom levels.
+
+**[V]** This page is the short list. It decides nothing new: every line
+points to the page that works the concept out. A new feature is checked
+against this list before it is designed in detail. All numbers are example
+values.
+
+## 1. The concepts at a glance
+
+| # | Concept | In one sentence | Worked out in |
+|---|---|---|---|
+| 1 | **Show, don't tell** | What can be read is visible as a thing, in the zoom level it belongs to; text only names | section 2 and 3 below |
+| 2 | **Zoom levels** | Each level has its own things and hides the others; zooming is the navigation | section 3 below |
+| 3 | **The game zooms out** | The round grows from one world to galaxies, and the view grows with it | [The long game](/features/v3-long-game.md) |
+| 4 | **One map, one court, one ledger** | Things live on the map, decisions with persons, causes in one record | [V3 overall concept](/features/v3-concept.md) |
+| 5 | **„Was kann ich hier tun?“** | Every thing answers a click with its actions; unavailable ones stay visible with the reason | [Ideas of the study](/features/v3-study-ideas.md), section 27 |
+| 6 | **Three depths: Blick, Lenken, Meistern** | Every system works with one tile, with the usual switches, or with all of them | [Progressive disclosure](/features/v3-progressive-disclosure.md) |
+| 7 | **The delegation ladder: Rat, Politik, Hand** | Let an advisor do it, set a policy, or do it by hand, without loss when switching | [Advisors and court](/features/v3-advisors-court.md) |
+| 8 | **Nothing that hurts is hidden** | What is not opened is summarised, and what can do harm always reaches the player | [V3 overall concept](/features/v3-concept.md), rule 4 |
+| 9 | **Every number answers „Warum?“** | A value opens into the facts it is made of | [The ledger](/features/v3-systemic-interplay.md) |
+| 10 | **Rules, not scripts** | Systems act on each other through shared facts and shared means, so content can be generated | [The ledger](/features/v3-systemic-interplay.md), [Politics](/features/v3-politics.md), section 6 |
+| 11 | **A short list of what needs you** | At most seven lines, ranked by urgency and career; the rest is led by the council | [V3 gaps](/features/v3-gaps.md), G1 and G5 |
+| 12 | **The interface grows with the player** | Stages open things when the player meets them; careers grow from what he does | [The first hours](/features/v3-first-hours.md), [The long game](/features/v3-long-game.md), section 4 |
+| 13 | **Form follows function** | A thing looks like what it can do: the design of a ship is its model and its behaviour | [Ideas of the study](/features/v3-study-ideas.md), section 29 |
+| 14 | **Two switches** | The ruleset (classic or modern) is chosen per round, the interface per player | [Classic and modern](/features/v3-mode-switch.md) |
+| 15 | **Phone first for every action** | A tap must do what a click does; every modern feature has a list form | [Classic and modern](/features/v3-mode-switch.md), section 2 |
+| 16 | **One design language** | One set of colours, shapes and words; words are part of the design | [Ideas of the study](/features/v3-study-ideas.md), section 25; [V3 gaps](/features/v3-gaps.md), G13 |
+| 17 | **Knowledge has an age** | What the player knows about others gets old and shows it | [Ideas of the study](/features/v3-study-ideas.md) |
+| 18 | **The world builds, not a menu** | Large shared things come from institutions of the world, such as the guild of navigators | [Ideas of the study](/features/v3-study-ideas.md), section 30 |
+
+Sources of the owner behind single lines:
+
+* **[E]** (owner, 2026-12-06) Line 5: a click on a system must offer by
+  context what can happen; right click for quick actions; the left click
+  must work as on a phone.
+* **[E]** (owner, 2026-12-05) Line 10: missions and events on planets and
+  the court influence each other; a system is wanted that can be
+  generated.
+* **[E]** (owner, 2026-12-06) Line 13: the assembly of a ship sets its
+  properties, and that must be visible in battles.
+* **[E]** (owner, 2026-12-06) Line 14: one must be able to switch between
+  classic and modern from round to round.
+* **[E]** (owner, 2026-12-06) Line 16: everything shall follow one design
+  language.
+* **[E]** (owner, 2026-12-06) Line 18: new jump gates are built by the
+  guild of navigators.
+
+The other lines are proposals **[V]** of the pages they point to.
+
+## 2. Show, don't tell
+
+**[V]** The rule in four parts:
+
+1. **A state has a shape.** If a window can say it (a route is raided, a
+   world is restless, a gate is under construction, a fleet lacks supply),
+   the map shows it as a thing, a motion or a colour.
+2. **At the level it belongs to.** A state appears where its thing is
+   large enough to be recognised, and gives way to a simpler sign further
+   out. Nothing is shown at a level where it would only be noise.
+3. **Text names, it does not report.** A label carries the name of the
+   thing. Numbers and sentences belong on the card of the thing, one
+   click away.
+4. **The picture and the rules agree.** What is drawn is computed from
+   the same state the rules use; a model that shows twenty guns has
+   twenty guns.
+
+**[V]** What the study shows by this rule (sections 29 to 31 of the
+[ideas](/features/v3-study-ideas.md)): ships and the mother ship as models
+generated from their design; markets and posts as stations with freighters
+around them; trade routes as convoys that run, stand still or are chased;
+jump gates as rings, half built or barred; fleets in the orbit of a world;
+landing craft at a siege; fires on a restless world and dark ships over an
+occupied one; outposts, posts and guards in far systems.
+
+**[U]** Still told and not shown in the study: the level of a toll, the
+standing in a market, the loyalty of a commander, the stance of a fleet,
+the shares of energy („+40 % Energie“, „im Schatten“), the age of
+knowledge (colour only), the mood of a world between calm and revolt,
+pollution.
+
+## 3. Zoom levels
+
+**[V]** The map has six levels. Each thing has a home level, a simpler
+sign one level further out, and disappears beyond that.
+
+| Level | Scale in the study | At home here | Shown as a sign from the level below |
+|---|---|---|---|
+| **Universum** | below 0.14 | sectors, ownership of galaxies, the power from outside | alerts of galaxies as a pulse |
+| **Galaxien** | 0.14 to 0.9 | galaxies, expedition sites, mother ships, the wanderer with its station | battles and sieges as a mark |
+| **Galaxie** | 0.9 to 10 | systems, the net of gates, trade routes with convoys, fleets under way | markets and ownership as colour of the system |
+| **System** | 10 to 150 | planets, gates as rings, market stations, fleets as formations, supply range, monuments | defence rings and docks as an outline |
+| **Welt** | above 150 | fleets in orbit, defence ring with towers, dock, moon, mood, garrison, landing craft | fields of the surface as texture |
+| **Oberfläche und Schlacht** | own views | fields and buildings; ships, towers and shields in three dimensions | none |
+
+Rules that follow:
+
+* **[V]** Zooming is the main navigation; the breadcrumb says where the
+  view is, and every card offers the jump to the next level.
+* **[V]** A click reaches only things of the current level and their
+  signs; what is too small to see cannot be hit.
+* **[V]** The list form (line 15) is the same content without the map:
+  one list per level.
+* **[U]** The exact thresholds, and whether a player may shift them.
+
+## 4. How to use the list
+
+**[V]** Before a feature is specified, answer per line: where is its thing
+on the map and at which level (1, 2); who at court can run it (7); what is
+its tile at Blick (6); which facts does it write (9, 10); when does it need
+the player (8, 11); how does it look in the list form (15); which words
+does it add (16). A feature that cannot answer line 1 is a menu and needs
+another idea.
+
+## Abuse potential
+
+**[V]** The list itself opens no abuse. Two lines need care when they are
+built: „show, don't tell“ must never show what the fog of war hides (a
+model on the map is information; it follows the same visibility rules as
+the text it replaces), and „form follows function“ lets an opponent read a
+design from its silhouette, which is wanted, but the server must compute
+both picture and values from the stored design so that a client cannot
+show one ship and fly another.
