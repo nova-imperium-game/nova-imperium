@@ -10,8 +10,8 @@ export const serverZone = (): string =>
 
 export const serverFeature = {
   state: {
-    // The next free ten above the highest (260).
-    order: 270,
+    // The next free ten above the highest (270).
+    order: 280,
     keys: ['timeZone'],
     build: () => ({ timeZone: serverZone() }),
   } satisfies StatePart<StateShape>,
