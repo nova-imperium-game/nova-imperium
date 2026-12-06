@@ -794,3 +794,28 @@ modules that were still missing in the study.
   change combat values yet.
 * **[U]** Whether the ring adds to the defence values of a battle; sound
   for ground combat.
+
+## 25. One design language and the ruleset per round
+
+* **[E]** (owner, 2026-12-06) Everything in the study shall follow one
+  design language. The first galaxies are too prominent when zoomed out.
+  It must be possible to switch between classic and modern from round to
+  round.
+* **[V]** Prominence follows the zoom level: far out the first three
+  galaxies are drawn like every other galaxy, one sign per galaxy. Their
+  stars, fleets, markers and places fade out and can no longer be
+  clicked there.
+* **[V]** Aligned in the study: choice buttons use the look of the
+  segmented control, the warning colour is one token, titles on the clue
+  map fit their boxes.
+* **[V]** Ruleset per round: the game master picks classic or modern
+  when starting the next round. A chip on the map shows round and
+  ruleset. Under classic the modern systems (court and politics, realm,
+  mother ships, trade routes, clue map, missions, inventory, siege) are
+  greyed out with the reason. The view (map or table) stays a setting of
+  the player, separate from the ruleset.
+* **[U]** Which systems belong to classic in the end; what happens to
+  running modern content when a round switches; found but not yet
+  aligned: two button shapes (cut corner for actions, square for
+  choices) need a written rule; ageing of knowledge is shown by colour
+  only.
