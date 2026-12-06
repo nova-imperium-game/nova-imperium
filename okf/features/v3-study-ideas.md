@@ -1233,9 +1233,28 @@ modules that were still missing in the study.
   galaxies falling into each other late in the round and a place that is
   nearly used up (section 7); the opening view of the late stages, which
   still pointed at the old place of the power from outside.
-* **[U]** Shown as text only or not at all: blockades in interstellar
-  space (section 16), planets that collide on the map (section 7),
-  technologies from mission chains sold to other players (section 7),
-  the answers at the eye generated from the real course of a round
-  (section 19). The flight time is drawn from the legs of a route and
-  not computed, and reputation is not kept per owner.
+* **[V]** The points that were shown as text only or not at all at the
+  time of the check are built in section 46.
+
+## 46. The open points of the check, built
+
+* **[E]** (owner, 2026-12-06) For V3 the study shall not ask much and
+  take its own recommendations as the starting point.
+* **[V]** On this standing guidance the study built the open points of
+  the check without asking again; the owner has not yet seen them.
+* **[V]** Built: blockades and obstacles between the galaxies (a blockade
+  of a foreign fleet, a debris field, an ion storm) as things on the map
+  with actions: break, pay, clear, wait, or take a pilot of the guild of
+  navigators. Two worlds that collided, with a ring of debris that is
+  salvaged or becomes a moon. Technologies from mission chains, sold to
+  another player (much money, the lead is gone) or licensed (little money,
+  revocable). The answers at the eye follow the round: the main career,
+  what was built, shared knowledge, battles against the power from
+  outside and the customs policy; what the player did not do he cannot
+  answer. The flight time of a route is computed from its legs (in the
+  system, in the jump, charging and cooling, cruise) plus the obstacle on
+  the way. Reputation is kept per owner and moves with customs, controls
+  and seizures.
+* **[U]** The flight time of single fleets is still taken from their
+  order and not computed from the way. Whether a blockade can be set by
+  players, and what a pilot of the guild earns.
