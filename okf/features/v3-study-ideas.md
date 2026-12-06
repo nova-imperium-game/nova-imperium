@@ -927,3 +927,66 @@ modules that were still missing in the study.
   (G16), joining late (G7). Open in the design: the list of commander
   skills and their prices, the supply range, what counts as one decision
   of the day.
+
+## 29. 3D models for everything that flies, and the fleet construction kit
+
+* **[E]** (owner, 2026-12-06) All things such as the mother ship and
+  fleet movements shall be shown with 3D models. There shall be a
+  construction kit in which the player assembles the models himself, and
+  the assembly sets properties such as energy use and shield strength: an
+  interceptor with twenty blasters has little energy left for the drive,
+  is heavy and therefore not agile. This must be visible in battles.
+* **[V]** A design is a hull (Abfangjäger, Fregatte, Jagdkreuzer,
+  Kathedralschiff, Mutterschiff) and a count per part (Blaster,
+  Lichtlanze, Raketenwerfer, Flak, Reaktor, Triebwerk, Schildgenerator,
+  Panzerplatten, Auspex-Mast, Frachtraum, Hangar). Every part has a mass
+  and an energy value; parts scale with the hull class.
+* **[V]** Rules of the study: the reactor output is shared in an order
+  the player sets (weapons, shield or drive first); what gets no energy
+  runs weaker or not at all. Thrust over mass gives speed, thrust over
+  mass and hull length gives agility. A hull has a fixed number of
+  mounts; more parts can be flanged on, their struts add mass and weaken
+  the hull. Every value is shown against the standard design of the hull,
+  and every problem is said in a plain sentence.
+* **[V]** The design is the model: the 3D model is generated from the
+  parts (engines at the stern, reactors as bulges, shield domes, armour
+  plates, every gun as a barrel), so a ship shows what it can do.
+* **[V]** In battle the own ships of a class use the active design:
+  damage, hull, shield, speed of movement and the chance to be hit
+  follow from it, squadrons lose more craft when they are sluggish, and
+  the battle view draws the generated model.
+* **[V]** On the map fleets are drawn as small 3D formations and the
+  mother ship as a 3D model from the system zoom on; further out the
+  flat signs stay for legibility.
+* **[U]** The part list and all numbers; whether designs cost research
+  or blueprints; how the server validates a design (the kit is a place
+  for exploits, the rules must be computed on the server from the part
+  counts only); limits per hull against degenerate designs; whether
+  opponents see the parts of a design or only its silhouette; stations,
+  towers and sites are not yet 3D models on the map.
+
+## 30. Jump gates: an example, built by the guild of navigators
+
+* **[E]** (owner, 2026-12-06) An example shall show how jump gates will
+  work. New gates should be built by the guild of navigators
+  (Raumfahrergilde) described earlier, not by the player himself.
+* **[V]** A window shows one jump as a scene in four steps: approach
+  under own drive (the fleet can be intercepted), charging by mass (one
+  minute per 60 t, so heavy designs of the construction kit wait
+  longer), the jump without flight time with a toll of 2 % of the cargo
+  to the guild, and arrival, after which shield and weapons need five
+  minutes and the gate cools down.
+* **[V]** A new gate is commissioned: the player picks a target, the
+  owner at the other end must tolerate it, a standing of 40 with the
+  guild is needed, and the player delivers the material in two convoys
+  that run as routes and can be raided. The guild surveys, sets the
+  anchors, joins the ring and tunes the pair; the tuning phase is
+  vulnerable. The finished gate belongs to the guild; the player flies
+  free, gets a quarter of the toll and may close it while he holds the
+  system. Closing gates, sheltering smugglers or disabling a gate costs
+  standing; below 40 the guild stops building. This replaces the earlier
+  line that gates cannot be built at all: the old network was there, new
+  gates come from the guild.
+* **[U]** Prices, build times and the charge rule; whether a gate can be
+  disabled and for how long; bridges into another galaxy; how the guild
+  decides between two players who want the same route.
