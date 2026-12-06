@@ -2,4 +2,4 @@
 art: neu
 ---
 
-Auspex-Sondenschiff angreifen: Steht ein Sondenschiff auf einer freien Position, kannst du dort mit einer Flotte kämpfen. Der Kampf geht allein gegen das Schiff und seine Spähschädel, es gibt keine Beute und kein Trümmerfeld. Fällt das Schiff, ist es mit seinen Spähschädeln verloren; beide Besitzer bekommen einen Kampfbericht.
+Auspex-Sondenschiff angreifen: Steht ein Sondenschiff auf einer freien Position, kämpft deine Flotte dort allein gegen das Schiff und seine Spähschädel, ohne Beute und ohne Trümmerfeld. Beide Besitzer bekommen einen Kampfbericht.
