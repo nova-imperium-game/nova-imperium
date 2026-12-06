@@ -30,7 +30,8 @@ export type TargetKind =
   | 'free'
   | 'debris'
   | 'foreignMoon'
-  | 'expedition';
+  | 'expedition'
+  | 'ship';
 
 /**
  * Why a fleet cannot be sent, as a code; the server turns it into today's
@@ -68,7 +69,8 @@ export type SendError =
   | 'expeditionSpace'
   | 'sonarShip'
   | 'sonarLocked'
-  | 'sonarTaken';
+  | 'sonarTaken'
+  | 'sonarNone';
 
 /**
  * How a mission starts: as a fleet from the fleet form, or as missiles from
@@ -153,6 +155,11 @@ export interface SendTarget {
    * Missing: none does.
    */
   sonarTaken?: boolean;
+  /**
+   * Whether a Sondenschiff stands at the position, not only flies there
+   * (#782); only the attack on it asks. Missing: none does.
+   */
+  sonarShip?: boolean;
   /**
    * The owners of the fleets that hold at the planet or fly there to hold,
    * one per fleet (#55); only a Halten asks.
@@ -313,7 +320,8 @@ export function suits(
   debris = false,
 ): boolean {
   if (kind === 'debris') return debris;
-  if (kind === 'free' || kind === 'expedition') return !planet;
+  if (kind === 'free' || kind === 'expedition' || kind === 'ship')
+    return !planet;
   if (!planet) return false;
   if (kind === 'any') return true;
   if (kind === 'foreignMoon')
@@ -330,7 +338,12 @@ const debrisError = (target: SendTarget): SendError | undefined =>
  * A free position and a Trümmerfeld are never a moon: colonization and
  * Bergung never target one (#53; owner, 2026-11-13).
  */
-const NEVER_MOON: readonly TargetKind[] = ['free', 'debris', 'expedition'];
+const NEVER_MOON: readonly TargetKind[] = [
+  'free',
+  'debris',
+  'expedition',
+  'ship',
+];
 
 /** Nothing at the target: no planet, or no moon when the fleet flies to one. */
 const nothing = (target: SendTarget): SendError =>
@@ -389,6 +402,7 @@ function targetError(
   if (kind === 'expedition')
     return target.expedition ? undefined : 'notExpedition';
   if (kind === 'free') return freeError(target);
+  if (kind === 'ship') return target.sonarShip ? undefined : 'sonarNone';
   if (!t) return nothing(target);
   if (t.id === fleet.from) return 'samePlanet';
   if (!suits(kind, fleet.owner, t)) return OTHER[kind] ?? 'ownTarget';

@@ -87,7 +87,10 @@ describe(`upgrade to migration ${MIGRATION_ID}`, () => {
   it('allows every mission of the game, exactly those, and the three states', () => {
     const database = runningRound();
     migrate(database, through);
-    const missions = Object.keys(MISSION);
+    // The attack on the ship (#782) comes with a later migration.
+    const missions = Object.keys(MISSION).filter(
+      (mission) => mission !== 'sonarstrike',
+    );
     expect(missions).toContain('sonar');
     const fleetsql = database
       .prepare("SELECT sql FROM sqlite_master WHERE name = 'fleets'")

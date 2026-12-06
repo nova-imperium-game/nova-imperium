@@ -34,6 +34,19 @@ export const sonarAt = (
 ): Fleet | undefined =>
   game.fleets.at(place).find((ship) => isStation(ship) && ship.id !== except);
 
+/** The ships that fight for a standing ship at `moment`: the ship and the probes it has left (#782). */
+export const unitsAt = (ship: Fleet, moment: number) =>
+  afterStation(ship, moment).ships;
+
+/** What a send reads of the ships at a place: one is there or on its way (#747), one stands (#782). */
+export const sonarFacts = (
+  game: Ctx,
+  place: string,
+): { sonar: boolean; sonarStands: boolean } => {
+  const ship = sonarAt(game, place);
+  return { sonar: !!ship, sonarStands: ship?.state === 'hold' };
+};
+
 /** Whether another ship already stands at the place (one per position, owner, 2026-12-04). */
 export const stationedAt = (
   game: Ctx,

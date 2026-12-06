@@ -113,8 +113,8 @@ describe('the pages of the Lexicanum', () => {
     const az = page(AZ, view());
     if (az.t !== 'list') throw new Error(az.t);
     expect(az.title).toBe('Begriffe A–Z');
-    // The article of the Auspex-Sondenschiff mission is hidden while its switch is off, the default (#747).
-    expect(az.items).toHaveLength(ARTICLES.length - 1);
+    // The articles of the two Auspex-Sondenschiff missions are hidden while their switch is off, the default (#747, #782).
+    expect(az.items).toHaveLength(ARTICLES.length - 2);
     const titles = az.items.map((i) => i.title);
     expect(titles).toEqual(
       [...titles].sort((a, b) => a.localeCompare(b, 'de')),
@@ -951,7 +951,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
         // Every other article stays.
         expect(page(AZ, v)).toMatchObject({ t: 'list' });
         expect(ids(page(AZ, v))).toHaveLength(
-          ARTICLES.length - 2 - also.length,
+          ARTICLES.length - 3 - also.length,
         );
       }
   });
@@ -967,7 +967,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       expect(page(id, v)).toEqual(page('nope', v));
       expect(linked(art('rule-allies', v))).not.toContain(id);
       expect(hits('Wache stellen', v)).not.toContain(id);
-      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 2);
+      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 3);
     }
   });
 

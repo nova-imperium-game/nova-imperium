@@ -76,7 +76,7 @@ import {
   type UnionPlan,
 } from './union.ts';
 import { isProtected } from './points.ts';
-import { sonarAt } from './sonar.ts';
+import { sonarFacts } from './sonar.ts';
 import { afterStation } from '../../core/sonar-station.ts';
 import { SONAR_LOAD_ERROR, SONAR_SEND_ERROR } from '../../core/sonar-texts.ts';
 import { exactPoints } from './scores.ts';
@@ -256,6 +256,8 @@ export interface PlaceFacts {
   lockEnd: number | null;
   expedition: boolean;
   sonar?: boolean;
+  /** A Sondenschiff stands there (#782). */
+  sonarStands?: boolean;
 }
 
 export const placeFacts = (
@@ -269,7 +271,7 @@ export const placeFacts = (
   lockEnd: lockedUntil(ctx, dest, t),
   expedition: isExpeditionPlace(dest, universe(ctx)),
   // One Sondenschiff per position (#747).
-  sonar: !!sonarAt(ctx, placeId({ ...dest, kind: 'planet' })),
+  ...sonarFacts(ctx, placeId({ ...dest, kind: 'planet' })),
 });
 
 /** What the checks of a target read of the position and the players: the facts of `at`, the points, the vacation, the alliance and the round. */
@@ -287,6 +289,7 @@ function sendTarget(
     locked: facts.lockEnd !== null,
     expedition: facts.expedition,
     sonarTaken: facts.sonar,
+    sonarShip: facts.sonarStands,
     // The exact points of the two players, never the stored pass (#405).
     // The protection lapses at a place where a fleet of a third player
     // holds (#440, 238c, 296a), for a Sturmangriff and an

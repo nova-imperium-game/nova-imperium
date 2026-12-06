@@ -75,6 +75,10 @@ export function fitTarget(
       (l) => l.g === to.g && l.s === to.s && l.p === to.p && l.until > now,
     ),
     expedition: isExpeditionPlace(to, s.cfg),
+    // Only the ships the research Auspex-Kartographie shows (#782).
+    sonarShip: (s.sonarShips ?? []).some(
+      (ship) => ship.g === to.g && ship.s === to.s && ship.p === to.p,
+    ),
     // „Wache stellen“ off hides the mission (#440).
     round: s.round,
   };
