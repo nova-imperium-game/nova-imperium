@@ -1,0 +1,10 @@
+{
+  "kind": "added",
+  "path": "*.round.interceptOn",
+  "reason": "The rules of the round read the new switch „Transporte abfangen“, off when the universe has no value (#444).",
+  "source": [
+    "okf/features/interception.md",
+    "src/core/intercept.ts: roundSettings",
+    "owner, 2026-11-27, 270b; issue #444"
+  ]
+}
