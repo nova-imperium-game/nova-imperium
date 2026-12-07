@@ -36,8 +36,14 @@ test.describe('admin (#68)', () => {
     // The opened details stay open over the redraws of the poll and over the
     // new page of the log (logic/admin-panels.svelte.ts; e2e/redraw-drafts.spec.ts).
     const details = battle.locator('details');
-    await battle.getByText(/^Kampfdetails \d+$/).click();
-    await expect(details).toHaveAttribute('open', '');
+    // A click that the poll's redraw swallows (the page mounts anew between the
+    // press and the release) opens nothing; it was the failure of this test in
+    // the merge queue (#863). Click again only while the details are closed.
+    await expect(async () => {
+      if ((await details.getAttribute('open')) === null)
+        await battle.getByText(/^Kampfdetails \d+$/).click({ timeout: 2000 });
+      await expect(details).toHaveAttribute('open', '', { timeout: 2000 });
+    }).toPass({ timeout: 20000 });
     await expect(battle.locator('details > code')).toContainText('"fleet"');
     const detail = JSON.parse(
       await battle.locator('details > code').innerText(),
