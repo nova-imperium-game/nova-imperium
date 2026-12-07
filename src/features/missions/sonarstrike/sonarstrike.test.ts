@@ -7,6 +7,7 @@ import { stationOf } from '../../../core/sonar-station.ts';
 import { missionsFor } from '../../../core/mission-fit.ts';
 import { SONAR_OFF_REFUSAL, SONAR_STRIKE } from '../../../core/sonar-texts.ts';
 import { onArrive } from './arrive.server.ts';
+import * as rules from './rules.ts';
 import { fitTarget } from '../../../client/logic/fleet-target.ts';
 import { tick } from '../../../server/game/arrival.ts';
 import { send } from '../../../server/game/fleet-actions.ts';
@@ -76,6 +77,14 @@ const strike = (
 
 const reportsOf = (game: ReturnType<typeof world>['game'], owner: string) =>
   game.reports.ofPlayer(owner);
+
+describe('the rules of the mission', () => {
+  it('carries no cargo, is not silent and holds no position', () => {
+    expect(rules.cargo).toBe(false);
+    expect(rules.silent).toBe(false);
+    expect(rules.holds).toBe(false);
+  });
+});
 
 describe('sending the attack on a ship', () => {
   it('flies to the position of a standing ship', () => {

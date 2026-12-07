@@ -43,6 +43,10 @@ function runningRound(): Db {
 describe(`upgrade to migration ${MIGRATION_ID}`, () => {
   it('keeps every fleet with its ships, order and due time, and the other tables, indexes and the trigger', () => {
     expect(migrations.map((entry) => entry.id)).toContain(MIGRATION_ID);
+    // It declares no change to the data that exist before it (#653).
+    expect(
+      migrations.find((entry) => entry.id === MIGRATION_ID)?.changes,
+    ).toEqual([]);
     const database = runningRound();
     const tables = ['users', 'planets', 'fleet_ships'];
     const unchanged = tables.map((table) => rowsOf(database, table));
