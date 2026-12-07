@@ -12,6 +12,7 @@
 
 # Files that replace a module
 src/client/boot.test.ts
+src/client/clock.test.ts
 src/client/features/account-delete.test.ts
 src/client/features/admin.test.ts
 src/client/features/fleet-lists.test.ts
