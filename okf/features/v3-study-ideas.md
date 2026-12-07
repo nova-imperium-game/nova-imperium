@@ -1806,3 +1806,36 @@ modules that were still missing in the study.
   with who contributes what. A call also arrives in the band.
 * **[U]** Whether members other than the leadership can propose a
   sanction or vote on it; what a member can show to defend themselves.
+
+## 71. The close view is generated from the situation
+
+* **[E]** (owner, 2026-12-07) The 3D view should be generated
+  procedurally from the surroundings, so that actions and surroundings
+  really become visible there: a ship passing a jump gate is seen going
+  through, dark matter is seen, and so on. To be shown once, at the
+  Aschenkrone, and nowhere else for now.
+* **[E]** (owner, 2026-12-07) The black hole looked worse in the 3D view
+  than on the 2D map; the 2D view was the more realistic one. That is
+  not what the owner had in mind.
+* **[V]** The scene of a place is built from the state of the game and
+  from the map: neighbours stand in the direction they have on the map,
+  a mother ship stationed there lies beside the object, its salvage
+  ships shuttle, its freighters leave towards home, a guard appears if
+  it carries one, and a scout of an enemy appears on the enemy's bearing
+  while that enemy plunders the player's routes. A line under the title
+  names what the scene was built from.
+* **[V]** The black hole in the close view uses the same drawing as the
+  map, only larger, so both views agree.
+* **[U]** Which events are worth a place in the close view (gate
+  passages, battles, dark matter) and how many objects a scene may hold
+  on a phone.
+
+## 72. The situation is either a window or the slider
+
+* **[E]** (owner, 2026-12-07) Either the situation window or the slider
+  at the bottom, never both. The window must not be minimisable, because
+  minimising is the slider. So the window only has close.
+* **[V]** While the window is open the slider is hidden. The window has
+  no buttons for minimise, pin or full size. Closing it brings the
+  slider back, folded in. If something else minimises all windows, the
+  situation window closes and the slider returns.
