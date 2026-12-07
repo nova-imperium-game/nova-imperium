@@ -11,11 +11,16 @@ import {
   preyOf,
   startWaiting,
 } from '../../../server/game/intercept.ts';
+import { meet } from '../../../server/game/intercept-battle.ts';
 
 export function onArrive(context: Ctx, fleet: Fleet): void {
   const reason = endReason(context, fleet);
-  const prey = preyOf(context, fleet);
-  if (reason || !prey)
-    return abort(context, fleet, reason ?? 'gone', fleet.arr);
-  startWaiting(context, fleet, prey);
+  if (reason) return abort(context, fleet, reason, fleet.arr);
+  // No reason to end means the transport is still on its way (`endReason`).
+  startWaiting(context, fleet, preyOf(context, fleet)!);
+}
+
+/** The transport lands in this moment: the waiting interceptors fight it. */
+export function onHoldEnd(context: Ctx, fleet: Fleet): void {
+  meet(context, fleet);
 }

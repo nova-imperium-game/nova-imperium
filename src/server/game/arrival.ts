@@ -102,6 +102,13 @@ function fits(ctx: Ctx, kind: TargetKind, f: Fleet, t: Planet | null): boolean {
   );
 }
 
+/** The end of a holding time: the mission's own end, else the flight home (#55, #444). */
+function holdEnds(context: Ctx, fleet: Fleet): void {
+  const server = SERVERS.get(fleet.mission)!;
+  if (server.onHoldEnd) return server.onHoldEnd(context, fleet);
+  endHold(context, fleet);
+}
+
 export function arrive(ctx: Ctx, f: Fleet): void {
   const rules = missionRules(f.mission);
   if (!rules) throw new Error(`Unknown mission ${f.mission}`);
@@ -183,8 +190,8 @@ function runFleet(
         back: EVENT_KIND.return,
       }[live.state];
       if (live.state === 'out') arrive(ctx, live);
-      // A Halten flies home at the end of its holding time (#55).
-      else if (live.state === 'hold') endHold(ctx, live);
+      // A Halten flies home at the end of its holding time (#55); an Abfangen fights its prey (#444).
+      else if (live.state === 'hold') holdEnds(ctx, live);
       else comeHome(ctx, live);
       journalFleet(ctx, kind, live, at, before);
     });

@@ -18,7 +18,12 @@ import type {
 import type { Fleet } from '../../../core/types.ts';
 import { arrive } from '../../../server/game/arrival.ts';
 import { runAction } from '../../../server/game/dispatch.ts';
-import { recheckIntercepts } from '../../../server/game/intercept.ts';
+import {
+  preyFacts,
+  recheckIntercepts,
+} from '../../../server/game/intercept.ts';
+import { auditFilter, events } from '../../../server/audit.ts';
+import { meet } from '../../../server/game/intercept-battle.ts';
 import { addMoon } from '../../../server/game/moons.ts';
 import {
   type TestCtx,
@@ -27,6 +32,7 @@ import {
   setClock,
   testCtx,
 } from '../../../server/test-helpers.ts';
+import { onHoldEnd } from './arrive.server.ts';
 import * as rules from './rules.ts';
 import { texts } from './texts.de.ts';
 
@@ -542,5 +548,282 @@ describe('an interception that turns home on the way', () => {
     context.admin.putSettings([['roundInterceptOn', 0]]);
     recheckIntercepts(context);
     expect(context.fleets.get(fleet.id)!.fuel).toBe(fuel);
+  });
+});
+
+describe('the battle when the transport lands', () => {
+  /** Anna's interception waits at Bert's planet with `ships`; Cleo's transport flies with `prey`. */
+  function fight(
+    hunters: Record<string, number>,
+    ships: Record<string, number>,
+    cargo = { m: 100, c: 50, d: 20 },
+  ) {
+    const { context, prey } = world();
+    replace(context, { ...prey, ships, cargo });
+    launch(context);
+    const sent = fleetOf(context);
+    context.fleets.save({ ...sent, ships: hunters });
+    arrive(context, context.fleets.get(sent.id)!);
+    meet(context, context.fleets.get(sent.id)!);
+    return { context, sent };
+  }
+
+  it('lets the interceptors win and take the cargo, the transport is gone, debris lies at the target', () => {
+    const { context, sent } = fight({ ['bs']: 3 }, { recycler: 4 });
+    expect(context.fleets.get('prey1')).toBeNull();
+    const home = context.fleets.get(sent.id)!;
+    expect(home.state).toBe('back');
+    expect(home.cargo).toEqual({ m: 100, c: 50, d: 20 });
+    expect(context.debris.all()).toHaveLength(1);
+    expect(reports(context, 'u_Anna')).toEqual(['Abfangen [1:7:7] – gewonnen']);
+    expect(reports(context, 'u_Cleo')).toEqual([
+      expect.stringContaining('wird von Anna abgefangen'),
+    ]);
+    // The recipient of the transport hears nothing.
+    expect(reports(context, 'u_Bert')).toEqual([]);
+    // No moon is rolled.
+    expect(context.planets.get('m1_7_7')).toBeNull();
+  });
+
+  it('cuts the booty to the free hold and loses the rest', () => {
+    const { context, sent } = fight(
+      { ['bs']: 3 },
+      { recycler: 4 },
+      { m: 1e9, c: 0, d: 0 },
+    );
+    const cargo = context.fleets.get(sent.id)!.cargo;
+    expect(cargo.m).toBeGreaterThan(0);
+    expect(cargo.m).toBeLessThan(1e9);
+    expect(context.fleets.get('prey1')).toBeNull();
+  });
+
+  it('lands the transport with its cargo cut when the interceptors lose, and they are gone', () => {
+    const { context, sent } = fight({ recycler: 1 }, { ['bs']: 3 });
+    expect(context.fleets.get(sent.id)).toBeNull();
+    const prey = context.fleets.get('prey1')!;
+    expect(prey.state).toBe('out');
+    expect(prey.ships['bs']).toBeGreaterThan(0);
+    expect(prey.cargo).toEqual({ m: 100, c: 50, d: 20 });
+    expect(reports(context, 'u_Anna')).toEqual(['Abfangen [1:7:7] – verloren']);
+  });
+
+  it('fights at the end of its holding time through the mission', () => {
+    const { context, prey } = world();
+    replace(context, { ...prey, ships: { recycler: 4 } });
+    launch(context);
+    const sent = fleetOf(context);
+    context.fleets.save({ ...sent, ships: { ['bs']: 3 } });
+    arrive(context, context.fleets.get(sent.id)!);
+    onHoldEnd(context, context.fleets.get(sent.id)!);
+    expect(context.fleets.get('prey1')).toBeNull();
+    expect(context.fleets.get(sent.id)!.state).toBe('back');
+  });
+
+  /** A second interception that waits for the same transport. */
+  function second(context: TestCtx, sent: Fleet, over: Partial<Fleet>): Fleet {
+    const other: Fleet = { ...sent, id: 'hunt2', ...over };
+    context.fleets.save(other);
+    return other;
+  }
+
+  it('reports to both sides with the facts of the battle and records it', () => {
+    const { context, sent } = fight({ ['bs']: 3 }, { recycler: 4 });
+    const prey = world().prey;
+    const [mine] = context.reports.ofPlayer('u_Anna');
+    expect(mine).toMatchObject({
+      time: prey.arr,
+      type: 'battle',
+      name: 'Orbit',
+      coords: BERT,
+      attName: 'Anna',
+      defName: 'Cleo',
+      winner: 'att',
+      attBefore: { ['bs']: 3 },
+      defBefore: { recycler: 4 },
+      defAfter: {},
+      rebuilt: {},
+      loot: { m: 100, c: 50, d: 20 },
+      participants: ['u_Anna', 'u_Cleo'],
+      attTech: { weapons: 0, shield: 0, armor: 0 },
+      defTech: { weapons: 0, shield: 0, armor: 0 },
+    });
+    expect(mine).not.toHaveProperty('attackers');
+    expect(context.debris.all()[0]).toMatchObject(mine!.debris as object);
+    expect(context.reports.ofPlayer('u_Cleo')[0]).toMatchObject({
+      type: 'battle',
+      winner: 'att',
+    });
+    const audit = events(
+      context,
+      auditFilter({ action: 'battle' }, context.wall()),
+    ) as { category: string; actor: string; target: string; detail: string }[];
+    expect(audit).toHaveLength(1);
+    expect(audit[0]).toMatchObject({
+      category: 'system',
+      actor: 'u_Anna',
+      target: 'u_Cleo',
+    });
+    expect(JSON.parse(audit[0]!.detail)).toMatchObject({
+      fleet: sent.id,
+      prey: 'prey1',
+      winner: 'att',
+    });
+  });
+
+  it('fights together with every other interception that waits for the transport, and splits the booty by free hold', () => {
+    const { context, prey } = world();
+    replace(context, {
+      ...prey,
+      ships: { recycler: 4 },
+      cargo: { m: 3000, c: 0, d: 0 },
+    });
+    launch(context);
+    const sent = fleetOf(context);
+    context.fleets.save({ ...sent, ships: { ['bs']: 1 } });
+    arrive(context, context.fleets.get(sent.id)!);
+    const friend = second(context, context.fleets.get(sent.id)!, {
+      ships: { ['bs']: 2 },
+    });
+    meet(context, context.fleets.get(sent.id)!);
+    const first = context.fleets.get(sent.id)!;
+    const other = context.fleets.get(friend.id)!;
+    expect(first.state).toBe('back');
+    expect(other.state).toBe('back');
+    expect(first.cargo.m + other.cargo.m).toBe(3000);
+    expect(other.cargo.m).toBeGreaterThan(first.cargo.m);
+    const [mine] = context.reports.ofPlayer('u_Anna');
+    expect(mine).toMatchObject({
+      attackers: [{ name: 'Anna', before: { ['bs']: 2 } }],
+    });
+    expect(context.reports.ofPlayer('u_Anna')).toHaveLength(1);
+    expect(context.reports.ofPlayer('u_Cleo')).toHaveLength(1);
+  });
+
+  it('turns an interception home that may no longer go on, and the others still fight', () => {
+    const { context, prey } = world();
+    replace(context, { ...prey, ships: { recycler: 4 } });
+    launch(context);
+    const sent = fleetOf(context);
+    context.fleets.save({ ...sent, ships: { ['bs']: 3 } });
+    arrive(context, context.fleets.get(sent.id)!);
+    addUser(context, 'Dora', { research: { ['spy']: 2 } });
+    second(context, context.fleets.get(sent.id)!, { owner: 'u_Dora' });
+    meet(context, context.fleets.get(sent.id)!);
+    expect(context.fleets.get('hunt2')!.state).toBe('back');
+    expect(reports(context, 'u_Dora')).toEqual([
+      'Abfangen abgebrochen [1:7:7]',
+    ]);
+    expect(context.fleets.get('prey1')).toBeNull();
+    expect(context.reports.ofPlayer('u_Anna')[0]).toMatchObject({
+      winner: 'att',
+    });
+  });
+
+  it('ignores interceptions of another transport and ones still on their way', () => {
+    const { context, prey } = world();
+    replace(context, { ...prey, ships: { recycler: 4 } });
+    launch(context);
+    const sent = fleetOf(context);
+    arrive(context, context.fleets.get(sent.id)!);
+    second(context, context.fleets.get(sent.id)!, {
+      id: 'hunt3',
+      prey: 'other',
+    });
+    second(context, context.fleets.get(sent.id)!, {
+      id: 'hunt4',
+      state: 'out',
+    });
+    meet(context, context.fleets.get(sent.id)!);
+    expect(context.fleets.get('hunt3')!.state).toBe('hold');
+    expect(context.fleets.get('hunt4')!.state).toBe('out');
+    expect(context.reports.ofPlayer('u_Anna')[0]).not.toHaveProperty(
+      'attackers',
+    );
+  });
+
+  it('turns home with a report when the transport is gone or may no longer be taken, without a battle', () => {
+    const { context, prey } = world();
+    launch(context);
+    const sent = fleetOf(context);
+    arrive(context, context.fleets.get(sent.id)!);
+    context.fleets.delete(prey.id);
+    meet(context, context.fleets.get(sent.id)!);
+    expect(context.fleets.get(sent.id)!.state).toBe('back');
+    expect(reports(context, 'u_Anna')).toEqual([
+      'Abfangen abgebrochen [1:7:7]',
+    ]);
+    expect(context.reports.ofPlayer('u_Anna')[0]!.text).toContain(
+      INTERCEPT_END_TEXT.gone,
+    );
+    const dark = world();
+    launch(dark.context);
+    const mine = fleetOf(dark.context);
+    arrive(dark.context, dark.context.fleets.get(mine.id)!);
+    dark.context.admin.putSettings([['roundInterceptOn', 0]]);
+    meet(dark.context, dark.context.fleets.get(mine.id)!);
+    expect(dark.context.reports.ofPlayer('u_Anna')[0]!.text).toContain(
+      INTERCEPT_END_TEXT.off,
+    );
+    expect(dark.context.fleets.get('prey1')!.state).toBe('out');
+  });
+});
+
+describe('whether a scan of the own phalanx reaches the flight', () => {
+  const REMOTE = { g: 1, s: 200, p: 1 };
+  const NEAR = { place: 'p1_7_7', coords: BERT };
+  const AWAY = { place: 'p1_200_1', coords: REMOTE };
+
+  /** Cleo's flight from `from` to `to`; whether Anna's moon reaches either end. */
+  function reached(
+    start: { place: string; coords: typeof BERT },
+    finish: { place: string; coords: typeof BERT },
+  ): boolean | undefined {
+    const { context, prey } = world();
+    replace(context, {
+      ...prey,
+      from: start.place,
+      fromC: start.coords,
+      to: finish.place,
+      toC: finish.coords,
+    });
+    return preyFacts(context, context.players.get('u_Anna')!, 'prey1')?.scanned;
+  }
+
+  it('does when either end is a foreign planet in range, and not when none is', () => {
+    expect(reached(AWAY, NEAR)).toBe(true);
+    expect(reached(NEAR, AWAY)).toBe(true);
+    expect(reached(AWAY, AWAY)).toBe(false);
+  });
+
+  it('does not count an own planet or a place that is no planet', () => {
+    expect(
+      reached(AWAY, { place: 'p1_5_4', coords: { g: 1, s: 5, p: 4 } }),
+    ).toBe(false);
+    expect(reached(AWAY, { place: 'm1_7_7', coords: BERT })).toBe(false);
+  });
+
+  it('knows no flight for an id that is not a string or names nothing', () => {
+    const { context } = world();
+    const anna = context.players.get('u_Anna')!;
+    expect(preyFacts(context, anna, 7)).toBeNull();
+    expect(preyFacts(context, anna, 'nothing')).toBeNull();
+    expect(preyFacts(context, anna, 'prey1')).toMatchObject({
+      flight: { id: 'prey1', owner: 'u_Cleo', mission: 'transport' },
+      scanned: true,
+    });
+  });
+
+  it('turns every waiting interception home when its transport is recalled, and no other', () => {
+    const { context, prey } = world();
+    launch(context);
+    const sent = fleetOf(context);
+    context.fleets.save({
+      ...sent,
+      id: 'other1',
+      prey: 'prey2',
+    });
+    runAction(context, 'u_Cleo', { type: 'recall', id: prey.id } as never);
+    expect(context.fleets.get(sent.id)!.state).toBe('back');
+    expect(context.fleets.get('other1')!.state).toBe('out');
   });
 });

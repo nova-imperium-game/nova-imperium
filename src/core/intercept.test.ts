@@ -6,9 +6,12 @@ import {
   INTERCEPTABLE,
   interceptOn,
   markError,
+  timeError,
+  waitMs,
   roundHeading,
   roundSettings,
 } from './intercept.ts';
+import * as texts from './intercept-texts.ts';
 import { levelRefusal } from './intercept-texts.ts';
 import { scanFlights } from './phalanx.ts';
 import type { Fleet } from './types.ts';
@@ -114,5 +117,32 @@ describe('the scan with a mark', () => {
     expect(
       scanFlights(fleets, 'p1_7_7').some((flight) => 'prey' in flight),
     ).toBe(false);
+  });
+});
+
+describe('timeError', () => {
+  it('needs an arrival strictly before the transport and a stay that reaches it', () => {
+    expect(timeError({ arr: 10, hold: 5, preyArr: 11 })).toBeNull();
+    expect(timeError({ arr: 10, hold: 1, preyArr: 11 })).toBeNull();
+    expect(timeError({ arr: 10, hold: 0, preyArr: 11 })).toBe('preyStay');
+    expect(timeError({ arr: 11, hold: 5, preyArr: 11 })).toBe('preyTime');
+    expect(timeError({ arr: 12, hold: 5, preyArr: 11 })).toBe('preyTime');
+  });
+
+  it('waits from the arrival to the landing', () => {
+    expect(waitMs(10, 25)).toBe(15);
+  });
+});
+
+describe('the texts of the feature', () => {
+  it('are the German words of the admin panel, the mission and its refusals', () => {
+    expect(texts.HEADING).toBe('Transporte abfangen');
+    expect(texts.SWITCH_LABEL).toBe('Transporte abfangen');
+    expect(texts.LEVEL_LABEL).toBe('Abfangen ab Auspex-Lehre');
+    expect(texts.SWITCH_EXPLAIN).toContain('Phalanx-Scan');
+    expect(texts.LEVEL_EXPLAIN).toContain('Auspex-Lehre');
+    expect(texts.INTERCEPT_OFF_REFUSAL).toBe(
+      'Transporte abfangen ist in dieser Runde aus.',
+    );
   });
 });

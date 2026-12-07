@@ -233,6 +233,9 @@ describe('the server part of every mission (contract)', () => {
     // A Sondenschiff takes no cargo of the player but loads its tank and probes;
     // src/server/game/sonar.test.ts checks its launch (#747).
     if (r.load) return;
+    // An Abfangen needs a flight with its marks; its launch is tested in
+    // src/features/missions/intercept/intercept.test.ts (#444).
+    if (r.target === 'flight') return;
     const sent: Fleet[] = [];
     for (const ships of [
       { sc: 1, colony: 1, recycler: 1, dstar: 1 },

@@ -26,6 +26,11 @@ export interface MissionServer {
    * settled planet and both players.
    */
   onArrive(ctx: Ctx, f: Fleet, at: Arrival | null): void;
+  /**
+   * What the fleet does when its holding time ends, instead of flying home
+   * (#444: the Abfangen fights its prey). Missing: it flies home.
+   */
+  onHoldEnd?(ctx: Ctx, f: Fleet): void;
 }
 
 /** A player whose account is gone: no research (as before). */

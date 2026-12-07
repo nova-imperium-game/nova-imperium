@@ -42,3 +42,13 @@ export const INTERCEPT_REPORT_TITLE = 'Abfangen abgebrochen';
 /** The report to the owner of an interception that turned home [V]. */
 export const abortText = (place: string, reason: string): string =>
   `Dein Abfangen bei ${place} wurde abgebrochen: ${reason}. Deine Flotte kehrt zurück.`;
+
+/** The words of the battle reports of an interception [V]. */
+export const INTERCEPT_BATTLE = {
+  /** The place of the battle in the report: the orbit above the target. */
+  place: 'Orbit',
+  attack: (place: string, outcome: string): string =>
+    `Abfangen ${place} – ${outcome}`,
+  contact: (place: string, names: string): string =>
+    `Feindkontakt! Dein Transport bei ${place} wird von ${names} abgefangen`,
+} as const;
