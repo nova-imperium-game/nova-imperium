@@ -1,0 +1,3 @@
+# Pattern 1 (okf/architecture/patterns/): the comparisons with a catalog key outside the entries and the component modules per file (#546).
+# The list may only shrink; only the owner raises a line. Lower it with: node scripts/pattern-checks.ts --write
+src/client/logic/report-body.ts 1

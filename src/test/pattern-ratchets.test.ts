@@ -12,7 +12,7 @@ import { parseCounts } from '../../scripts/ratchet.ts';
 describe('the ratchets of the patterns (#546)', () => {
   it("have one file per pattern in ratchets/, each with today's findings", () => {
     expect(PATTERNS.map((pattern) => pattern.number)).toEqual([
-      2, 3, 4, 5, 6, 8,
+      1, 2, 3, 4, 5, 6, 8,
     ]);
     const everything = findAll(process.cwd());
     for (const ratchet of ratchets()) {
