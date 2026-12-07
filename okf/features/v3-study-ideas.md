@@ -1777,3 +1777,32 @@ modules that were still missing in the study.
   fee, the cash book, and the list of what the guild carries together.
 * **[U]** Calls for help from other members as messages with an answer;
   votes; where a simple member reads the rules without the tab.
+
+## 70. Sanctions without a court, and where a guild sees its missions
+
+* **[E]** (owner, 2026-12-07) An example of the guild fee belongs into
+  the time line.
+* **[E]** (owner, 2026-12-07) The question is how a guild establishes a
+  breach. That would need a system of accusation and defence; probably
+  it is simply talked out in the guild chat. So the systems of sanction
+  are needed, but not a judiciary.
+* **[E]** (owner, 2026-12-07) Open question of the owner: where do other
+  players see the shared missions, is there an overview in the guild
+  view?
+* **[V]** The time line shows the fee as a coming entry with a
+  countdown and past payments as entries; a click unfolds what follows
+  from it and leads to the decision.
+* **[V]** The cash book shows what arrived this week and the week
+  before, beside the public points of each member. It never shows what
+  somebody owes. Nothing is detected automatically.
+* **[V]** A member who stands out is asked in the guild chat. The player
+  answers there: pay the rest, explain (believed once) or stay silent.
+  The leadership then applies a sanction by hand: warning, fine, loss of
+  rank, expulsion, or lets it rest. The rules of the guild only say what
+  is intended.
+* **[V]** A tab „Missionen“ in the guild window, for every member: calls
+  for help from other members with the answers accept, accept for a
+  price (Hanse) or decline, and the missions the guild carries together
+  with who contributes what. A call also arrives in the band.
+* **[U]** Whether members other than the leadership can propose a
+  sanction or vote on it; what a member can show to defend themselves.
