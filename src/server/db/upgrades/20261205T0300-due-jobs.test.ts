@@ -25,6 +25,10 @@ function runningRound(): Db {
 describe(`upgrade to migration ${MIGRATION}`, () => {
   it('adds the empty table and keeps every other row', () => {
     expect(migrations.map((entry) => entry.id)).toContain(MIGRATION);
+    // It declares no change to the data that exist before it (#653).
+    expect(migrations.find((entry) => entry.id === MIGRATION)?.changes).toEqual(
+      [],
+    );
     const database = runningRound();
     const before = rows(database, 'users');
     expect(migrate(database, through)).toBe(1);
