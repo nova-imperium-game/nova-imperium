@@ -1993,7 +1993,10 @@ modules that were still missing in the study.
   options of traits the commander lacks are shown as locked. After the
   death of the commander the player goes on with the traits of the heir
   and stress starts low.
-* **[U]** Which traits exist in the end and how they are balanced,
-  whether stress also affects health and the age of death, and whether
-  the tone of an option is set by hand per option instead of being read
-  from its wording as in the study.
+* **[E]** (owner, 2026-12-07) Three things are required for the game,
+  not for the demo: the tone of each option is set by hand per option
+  and not read from its wording; calls of the guild and proposals of the
+  council count towards stress as well; and stress acts on the health
+  and the age of death of the commander.
+* **[U]** Which traits exist in the end and how they are balanced, and
+  how strongly stress shortens the life of a commander.
