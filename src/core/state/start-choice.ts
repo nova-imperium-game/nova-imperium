@@ -1,13 +1,13 @@
 // The key of the start place choice in the state (#400).
 
 /** One of the three best of the last round: the name the archive publishes and the total points. */
-export interface LookBackRow {
+interface LookBackRow {
   name: string;
   points: number;
 }
 
 /** The own part of the look back; absent for a player who did not take part in the last round. */
-export interface LookBackOwn {
+interface LookBackOwn {
   rank: number;
   among: number;
   points: number;
