@@ -17,7 +17,8 @@ generated: { by: claude-code/web, at: 2026-11-06T21:00:00Z }
   positions) only grows: it never shrinks below a coordinate where a planet
   lies.
 * **[E]** The admin starts a new round as in version 1: every player keeps the
-  account and gets a fresh planet; research, fleets and reports are cleared.
+  account and chooses a start planet (see [New round with a start
+  place](/features/start-choice.md), #400); research, fleets and reports are cleared.
 
 # Diagnostics and moderation
 

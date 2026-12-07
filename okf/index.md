@@ -83,6 +83,7 @@ okf_version: "0.2"
 * [Missiles](/features/missiles.md) - silo, anti-ballistic and interplanetary missiles with classic values (#54)
 * [Expeditions and position 16](/features/expeditions.md) - Expeditionstechnik, outcomes, slots and holding time, debris at position 16 (#93)
 * [Highscore categories](/features/highscore-categories.md) - Gesamt, Wirtschaft and Militär, by number or by resources (#422; the four of #78 before)
+* [New round with a start place](/features/start-choice.md) - the player chooses galaxy and system of the first planet at a new round, the screen „Neue Runde“ with a look back, the minimum distance, the rule of every place without a planet, the admin switch (#400)
 * [Round archive, reports and history](/features/round-archive.md) - the archive of an ended round written at the close, reports, history across rounds, the thin Runden-Rewind (#235)
 * [Demolition of buildings](/features/demolition.md) - one level per order, refund factor −100 % to +100 % and time share per round (#202)
 * [Surveying free positions](/features/survey.md) - the mission „Vermessung“ with Spähschädel, the research „Auspex-Kartographie“, report tiers, loss and the values fixed for the colony (#190)
