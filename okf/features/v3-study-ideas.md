@@ -1753,3 +1753,27 @@ modules that were still missing in the study.
 * **[U]** How votes on shared missions work; how the reward is split;
   what the treasury is spent on; how a member can prove or hide income;
   doctrines chosen by vote instead of by the leadership; all numbers.
+
+## 69. Guild systems arrive at the right places
+
+* **[E]** (owner, 2026-12-07) The guild systems are to be integrated
+  better and come up intuitively at the right places. Fees, for example,
+  are announced and fall due through the slider and not in the guild
+  interface. So the things mesh. The leadership of the guild, however,
+  sets such politics in the guild interface, because it is intuitive
+  there.
+* **[V]** The band announces the fee two days ahead and reports it as
+  due under „Braucht dich“. „Öffnen“ leads to a small window
+  „Gildenabgabe“ with the three choices (all, half, nothing) and what
+  each leads to. If the deadline passes, nothing is paid.
+* **[V]** What the guild does about it (warning, fine, loss of rank)
+  comes back as a message in the band. A member under suspicion is
+  reported to the leadership in the same way.
+* **[V]** A mission is offered to the guild at the mission itself, in
+  the window „Missionen“. The escalated uprising is a mission there and
+  an urgent line in the band.
+* **[V]** The tab „Politik“ of the guild window keeps what the
+  leadership sets: doctrine, rules and consequences, the rate of the
+  fee, the cash book, and the list of what the guild carries together.
+* **[U]** Calls for help from other members as messages with an answer;
+  votes; where a simple member reads the rules without the tab.

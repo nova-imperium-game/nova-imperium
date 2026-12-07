@@ -65,6 +65,7 @@ values.
 | 41 | **The map is filtered, not crowded** | Every kind of element on the star map can be hidden; the filter folds in and out and explains each switch | [Ideas of the study](/features/v3-study-ideas.md), section 63 |
 | 42 | **The map ends where knowledge ends** | Zooming and panning stop at the border of the known | [Ideas of the study](/features/v3-study-ideas.md), section 66 |
 | 43 | **Social rules are shown, technical rules are enforced** | A guild sets rules and consequences itself; the game only shows what the guild can see, and members can follow or cheat | [Ideas of the study](/features/v3-study-ideas.md), section 68 |
+| 44 | **A system shows up where the player already looks** | What a system wants from the player arrives in the band and is decided at the thing it concerns; a system's own window is for those who set its policy | [Ideas of the study](/features/v3-study-ideas.md), section 69 |
 
 Sources of the owner behind single lines:
 
