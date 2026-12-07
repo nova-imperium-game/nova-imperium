@@ -9,6 +9,7 @@ import { assembleActions, gatedBy } from './assemble.ts';
 import type { Handlers } from './feature.ts';
 import { SERVER_FEATURES } from '../features.gen.ts';
 import { DUE_JOBS } from './due-jobs.ts';
+import { requireAdmin } from './admin.ts';
 import { type Ctx, fail, GameError } from './context.ts';
 import {
   beginCause,
@@ -118,6 +119,8 @@ function run(
   )
     fail(START_FIRST);
   // An action of a feature that is off in the round (#191, #374).
+  // One check for every admin action, so a new one cannot forget its own.
+  if (ADMIN_ACTIONS.has(type)) requireAdmin(u);
   const gate = GATES.get(type);
   if (gate && !gate.enabled(roundRules(ctx))) fail(gate.off);
   // What the player has before the action lowers it, and today as a day of the streak (a read of the state writes neither, D3 of #480).

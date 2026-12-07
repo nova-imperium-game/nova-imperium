@@ -40,7 +40,13 @@ import {
 import { requestWatch, type RequestWatch } from './account-watch.ts';
 import { actionLimit, type ActionLimit } from './action-limit.ts';
 import { RateLimiter } from './rate-limit.ts';
-import { BodyTooLarge, clientIp, cookies, readJson } from './request.ts';
+import {
+  BodyTooLarge,
+  clientIp,
+  cookies,
+  rateKey,
+  readJson,
+} from './request.ts';
 import { SECURITY_HEADERS } from './security.ts';
 import { adminRoutes } from './admin.ts';
 import { CSP_REPORT_ROUTE, errorRoutes } from './errors.ts';
@@ -230,7 +236,7 @@ function passwordRoutes(d: AppDeps, guard: Guard): Record<string, Handler> {
 const limitGuard =
   (limiter: RateLimiter, cfg: Config): Guard =>
   (req) => {
-    if (limiter.limited(clientIp(req, cfg.trustProxy)))
+    if (limiter.limited(rateKey(clientIp(req, cfg.trustProxy))))
       throw new GameError('Zu viele Versuche – bitte später nochmal.');
   };
 

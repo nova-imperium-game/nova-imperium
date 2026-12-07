@@ -21,7 +21,7 @@ import type { AppDeps, Call, Handler } from './app.ts';
 import { contracts } from './contracts/errors.ts';
 import { RateLimiter } from './rate-limit.ts';
 import { Refusal, route } from './route.ts';
-import { clientIp } from './request.ts';
+import { clientIp, rateKey } from './request.ts';
 
 const REPORT_THANKS = 'Danke, die Meldung ist angekommen.';
 
@@ -56,7 +56,7 @@ export function errorRoutes(
     ]),
     // The browser sends it, with no session: from the login page too (#623).
     [CSP_REPORT_ROUTE]: (call) => {
-      const ip = clientIp(call.req, d.cfg.trustProxy);
+      const ip = rateKey(clientIp(call.req, d.cfg.trustProxy));
       if (cspMinute.limited(ip) || cspDay.limited(ip))
         return { status: 429, json: { error: 'Zu viele Fehlermeldungen.' } };
       recordCspReport(
