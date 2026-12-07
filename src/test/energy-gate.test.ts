@@ -2,10 +2,10 @@
 // times with +50 %, the median of 3 runs, an unset limit never fails.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { median } from '../../scripts/ci-timing.ts';
 import {
   checkEnergy,
   type EnergySample,
-  median,
   medianSample,
   RUNS,
   TIME_MARGIN,
@@ -25,7 +25,7 @@ describe('the median', () => {
   it('takes the middle run, whatever the order', () => {
     expect(median([5, 1, 3])).toBe(3);
     expect(median([4, 1, 3, 2])).toBe(2.5);
-    expect(() => median([])).toThrow();
+    expect(median([])).toBeNaN();
   });
 
   it('takes the median of every metric', () => {

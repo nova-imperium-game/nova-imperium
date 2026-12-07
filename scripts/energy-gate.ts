@@ -8,6 +8,8 @@
 // written only from a run on `main`. A limit that is not set yet does not
 // fail; the run reports the measured value so that it can be set.
 
+import { median } from './ci-timing.ts';
+
 /** What one run measures in one scenario. */
 export interface EnergySample {
   requests: number;
@@ -36,16 +38,6 @@ export const TIMES: readonly EnergyMetric[] = ['taskMs', 'scriptMs'];
 export const TIME_MARGIN = 0.5;
 /** The runs of each scenario; the median counts (D4). */
 export const RUNS = 3;
-
-/** The median of a list of numbers (the middle one, the mean of two for an even count). */
-export function median(values: readonly number[]): number {
-  if (!values.length) throw new Error('median of nothing');
-  const sorted = [...values].sort((left, right) => left - right);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2
-    ? sorted[middle]!
-    : (sorted[middle - 1]! + sorted[middle]!) / 2;
-}
 
 /** The median of every metric over the runs of one scenario. */
 export function medianSample(runs: readonly EnergySample[]): EnergySample {
