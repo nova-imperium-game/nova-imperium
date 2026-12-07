@@ -28,7 +28,7 @@ export function highscoreRanking(
   cat: HighscoreCategory,
 ): [string, { name: string; points: number }][] {
   return Object.entries(players)
-    .filter(([, x]) => !x.waiting)
+    .filter(([, entry]) => !entry.waiting)
     .map(([id, x]): [string, { name: string; points: number }] => [
       id,
       {
