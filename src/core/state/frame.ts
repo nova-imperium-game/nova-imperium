@@ -96,6 +96,8 @@ export interface Players {
     inactive?: Inactivity;
     /** Whether the player is in vacation mode (#223). */
     vacation?: boolean;
+    /** Set while the player has not chosen a start place (#400): no points, no main planet, not in the ranking. */
+    waiting?: true;
   };
 }
 

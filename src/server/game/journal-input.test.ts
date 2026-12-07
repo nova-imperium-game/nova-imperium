@@ -67,6 +67,7 @@ const KINDS: Record<string, Kinds> = {
   inviteUnion: { keep: ['id'], name: ['name'] },
   cancelPlan: { keep: ['id'] },
   abandon: { keep: ['target', 'created'] },
+  chooseStart: { keep: ['g', 's'] },
   claimAchievement: { keep: ['id'] },
   claimDailyReward: {},
   startVacation: {},

@@ -7,6 +7,7 @@ import { placeId } from '../../core/place.ts';
 import { rollTemp } from '../../core/survey.ts';
 import type { Coords, Planet, Resources } from '../../core/types.ts';
 import { type Ctx, fail, universe } from './context.ts';
+import { START_ERROR } from '../../core/start-choice-texts.ts';
 import { joinRound } from './round-events.ts';
 
 const TRIES = 300;
@@ -67,18 +68,61 @@ export function placePlanet(
     randomSpot(ctx, gal, free) ??
     firstSpot(ctx, free) ??
     fail('Das Universum ist voll.');
-  const u = universe(ctx);
+  return homeAt(ctx, owner, name, c);
+}
+
+/** The free positions of the system `galaxy`/`system`, from the same test as `placePlanet` (#400). */
+export function freeInSystem(
+  context: Ctx,
+  galaxy: number,
+  system: number,
+): Coords[] {
+  const free = freeTest(context);
+  const spots: Coords[] = [];
+  for (let position = 1; position <= universe(context).positions; position++)
+    if (free({ g: galaxy, s: system, p: position }))
+      spots.push({ g: galaxy, s: system, p: position });
+  return spots;
+}
+
+/**
+ * Places a home planet in the chosen system (#400, okf/features/start-choice.md):
+ * a random free position 4 to 12, otherwise a random free one of the system.
+ * The caller has checked that one is free.
+ */
+export function placePlanetIn(
+  context: Ctx,
+  owner: string,
+  name: string,
+  galaxy: number,
+  system: number,
+): Planet {
+  const spots = freeInSystem(context, galaxy, system);
+  const inner = spots.filter((spot) => spot.p >= 4 && spot.p <= 12);
+  const pool = inner.length ? inner : spots;
+  const chosen =
+    pool[Math.floor(context.rng() * pool.length)] ?? fail(START_ERROR.full);
+  return homeAt(context, owner, name, chosen);
+}
+
+function homeAt(
+  context: Ctx,
+  owner: string,
+  name: string,
+  spot: Coords,
+): Planet {
+  const config = universe(context);
   const home = createPlanet(
-    ctx,
+    context,
     owner,
     name,
-    c,
-    ctx.now(),
-    { m: u.startMetal, c: u.startCrystal, d: u.startDeuterium },
+    spot,
+    context.now(),
+    { m: config.startMetal, c: config.startCrystal, d: config.startDeuterium },
     HOME_DIAMETER,
   );
   // The first place of a player in the round: the seat and the baseline (#235).
-  joinRound(ctx, owner, 'home', [home]);
+  joinRound(context, owner, 'home', [home]);
   return home;
 }
 
