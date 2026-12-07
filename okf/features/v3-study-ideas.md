@@ -1429,5 +1429,52 @@ modules that were still missing in the study.
 * **[V]** Every button that acts says on hover or focus what it does: a
   title and one sentence with the consequence. Buttons that only exist
   in the study say so.
-* **[U]** Still not changed by the guide: the research tree, the
-  buildings of the home world and the prices at the exchange.
+* **[V]** Since section 54 the guide also changes the research tree, the
+  levels of the extraction buildings on the home world and the prices at
+  the exchange.
+
+## 54. Sectors are lands; the exchange names its reasons
+
+* **[E]** (owner, 2026-12-07) Sectors shall not be shown as connections
+  between planets but like lands that cover a larger area. The guide
+  shall also change the research tree, the buildings on the home world
+  and the prices at the exchange.
+* **[V]** Inside a system every place belongs to the nearest own world
+  and carries the colour of the sector of that world, with a border line
+  where two lands meet or a land ends. The land reaches a fixed distance
+  around a world. The label with name, governor and administration stays.
+* **[V]** The exchange shows on top how each price moved and names the
+  reason for each move in one sentence.
+* **[U]** How lands look when a sector spans several systems: the study
+  has all own worlds in one system.
+
+## 55. Persons and situations: one construct for politics and missions
+
+* **[E]** (owner, 2026-12-07) Look at how Crusader Kings presents the
+  complexity of politics in its menus and how Stellaris presents missions
+  and their connections, and think how all of it fits into one construct
+  and into the existing feeling of the interface. Radical changes are
+  welcome. It must be easy to understand, and the complexity must stay.
+* **[V]** Taken from Crusader Kings III: every lever hangs on a person;
+  an attitude is a sum of visible reasons; urgent alerts are separated
+  from issues without hurry; a term in a text explains itself on hover.
+  Taken from Stellaris: a situation has a bar with stages, two named
+  ends, a list of what moves it, an approach the player chooses, and
+  events at thresholds; chains show the steps done and what opens next.
+  Sources: Paradox developer diaries CK3 no. 16 and Stellaris no. 245.
+* **[V]** The construct has two things. A person is everyone whose
+  attitude counts: advisers, governors, heirs, and every world with its
+  mood. A situation is everything that develops over time and asks for a
+  stance: an attack, unrest, an overloaded sector, the power base of a
+  governor, an open promise, the open succession, a mission.
+* **[V]** One window "Court and situations" shows both side by side.
+  A person shows nature, attitude with its reasons, the situations it is
+  part of, and what the player can do with the expected effect before the
+  click. A situation shows its course (bar with stages or chain of
+  steps), what moves it, its persons, and the choices in the form
+  occasion, action, expectation. Selecting a situation highlights its
+  persons; a person carries the number of its situations.
+* **[V]** The windows "Court and politics" and "Missions" stay as the
+  workbench with all switches; the new window is the entry.
+* **[U]** Whether the old windows shall be removed; whether fleets,
+  trade routes and guild matters become situations too; portraits.

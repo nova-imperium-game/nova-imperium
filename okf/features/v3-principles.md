@@ -56,6 +56,7 @@ values.
 | 32 | **Staying with a line pays** | The standard is free; a change is developed and gives experience in its line; the player may switch, the old line fades | [Ideas of the study](/features/v3-study-ideas.md), section 50 |
 | 33 | **Events unfold, windows do not jump** | What happens in the universe stands in the sheet with cause and consequences; a window opens only when the player asks | [Ideas of the study](/features/v3-study-ideas.md), section 51 |
 | 34 | **One number in every place** | A value that one system changes shows the changed value everywhere it is shown, and each place can say what it is made of | [Ideas of the study](/features/v3-study-ideas.md), section 53 |
+| 35 | **Persons and situations** | Politics and missions are read as who counts (persons with an attitude made of reasons) and what develops (situations with a course, persons and a stance) | [Ideas of the study](/features/v3-study-ideas.md), section 55 |
 
 Sources of the owner behind single lines:
 
