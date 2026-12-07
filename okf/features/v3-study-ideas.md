@@ -1622,3 +1622,13 @@ modules that were still missing in the study.
 * **[U]** Whether an acknowledged urgent message comes back shortly
   before its deadline; whether acknowledging is remembered across
   sessions; whether sound or colour announces a new urgent message.
+
+## 61. The time line runs from new to old
+
+* **[E]** (owner, 2026-12-07) The time line is to be reversed: the most
+  recent on top, and one scrolls into the past.
+* **[V]** One axis from top to bottom: what is coming (the furthest on
+  top, the nearest directly above the mark), the mark „JETZT“, then the
+  past from the newest to the oldest. The whole past is in the list.
+* **[U]** Whether what is coming belongs above the mark or into a place
+  of its own, so that the mark „JETZT“ is always the first line.
