@@ -5,7 +5,7 @@ import { planet } from '../../test/fixtures.ts';
 import { barProps } from './bar-state.svelte.ts';
 import type { ResourceBar } from './resource-bar.ts';
 
-const bar = (value: string): ResourceBar => ({
+const barOf = (value: string): ResourceBar => ({
   planet: planet(),
   cells: [],
   energy: { value, short: false },
@@ -13,13 +13,13 @@ const bar = (value: string): ResourceBar => ({
 
 describe('barProps', () => {
   it('starts with the bar it is given', () => {
-    expect(barProps(bar('1/2')).snapshot.energy.value).toBe('1/2');
+    expect(barProps(barOf('1/2')).snapshot.energy.value).toBe('1/2');
   });
 
   it('takes a next snapshot in place, on the same object', () => {
-    const props = barProps(bar('1/2'));
+    const props = barProps(barOf('1/2'));
     const same = props;
-    props.snapshot = bar('3/4');
+    props.snapshot = barOf('3/4');
     expect(same.snapshot.energy.value).toBe('3/4');
   });
 });
