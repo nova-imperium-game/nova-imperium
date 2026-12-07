@@ -100,7 +100,7 @@ export function rateKey(address: string): string {
     : first;
   return groups
     .slice(0, 4)
-    .map((g) => g.replace(/^0+(?=.)/, ''))
+    .map((group) => group.replace(/^0+(?=.)/, ''))
     .join(':')
     .concat('::/64');
 }
