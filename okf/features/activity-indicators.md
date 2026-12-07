@@ -56,8 +56,12 @@ and „Inaktivität“
 * **[V]** A login is every new session: registration, the password, the
   login code or a passkey. Opening the game with a session that is still
   valid is no login.
-* **[V]** A manual action is every game action the player sends
-  (`POST /api/action`, a refused one too) and every interaction sample of
+* **[V]** A manual action is every game action the player starts
+  (`POST /api/action` of class `change` or `click`, a refused one too; issue
+  #855: what the open page sends by itself, the classes `auto` and `view`
+  such as `read`, `seeGuildChat` and `readPrivateMessages`, and an unknown
+  name set no activity, so an app that only lies open never shows „Aktiv“)
+  and every interaction sample of
   the visible client (`POST /api/activity`, a click or key at most every 10 s,
   which automatic refreshes and idle tabs never send). The play time of
   [Own activity](/features/own-activity.md) (#232) has its own route and sets

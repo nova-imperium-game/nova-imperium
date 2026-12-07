@@ -17,7 +17,7 @@ import { route } from './route.ts';
 import { type Ctx, GameError } from '../game/context.ts';
 import { answerOf } from '../game/actions.ts';
 import { ACTIONS, ADMIN_ACTIONS, runAction } from '../game/dispatch.ts';
-import { recordActivity } from '../game/activity.ts';
+import { recordActionActivity, recordActivity } from '../game/activity.ts';
 import { mainPlanet } from '../game/main-planet.ts';
 import { pmOpenOf } from '../game/private-messages.ts';
 import { playerNamed } from '../game/player-named.ts';
@@ -444,7 +444,7 @@ function actionReply(ctx: Ctx, u: User, call: Call, seal: Seal): Reply {
   const keepData = KEEPS_DATA.includes(String(call.body.type));
   let answer: ReturnType<typeof answerOf>;
   try {
-    recordActivity(ctx, u, 'action');
+    recordActionActivity(ctx, u, String(call.body.type));
     // The key of the action is written inside its transaction (#551): the
     // answer without its state, which a repeat builds anew.
     answer = answerOf(
@@ -457,7 +457,7 @@ function actionReply(ctx: Ctx, u: User, call: Call, seal: Seal): Reply {
     );
     // The end of a vacation records the activity from this action on (#223).
     if (u.vacation !== null)
-      recordActivity(ctx, ctx.players.get(u.id)!, 'action');
+      recordActionActivity(ctx, ctx.players.get(u.id)!, String(call.body.type));
   } catch (error) {
     if (!isDatabaseBusy(error)) throw error;
     // The audited action did not commit. Only this response permits an automatic retry.

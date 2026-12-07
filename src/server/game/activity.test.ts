@@ -10,13 +10,21 @@ import {
   MINUTE_MS,
   activityLimits,
 } from '../../core/activity.ts';
+import { ACTION_KIND } from '../../core/action-kind.ts';
 import { DEFAULT_UNIVERSE } from '../../core/universe.ts';
 import type { AuditEntry } from '../audit.ts';
-import { addPlanet, addUser, type TestCtx, testCtx } from '../test-helpers.ts';
+import {
+  addPlanet,
+  addUser,
+  setClock,
+  type TestCtx,
+  testCtx,
+} from '../test-helpers.ts';
 import {
   inactivities,
   placeActivity,
   planetActivities,
+  recordActionActivity,
   recordActivity,
 } from './activity.ts';
 import { runAction } from './dispatch.ts';
@@ -108,6 +116,28 @@ describe('what sets activity', () => {
       u_Anna: START,
       u_Bert: START,
     });
+  });
+});
+
+describe('which actions set activity (#855)', () => {
+  it.each(Object.entries(ACTION_KIND))(
+    '%s (%s) sets activity exactly when the player starts it',
+    (name, kind) => {
+      const ground = world();
+      setClock(ground, ground.now() + 5 * MINUTE_MS);
+      recordActionActivity(ground, user(ground, 'u_Anna'), name);
+      const marked = ground.players.lastActive().u_Anna === ground.now();
+      expect(marked).toBe(kind === 'change' || kind === 'click');
+    },
+  );
+
+  it('an unknown or prototype name sets none', () => {
+    const ground = world();
+    setClock(ground, ground.now() + 5 * MINUTE_MS);
+    for (const name of ['noSuchAction', 'toString', '__proto__'])
+      recordActionActivity(ground, user(ground, 'u_Anna'), name);
+    expect(ground.players.lastActive().u_Anna).toBe(START);
+    expect(ground.planets.activeTimes()).toEqual({});
   });
 });
 
