@@ -16,14 +16,14 @@ The decisions are those of the issue and of its comment „Geklärt“ (owner,
 * **[E]** On the first login after a new round started, the player sees the
   screen „Neue Runde“: a look back at the last round, then the choice of the
   start place (owner, 2026-11-25, 88a).
-* **[E]** The player chooses the galaxy and the system; the position in that
-  system is random (89b).
-* **[E]** Until the player has chosen, the player has no planet and can only
-  choose; there is no deadline (90a).
-* **[E]** A minimum distance to every other start planet applies (91b),
-  counted in systems of the same galaxy. The admin sets it per round in „Neue
+* **[E]** (owner, 2026-11-25, 89b) The player chooses the galaxy and the
+  system; the position in that system is random.
+* **[E]** (owner, 2026-11-25, 90a) Until the player has chosen, the player
+  has no planet and can only choose; there is no deadline.
+* **[E]** (owner, 2026-11-25, 91b and 99a) A minimum distance to every other
+  start planet applies, counted in systems of the same galaxy. The admin sets it per round in „Neue
   Runde“, from 0 to 20, default 1: 1 means not in the same system as another
-  start planet, 0 means no limit (99a).
+  start planet, 0 means no limit.
 * **[E]** While a player has not chosen, the player takes part nowhere: no
   reward, no highscore, no map, no Endzeit gift. Guild and friends stay
   stored (owner, 2026-11-30).
@@ -36,8 +36,8 @@ The decisions are those of the issue and of its comment „Geklärt“ (owner,
 * **[E]** Texts (owner, 2026-11-30): heading „Neue Runde“; „Die letzte Runde
   ist vorbei. Eine neue Runde hat begonnen.“; „Du fängst bei null an. Such
   dir deinen Startplatz aus und leg los.“; button „Hier starten“.
-* **[E]** It replaces the part „gets a fresh planet“ of
-  [Admin](/features/admin.md); research, fleets and reports are still
+* **[E]** (owner, 2026-11-25, #400) It replaces the part „gets a fresh
+  planet“ of [Admin](/features/admin.md); research, fleets and reports are still
   cleared.
 
 # Proposals
