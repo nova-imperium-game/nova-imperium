@@ -595,7 +595,7 @@ describe('the chat', () => {
       '⚔ Angriff auf [1:27:11] (Vex → Lea), Ankunft 20:15',
     );
     expect(later!.text).toBe(
-      '⚔ Angriff auf [1:27:11] (Unbekannt → Lea), Ankunft 16.11., 01:02',
+      '⚔ Angriff auf [1:27:11] (gelöschter Spieler → Lea), Ankunft 16.11., 01:02',
     );
   });
 

@@ -54,7 +54,7 @@ their result.
 | O2 Minimum password length | Settled (owner, 2026-11-30): stays 6. |
 | O3 Ranges of the universe settings | Settled (owner, 2026-11-30): the ranges as built in [Admin](/features/admin.md) are confirmed. |
 | O16 „Angriff auf“ in the attack event of the guild chat (#169) | Settled (owner, 2026-11-30): „⚔ Angriff auf [1:27:11] (Vex → Lea), Ankunft 20:15“ as built. |
-| O17 Name of a deleted attacker in an attack event (#169) | Decided (owner, 2026-11-30): „gelöschter Spieler“; to be built in #529. |
+| O17 Name of a deleted attacker in an attack event (#169) | Settled (owner, 2026-11-30, built in #529): „gelöschter Spieler“. |
 | Interface never clicked through (hand-over note) | Covered by the E2E suite on every pull request. |
 | Old JSON state | Not imported (round 1). |
 | O4 Merging | The assistant merges its pull requests itself after a green CI Gate and with no open review findings (owner, 2026-11-10). |

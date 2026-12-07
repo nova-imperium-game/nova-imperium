@@ -204,8 +204,8 @@ export interface ChatEvent {
 
 /** A deleted name in an event (owner, 2026-11-15), as in a message (D7). */
 const FORMER = 'ehemaliges Mitglied';
-/** A deleted attacker: not a member, so the name the fleet arrival uses. */
-const UNKNOWN = 'Unbekannt';
+/** A deleted attacker: not a member (owner, 2026-11-30, #529). */
+const UNKNOWN = 'gelöschter Spieler';
 
 /**
  * The sentence of an event (owner, 2026-11-15): „Anna ist der Gilde
