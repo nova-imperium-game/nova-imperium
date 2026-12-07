@@ -1237,10 +1237,13 @@ describe('Nightly mutation run: the issue for a file below its floor (#309)', ()
 });
 
 describe('Nightly mutation run: the permission of the issue step (#309)', () => {
-  it('writes issues in the gate job only, on main only, after a failed gate', () => {
-    expect(NIGHTLY.match(/issues: write/g)).toHaveLength(1);
+  it('writes issues in the gate job and the failure-issue job only, on main only, after a failed gate', () => {
+    expect(NIGHTLY.match(/issues: write/g)).toHaveLength(2);
     expect(NIGHTLY).toContain('\npermissions:\n  contents: read\n');
-    const job = NIGHTLY.slice(NIGHTLY.indexOf('\n  mutation:\n'));
+    const job = NIGHTLY.slice(
+      NIGHTLY.indexOf('\n  mutation:\n'),
+      NIGHTLY.indexOf('\n  failure-issue:\n'),
+    );
     expect(job).toContain(
       '    permissions:\n      contents: read\n      issues: write',
     );
@@ -1248,6 +1251,43 @@ describe('Nightly mutation run: the permission of the issue step (#309)', () => 
       "if: always() && steps.gate.outcome == 'failure' && github.ref == 'refs/heads/main'",
     );
     expect(job).toContain('        id: gate\n');
+  });
+});
+
+describe('Nightly mutation run: a failure before the gate opens an issue (#844)', () => {
+  const jobs = (): string[] =>
+    [...NIGHTLY.matchAll(/^ {2}([a-z][a-z-]*):\n {4}name:/gm)].map(
+      (match) => match[1]!,
+    );
+  const issueJob = NIGHTLY.slice(NIGHTLY.indexOf('\n  failure-issue:\n'));
+
+  it('waits for every other issueJob and runs after any of them failed, on main only', () => {
+    const others = jobs().filter((name) => name !== 'failure-issue');
+    expect(others.length).toBeGreaterThan(1);
+    const needs = /needs: \[([^\]]*)\]/.exec(issueJob)![1]!.split(/,\s*/);
+    expect(needs.sort()).toEqual([...others].sort());
+    expect(issueJob).toContain('always()');
+    expect(issueJob).toContain("github.ref == 'refs/heads/main'");
+  });
+
+  it('reports the plan and the shards, and the merge issueJob unless its gate failed', () => {
+    expect(issueJob).toContain("needs.mutation-plan.result == 'failure'");
+    expect(issueJob).toContain("needs.mutation-shard.result == 'failure'");
+    expect(issueJob).toContain(
+      "needs.mutation.result == 'failure' && needs.mutation.outputs.gate != 'failure'",
+    );
+    expect(NIGHTLY).toContain('      gate: ${{ steps.gate.outcome }}');
+  });
+
+  it('opens or updates one issue that names the three results', () => {
+    const body = script(
+      '- name: Open or update the issue for the failed run',
+      issueJob,
+    );
+    expect(body).toContain('gh issue create --title "$TITLE"');
+    expect(body).toContain('gh issue edit "$number"');
+    for (const name of ['PLAN', 'SHARDS', 'MERGE'])
+      expect(body).toContain(`"$${name}"`);
   });
 });
 
