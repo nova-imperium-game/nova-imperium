@@ -161,14 +161,15 @@ The answers of the comment „Geklärt, Nachtrag“ (owner, 2026-11-15) to O15:
   [Moons](/features/moons.md)); its `rules.ts` has `alertsGuild` too.
 * **[V]** The arrival shows as the clock time of the browser, „20:15“; on
   another day than the event, with the day before it, „16.11., 01:02“.
+* **[E]** A deleted attacker shows as „gelöschter Spieler“ in the attack event (owner, 2026-11-30, #529); the fleet arrival keeps its wording.
 * **[V]** Names in an event are the current names of the accounts: a
   member who left keeps the name in its events (only a deleted name
   changes, owner 2026-11-15), a renamed one shows the new name. A deleted
   member shows as „ehemaliges Mitglied“, at the start of a sentence
-  „Ehemaliges Mitglied …“. A deleted attacker shows as „Unbekannt“, the
-  name the fleet arrival uses for a player it does not know: the
-  attacker is not a member, so „ehemaliges Mitglied“ would be wrong (see
-  the open point in the report of the pull request).
+  „Ehemaliges Mitglied …“. A deleted attacker shows as „gelöschter Spieler“
+  (see the next entry): the attacker is not a member, so „ehemaliges
+  Mitglied“ would be wrong. The name is resolved on reading, so events
+  already stored show the new text.
 * **[V]** An event has no author, is set in italics, shows its time and
   its sentence, and nobody deletes it; the server refuses with
   „Ereignisse lassen sich nicht löschen.“. It counts toward the 500 of the

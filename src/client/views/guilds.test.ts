@@ -245,7 +245,7 @@ describe('events and the notice in the chat box (#169; owner, 2026-11-15)', () =
       '⚔ Angriff auf [1:27:11] (Vex → Lea), Ankunft 20:15</span>',
     );
     expect(html).toContain(
-      '⚔ Angriff auf [1:27:11] (Unbekannt → Lea), Ankunft 16.11., 01:02</span>',
+      '⚔ Angriff auf [1:27:11] (gelöschter Spieler → Lea), Ankunft 16.11., 01:02</span>',
     );
   });
 

@@ -189,7 +189,7 @@ describe('event messages (#169 D3, D4; owner, 2026-11-15)', () => {
     ).toBe('⚔ Angriff auf [1:27:11] (Vex → Lea), Ankunft 20:15');
   });
 
-  it('names a deleted account „ehemaliges Mitglied“, a deleted attacker „Unbekannt“', () => {
+  it('names a deleted account „ehemaliges Mitglied“, a deleted attacker „gelöschter Spieler“', () => {
     expect(chatEventText({ kind: 'join', name: null, text: '' }, '')).toBe(
       'Ehemaliges Mitglied ist der Gilde beigetreten.',
     );
@@ -205,11 +205,11 @@ describe('event messages (#169 D3, D4; owner, 2026-11-15)', () => {
         '16.11., 01:02',
       ),
     ).toBe(
-      '⚔ Angriff auf [2:3:4] (Unbekannt → ehemaliges Mitglied), Ankunft 16.11., 01:02',
+      '⚔ Angriff auf [2:3:4] (gelöschter Spieler → ehemaliges Mitglied), Ankunft 16.11., 01:02',
     );
     expect(
       chatEventText({ kind: 'attack', name: 'Lea', text: '[2:3:4]' }, '9:00'),
-    ).toBe('⚔ Angriff auf [2:3:4] (Unbekannt → Lea), Ankunft 9:00');
+    ).toBe('⚔ Angriff auf [2:3:4] (gelöschter Spieler → Lea), Ankunft 9:00');
   });
 });
 

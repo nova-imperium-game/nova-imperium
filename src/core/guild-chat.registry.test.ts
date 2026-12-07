@@ -108,7 +108,7 @@ function before(
 ): string {
   const name = e.name ?? 'ehemaliges Mitglied';
   if (e.kind === 'attack')
-    return `⚔ Angriff auf ${e.text} (${e.attacker ?? 'Unbekannt'} → ${name}), Ankunft ${arrival}`;
+    return `⚔ Angriff auf ${e.text} (${e.attacker ?? 'gelöschter Spieler'} → ${name}), Ankunft ${arrival}`;
   const who = name.charAt(0).toUpperCase() + name.slice(1);
   if (e.kind === 'join') return `${who} ist der Gilde beigetreten.`;
   if (e.kind === 'leave') return `${who} hat die Gilde verlassen.`;
