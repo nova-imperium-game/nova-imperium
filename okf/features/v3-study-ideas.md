@@ -1839,3 +1839,54 @@ modules that were still missing in the study.
   no buttons for minimise, pin or full size. Closing it brings the
   slider back, folded in. If something else minimises all windows, the
   situation window closes and the slider returns.
+
+## 73. Decisions open in their own detail windows
+
+* **[E]** (owner, 2026-12-07) Decisions on missions or politics always
+  open in their own windows and are not included in other windows, so
+  that all context, helpful links and further information can be shown.
+  Example: if a decision reduces the yield of a resource by 10 %, a
+  table with the values of the planet or of the whole realm stands
+  below it.
+* **[E]** (owner, 2026-12-07) These detail windows should come
+  everywhere, not only for decisions. Do not overload single windows;
+  show stringently what can be done. The missions window should be only
+  the list with a timer, a short description and a button that opens
+  the detail view; more information and the options are in the detail
+  window. That also allows comparing and moving more freely.
+* **[V]** A list row holds an icon, the title, one sentence, a timer and
+  „Öffnen“. The detail window holds the situation, the options, a table
+  „what is at stake“ (today and afterwards per choice), the values of
+  the world concerned or of the realm, and links to the related windows
+  and the lexicon. Several detail windows can be open side by side.
+* **[V]** Used in the study for missions, the uprising carried by the
+  guild, the demand of a world in court and politics, and every entry of
+  „what needs you“; handing a matter to the council moved from the list
+  into the detail window.
+* **[U]** Which other lists follow (guild calls, council proposals,
+  reports) and what happens when a timer runs out.
+
+## 74. Close view: light bending, minimum distance, surroundings everywhere
+
+* **[E]** (owner, 2026-12-07) The close view from the situation may be
+  done for everything, but without building thick systems; this is still
+  the demo.
+* **[E]** (owner, 2026-12-07) The black hole in 3D does not look
+  physically correct; the star map shows the bending of light and the 3D
+  view lost it. Ships are very close; objects should keep a minimum
+  distance to a black hole unless they use the slingshot.
+* **[E]** (owner, 2026-12-07) The dark matter stream is unspectacular in
+  3D; the physically correct distortions are missing there too.
+* **[E]** (owner, 2026-12-07) A right click hides the interface like a
+  left click, so the context menu cannot be used.
+* **[V]** Stars behind a black hole get the two images of a point lens
+  and are drawn out to arcs; stars behind dark matter are shifted and
+  stretched across the clumps. A dashed line marks the minimum distance
+  around the hole; only ships taking the slingshot dive below it, the
+  others wait outside.
+* **[V]** Every place shows in the distance what lies near it on the
+  map, in the same direction. The traffic at a jump gate follows the
+  state of the player's trade routes.
+* **[V]** A right click on the map only opens the context menu.
+* **[U]** The image of the hole itself is computed for one viewing angle
+  and does not yet change with the camera.
