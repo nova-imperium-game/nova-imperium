@@ -1257,23 +1257,23 @@ describe('Nightly mutation run: the permission of the issue step (#309)', () => 
 describe('Nightly mutation run: a failure before the gate opens an issue (#844)', () => {
   const jobs = (): string[] =>
     [...NIGHTLY.matchAll(/^ {2}([a-z][a-z-]*):\n {4}name:/gm)].map(
-      (m) => m[1]!,
+      (match) => match[1]!,
     );
-  const job = NIGHTLY.slice(NIGHTLY.indexOf('\n  failure-issue:\n'));
+  const issueJob = NIGHTLY.slice(NIGHTLY.indexOf('\n  failure-issue:\n'));
 
-  it('waits for every other job and runs after any of them failed, on main only', () => {
+  it('waits for every other issueJob and runs after any of them failed, on main only', () => {
     const others = jobs().filter((name) => name !== 'failure-issue');
     expect(others.length).toBeGreaterThan(1);
-    const needs = /needs: \[([^\]]*)\]/.exec(job)![1]!.split(/,\s*/);
+    const needs = /needs: \[([^\]]*)\]/.exec(issueJob)![1]!.split(/,\s*/);
     expect(needs.sort()).toEqual([...others].sort());
-    expect(job).toContain('always()');
-    expect(job).toContain("github.ref == 'refs/heads/main'");
+    expect(issueJob).toContain('always()');
+    expect(issueJob).toContain("github.ref == 'refs/heads/main'");
   });
 
-  it('reports the plan and the shards, and the merge job unless its gate failed', () => {
-    expect(job).toContain("needs.mutation-plan.result == 'failure'");
-    expect(job).toContain("needs.mutation-shard.result == 'failure'");
-    expect(job).toContain(
+  it('reports the plan and the shards, and the merge issueJob unless its gate failed', () => {
+    expect(issueJob).toContain("needs.mutation-plan.result == 'failure'");
+    expect(issueJob).toContain("needs.mutation-shard.result == 'failure'");
+    expect(issueJob).toContain(
       "needs.mutation.result == 'failure' && needs.mutation.outputs.gate != 'failure'",
     );
     expect(NIGHTLY).toContain('      gate: ${{ steps.gate.outcome }}');
@@ -1282,7 +1282,7 @@ describe('Nightly mutation run: a failure before the gate opens an issue (#844)'
   it('opens or updates one issue that names the three results', () => {
     const body = script(
       '- name: Open or update the issue for the failed run',
-      job,
+      issueJob,
     );
     expect(body).toContain('gh issue create --title "$TITLE"');
     expect(body).toContain('gh issue edit "$number"');
