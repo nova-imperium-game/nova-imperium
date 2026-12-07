@@ -470,6 +470,11 @@ code and here in the same pull request.
 * **[V]** Mission text (#782): „Am Ziel kämpft die Flotte nur gegen das Auspex-Sondenschiff, das dort steht, und gegen die Spähschädel, die es noch an Bord hat. Es gibt keine Beute und kein Trümmerfeld. Fällt das Schiff, ist es mit seinen Spähschädeln verloren; übersteht es den Kampf, bleibt es stehen. Beide Seiten bekommen einen Kampfbericht. Ist das Schiff beim Eintreffen nicht mehr da, kehrt die Flotte um.“
 * **[V]** Keywords: angreifen, abschießen, Position
 
+### Abfangen (`mission-intercept`)
+
+* **[V]** Mission text (#444): „Am Ziel wartet die Flotte auf den Transport, den dein Phalanx-Scan als Transport markiert hat. Sie muss vor ihm ankommen und bleibt bis zu seiner Ankunft. Ändert der Besitzer den Kurs oder gibt es den Flug nicht mehr, kehrt sie sofort um. Der Treibstoff für die Wartezeit ist dann verbraucht.“
+* **[V]** Keywords: abfangen, Transport, überfallen, Phalanx
+
 ## Regeln
 
 ### Kampf (`rule-battle`)

@@ -116,8 +116,8 @@ describe('the pages of the Lexicanum', () => {
     const az = page(AZ, view());
     if (az.t !== 'list') throw new Error(az.t);
     expect(az.title).toBe('Begriffe A–Z');
-    // The research, the ship and the two missions of the Auspex-Sondenschiff are hidden while its switch is off, the default (#747, #782).
-    expect(az.items).toHaveLength(ARTICLES.length - 4);
+    // The research, the ship and the two missions of the Auspex-Sondenschiff are hidden while its switch is off, the default (#747, #782), and so is the mission Abfangen (#444).
+    expect(az.items).toHaveLength(ARTICLES.length - 5);
     const titles = az.items.map((i) => i.title);
     expect(titles).toEqual(
       [...titles].sort((a, b) => a.localeCompare(b, 'de')),
@@ -469,10 +469,13 @@ describe('an article of a mission', () => {
   });
 
   it('says what happens on arrival before the facts, with its links', () => {
-    // The Auspex-Sondenschiff is off by default (#747): its article needs the switch on.
+    // The Auspex-Sondenschiff (#747) and „Transporte abfangen“ (#444) are off by default: their articles need the switch on.
     const on = {
       ...view(),
-      s: { ...view().s, round: { ...view().s.round, sonarOn: 1 } },
+      s: {
+        ...view().s,
+        round: { ...view().s.round, sonarOn: 1, interceptOn: 1 },
+      },
     } as V;
     for (const m of Object.keys(MISSION)) {
       const all = blocks(art(`mission-${m}`, on), 'mission');
@@ -861,6 +864,9 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       roundColonyBase: 6,
       ...('marketOn' in round && { roundMarketOn: Number(round.marketOn) }),
       ...('sonarOn' in round && { roundSonarOn: Number(round.sonarOn) }),
+      ...('interceptOn' in round && {
+        roundInterceptOn: Number(round.interceptOn),
+      }),
     };
     const v = view({}, {}, universe);
     return {
@@ -957,7 +963,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
         // Every other article stays.
         expect(page(AZ, v)).toMatchObject({ t: 'list' });
         expect(ids(page(AZ, v))).toHaveLength(
-          ARTICLES.length - 5 - also.length,
+          ARTICLES.length - 6 - also.length,
         );
       }
   });
@@ -973,7 +979,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       expect(page(id, v)).toEqual(page('nope', v));
       expect(linked(art('rule-allies', v))).not.toContain(id);
       expect(hits('Wache stellen', v)).not.toContain(id);
-      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 5);
+      expect(ids(page(AZ, v))).toHaveLength(ARTICLES.length - 6);
     }
   });
 
@@ -991,6 +997,15 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
       expect(ids(page(AZ, inRound({ sonarOn: 1 })))).toContain(entry);
     }
     expect(page(id, inRound({}))).toEqual(page('nope', inRound({})));
+  });
+
+  it('hides the article of the mission Abfangen until the admin turns „Transporte abfangen“ on: off by default (#444)', () => {
+    const id = 'mission-intercept';
+    expect(opens(inRound({}))(id)).toBe(false);
+    expect(opens(inRound({ interceptOn: 0 }))(id)).toBe(false);
+    expect(opens(inRound({ interceptOn: 1 }))(id)).toBe(true);
+    expect(ids(page(AZ, inRound({ interceptOn: 1 })))).toContain(id);
+    expect(ids(page(AZ, inRound({})))).not.toContain(id);
   });
 
   it('hides the Handelsposten with the marketplace, like its page (#442) [V]', () => {
@@ -1079,7 +1094,7 @@ describe('the page of a feature switched off for the round (#404; owner, 2026-11
   });
 
   it('opens every article while the round offers every view, an unknown id too', () => {
-    const v = inRound({ sonarOn: 1 });
+    const v = inRound({ sonarOn: 1, interceptOn: 1 });
     expect(ARTICLES.every((a) => opens(v)(a.id))).toBe(true);
     expect(opens(v)('nope')).toBe(true);
   });

@@ -121,6 +121,11 @@ export interface Fleet {
    */
   hold?: number;
   /**
+   * The fleet an Abfangen waits for (#444): the id of the transport it
+   * intercepts. Only set on an Abfangen.
+   */
+  prey?: string;
+  /**
    * The attack union the fleet belongs to (#225): the ID of the fleet that
    * opened it, which is also the ID of its leader's own fleet. Only set on
    * a Sturmangriff of a union that has not arrived yet.

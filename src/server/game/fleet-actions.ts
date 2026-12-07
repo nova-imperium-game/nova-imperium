@@ -16,6 +16,8 @@ import {
   holdFuel,
 } from '../../core/flight.ts';
 import { ALLIES, HOLD_LIMITS, HOUR_MS } from '../../core/holding.ts';
+import { INTERCEPT_SEND_ERROR } from '../../core/intercept-texts.ts';
+import { timeError } from '../../core/intercept.ts';
 import {
   cargoError,
   type CargoError,
@@ -32,6 +34,7 @@ import {
 } from '../../core/fleet-checks.ts';
 import {
   type MissionRules,
+  type PreyFacts,
   type SendError,
   type SendTarget,
   missionRules,
@@ -45,7 +48,7 @@ import {
   isExpeditionPlace,
   stayDuration,
 } from '../../core/expedition.ts';
-import { placeId } from '../../core/place.ts';
+import { parsePlaceId, placeId } from '../../core/place.ts';
 import type {
   Coords,
   Fleet,
@@ -76,6 +79,7 @@ import {
   type UnionPlan,
 } from './union.ts';
 import { isProtected } from './points.ts';
+import { abortFor, preyFacts } from './intercept.ts';
 import { sonarFacts } from './sonar.ts';
 import { afterStation } from '../../core/sonar-station.ts';
 import { SONAR_LOAD_ERROR, SONAR_SEND_ERROR } from '../../core/sonar-texts.ts';
@@ -166,6 +170,7 @@ const SEND_ERROR: Readonly<Record<WordedError, string>> = {
   // #440: the texts the owner has not decided yet are marked placeholders.
   holdsRefused: HOLDS_REFUSED_REFUSAL,
   ...SONAR_SEND_ERROR,
+  ...INTERCEPT_SEND_ERROR,
   holdFleets: `An diesem Planeten halten bereits ${HOLD_LIMITS.fleets} Flotten.`,
   holdPlayers: `An diesem Planeten halten bereits Flotten von ${HOLD_LIMITS.players} Spielern.`,
 };
@@ -243,6 +248,8 @@ interface Plan {
   stay: number;
   /** The run time of a Sondenschiff at its position in milliseconds (#747); 0 for every other mission. */
   station: number;
+  /** The flight an Abfangen aims at (#444); null for every other mission. */
+  prey: PreyFacts | null;
 }
 
 /**
@@ -281,9 +288,11 @@ function sendTarget(
   rules: MissionRules,
   occupied: Planet | null,
   facts: PlaceFacts,
+  prey: PreyFacts | null = null,
 ): SendTarget {
   return {
     planet: occupied,
+    prey,
     debris: facts.debris,
     moon: facts.moon,
     locked: facts.lockEnd !== null,
@@ -320,6 +329,7 @@ export function checkDestination(
   ships: Levels,
   at: PlaceFacts,
   mission: Mission,
+  prey: PreyFacts | null = null,
 ): void {
   const research = researchOf(ctx, u).research;
   const error = sendError(
@@ -334,7 +344,7 @@ export function checkDestination(
       // Asked only by a Landnahme (#237).
       colonies: () => colonyRoom(ctx, u.id, research),
     },
-    sendTarget(ctx, u, rules, occupied, at),
+    sendTarget(ctx, u, rules, occupied, at, prey),
   );
   // A given-up position names the end of its lock (#224, D2).
   if (error === 'locked') return fail(positionLockedText(at.lockEnd!));
@@ -356,9 +366,11 @@ function plan(ctx: Ctx, u: User, p: Planet, d: Wire<'send'>): Plan {
     ),
   );
   const rules = missionRules(mission)!;
-  const dest = target(ctx, d);
+  // An Abfangen flies to where its prey flies to, whatever `to` says (#444).
+  const prey = rules.target === 'flight' ? preyFacts(ctx, u, d.prey) : null;
+  const dest = prey ? prey.flight.toC : target(ctx, d);
   // The planet of the position, or its moon (#53).
-  const moon = toMoon(d);
+  const moon = prey ? parsePlaceId(prey.flight.to)?.kind === 'moon' : toMoon(d);
   const place = placeId({ ...dest, kind: moon ? 'moon' : 'planet' });
   const occupied = ctx.planets.get(place);
   // A Bergung flies to the Trümmerfeld, a place of its own (#45, #119).
@@ -373,6 +385,7 @@ function plan(ctx: Ctx, u: User, p: Planet, d: Wire<'send'>): Plan {
     ships,
     placeFacts(ctx, dest, moon, ctx.now()),
     mission,
+    prey,
   );
   return {
     mission,
@@ -385,6 +398,7 @@ function plan(ctx: Ctx, u: User, p: Planet, d: Wire<'send'>): Plan {
     hours: holdHours(ctx, rules, d.hold),
     stay: chosenStay(ctx, u, rules, d.stay),
     station: stationMs(ctx, u, rules),
+    prey,
   };
 }
 
@@ -392,10 +406,10 @@ function plan(ctx: Ctx, u: User, p: Planet, d: Wire<'send'>): Plan {
 const stationMs = (game: Ctx, user: User, rules: MissionRules): number =>
   rules.station ? rules.station(researchOf(game, user).research) * HOUR_MS : 0;
 
-/** The holding time a Halten asks for, in hours (#55); none for the others. */
+/** The holding time a Halten or an Abfangen asks for, in hours (#55, #444); none for the others. */
 function holdHours(game: Ctx, rules: MissionRules, raw: unknown): number {
   refuse(holdTimeError(rules, raw, roundRules(game).holdMin));
-  return rules.holds ? (raw as number) : 0;
+  return rules.holds || rules.intercepts ? (raw as number) : 0;
 }
 
 /**
@@ -432,9 +446,39 @@ function withIntent(p: Planet, x: Plan, fuel: number, raw: unknown): Resources {
   return resolveCargo(stock, capacity(x.ships), x.cargo, intent);
 }
 
-/** The fuel of the launch: the flight, and the holding time of a Halten (#55, D2). */
-const launchFuel = (x: Plan, holds: boolean, dist: number): number =>
-  fuelFor(x.ships, dist, x.pct) + (holds ? holdFuel(x.ships, x.hours) : 0);
+/** Whether a mission stays at its target for a holding time the player chose and burns fuel for it: the Halten and the Abfangen (#55, #444). */
+const staysAtTarget = (mission: Mission): boolean => {
+  const rules = missionRules(mission)!;
+  return rules.holds || rules.intercepts === true;
+};
+
+/** The fuel of the launch: the flight, and the holding time of a Halten or an Abfangen (#55, D2; #444). */
+const launchFuel = (x: Plan, dist: number): number =>
+  fuelFor(x.ships, dist, x.pct) +
+  (staysAtTarget(x.mission) ? holdFuel(x.ships, x.hours) : 0);
+
+/**
+ * Why a launch that arrives at `arr` is refused for its time, or null: the
+ * night protection for a hostile order (#597), and an Abfangen that would not
+ * arrive before its prey or whose stay does not reach it (#444).
+ */
+function timeRefusal(
+  context: Ctx,
+  launch: Plan,
+  arrival: number,
+  hold: number,
+): string | null {
+  const late = launch.prey
+    ? timeError({ arr: arrival, hold, preyArr: launch.prey.flight.arr })
+    : null;
+  return late
+    ? SEND_ERROR[late]
+    : nightOrderRefusal(context, launch.mission, arrival);
+}
+
+/** The id of the flight an Abfangen waits for, stored with its fleet (#444). */
+const preyColumn = (launch: Plan): Pick<Fleet, 'prey'> =>
+  launch.prey ? { prey: launch.prey.flight.id } : {};
 
 /**
  * When a fleet arrives and when it is home: with the attack union it joins
@@ -546,10 +590,10 @@ export const send: Handler<'send'> = (ctx, u, d, event) => {
   });
   const hold = x.hours * HOUR_MS + x.station;
   const times = timesOf(joining, t, ms, hold, stay);
-  const refused = nightOrderRefusal(ctx, mission, times.arr);
+  const refused = timeRefusal(ctx, x, times.arr, hold);
   if (refused) return fail(refused);
   if (startsLater(planned)) return sendLater(ctx, u, p, x, planned, d, event);
-  const fuel = launchFuel({ ...x, pct }, holds, dist);
+  const fuel = launchFuel({ ...x, pct }, dist);
   // The „alles“ buttons ask for amounts the server computes on its stock of
   // now, after the fuel (#407); a field typed by hand stays its number.
   const cargo = withIntent(p, x, fuel, d.cargoAll);
@@ -568,6 +612,7 @@ export const send: Handler<'send'> = (ctx, u, d, event) => {
     recalled: false,
     fuel,
     ...(hold > 0 && { hold }),
+    ...preyColumn(x),
   };
   if (planned) foundUnion(ctx, planned, fleet);
   else joinUnion(joining as JoinPlan | null, fleet);
@@ -688,6 +733,8 @@ export const recall: Handler<'recall'> = (ctx, u, d, event) => {
     m.state = 'back';
     m.recalled = true;
     ctx.fleets.save(m);
+    // Whoever waits for this flight turns home at once (#444).
+    abortFor(ctx, m);
   }
   if (event) event.detail = { fleet: fleet.id, planet: fleet.from, due };
   return 'Flotte zurückgerufen.';

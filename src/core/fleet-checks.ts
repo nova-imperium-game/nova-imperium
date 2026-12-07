@@ -46,13 +46,15 @@ export function startError(
   return used >= slots ? 'slots' : null;
 }
 
-/** `send`, after the target: a Halten needs one of the holding times (#55). */
+/** `send`, after the target: a Halten and an Abfangen need one of the holding times (#55, #444). */
 export const holdTimeError = (
-  rules: Pick<MissionRules, 'holds'>,
+  rules: Pick<MissionRules, 'holds' | 'intercepts'>,
   hours: unknown,
   least: number,
 ): 'holdTime' | null =>
-  rules.holds && !isHoldHours(hours, least) ? 'holdTime' : null;
+  (rules.holds || rules.intercepts) && !isHoldHours(hours, least)
+    ? 'holdTime'
+    : null;
 
 /** `send`, after the holding time: the stay chosen at most the hours allowed (#93). */
 export const stayError = (chosen: number, most: number): 'stay' | null =>

@@ -14,4 +14,5 @@ export const TARGET_NAMES: Readonly<Record<TargetKind, string>> = {
   foreignMoon: 'fremder Mond',
   expedition: 'Expeditionsposition',
   ship: 'Position mit Auspex-Sondenschiff',
+  flight: 'Ziel eines markierten Transports',
 };

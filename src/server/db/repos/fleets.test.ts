@@ -258,6 +258,30 @@ describe('fleets repository', () => {
     expect(ctx.fleets.get('h1')).toMatchObject({ hold: 300, state: 'back' });
   });
 
+  it('shortens the holding time of an Abfangen with setHold only, and keeps its prey (#444)', () => {
+    const context = testCtx();
+    addUser(context, 'Anna');
+    const waiting = fleet({
+      id: 'i1',
+      mission: 'intercept',
+      arr: 50,
+      ret: 500,
+      hold: 300,
+      prey: 'f9',
+      state: 'hold',
+    });
+    context.fleets.save(waiting);
+    expect(context.fleets.get('i1')).toEqual(waiting);
+    expect(context.fleets.due(349)).toEqual([]);
+    context.fleets.save({ ...waiting, hold: 100 });
+    expect(context.fleets.get('i1')).toMatchObject({ hold: 300 });
+    context.fleets.setHold('i1', 100);
+    expect(context.fleets.get('i1')).toMatchObject({ hold: 100, prey: 'f9' });
+    // A fleet that is no Abfangen has no prey.
+    context.fleets.save(fleet({ id: 'f2' }));
+    expect(context.fleets.get('f2')).not.toHaveProperty('prey');
+  });
+
   it('lists the fleets flying to a place or holding there, not those on their way home (#55)', () => {
     const ctx = testCtx();
     addUser(ctx, 'Anna');

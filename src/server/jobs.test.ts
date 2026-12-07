@@ -43,11 +43,12 @@ describe('the jobs of the clock (#614)', () => {
     ]);
   });
 
-  it('start in the order of today: the update notice, the startup beat, the hold check, the push delivery', () => {
+  it('start in the order of today: the update notice, the startup beat, the hold check, the intercept check, the push delivery', () => {
     expect(STARTS.map((entry) => [entry.order, entry.name])).toEqual([
       [10, 'update notice'],
       [20, 'startup beat'],
       [30, 'hold check'],
+      [35, 'intercept check'],
       [40, 'push delivery'],
     ]);
   });

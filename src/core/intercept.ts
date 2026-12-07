@@ -87,3 +87,26 @@ export function markError(
   if (levels.scanner < levels.needed) return 'level';
   return levels.scanner >= levels.owner ? null : 'weaker';
 }
+
+/**
+ * Why an interception that arrives at `arr` and waits for `hold` ms cannot
+ * meet the transport that lands at `preyArr`, or null: it must arrive
+ * strictly before the transport (268a), and its holding time must reach the
+ * transport's arrival, so the stay ends with the battle and is never a way
+ * to park a fleet (okf/features/interception.md, abuse potential).
+ */
+export function timeError(times: {
+  arr: number;
+  hold: number;
+  preyArr: number;
+}): 'preyTime' | 'preyStay' | null {
+  if (times.arr >= times.preyArr) return 'preyTime';
+  return times.preyArr > times.arr + times.hold ? 'preyStay' : null;
+}
+
+/**
+ * How long an interception that has arrived waits: until the transport
+ * lands, which is where the battle happens (268a).
+ */
+export const waitMs = (arrival: number, preyArr: number): number =>
+  preyArr - arrival;

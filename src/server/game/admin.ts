@@ -24,6 +24,7 @@ import { vacationNotice } from './vacation.ts';
 import type { ServerFeature } from './feature.ts';
 import { newScores } from './scores.ts';
 import { recheckRunning } from './holding.ts';
+import { recheckIntercepts } from './intercept.ts';
 import { forgetDeletedNames } from '../delete-account.ts';
 import { ANNOUNCEMENT_TITLE, ANNOUNCEMENT_TOPIC } from '../announcements.ts';
 
@@ -65,6 +66,8 @@ export const saveSettings: Handler<'settings'> = (ctx, u, d) => {
   // „Wache stellen“, „Verbündete“ or the guilds may have changed (#440).
   // The Auspex-Sondenschiff may have been switched off too (#747).
   recheckRunning(ctx);
+  // „Transporte abfangen“ may have been switched off (#444).
+  recheckIntercepts(ctx);
   // A player still choosing a start place gets one when the choice is off (#400).
   placeWaiting(ctx);
   return 'Einstellungen gespeichert.';

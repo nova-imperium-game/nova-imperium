@@ -42,6 +42,13 @@ export interface Fleets {
   invite(union: string, uid: string): void;
   /** Puts a fleet into an attack union, or takes it out with `null` (#225). */
   setUnion(id: string, union: string | null): void;
+  /**
+   * Shortens the holding time of an Abfangen to the wait for its prey (#444).
+   * `save` never changes the holding time (#55); this is the one way. A
+   * fleet that holds is due at its arrival plus its holding time, so `due`
+   * follows.
+   */
+  setHold(id: string, hold: number): void;
   save(f: Fleet): void;
   /** Points the target of a fleet at the place it came from: its target is gone (#578). */
   pointHome(id: string): void;
@@ -69,8 +76,9 @@ const coordsOf = (r: Row, p: 'from' | 'to'): Coords => ({
  * The columns only some fleets write: only a gift writes `gift` (#161), so
  * every other fleet keeps the default 0, and a fleet never changes whether
  * it is a gift; only missiles with a main target write `aim` (#54), only a
- * Halten writes `hold`, set once at the launch (#55), and only a fleet of an
- * attack union writes `union_id` (#225), so the upgrade tests of the
+ * Halten writes `hold`, set once at the launch (#55; `setHold` shortens it
+ * for an Abfangen that waits only until its prey lands, #444), only an
+ * Abfangen writes `prey`, and only a fleet of an attack union writes `union_id` (#225), so the upgrade tests of the
  * migrations before them still save fleets.
  */
 const extraColumns = (f: Fleet): Record<string, string | number> => ({
@@ -78,6 +86,7 @@ const extraColumns = (f: Fleet): Record<string, string | number> => ({
   ...(f.gift && { gift: 1 }),
   ...(f.aim !== undefined && { aim: f.aim }),
   ...(f.union !== undefined && { union_id: f.union }),
+  ...(f.prey !== undefined && { prey: f.prey }),
 });
 
 /** A list for `json_each(?)`; without one, `json_each(NULL)` has no rows. */
@@ -97,10 +106,13 @@ const DUE_COLUMN = 'due';
  * 2026-12-01: not the rowid, which VACUUM may renumber).
  */
 const DUE_FROM = `SELECT * FROM fleets WHERE due <= ?`;
-/** Whether the fleets of a mission have a holding time: the Halten, and the Sondenschiff for its run time (#747). */
+/** Whether the fleets of a mission have a holding time: the Halten, the Abfangen (#444), and the Sondenschiff for its run time (#747). */
 const isHolding = (mission: string): boolean => {
   const rules = missionRules(mission);
-  return !!rules && (rules.holds || rules.station !== undefined);
+  return (
+    !!rules &&
+    (rules.holds || rules.intercepts === true || rules.station !== undefined)
+  );
 };
 
 const DUE_ORDER = `ORDER BY due, CASE state WHEN 'back' THEN 0 WHEN 'hold' THEN 1 ELSE 2 END, dep, seq, id`;
@@ -143,6 +155,7 @@ class SqliteFleets implements Fleets {
       ...(r.gift === 1 && { gift: true as const }),
       ...(typeof r.aim === 'string' && { aim: r.aim }),
       ...(typeof r.union_id === 'string' && { union: r.union_id }),
+      ...(typeof r.prey === 'string' && { prey: r.prey }),
       // Only a fleet that holds, or a Sondenschiff that stands (#747), has a
       // holding time (#55).
       ...(isHolding(r.mission as string) && {
@@ -255,6 +268,12 @@ class SqliteFleets implements Fleets {
     this.db
       .prepare('UPDATE fleets SET union_id = ? WHERE id = ?')
       .run(union, id);
+  }
+
+  setHold(id: string, hold: number): void {
+    this.db
+      .prepare('UPDATE fleets SET hold = ?, due = arr + ? WHERE id = ?')
+      .run(hold, hold, id);
   }
 
   /**

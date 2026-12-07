@@ -43,8 +43,8 @@ const KINDS: TargetKind[] = [
   'foreignMoon',
   'ally',
 ];
-/** Every target kind: the six above, the expedition position (#93) and the position of a ship (#782). */
-const TARGETS: TargetKind[] = [...KINDS, 'expedition', 'ship'];
+/** Every target kind: the six above, the expedition position (#93), the position of a ship (#782) and the target of a flight (#444). */
+const TARGETS: TargetKind[] = [...KINDS, 'expedition', 'ship', 'flight'];
 const CODES: SendError[] = [
   'occupied',
   'locked',
@@ -77,7 +77,25 @@ const CODES: SendError[] = [
   'sonarLocked',
   'sonarTaken',
   'sonarNone',
+  'preyNone',
+  'preyGone',
+  'preyUnmarked',
+  'preyOwn',
+  'preyAlly',
+  'preyTime',
+  'preyStay',
 ];
+const OPTIONAL_FIELDS = [
+  'launch',
+  'maxStay',
+  'colonizes',
+  'remembered',
+  'withoutShips',
+  'switch',
+  'intercepts',
+  'hostile',
+  'lapsesAtHold',
+] as const;
 const FIELDS = [
   'alertsGuild',
   'canSend',
@@ -109,6 +127,7 @@ describe('mission names', () => {
       'expedition',
       'sonar',
       'sonarstrike',
+      'intercept',
     ]);
   });
 
@@ -170,6 +189,7 @@ describe('the rules of every mission (contract)', () => {
       'expedition',
       'harvest',
       'hold',
+      'intercept',
       'missile',
       'moonbreak',
       'sonar',
@@ -217,25 +237,17 @@ describe('the rules of every mission (contract)', () => {
   });
 
   it.each(RULES)('%s: has exactly the typed fields', (m, rules) => {
-    // `launch` is only set where a mission does not start as a fleet (#54),
-    // `maxStay` where it stays at its target (#93).
+    // A field is there only where a mission has it: `launch` where it does
+    // not start as a fleet (#54), `maxStay` where it stays at its target
+    // (#93), `colonizes` the Landnahme (#237), `remembered` the attack and
+    // the spy (#292), `withoutShips` the spy (F12 of #214), `switch` the
+    // Wache stellen (#440, #579), `intercepts` the Abfangen (#444),
+    // `hostile` and `lapsesAtHold` a few missions (#582); `load` and
+    // `station` are the Sondenschiff's (#747).
     const fields = [
       ...FIELDS,
-      ...(rules.launch === undefined ? [] : ['launch']),
-      ...(rules.maxStay === undefined ? [] : ['maxStay']),
-      // `colonizes` is set only by the Landnahme (#237).
-      ...(rules.colonizes === undefined ? [] : ['colonizes']),
-      // `remembered` is set by the attack and the spy only (#292).
-      ...(rules.remembered === undefined ? [] : ['remembered']),
-      // `withoutShips` is set by the spy only (F12 of #214).
-      ...(rules.withoutShips === undefined ? [] : ['withoutShips']),
-      // `switch` is set by the Wache stellen only (#440, #579).
-      ...(rules.switch === undefined ? [] : ['switch']),
-      // `load` and `station` are set by the Sondenschiff only (#747).
+      ...OPTIONAL_FIELDS.filter((field) => rules[field] !== undefined),
       ...['load', 'station'].filter((field) => field in rules),
-      // `hostile` and `lapsesAtHold` are facts of a few missions (#582).
-      ...(rules.hostile === undefined ? [] : ['hostile']),
-      ...(rules.lapsesAtHold === undefined ? [] : ['lapsesAtHold']),
     ];
     expect(Object.keys(rules).sort(), m).toEqual(fields.sort());
     expect(TARGETS, m).toContain(rules.target);

@@ -48,6 +48,8 @@ const FITS: Record<TargetKind, Coords> = {
   ally: FOREIGN,
   expedition: EXPEDITION,
   ship: SHIP,
+  // Bert's planet is where a marked transport flies to (#444).
+  flight: FOREIGN,
 };
 const MISFITS: Record<TargetKind, Coords[]> = {
   own: [FOREIGN, FREE],
@@ -62,6 +64,8 @@ const MISFITS: Record<TargetKind, Coords[]> = {
   expedition: [COLONY, FREE, { ...EXPEDITION, p: 17 }],
   // A planet, and a free position without a ship (#782).
   ship: [COLONY, FREE],
+  // A free position has no planet to wait at (#444).
+  flight: [FREE],
 };
 
 const id = (c: Coords): string => `p${c.g}_${c.s}_${c.p}`;

@@ -166,6 +166,8 @@ export const MISSIONS = {
   sonar: { classic: null, name: 'Auspex-Sondenschiff stationieren' },
   // #782: the attack on a standing ship, an own mission; the name is [V] of the builder.
   sonarstrike: { classic: null, name: 'Auspex-Sondenschiff angreifen' },
+  // #444: the interception of a transport, an own mission; the name is [V] of the builder.
+  intercept: { classic: null, name: 'Abfangen' },
 } as const;
 
 /**

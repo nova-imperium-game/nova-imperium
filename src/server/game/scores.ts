@@ -24,6 +24,7 @@ import { settle, settleR } from '../../core/settle.ts';
 import type { Levels } from '../../core/types.ts';
 import { type Ctx, universe } from './context.ts';
 import { recheckHolds } from './holding.ts';
+import { recheckIntercepts } from './intercept.ts';
 import { sumLevels } from '../../core/economy.ts';
 import type { ServerFeature } from './feature.ts';
 
@@ -232,7 +233,10 @@ export function scoreBeat(ctx: Ctx): void {
   if (passesPerDay(ctx) === 0) return;
   const { at } = storedScores(ctx);
   if (checkedAt.get(ctx.db) === at) return;
-  ctx.tx(() => recheckHolds(ctx));
+  ctx.tx(() => {
+    recheckHolds(ctx);
+    recheckIntercepts(ctx);
+  });
   checkedAt.set(ctx.db, at);
 }
 
