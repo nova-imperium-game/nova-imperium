@@ -1,6 +1,10 @@
 // The guild chat (#169): its limits and the pure rules of a message. Shared
 // by the server, which checks every message, and the guild view, which
 // shows only what the own rank may do. See okf/features/guild-chat.md.
+import {
+  DELETED_ATTACKER_TEXT,
+  FORMER_MEMBER_TEXT,
+} from './guild-chat-texts.ts';
 import { isBelow, type RankRule } from './guild-ranks.ts';
 import { switchSetting } from './live-switch.ts';
 import type { RoundSetting } from './round.ts';
@@ -202,11 +206,6 @@ export interface ChatEvent {
   attacker?: string | null;
 }
 
-/** A deleted name in an event (owner, 2026-11-15), as in a message (D7). */
-const FORMER = 'ehemaliges Mitglied';
-/** A deleted attacker: not a member (owner, 2026-11-30, #529). */
-const UNKNOWN = 'gelöschter Spieler';
-
 /**
  * The sentence of an event (owner, 2026-11-15): „Anna ist der Gilde
  * beigetreten.“ and „⚔ Angriff auf [1:27:11] (Vex → Lea), Ankunft 20:15“;
@@ -214,7 +213,7 @@ const UNKNOWN = 'gelöschter Spieler';
  * the view escapes it.
  */
 export function chatEventText(e: ChatEvent, arrival: string): string {
-  const name = e.name ?? FORMER;
+  const name = e.name ?? FORMER_MEMBER_TEXT;
   const who = name.charAt(0).toUpperCase() + name.slice(1);
   // A kind the registry does not know (an older bundle, a kind dropped while
   // its rows remain) reads as the rank, as before #426: the chat log never
@@ -226,7 +225,7 @@ export function chatEventText(e: ChatEvent, arrival: string): string {
     who,
     name,
     text: e.text,
-    attacker: e.attacker ?? UNKNOWN,
+    attacker: e.attacker ?? DELETED_ATTACKER_TEXT,
     arrival,
   });
 }
