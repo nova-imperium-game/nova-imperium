@@ -15,6 +15,7 @@ import {
   RELEASE_BOT,
   type Fetch,
   hasSource,
+  HOW_TO_CLARIFY,
   issueRefs,
   issueUrl,
   main,
@@ -350,8 +351,25 @@ describe('the clarified issue of a pull request (#554)', () => {
       'The pull request links no issue. Link the issue with its „Geklärt“ comment, or set the label kein-issue for CI and docs only.',
     );
     expect(await prFailure(pr, fetcher, 'tok')).toBe(
-      'None of the linked issues (#549, #521) has a comment that starts with „Geklärt“.',
+      `None of the linked issues (#549, #521) has a comment that starts with „Geklärt“. ${HOW_TO_CLARIFY}`,
     );
+  });
+
+  it('names the comment a thread writes for its own error issue, and leaves features to the owner (#842)', () => {
+    expect(HOW_TO_CLARIFY).toContain('"Geklärt (on behalf of the owner)"');
+    expect(HOW_TO_CLARIFY).toContain('opened yourself');
+    expect(HOW_TO_CLARIFY).toContain(
+      'feature or design issue waits for the owner',
+    );
+  });
+
+  it('accepts the comment of the author as it accepts any other (#842)', async () => {
+    const { fetcher } = github({
+      549: ['Geklärt (on behalf of the owner): the guard'],
+    });
+    expect(
+      await prFailure({ ...pr, body: 'Closes #549' }, fetcher, 'tok'),
+    ).toBeNull();
   });
 
   it('asks nothing for an exception, and stops at an error of GitHub', async () => {
@@ -497,7 +515,7 @@ describe('the command line (#554; owner, 2026-12-01: mutated, with tests)', () =
     const no = answer('noch offen');
     expect(await main(no.cli, ['pr'])).toBe(1);
     expect(no.lines).toEqual([
-      '::error::None of the linked issues (#5) has a comment that starts with „Geklärt“.',
+      `::error::None of the linked issues (#5) has a comment that starts with „Geklärt“. ${HOW_TO_CLARIFY}`,
     ]);
     const free = cli('.', { env: { ...env, PR_LABELS: 'x,kein-issue' } });
     expect(await main(free.cli, ['pr'])).toBe(0);
