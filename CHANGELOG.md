@@ -1,5 +1,22 @@
 # Neuigkeiten
 
+## Version 26.12.2 – 07.12.2026
+
+### Neu
+
+- Auspex-Sondenschiff angreifen: Steht ein Sondenschiff auf einer freien Position, kämpft deine Flotte dort allein gegen das Schiff und seine Spähschädel, ohne Beute und ohne Trümmerfeld. Beide Besitzer bekommen einen Kampfbericht.
+- Ist das Auspex-Sondenschiff in der Runde ausgeschaltet, zeigt die Runde auch die Forschung „Auspex-Sondierung“ und das Schiff nicht mehr an; sie lassen sich dann weder erforschen noch bauen.
+- Auspex-Sondenschiff auf der Sternenkarte: Ein stehendes Schiff zeigt sich am freien Feld mit dem Namen seines Besitzers, aber nur dir, wenn du die Auspex-Kartographie erforscht hast (dein eigenes siehst du immer).
+- Auspex-Sondenschiff: Es steht auf einer freien Position, zeigt dort alle Flüge im Bereich, fängt Schlachten in seiner Nähe ab (als gekürzter Bericht „Abgehört“) und fliegt heim, wenn Spähschädel und Promethium aufgebraucht sind. Der Admin kann es pro Runde einschalten; es ist standardmäßig aus.
+- Fair spielen: Schaltet die Spielleitung die Prüfung auf automatisiertes Spielen für dein Konto ein, bekommst du einen Hinweis.
+
+### Geändert
+
+- Das Lexicanum zeigt keinen Artikel zu einer Forschung, einem Gebäude oder einer Einheit, die die Runde nicht anbietet, und schlägt sie auch nicht als nächsten Schritt vor. Die Kolonialverwaltung ist ohne Kolonieforschung nicht mehr zu finden.
+- Nachtruhe: Die Uhrzeiten gelten in der Zeitzone des Servers (`TZ`, mit Compose standardmäßig Europe/Berlin wie bisher), auch bei Sommerzeit; der Admin sieht sie neben den Einstellungen.
+- Der Tag im Spiel wechselt jetzt überall um 00:05 UTC: Tageslimit des Marktplatzes, Spielzeit-Statistik, Fehlerprotokoll und Diagnose des Admins.
+- Wache stellen: Die kürzeste Haltezeit ist jetzt eine Einstellung der Runde. Standard sind zwei Stunden; der Admin kann für das klassische Spiel eine Stunde erlauben.
+
 ## Version 26.12.1 – 05.12.2026
 
 ### Neu
