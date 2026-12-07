@@ -10,11 +10,6 @@ export const LEVEL_EXPLAIN =
 export const levelRefusal = (least: number, most: number): string =>
   `Bitte für „${LEVEL_LABEL}“ eine ganze Zahl von ${least} bis ${most} angeben.`;
 
-/** The name of the mission and the refusal of a launch while the switch is off [V]. */
-export const MISSION_NAME = 'Abfangen';
-export const INTERCEPT_OFF_REFUSAL =
-  'Transporte abfangen ist in dieser Runde aus.';
-
 /** The German message of each refusal of an interception [V]; none names the owner of the flight. */
 export const INTERCEPT_SEND_ERROR = {
   preyNone: 'Wähle einen markierten Transport im Phalanx-Scan.',
@@ -52,3 +47,8 @@ export const INTERCEPT_BATTLE = {
   contact: (place: string, names: string): string =>
     `Feindkontakt! Dein Transport bei ${place} wird von ${names} abgefangen`,
 } as const;
+
+/** The note of the fleet form for a transport chosen in the scan, and the link that drops the choice [V]. */
+export const PREY_NOTE = (place: string): string =>
+  `Abfangen: markierter Transport nach ${place}`;
+export const PREY_CLEAR = 'Auswahl aufheben';

@@ -4,8 +4,8 @@
 // transport before it lands. It is offered while „Transporte abfangen“ is on
 // in the round, and only from the scan: its target kind `flight` is never
 // offered by the fleet form.
-import { markError, interceptOn } from '../../../core/intercept.ts';
-import { INTERCEPT_OFF_REFUSAL } from '../../../core/intercept-texts.ts';
+import { markError } from './marks.ts';
+import { INTERCEPT_OFF_REFUSAL } from './texts.de.ts';
 import type {
   PreyFacts,
   SendError,
@@ -28,7 +28,8 @@ export const intercepts = true;
 const missionSwitch = {
   name: 'interceptOn',
   off: INTERCEPT_OFF_REFUSAL,
-  isOn: interceptOn,
+  // Off unless the admin turned it on (the default of the switch is 0).
+  isOn: (round: { interceptOn?: number }) => (round.interceptOn ?? 0) === 1,
 } as const;
 export { missionSwitch as switch };
 

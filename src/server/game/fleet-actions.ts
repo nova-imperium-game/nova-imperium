@@ -448,8 +448,8 @@ function withIntent(p: Planet, x: Plan, fuel: number, raw: unknown): Resources {
 
 /** Whether a mission stays at its target for a holding time the player chose and burns fuel for it: the Halten and the Abfangen (#55, #444). */
 const staysAtTarget = (mission: Mission): boolean => {
-  const rules = missionRules(mission)!;
-  return rules.holds || rules.intercepts === true;
+  const rules = missionRules(mission);
+  return !!(rules?.holds || rules?.intercepts);
 };
 
 /** The fuel of the launch: the flight, and the holding time of a Halten or an Abfangen (#55, D2; #444). */

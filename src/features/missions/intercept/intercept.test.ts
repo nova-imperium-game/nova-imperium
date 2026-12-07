@@ -5,9 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { HOUR_MS } from '../../../core/holding.ts';
 import {
   INTERCEPT_END_TEXT,
-  INTERCEPT_OFF_REFUSAL,
   INTERCEPT_SEND_ERROR,
-  MISSION_NAME,
 } from '../../../core/intercept-texts.ts';
 import { holdFuel } from '../../../core/flight.ts';
 import type {
@@ -34,7 +32,7 @@ import {
 } from '../../../server/test-helpers.ts';
 import { onHoldEnd } from './arrive.server.ts';
 import * as rules from './rules.ts';
-import { texts } from './texts.de.ts';
+import { INTERCEPT_OFF_REFUSAL, MISSION_NAME, texts } from './texts.de.ts';
 
 const HOME = { g: 1, s: 5, p: 4 };
 const BERT = { g: 1, s: 7, p: 7 };

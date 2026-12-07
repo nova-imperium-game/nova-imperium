@@ -104,8 +104,8 @@ function fits(ctx: Ctx, kind: TargetKind, f: Fleet, t: Planet | null): boolean {
 
 /** The end of a holding time: the mission's own end, else the flight home (#55, #444). */
 function holdEnds(context: Ctx, fleet: Fleet): void {
-  const server = SERVERS.get(fleet.mission)!;
-  if (server.onHoldEnd) return server.onHoldEnd(context, fleet);
+  const hook = SERVERS.get(fleet.mission)?.onHoldEnd;
+  if (hook) return hook(context, fleet);
   endHold(context, fleet);
 }
 

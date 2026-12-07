@@ -230,3 +230,24 @@ describe('the time at the target', () => {
     expect(choose(v).real).toBe('');
   });
 });
+
+describe('a transport chosen in the scan (#444)', () => {
+  const prey = { id: 'f9', to: { g: 2, s: 3, p: 4 } };
+
+  it('offers only the Abfangen, with the row of the holding time', () => {
+    const choice = choose(seen({ prey, ['fm']: 'intercept' }));
+    expect(choice.mission).toBe('intercept');
+    expect(choice.missions.map((option) => option.value)).toEqual([
+      'intercept',
+    ]);
+    expect(choice.holds).toBe(true);
+    expect(choice.stays).toBe(false);
+  });
+
+  it('offers the missions of the target again when another mission was chosen elsewhere', () => {
+    const choice = choose(seen({ prey }));
+    expect(choice.missions.map((option) => option.value)).not.toContain(
+      'intercept',
+    );
+  });
+});

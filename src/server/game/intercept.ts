@@ -10,12 +10,11 @@ import {
   INTERCEPT_REPORT_TITLE,
   abortText,
 } from '../../core/intercept-texts.ts';
+import { interceptOn, waitMs } from '../../core/intercept.ts';
 import {
-  interceptOn,
-  markError,
-  waitMs,
   type MarkError,
-} from '../../core/intercept.ts';
+  markError,
+} from '../../features/missions/intercept/marks.ts';
 import { inPhalanxRange, phalanxLevel } from '../../core/phalanx.ts';
 import { turnHomeAt } from '../../core/holding.ts';
 import { placeName } from '../../core/moon.ts';

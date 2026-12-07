@@ -132,6 +132,8 @@ interface ScanLine {
   from: string;
   to: string;
   due: Countdown;
+  /** The id of a marked transport (#444): the row offers „Abfangen“. */
+  prey?: string;
 }
 
 /** The panel of the last scan from the shown moon (#53). */
@@ -480,6 +482,7 @@ function scanPanel(v: V): ScanPanel | null {
       from: r.from,
       to: r.to,
       due: countdown(r.arr, v.now),
+      ...(r.prey && { prey: r.prey }),
     })),
   };
 }

@@ -36,6 +36,13 @@ function fighters(context: Ctx, lead: Fleet, prey: Fleet): Fleet[] {
   return stay;
 }
 
+/** No cargo. */
+const NO_CARGO: Resources = { m: 0, c: 0, d: 0 };
+
+/** The survivors of party `index` of a battle result, none when it is missing. */
+const left = (list: readonly Levels[], index: number): Levels =>
+  list[index] ?? {};
+
 /** The hold space an interceptor has left with the ships that survived. */
 const freeSpace = (fleet: Fleet, ships: Levels): number =>
   Math.max(0, capacity(ships) - total(fleet.cargo));
@@ -60,38 +67,38 @@ function reportOf(
   lost: Resources,
 ) {
   const owners = [...new Set(hunters.map((hunter) => hunter.owner))];
-  const [first, ...others] = hunters;
+  const others = hunters.slice(1);
   return {
-    time: lead.arr + lead.hold!,
+    time: dueAt(lead),
     type: 'battle' as const,
     participants: [...owners, prey.owner],
     name: INTERCEPT_BATTLE.place,
     coords: prey.toC,
-    attName: playerOf(context, first!.owner).name,
+    attName: playerOf(context, lead.owner).name,
     defName: playerOf(context, prey.owner).name,
     rounds: result.rounds,
     winner: result.winner,
-    attBefore: first!.ships,
-    attAfter: result.att[0]!,
+    attBefore: lead.ships,
+    attAfter: left(result.att, 0),
     defBefore: prey.ships,
-    defAfter: result.def[0]!,
+    defAfter: left(result.def, 0),
     ...(others.length > 0 && {
       attackers: others.map((hunter, index) => ({
         name: playerOf(context, hunter.owner).name,
         before: hunter.ships,
-        after: result.att[index + 1]!,
+        after: left(result.att, index + 1),
       })),
     }),
-    attTech: techOf(context, first!.owner, lead),
+    attTech: techOf(context, lead.owner, lead),
     defTech: techOf(context, prey.owner, lead),
     rebuilt: {},
     loot: lost,
     debris: debrisOf([
       ...hunters.map((hunter, index) => ({
         before: hunter.ships,
-        after: result.att[index]!,
+        after: left(result.att, index),
       })),
-      { before: prey.ships, after: result.def[0]! },
+      { before: prey.ships, after: left(result.def, 0) },
     ]),
   };
 }
@@ -103,6 +110,7 @@ function report(
   hunters: readonly Fleet[],
   prey: Fleet,
 ): void {
+  const lead = hunters[0] ?? prey;
   const place = coords(prey.toC);
   const names = [
     ...new Set(hunters.map((hunter) => playerOf(context, hunter.owner).name)),
@@ -129,7 +137,7 @@ function report(
     participants: body.participants,
     outcome: WON[body.winner],
     rounds: body.rounds,
-    attShips: hunters[0]!.ships,
+    attShips: lead.ships,
     defShips: prey.ships,
   });
 }
@@ -142,15 +150,15 @@ function settle(
   result: PartiesResult,
   share: Booty,
 ): void {
-  const survivors = result.def[0]!;
+  const survivors = left(result.def, 0);
   if (countUnits(survivors) === 0) context.fleets.delete(prey.id);
   else context.fleets.save({ ...prey, ships: survivors, cargo: share.kept });
   hunters.forEach((hunter, index) => {
-    const ships = result.att[index]!;
+    const ships = left(result.att, index);
     if (!countUnits(ships)) return context.fleets.delete(hunter.id);
     turnBack(context, hunter, {
       ships,
-      cargo: addResources(hunter.cargo, share.shares[index]!),
+      cargo: addResources(hunter.cargo, share.shares[index] ?? NO_CARGO),
     });
   });
 }
@@ -161,10 +169,10 @@ function settle(
  * fleet home without a battle.
  */
 export function meet(context: Ctx, lead: Fleet): void {
+  const prey = preyOf(context, lead);
   const reason = endReason(context, lead);
-  if (reason) return abort(context, lead, reason, dueAt(lead));
-  // No reason to end means the transport is still on its way (`endReason`).
-  const prey = preyOf(context, lead)!;
+  if (!prey || reason)
+    return abort(context, lead, reason ?? 'gone', dueAt(lead));
   const hunters = fighters(context, lead, prey);
   const moment = dueAt(lead);
   const result = battleOf(
@@ -181,9 +189,9 @@ export function meet(context: Ctx, lead: Fleet): void {
     context.rng,
   );
   const spaces = hunters.map((hunter, index) =>
-    freeSpace(hunter, result.att[index]!),
+    freeSpace(hunter, left(result.att, index)),
   );
-  const survivors = result.def[0]!;
+  const survivors = left(result.def, 0);
   const share = booty(prey.cargo, result.winner, spaces, capacity(survivors));
   const lost = {
     m: prey.cargo.m - share.kept.m,

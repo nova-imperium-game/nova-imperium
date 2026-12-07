@@ -30,6 +30,8 @@ export interface Ui extends PushChoice, HoldChoice {
   /** The answer of the last scan of an Auspex-Sondenschiff (#747), shown in the fleet view. */
   watch?: Watch | null;
   fm: string;
+  /** The transport the fleet form intercepts (#444): its id and the position it flies to, chosen in the scan of the Sternenkarte. */
+  prey?: { id: string; to: { g: number; s: number; p: number } } | null;
   /** The kind of target the player chose in the fleet form, kept over a redraw (the „Mond“ option is not there yet then). */
   fk?: 'planet' | 'moon' | undefined;
   /** The attack union the fleet form joins (#225), by id; none when empty. */
