@@ -83,6 +83,8 @@ describe('listSignature', () => {
   it('tells the four lists apart', () => {
     const view = shownView(stock(1e3, 1e3, 1e3));
     const kinds = ['building', 'research', 'ship', 'defense'] as const;
-    expect(new Set(kinds.map((kind) => listSignature(view, kind))).size).toBe(4);
+    expect(new Set(kinds.map((kind) => listSignature(view, kind))).size).toBe(
+      4,
+    );
   });
 });
