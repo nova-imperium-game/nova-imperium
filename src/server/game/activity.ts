@@ -13,6 +13,7 @@ import {
   inactivity,
   planetActivity,
 } from '../../core/activity.ts';
+import { countsAsPlayAction } from '../../core/action-kind.ts';
 import type { User } from '../db/repos/players.ts';
 import type { Ctx } from './context.ts';
 import { mainPlanet } from './main-planet.ts';
@@ -35,6 +36,21 @@ export function recordActivity(
     ctx.planets.markActive(activityPlaces(event, own, main), now);
     ctx.players.markActive(u.id, now);
   });
+}
+
+/**
+ * Records the activity of a game action `type` of `u` (#855): only an action
+ * the player starts (class `change` or `click`, `countsAsPlayAction`) is a
+ * manual action. What the open page sends by itself (`auto`: `read`,
+ * `seeGuildChat`, `readPrivateMessages`; `view`) and an unknown name set none,
+ * so an app that only lies open never shows „Aktiv“.
+ */
+export function recordActionActivity(
+  context: Ctx,
+  account: User,
+  type: string,
+): void {
+  if (countsAsPlayAction(type)) recordActivity(context, account, 'action');
 }
 
 /** The public activity of every planet and moon that shows one now. */
