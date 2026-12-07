@@ -514,6 +514,55 @@ describe('the pull request queue', () => {
   });
 });
 
+describe('pull requests while the release pull request runs (#843)', () => {
+  const data = (releasePull: boolean): Snapshot =>
+    snapshot({
+      releasePull,
+      issues: [
+        issue(20, ['bug']),
+        issue(21, ['blocks-ci']),
+        issue(22, ['enhancement']),
+      ],
+      pulls: [
+        pull(30, { closes: [20] }),
+        pull(31, { closes: [21] }),
+        pull(32, { closes: [22] }),
+        pull(33, { closes: [] }),
+      ],
+    });
+  const held = (queue: ReturnType<typeof buildQueue>): number[] =>
+    queue.pulls.lines.filter((line) => line.hold).map((line) => line.number);
+
+  it('holds every pull request that closes no bug and no blocks-ci issue until the tag', () => {
+    expect(held(buildQueue(data(true)))).toEqual([32, 33]);
+  });
+
+  it('holds nothing without an open release pull request', () => {
+    expect(held(buildQueue(data(false)))).toEqual([]);
+  });
+
+  it('names the hold in the Markdown', () => {
+    const text = renderMarkdown(buildQueue(data(true)));
+    expect(text).toContain(
+      '- #32 Pull 32: ready to merge, hold until the tag (the release pull request is open)',
+    );
+    expect(text).not.toContain('#30 Pull 30: ready to merge, hold');
+  });
+
+  it('never holds a design study', () => {
+    const study = snapshot({
+      releasePull: true,
+      pulls: [
+        pull(40, {
+          branch: 'claude/design-study',
+          title: 'docs: design study for x (#1)',
+        }),
+      ],
+    });
+    expect(held(buildQueue(study))).toEqual([]);
+  });
+});
+
 describe('the Renovate pull requests', () => {
   const renovate = (
     number: number,
