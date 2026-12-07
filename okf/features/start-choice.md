@@ -81,7 +81,7 @@ right column is its reading for the place.
 |---|---|
 | Sign-in, account, options, deleting the account | Work as always. |
 | The choice and the look back | The only game screen; every other action is refused with „Such dir zuerst deinen Startplatz aus.“ |
-| Server dispatcher | Refuses every game action except `chooseStart` and the account actions of the core. |
+| Server dispatcher | Refuses every action except `chooseStart` and `options` with „Such dir zuerst deinen Startplatz aus.“; the admin's actions are not refused. |
 | Highscore (`scores.ts`) | The player is not listed and not counted. |
 | Sternenkarte and galaxy view | The player sees none; the player's name is on no map. |
 | Daily reward, achievements (`achievements.ts`, home planet) | None is given and none counts; time without a planet does not count as a day. |
@@ -90,11 +90,12 @@ right column is its reading for the place.
 | Main planet (`main-planet.ts`) | `homePlanet` is null; the choice of a main planet is refused. |
 | Colony limit (`colony-limit.ts`) | Counts zero planets. |
 | Round archive (`round-events.ts`, `joinRound`) | The seat and the baseline are written when the player chooses, not at the reset: a player who never chooses is no participant ([Round archive](/features/round-archive.md): a participant has a planet). |
-| Guilds, friends | Stored; the player stays a member and can leave, but sees no guild page and takes no guild action except leaving; guild points do not count. |
-| Private messages | Stored; sending and reading are refused. A message from another player is stored and waits. |
+| Guilds, friends | Stored; the player stays a member, sees no guild page and takes no guild action (not even leaving: the dispatcher refuses all but the choice); guild points do not count. |
+| Private messages | Stored; the lock screen shows them as the vacation mode does, sending is refused. A message from another player is stored and waits. |
 | Web Push (`web-push.ts`) | None is sent (no planet, no event); the push of the new round is the only one (see „Push“). |
 | Own activity and play time | Not counted. |
-| Admin panel | The player is listed with „kein Startplatz“; the admin can place the player (the existing admin tools stay). |
+| Admin | **[V]** The admin always gets a home planet and is never locked; the admin sees the others as players without points. Placing a waiting player by hand is not built; switching the choice off places every waiting player at random. |
+| Ranking and player list | A waiting player is in the list of players with the name and `waiting` only: no points, no main planet, not in the highscore. |
 | Account watch (`account-watch.md`) | Unchanged: signals are read from sign-in, not from the planet. |
 
 # Push
@@ -156,7 +157,7 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
 # Cut
 
 * **[V]** Pull request 1: this page, the decisions in the OKF, no code.
-* **[V]** Pull request 2: the switch and the minimum distance, `chooseStart`
+* **[V]** Pull request 2 (built, #400): the switch and the minimum distance, `chooseStart`
   on the server, the reset and the registration without a planet while the
   switch is on, the dispatcher gate, and the rules of the table above with
   their tests. Off by default, so a running universe is unchanged.
@@ -164,9 +165,23 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
   choice in the browser, the push kind and the German changelog fragment.
 * **[V]** Release: the next one after 26.12.2.
 
+# As built (pull request 2)
+
+* **[V]** `core/start-choice.ts` (switch `startChoiceOn`, setting
+  `startDistance`, `startError` with the codes `range`, `close`, `full`),
+  `core/start-choice-texts.ts` (the German texts), `server/game/start-choice.ts`
+  (`chooseStart`, `startPlanet`, `placeWaiting`, `mustChoose`), the state key
+  `startChoice` (`{ distance }`, null once a planet exists).
+* **[V]** The player entry of a waiting player carries `waiting: true`; the
+  ranking of the browser skips it.
+* **[V]** The browser part (pull request 3) must land in the same release:
+  with the switch on and no screen a player would see a lock without a
+  choice.
+
 # Open [U]
 
 * The wording of the refusals and the look back's layout (proposals [V] in
   the pull request that builds them).
+* Whether the admin should choose too (built: the admin always gets a planet).
 * Whether a player who chooses late in a round gets the Endzeit gift
   afterwards (proposal: no, the admin decides).

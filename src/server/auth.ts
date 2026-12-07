@@ -17,7 +17,7 @@ import { recordActivity } from './game/activity.ts';
 import { recordVisitDay } from './game/achievements.ts';
 import { nameTaken } from './name-key.ts';
 import { ensureActive, suspension } from './game/moderation.ts';
-import { placePlanet } from './game/planets.ts';
+import { startPlanet } from './game/start-choice.ts';
 import { planetNameError } from '../core/planet-name.ts';
 import { PLANET_NAME_ERROR } from '../core/planet-name-texts.ts';
 import { playerNameError } from '../core/player-name.ts';
@@ -176,7 +176,7 @@ export function register(
   ctx.players.save(u);
   ctx.invitations.use(inv.id, ctx.wall());
   const galaxies = ctx.admin.universe().galaxies;
-  placePlanet(ctx, u.id, planet, int(d.gal, 1, galaxies));
+  startPlanet(ctx, u, planet, int(d.gal, 1, galaxies));
   return u;
 }
 

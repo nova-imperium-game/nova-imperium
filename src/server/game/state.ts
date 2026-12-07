@@ -27,6 +27,8 @@ import { ownLabs, researchOf } from './actions.ts';
 import { inactivities, planetActivities } from './activity.ts';
 import { type Ctx, universe } from './context.ts';
 import { mainPlanetOf } from './main-planet.ts';
+import { mustChoose, startChoiceOf } from './start-choice.ts';
+import { startChoiceOn } from '../../core/start-choice.ts';
 import { heldByOthers } from './holding.ts';
 import { isProtected } from './points.ts';
 import { roundRules } from './round.ts';
@@ -204,6 +206,11 @@ const playersOf: Build<'players'> = (context, account, view) => {
   const pts = pass.total;
   const scores = pass.categories;
   const idle = inactivities(context, limits);
+  // Who has no planet while the start choice is on takes part nowhere (#400).
+  const choosing = startChoiceOn(round);
+  const owners = new Set(places.map((place) => place.owner));
+  const waiting = (id: string, admin: boolean): boolean =>
+    choosing && !admin && !owners.has(id);
   // The main planet is shown everywhere (#521, #550; owner, 2026-11-30):
   // to everyone while the highscore shows something, and always the own one
   // and those of the friends, for the own row and the buddy list.
@@ -217,22 +224,24 @@ const playersOf: Build<'players'> = (context, account, view) => {
   return Object.fromEntries(
     context.players.all().map((found) => [
       found.id,
-      {
-        name: found.name,
-        ...(mainShown(found.id) && { mainPlanet: mainPlanetId(found) }),
-        // What „Highscore zeigt“ lets through (#422, 175a to 177a, 182a):
-        // the own points always, another's only while the highscore shows
-        // something, Wirtschaft and Militär only with every category.
-        ...(found.id === account.id || showHighscore
-          ? { points: pts[found.id] ?? 0 }
-          : {}),
-        ...(shows === SHOWS.all
-          ? { scores: shownScores(scores[found.id], modes) }
-          : {}),
-        // Who is in vacation mode, for the Sternenkarte (#223).
-        ...(found.vacation !== null ? { vacation: true } : {}),
-        ...(idle[found.id] ? { inactive: idle[found.id] } : {}),
-      },
+      waiting(found.id, found.admin)
+        ? { name: found.name, waiting: true }
+        : {
+            name: found.name,
+            ...(mainShown(found.id) && { mainPlanet: mainPlanetId(found) }),
+            // What „Highscore zeigt“ lets through (#422, 175a to 177a, 182a):
+            // the own points always, another's only while the highscore shows
+            // something, Wirtschaft and Militär only with every category.
+            ...(found.id === account.id || showHighscore
+              ? { points: pts[found.id] ?? 0 }
+              : {}),
+            ...(shows === SHOWS.all
+              ? { scores: shownScores(scores[found.id], modes) }
+              : {}),
+            // Who is in vacation mode, for the Sternenkarte (#223).
+            ...(found.vacation !== null ? { vacation: true } : {}),
+            ...(idle[found.id] ? { inactive: idle[found.id] } : {}),
+          },
     ]),
   );
 };
@@ -338,6 +347,9 @@ export function stateFor(
   shown?: unknown,
 ): Record<string, unknown> {
   if (u.vacation !== null) return lockedState(ctx, u, pmOpen);
+  // A player without a planet sees only the choice of the start place (#400).
+  if (mustChoose(ctx, u))
+    return { ...lockedState(ctx, u, pmOpen), startChoice: startChoiceOf(ctx) };
   const round = roundRules(ctx);
   // Without a selection the main planet (#221); the first planet stays the
   // home planet („Heimatplanet“).
