@@ -152,7 +152,12 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
   the refusal.
 * **Look back as a leak.** It shows only the own numbers and the top three
   that the archive already publishes; it cannot be used to read another
-  player's statistics. Test: the answer holds no other seat.
+  player's statistics. A player who took part in no round sees the best three
+  too (names and points, nothing else). Test: the answer holds no account id
+  and no other seat (`start-choice.test.ts`).
+* **Players per galaxy.** The screen shows how many players started in each
+  galaxy, as the public map does; nothing about systems. A late chooser can
+  pick the emptiest galaxy: intended, the minimum distance still applies.
 
 # Cut
 
@@ -161,7 +166,7 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
   on the server, the reset and the registration without a planet while the
   switch is on, the dispatcher gate, and the rules of the table above with
   their tests. Off by default, so a running universe is unchanged.
-* **[V]** Pull request 3: the screen „Neue Runde“ with the look back and the
+* **[V]** Pull request 3 (built, #400): the screen „Neue Runde“ with the look back and the
   choice in the browser, the push kind and the German changelog fragment.
 * **[V]** Release: the next one after 26.12.2.
 
@@ -178,8 +183,34 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
   with the switch on and no screen a player would see a lock without a
   choice.
 
+# As built (pull request 3)
+
+* **[V]** The screen „Neue Runde“ (`client/logic/start-choice.ts`, the
+  button in `client/features/start-choice.ts`, shown by `renderGate`) holds
+  the look back and the choice: a selection of the galaxy with the number of
+  players in it, a field for the system, the hint about the minimum
+  distance, „Hier starten“ and „Logout“. The four texts of the owner are
+  used word for word; the rest of the texts are proposals [V]
+  (`core/start-choice-texts.ts`).
+* **[V]** The look back (`lookBackOf`, `server/game/round-report.ts`) is part
+  of the state key `startChoice`, because the dispatcher refuses every action
+  but the choice: the last finished round, its length, the best three with
+  their total points, and for a player of that round the own place, points,
+  battles (the arrivals with a battle where the seat attacked or was the
+  target), the resources at the cutoff, planets and moons and the play time.
+  A player who did not take part sees the best three only. No account id is
+  sent.
+* **[V]** The link to the round archive is a sentence: „Den ganzen Bericht
+  findest du im Rundenarchiv, sobald du gestartet hast.“ The archive is a
+  view of the game, which a player without a planet does not have; a link
+  while waiting is open [U].
+* **[V]** The push kind `newRound` of the proposal above is not built in
+  this pull request; it is a follow-up issue.
+
 # Open [U]
 
+* Whether a real link to the archive is wanted while the player waits (it needs the archive views without a planet).
+* Whether the best three may be shown to a player who took part in no round (built: yes, names and points only, as the archive publishes them to participants).
 * The wording of the refusals and the look back's layout (proposals [V] in
   the pull request that builds them).
 * Whether the admin should choose too (built: the admin always gets a planet).

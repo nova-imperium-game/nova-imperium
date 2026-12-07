@@ -6,6 +6,10 @@ import { START_FIRST } from '../../core/start-choice-texts.ts';
 import { DEFAULT_UNIVERSE } from '../../core/universe.ts';
 import { addPlanet, addUser, testCtx, type TestCtx } from '../test-helpers.ts';
 import { reset, saveSettings } from './admin.ts';
+import type { StateShape } from '../../core/state/start-choice.ts';
+import { EVENT_KIND } from '../../core/round-events.ts';
+import { placePlanet } from './planets.ts';
+import { writeRoundEvent } from './round-events.ts';
 import { runAction } from './dispatch.ts';
 import { roundRules } from './round.ts';
 import { stateFor } from './state.ts';
@@ -202,7 +206,7 @@ describe('a player without a planet takes part nowhere', () => {
   it('sees only the choice and the rules of the round', () => {
     const context = world();
     const state = stateFor(context, context.players.get('u_Bert')!);
-    expect(state.startChoice).toEqual({ distance: 1 });
+    expect(state.startChoice).toMatchObject({ distance: 1 });
     expect(state.planet).toBeNull();
     expect(state.fleets).toEqual([]);
     expect(state.galaxy).toEqual([]);
@@ -276,5 +280,126 @@ describe('switching the choice off during the round', () => {
       settings: { ...DEFAULT_UNIVERSE, roundStartChoiceOn: 1 },
     });
     expect(context.planets.ofOwner('u_Cora')).toEqual([]);
+  });
+});
+
+/** Round 1 with Bert and Cora playing, closed by the reset that turns the start choice on. */
+function afterRoundOne(): TestCtx {
+  const context = testCtx();
+  context.admin.putSettings([
+    ['galaxies', 2],
+    ['systems', 10],
+    ['positions', 15],
+  ]);
+  const anna = addUser(context, 'Anna', { admin: true });
+  addUser(context, 'Bert');
+  addUser(context, 'Cora');
+  addUser(context, 'Dirk');
+  placePlanet(context, 'u_Bert', 'Heim', 1);
+  placePlanet(context, 'u_Cora', 'Heim', 2);
+  reset(context, anna, { startChoiceOn: 1 });
+  return context;
+}
+
+type Look = { startChoice: NonNullable<StateShape['startChoice']> };
+
+describe('the battles of the look back', () => {
+  /** Round 1 with one battle: Bert attacked Cora; an arrival without a battle counts for nobody. */
+  function withBattle(): TestCtx {
+    const context = testCtx();
+    context.admin.putSettings([
+      ['galaxies', 2],
+      ['systems', 10],
+      ['positions', 15],
+    ]);
+    const anna = addUser(context, 'Anna', { admin: true });
+    addUser(context, 'Bert');
+    addUser(context, 'Cora');
+    addUser(context, 'Dirk');
+    placePlanet(context, 'u_Bert', 'Heim', 1);
+    placePlanet(context, 'u_Cora', 'Heim', 2);
+    placePlanet(context, 'u_Dirk', 'Heim', 1);
+    const seat = (name: string) => context.rounds.seatOf(1, `u_${name}`)!;
+    const fleet = { mission: 'attack', fleet: 'f', from: 'a', to: 'b' };
+    writeRoundEvent(context, EVENT_KIND.arrival, seat('Bert'), {
+      ...fleet,
+      target: seat('Cora'),
+      battle: { rounds: 3 },
+    });
+    writeRoundEvent(context, EVENT_KIND.arrival, seat('Bert'), {
+      ...fleet,
+      target: seat('Dirk'),
+    });
+    reset(context, anna, { startChoiceOn: 1 });
+    return context;
+  }
+
+  it('counts a battle for the attacker and for the defender, and nothing for a third player', () => {
+    const context = withBattle();
+    const battles = (name: string) =>
+      (stateFor(context, context.players.get(`u_${name}`)!) as unknown as Look)
+        .startChoice.lookBack!.yours!.battles;
+    expect(battles('Bert')).toBe(1);
+    expect(battles('Cora')).toBe(1);
+    expect(battles('Dirk')).toBe(0);
+  });
+});
+
+describe('the look back of the screen „Neue Runde“', () => {
+  it('shows a player of the last round the own place and the best of it', () => {
+    const context = afterRoundOne();
+    const { startChoice } = stateFor(
+      context,
+      context.players.get('u_Bert')!,
+    ) as unknown as Look;
+    expect(startChoice.lookBack).toMatchObject({
+      round: 1,
+      yours: { among: 2, battles: 0, planets: 1 },
+    });
+    expect(startChoice.lookBack!.yours!.rank).toBeGreaterThanOrEqual(1);
+    expect(
+      startChoice.lookBack!.best.map((entry) => entry.name).sort(),
+    ).toEqual(['Bert', 'Cora']);
+  });
+
+  it('shows a player who did not take part the best only', () => {
+    const context = afterRoundOne();
+    const { startChoice } = stateFor(
+      context,
+      context.players.get('u_Dirk')!,
+    ) as unknown as Look;
+    expect(startChoice.lookBack!.yours).toBeNull();
+    expect(startChoice.lookBack!.best).toHaveLength(2);
+  });
+
+  it('shows nothing of the opponents but the best, with no account id', () => {
+    const context = afterRoundOne();
+    const state = stateFor(context, context.players.get('u_Bert')!);
+    expect(JSON.stringify(state.startChoice)).not.toContain('u_');
+  });
+
+  it('has no look back before any round was closed', () => {
+    const context = testCtx();
+    addUser(context, 'Anna', { admin: true });
+    const bert = addUser(context, 'Bert');
+    context.admin.putSettings([['roundStartChoiceOn', 1]]);
+    const { startChoice } = stateFor(context, bert) as unknown as Look;
+    expect(startChoice.lookBack).toBeNull();
+  });
+
+  it('counts the players per galaxy, not the systems', () => {
+    const context = afterRoundOne();
+    choose(context, 'Bert', 2, 4);
+    choose(context, 'Cora', 2, 6);
+    const { startChoice } = stateFor(
+      context,
+      context.players.get('u_Dirk')!,
+    ) as unknown as Look;
+    const anna = context.planets.home('u_Anna')!;
+    const expected = [1, 2].map((galaxy) => ({
+      galaxy,
+      players: (galaxy === 2 ? 2 : 0) + (anna.g === galaxy ? 1 : 0),
+    }));
+    expect(startChoice.galaxies).toEqual(expected);
   });
 });

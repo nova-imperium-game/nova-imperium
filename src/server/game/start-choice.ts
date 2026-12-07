@@ -19,6 +19,7 @@ import type { Handler } from './actions.ts';
 import { type Ctx, fail, universe } from './context.ts';
 import type { ServerFeature, StatePart } from './feature.ts';
 import { freeInSystem, placePlanet, placePlanetIn } from './planets.ts';
+import { lookBackOf } from './round-report.ts';
 import { roundRules } from './round.ts';
 
 /** Whether the player has to choose a start place: the choice is on, the player is no admin and has no planet. */
@@ -83,10 +84,24 @@ const chooseStart: Handler<'chooseStart'> = (context, account, data, event) => {
   return started(planet.g, planet.s, planet.p);
 };
 
-/** What the choice screen needs. */
-export const startChoiceOf = (context: Ctx): { distance: number } => ({
-  distance: roundRules(context).startDistance,
-});
+/** What the choice screen needs: the distance, the players per galaxy and the look back. */
+export const startChoiceOf = (
+  context: Ctx,
+  account: User,
+): NonNullable<StateShape['startChoice']> => {
+  const homes = context.players.all().flatMap((player) => {
+    const home = context.planets.home(player.id);
+    return home ? [home.g] : [];
+  });
+  return {
+    distance: roundRules(context).startDistance,
+    galaxies: [...Array(universe(context).galaxies).keys()].map((index) => ({
+      galaxy: index + 1,
+      players: homes.filter((galaxy) => galaxy === index + 1).length,
+    })),
+    lookBack: lookBackOf(context, account),
+  };
+};
 
 export const serverFeature = {
   actions: { chooseStart },
@@ -96,7 +111,9 @@ export const serverFeature = {
     order: 290,
     keys: ['startChoice'],
     build: (context, account) => ({
-      startChoice: mustChoose(context, account) ? startChoiceOf(context) : null,
+      startChoice: mustChoose(context, account)
+        ? startChoiceOf(context, account)
+        : null,
     }),
   } satisfies StatePart<StateShape>,
 } satisfies ServerFeature;

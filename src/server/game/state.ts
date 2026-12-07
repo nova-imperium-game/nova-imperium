@@ -349,7 +349,10 @@ export function stateFor(
   if (u.vacation !== null) return lockedState(ctx, u, pmOpen);
   // A player without a planet sees only the choice of the start place (#400).
   if (mustChoose(ctx, u))
-    return { ...lockedState(ctx, u, pmOpen), startChoice: startChoiceOf(ctx) };
+    return {
+      ...lockedState(ctx, u, pmOpen),
+      startChoice: startChoiceOf(ctx, u),
+    };
   const round = roundRules(ctx);
   // Without a selection the main planet (#221); the first planet stays the
   // home planet („Heimatplanet“).

@@ -39,3 +39,38 @@ export const started = (
   system: number,
   position: number,
 ): string => `Du startest bei ${galaxy}:${system}:${position}.`;
+
+// The screen „Neue Runde“ (#400). The four texts in the first block are the
+// ones the owner confirmed on 2026-11-30; the rest is proposed [V].
+export const SCREEN_HEADING = 'Neue Runde';
+export const SCREEN_OVER =
+  'Die letzte Runde ist vorbei. Eine neue Runde hat begonnen.';
+export const SCREEN_ZERO =
+  'Du fängst bei null an. Such dir deinen Startplatz aus und leg los.';
+export const SCREEN_BUTTON = 'Hier starten';
+
+export const LOOK_HEADING = (round: number): string =>
+  `Rückblick auf Runde ${round}`;
+export const LOOK_LENGTH = (days: number): string =>
+  `Die Runde dauerte ${days} ${days === 1 ? 'Tag' : 'Tage'}.`;
+export const LOOK_YOU = 'Dein Ergebnis';
+export const LOOK_TOP = 'Die Besten';
+export const LOOK_RANK = (rank: number, among: number): string =>
+  `Platz ${rank} von ${among}`;
+export const LOOK_POINTS = 'Punkte';
+export const LOOK_BATTLES = 'Kämpfe';
+export const LOOK_RESOURCES = 'Rohstoffe am Ende';
+export const LOOK_PLACES = 'Planeten und Monde';
+export const LOOK_PLAYTIME = 'Spielzeit';
+export const LOOK_ARCHIVE =
+  'Den ganzen Bericht findest du im Rundenarchiv, sobald du gestartet hast.';
+
+export const FIELD_GALAXY = 'Galaxie';
+export const FIELD_SYSTEM = 'System';
+export const GALAXY_OPTION = (galaxy: number, players: number): string =>
+  `Galaxie ${galaxy} (${players} ${'Spieler'})`;
+export const SYSTEM_HINT = (distance: number): string =>
+  distance === 0
+    ? 'Die Position im System wird ausgelost.'
+    : `Die Position im System wird ausgelost. Zum nächsten Startplaneten gilt ein Abstand von mindestens ${distance} ${distance === 1 ? 'System' : 'Systemen'}.`;
+export const LOGOUT = 'Logout';
