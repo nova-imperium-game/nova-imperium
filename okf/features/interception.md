@@ -1,7 +1,7 @@
 ---
 type: feature
 title: Intercept transports
-description: A fleet found by a scan of the Auspex-Phalanx can intercept a marked transport at its target before it lands: the mark (Auspex-Lehre), the mission „Abfangen“, the waiting, the battle without the planet, the loot, the reports, the admin switch and the cut into pull requests (issue #444).
+description: 'A fleet found by a scan of the Auspex-Phalanx can intercept a marked transport at its target before it lands: the mark (Auspex-Lehre), the mission „Abfangen“, the waiting, the battle without the planet, the loot, the reports, the admin switch and the cut into pull requests (issue #444).'
 ---
 
 # Intercept transports
@@ -16,28 +16,28 @@ feature](/ops/feature-switches.md).
 
 # Decisions
 
-* **[E]** (264b) No new building: only a flight that a scan of the
+* **[E]** (owner, 2026-11-27, 264b) No new building: only a flight that a scan of the
   Auspex-Phalanx shows can be intercepted. (265a) No new research: the
   Auspex-Lehre is used.
-* **[E]** (266a) Only a „Transport“ (the mission Versorgungsflug) and a
+* **[E]** (owner, 2026-11-27, 266a) Only a „Transport“ (the mission Versorgungsflug) and a
   „Börsenlieferung“ can be intercepted.
-* **[E]** (267c, Geklärt 2026-11-30) A scan marks a flight as „Transport“ only
+* **[E]** (owner, 2026-11-30, 267c, Geklärt of #444) A scan marks a flight as „Transport“ only
   when both hold: the scanning player's Auspex-Lehre is **at least 8** (value
   per round, set by the admin) and **at least as high as that of the flight's
   owner**. Only a marked flight can be intercepted. The scan's range is the
   range of the Auspex-Phalanx.
-* **[E]** (268a) The intercepting fleet flies to the target of the transport,
+* **[E]** (owner, 2026-11-27, 268a) The intercepting fleet flies to the target of the transport,
   must arrive there before it, waits there and fights the transport before it
   lands.
-* **[E]** (269a) Only the intercepting fleet and the ships of the transport
+* **[E]** (owner, 2026-11-27, 269a) Only the intercepting fleet and the ships of the transport
   fight. The defense and the held fleets of the target planet do not. If the
   interceptor wins, it takes the cargo up to its free hold, the rest is lost.
   Debris as in every battle.
-* **[E]** (Geklärt 2026-11-30) An interception creates **no moon**. The
+* **[E]** (owner, 2026-11-30, Geklärt of #444) An interception creates **no moon**. The
   interceptor flies with the fuel of a normal flight and waits at the target
   like „Wache stellen“: a holding time chosen at the launch, its holding fuel,
   the shortest time of #518.
-* **[E]** (270b) Its own switch per round.
+* **[E]** (owner, 2026-11-27, 270b) Its own switch per round.
 
 # Proposals
 
