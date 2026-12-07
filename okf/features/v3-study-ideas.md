@@ -1478,3 +1478,16 @@ modules that were still missing in the study.
   workbench with all switches; the new window is the entry.
 * **[U]** Whether the old windows shall be removed; whether fleets,
   trade routes and guild matters become situations too; portraits.
+
+## 56. One window for everything the player sets for themselves
+
+* **[E]** (owner, 2026-12-07) Music and sound effects were not expected
+  under "Help and options" in the group of knowledge. All of this shall
+  be more gathered, together with the account and the group "Me" in the
+  menu.
+* **[V]** One window "Settings and account" lies in the group "Me". Its
+  tabs: sound (music, sound effects, volume, mute all), display and map,
+  sign-in, notifications, game, activity, help. The entry "Help and
+  options" leaves the menu; the cog at the top opens the same window.
+* **[U]** Whether profile and logo also move into this window.
+
