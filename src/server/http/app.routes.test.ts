@@ -5,7 +5,7 @@ import * as webauthn from '@simplewebauthn/server';
 import { describe, expect, it, vi } from 'vitest';
 import { createInvitation } from '../auth.ts';
 import type { Mail } from '../mail.ts';
-import { addPlanet, addUser } from '../test-helpers.ts';
+import { addPlanet, addUser, setClock } from '../test-helpers.ts';
 import { asAdmin, start } from '../../test/http.ts';
 import { actionKeys } from './action-keys.ts';
 import { adminRoutes } from './admin.ts';
@@ -532,10 +532,10 @@ describe('player actions', () => {
   });
 
   it('an app that only lies open sets no activity: what the page sends by itself does not (#855)', async () => {
-    const { ctx, call } = await player();
+    const { ctx: game, call } = await player();
     await call('POST', '/api/login', { name: 'Anna', password: 'secret1' });
-    const t0 = ctx.now();
-    ctx.clock.t += 8 * 3_600_000;
+    const before = game.now();
+    setClock(game, game.now() + 8 * 3_600_000);
     for (const body of [
       { type: 'read' },
       { type: 'seeGuildChat', id: 1 },
@@ -545,11 +545,11 @@ describe('player actions', () => {
     ])
       await call('POST', '/api/action', body);
     await call('GET', '/api/state');
-    expect(ctx.players.lastActive().u_Anna).toBe(t0);
-    expect(ctx.planets.activeTimes()).toEqual({ p1_1_5: t0 });
+    expect(game.players.lastActive().u_Anna).toBe(before);
+    expect(game.planets.activeTimes()).toEqual({ p1_1_5: before });
     // An action the player starts does.
     await call('POST', '/api/action', { type: 'rename', name: 'X' });
-    expect(ctx.players.lastActive().u_Anna).toBe(ctx.now());
+    expect(game.players.lastActive().u_Anna).toBe(game.now());
   });
 
   it('audits universe settings as an admin write with before and after', async () => {

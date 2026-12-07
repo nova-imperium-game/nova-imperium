@@ -45,8 +45,12 @@ export function recordActivity(
  * `seeGuildChat`, `readPrivateMessages`; `view`) and an unknown name set none,
  * so an app that only lies open never shows „Aktiv“.
  */
-export function recordActionActivity(ctx: Ctx, u: User, type: string): void {
-  if (countsAsPlayAction(type)) recordActivity(ctx, u, 'action');
+export function recordActionActivity(
+  context: Ctx,
+  account: User,
+  type: string,
+): void {
+  if (countsAsPlayAction(type)) recordActivity(context, account, 'action');
 }
 
 /** The public activity of every planet and moon that shows one now. */
