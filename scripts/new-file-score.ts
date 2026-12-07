@@ -87,7 +87,7 @@ function checkNew(file: string, text: string | undefined, standard: Standard) {
 /** One message per new mutated file without a good score, and per bad score file. */
 export function problems(input: Input): string[] {
   const mutated = new Set(input.mutated);
-  const out = input.added
+  const lines = input.added
     .filter(
       (file) => mutated.has(file) && input.standard.floors[file] === undefined,
     )
@@ -101,22 +101,22 @@ export function problems(input: Input): string[] {
   for (const name of Object.keys(input.scores)) {
     const file = sourceOf(name);
     if (!mutated.has(file))
-      out.push(
+      lines.push(
         `${FOLDER}/${name} belongs to ${file}, which Stryker does not mutate (any more): remove it.`,
       );
   }
-  return out;
+  return lines;
 }
 
 /** The text of every score file of the checkout at <root>, by file name. */
 export function scoreTexts(root: string): Record<string, string> {
   const folder = path.join(root, FOLDER);
   if (!existsSync(folder)) return {};
-  const out: Record<string, string> = {};
+  const lines: Record<string, string> = {};
   for (const name of readdirSync(folder).sort())
     if (name.endsWith('.txt'))
-      out[name] = readFileSync(path.join(folder, name), 'utf8');
-  return out;
+      lines[name] = readFileSync(path.join(folder, name), 'utf8');
+  return lines;
 }
 
 /** The files added since <base>; a rename is not an addition. */
@@ -135,11 +135,11 @@ export function toWrite(
   scores: Readonly<Record<string, number>>,
   standard: Standard,
 ): Record<string, string> {
-  const out: Record<string, string> = {};
+  const lines: Record<string, string> = {};
   for (const [file, value] of Object.entries(scores))
     if (standard.floors[file] === undefined)
-      out[scoreFileOf(file)] = `${Math.floor(value * 100) / 100}\n`;
-  return out;
+      lines[scoreFileOf(file)] = `${Math.floor(value * 100) / 100}\n`;
+  return lines;
 }
 
 function standardAt(root: string): Standard {
