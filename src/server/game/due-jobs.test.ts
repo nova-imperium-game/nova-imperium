@@ -1,6 +1,7 @@
 // The due jobs of the game clock (#377, owner, 2026-11-30): a feature stores a
 // job with a due time, and the tick runs it in time order with the fleets and
 // the planned starts, the arrivals first at an equal time, also after a pause.
+import Database from 'better-sqlite3';
 import { describe, expect, it, vi } from 'vitest';
 import type { Fleet } from '../../core/types.ts';
 import { addPlanet, addUser, setClock, testCtx } from '../test-helpers.ts';
@@ -159,6 +160,104 @@ describe('the due jobs in the tick (#377)', () => {
     const logs: string[] = [];
     tick(context, (message) => void logs.push(message), { other: () => {} });
     expect(logs).toHaveLength(1);
+  });
+});
+
+describe('the due jobs that do not run, or do not move on (#377)', () => {
+  it('runs a job that is due at exactly this moment', () => {
+    const context = world();
+    const seen: string[] = [];
+    context.dueJobs.store('vote', context.now());
+    expect(
+      tick(context, undefined, { vote: () => void seen.push('vote') }),
+    ).toBe(1);
+    expect(seen).toEqual(['vote']);
+    expect(context.dueJobs.list()).toEqual([]);
+  });
+
+  it('skips a job that is not due any more or gone when it runs, without a log', () => {
+    for (const live of [
+      (moment: number) => ({
+        id: 1,
+        kind: 'vote',
+        dueAt: moment + 1000,
+        data: null,
+      }),
+      () => null,
+    ]) {
+      const context = world();
+      const stored = context.dueJobs.store('vote', context.now() - 5);
+      const seen: string[] = [];
+      const dueJobs = Object.create(context.dueJobs, {
+        find: { value: () => live(context.now()) },
+      });
+      const logs: string[] = [];
+      expect(
+        tick({ ...context, dueJobs }, (message) => void logs.push(message), {
+          vote: () => void seen.push('vote'),
+        }),
+      ).toBe(0);
+      expect(seen).toEqual([]);
+      expect(logs).toEqual([]);
+      expect(context.dueJobs.find(stored)).not.toBeNull();
+    }
+  });
+
+  it('names the missing handler of a job in the error it logs', () => {
+    const context = world();
+    context.dueJobs.store('gone', context.now() - 1);
+    const errors: unknown[] = [];
+    tick(context, (_message, error) => void errors.push(error), {
+      other: () => {},
+    });
+    expect(errors).toEqual([new Error('No handler for the due job kind gone')]);
+  });
+
+  it('leaves a job stored when the database writer is busy', () => {
+    const context = world();
+    const stored = context.dueJobs.store('vote', context.now() - 5);
+    const busy = () => {
+      throw new Database.SqliteError('database is locked', 'SQLITE_BUSY');
+    };
+    const logs: string[] = [];
+    tick(context, (message) => void logs.push(message), { vote: busy });
+    expect(logs).toEqual([]);
+    expect(context.dueJobs.find(stored)).not.toBeNull();
+    const seen: string[] = [];
+    tick(context, undefined, { vote: () => void seen.push('vote') });
+    expect(seen).toEqual(['vote']);
+    expect(context.dueJobs.find(stored)).toBeNull();
+  });
+
+  it('keeps a job that ran and is due again, passes over it, runs the later one and alarms once', () => {
+    const context = world();
+    const current = context.now();
+    const stuck = context.dueJobs.store('vote', current - 20);
+    context.dueJobs.store('later', current - 10);
+    // Every delete of the stuck job is lost: it stays as it was.
+    const dueJobs = Object.create(context.dueJobs, {
+      delete: {
+        value: (entry: number) =>
+          entry === stuck ? false : context.dueJobs.delete(entry),
+      },
+    });
+    const seen: string[] = [];
+    const jobs: DueJobHandlers = {
+      vote: () => void seen.push('vote'),
+      later: () => void seen.push('later'),
+    };
+    const logs: [string, unknown][] = [];
+    const record = (message: string, error: unknown) =>
+      logs.push([message, error]);
+    expect(tick({ ...context, dueJobs }, record, jobs)).toBe(2);
+    expect(seen).toEqual(['vote', 'later']);
+    expect(logs).toEqual([
+      [
+        `The job ${stuck} vote ${current - 20} did not move on; it is kept and skipped`,
+        new Error(`Stuck event: job ${stuck} vote ${current - 20}`),
+      ],
+    ]);
+    expect(context.dueJobs.find(stuck)).not.toBeNull();
   });
 });
 

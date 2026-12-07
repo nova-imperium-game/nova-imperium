@@ -179,6 +179,57 @@ describe('the launch of an Auspex-Sondenschiff', () => {
 });
 
 describe('the arrival and the stay', () => {
+  it('tells the owner that the ship stands, pushed like a fleet message', () => {
+    const scene = world(2);
+    subscribePush(scene.game, 'u_Anna');
+    launch(scene.game, scene.anna);
+    const ship = scene.game.fleets
+      .all()
+      .find((entry) => entry.mission === 'sonar')!;
+    setClock(scene.game, ship.arr);
+    tick(scene.game);
+    expect(
+      scene.game.reports.ofPlayer('u_Anna').map((report) => report.title),
+    ).toEqual(['Auspex-Sondenschiff steht [1:8:9]']);
+    expect(queuedPushes(scene.game)).toContainEqual({
+      user: 'u_Anna',
+      kind: 'messages',
+      topic: 'fleet',
+    });
+  });
+
+  it('tells the owner of a second ship that the position is taken, pushed like a fleet message', () => {
+    const { game } = standing();
+    subscribePush(game, 'u_Anna');
+    const before = game.reports.ofPlayer('u_Anna').length;
+    const late = flight(game, {
+      id: 'late',
+      owner: 'u_Anna',
+      mission: 'sonar',
+      to: FREE_ID,
+      toC: FREE,
+      state: 'out',
+      arr: game.now() + 10,
+      hold: HOUR_MS,
+      ships: { sonarship: 1 },
+      cargo: { m: 0, c: 0, d: 0 },
+    });
+    setClock(game, late.arr);
+    tick(game);
+    const titles = game.reports
+      .ofPlayer('u_Anna')
+      .map((report) => report.title);
+    expect(titles).toHaveLength(before + 1);
+    expect(titles).toContain(
+      'Auspex-Sondenschiff stationieren [1:8:9] gescheitert',
+    );
+    expect(queuedPushes(game)).toContainEqual({
+      user: 'u_Anna',
+      kind: 'messages',
+      topic: 'fleet',
+    });
+  });
+
   it('stands at the position in the state hold and sends a second arrival home', () => {
     const { game, id } = standing();
     expect(game.fleets.get(id)).toMatchObject({ state: 'hold' });

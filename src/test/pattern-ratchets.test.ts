@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { findAll, PATTERNS, ratchets } from '../../scripts/pattern-checks.ts';
+import { structureRatchets } from '../../scripts/pattern-structure.ts';
 import { parseCounts } from '../../scripts/ratchet.ts';
 
 describe('the ratchets of the patterns (#546)', () => {
@@ -17,11 +18,23 @@ describe('the ratchets of the patterns (#546)', () => {
     for (const ratchet of ratchets()) {
       const number = PATTERNS.find(
         (pattern) => pattern.file === ratchet.file,
-      )!.number;
+      )?.number;
+      if (number === undefined) continue;
       expect(
         parseCounts(readFileSync(ratchet.file, 'utf8'), ratchet.file),
         ratchet.file,
       ).toEqual(everything.get(number));
     }
+  });
+
+  it('hold the structure checks too, each with the findings of the tree', async () => {
+    for (const ratchet of structureRatchets())
+      expect(
+        parseCounts(readFileSync(ratchet.file, 'utf8'), ratchet.file),
+        ratchet.file,
+      ).toEqual(await ratchet.find(process.cwd()));
+    expect(ratchets()).toHaveLength(
+      PATTERNS.length + structureRatchets().length,
+    );
   });
 });
