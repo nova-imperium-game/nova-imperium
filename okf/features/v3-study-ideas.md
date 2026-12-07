@@ -1939,3 +1939,34 @@ modules that were still missing in the study.
   final ones are painted, rendered or generated is open. Names of ships
   and classes per race, the fleet make-up per race and logos per race
   are not done.
+
+## 76. Foreign houses, succession disputes and the split of a realm
+
+* **[E]** (owner, 2026-12-07) Other houses should play along as vassals
+  and opponents, not only humans. There must not be too many, otherwise
+  no planet is left; only so many that the player meets a new one now
+  and then.
+* **[E]** (owner, 2026-12-07) With such houses there can be disputes
+  over the succession and the realm can split if the player does not
+  take care; a player quickly loses much power when the needs of the
+  citizens are ignored too much.
+* **[V]** Five houses led by the game: a trading house of humans, a
+  clan of the Glutgeborenen, a tree people, a dynasty of the Eternal and
+  a brood mother. One shows itself per stage from stage 4 on. A house is
+  vassal, ally, neutral or opponent, has a popularity value towards the
+  player, wants one thing and remembers how it was treated. Vassals pay
+  tribute and send troops.
+* **[V]** Each house opens in a detail window with its portrait, the
+  council picture, the options by stance (offer the fief, propose a
+  marriage, demand tribute, grant the wish, a seat in the council, raise
+  the tribute, release) and a table of what it weighs. Its seat is a
+  banner on the map that can be clicked.
+* **[V]** A danger value for the succession is computed from an open
+  succession, worlds with a mood below 50 and houses with a claim that
+  do not like the player. If the commander dies while the danger is
+  high, the discontented worlds follow the rival heir; the main world
+  always stays. They come back by giving the citizens a say, by a
+  contract of inheritance with the claiming house, or by force.
+* **[U]** How many houses a round really carries, how a house led by
+  the game behaves over a whole round, and whether a player can inherit
+  a house.
