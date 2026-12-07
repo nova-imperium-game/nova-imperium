@@ -4,6 +4,12 @@
 // (scripts/ratchet.ts). One pass of the TypeScript parser over the
 // production files of src/ (no tests, src/test/, generated files or
 // src/server/test-helpers.ts), and for pattern 2 the Svelte files too:
+//   1 catalog   a comparison (`=== 'key'`, `case 'key':`) with the key of a
+//               catalog entry (a folder of src/features/ with an entry.ts)
+//               outside src/features/ and the rule modules
+//               src/core/components/: only the rule module of a component
+//               asks for a key (#825, owner, 2026-12-07, [V]; a key that
+//               is also another word, `spy`, counts too)
 //   2 texts     a string with German in it (a German letter or a German
 //               function word, [V] the heuristic) outside the text files
 //               (*.de.ts, *-texts.ts, src/core/lexicon/) and the
@@ -29,7 +35,7 @@
 //        the base (the CI passes HEAD^1; locally the merge base with
 //        origin/main)
 //   node scripts/pattern-checks.ts --write    lowers the ratchet files
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'svelte/compiler';
 import typescript from 'typescript';
@@ -61,6 +67,8 @@ export interface Pattern {
    * that has no finding, never keep one back.
    */
   prefilter: (text: string) => boolean;
+  /** Reads what the check needs from the checkout at <root>, once per run. */
+  prepare?: (root: string) => void;
 }
 
 /** The files that may write a stock (pattern 3, until #575). */
@@ -220,6 +228,39 @@ const usesDatabase = (node: typescript.Node): boolean =>
       'ctx') ||
   isCallOf(node, 'prepare');
 
+/** The keys of the catalog entries: the folders of src/features/ with an entry.ts. */
+let catalogKeys: ReadonlySet<string> = new Set();
+
+/** Reads the keys of the catalog entries of the checkout at <root> (none without src/features/). */
+export function readCatalogKeys(root: string): ReadonlySet<string> {
+  const folder = path.join(root, 'src/features');
+  return new Set(
+    existsSync(folder)
+      ? readdirSync(folder, { withFileTypes: true })
+          .filter(
+            (entry) =>
+              entry.isDirectory() &&
+              existsSync(path.join(folder, entry.name, 'entry.ts')),
+          )
+          .map((entry) => entry.name)
+      : [],
+  );
+}
+
+/** A string that is the key of a catalog entry. */
+const isCatalogKey = (node: typescript.Node): boolean =>
+  typescript.isStringLiteralLike(node) && catalogKeys.has(node.text);
+
+/** A comparison with the key of a catalog entry, or a `case` of one. */
+function asksForKey(node: typescript.Node): boolean {
+  if (typescript.isCaseClause(node)) return isCatalogKey(node.expression);
+  return (
+    typescript.isBinaryExpression(node) &&
+    COMPARES.has(node.operatorToken.kind) &&
+    (isCatalogKey(node.left) || isCatalogKey(node.right))
+  );
+}
+
 /** The text files of pattern 2 and the migrations, which it does not read. */
 const isTextFile = (file: string): boolean =>
   /\.de\.ts$|-texts\.ts$/.test(file) ||
@@ -242,6 +283,21 @@ function mayHandlePlaceId(text: string): boolean {
 
 /** The checked patterns, by the number of their page. */
 export const PATTERNS: readonly Pattern[] = [
+  {
+    number: 1,
+    file: 'ratchets/pattern-01-catalog.txt',
+    what: 'comparisons with a catalog key outside the entries and the component modules',
+    reads: (file) =>
+      file.endsWith('.ts') &&
+      !file.startsWith('src/features/') &&
+      !file.startsWith('src/core/components/') &&
+      !isTextFile(file),
+    prefilter: (text) => [...catalogKeys].some((name) => text.includes(name)),
+    prepare: (root) => {
+      catalogKeys = readCatalogKeys(root);
+    },
+    finds: asksForKey,
+  },
   {
     number: 2,
     file: 'ratchets/pattern-02-texts.txt',
@@ -394,6 +450,7 @@ export function findIn(
 
 /** The findings per pattern number and file of the checkout at <root>. */
 export function findAll(root: string): Map<number, Map<string, number>> {
+  for (const pattern of PATTERNS) pattern.prepare?.(root);
   const everything = new Map(
     PATTERNS.map((pattern) => [pattern.number, new Map<string, number>()]),
   );

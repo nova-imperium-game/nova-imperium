@@ -218,3 +218,4 @@ description: 'Catalog entries as typed data with components (produces, consumes,
 * `src/core/catalog.test.ts`: the catalog built from the entries.
 * `src/core/components/combat.test.ts`, `src/core/components/unit.test.ts`, `src/core/components/limit.test.ts`, `src/core/components/mobile.test.ts`, `src/core/components/energy-threshold.test.ts`: the contract tests of the components.
 * `src/core/locks-reference.test.ts`: the locks, frozen.
+* `scripts/pattern-checks.ts`, ratchet `ratchets/pattern-01-catalog.txt`: a comparison or `case` with the key of a catalog entry (a folder of `src/features/` with an entry file) outside `src/features/` and the rule modules `src/core/components/` (#825; owner, 2026-12-07). **[V]** A key that is also another word counts too (`survey`, a report type).
