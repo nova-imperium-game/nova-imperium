@@ -1,0 +1,10 @@
+{
+  "kind": "added",
+  "path": "*.round.startDistance",
+  "reason": "The rules of the round read the new minimum distance of the start planets, 1 when the universe has no value (#400).",
+  "source": [
+    "okf/log/2026-12-07-start-choice-server.md",
+    "src/core/start-choice.ts: roundSettings",
+    "owner, 2026-11-25, 91b and 99a; issue #400"
+  ]
+}

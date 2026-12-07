@@ -1,0 +1,10 @@
+{
+  "kind": "added",
+  "path": "*.startChoice",
+  "reason": "The state carries the key startChoice, null unless a player without a planet has to choose (#400).",
+  "source": [
+    "okf/log/2026-12-07-start-choice-server.md",
+    "src/core/start-choice.ts: roundSettings",
+    "owner, 2026-11-25, 91b and 99a; issue #400"
+  ]
+}
