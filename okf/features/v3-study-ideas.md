@@ -1715,3 +1715,41 @@ modules that were still missing in the study.
   and a bar above the tree offers „Erforschen“ with the cost. A click on
   any other research makes it the goal; the bar then offers the next
   step on the way.
+
+## 68. Guild politics
+
+* **[E]** (owner, 2026-12-07) A new system: guild politics. Politics,
+  decisions and common missions are part of a guild too. Missions that a
+  single player receives can be shared with the guild, if they are large
+  enough; not all missions are shareable. Decisions on planets are
+  mostly for one player only, but their chains can escalate into large
+  uprisings, for whose crushing the guild is called in. So the systems
+  mesh.
+* **[E]** (owner, 2026-12-07) A guild's politics could be (for example
+  the Hanse): every player solves problems alone, profit is the highest
+  good, and who does not keep to it meets consequences, up to leaving
+  the guild. Such decisions are social rather than technical systems.
+* **[E]** (owner, 2026-12-07) A fee inside the guild can be set, like
+  10 % of all exchange deals or 1 % of all income. The technical system
+  allows paying this fee only in part or not at all. The guild reacts
+  when it notices.
+* **[V]** A tab „Politik“ in the guild window. A guild has a doctrine
+  (Hanse, Schwurbund, Freie Sterne), which presets rules and fee.
+* **[V]** Four rules (follow calls for help, pay the fee, do not
+  undercut members, report attacks), each on or off and with one
+  consequence: warning, fine, loss of rank, expulsion. The game enforces
+  none of them.
+* **[V]** The fee: each member chooses to pay all, half or nothing. The
+  guild sees what arrives; its treasurer estimates what is due. Half is
+  noticed after about two weeks, nothing at once. Standing in the guild
+  falls, and the consequence of the rule follows.
+* **[V]** The leadership decides about a member under suspicion: talk,
+  fine, expel or look away. Looking away makes others pay less.
+* **[V]** Shared missions: a large mission can be offered to the guild;
+  a mission about a single world stays with the player. An escalated
+  chain („Aufstand auf Golgatha“) needs more troops than the player has.
+  Under the Hanse members name a price, in the Schwurbund they come
+  free, in the Freie Sterne they come if the player's standing is high.
+* **[U]** How votes on shared missions work; how the reward is split;
+  what the treasury is spent on; how a member can prove or hide income;
+  doctrines chosen by vote instead of by the leadership; all numbers.
