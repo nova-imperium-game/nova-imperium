@@ -131,4 +131,29 @@ describe('the screen „Neue Runde“', () => {
     expect(html).not.toContain('<img');
     expect(html).toContain('&lt;img');
   });
+
+  it('joins the rows without a separator and leaves out what is missing', () => {
+    const full = startChoiceHTML(choice({ lookBack: LOOK }), 5);
+    expect(full).toContain('</li><li>');
+    expect(full).toContain('</tr><tr>');
+    expect(full).toContain('</option><option');
+    expect(full).toContain('<td class="n"></td>');
+    expect(full).not.toContain('Stryker');
+    const bare = startChoiceHTML(
+      choice({ lookBack: { ...LOOK, yours: null } }),
+      5,
+    );
+    expect(bare).not.toContain('<table>');
+    expect(bare).toContain('</h3><p>');
+    const noTime = startChoiceHTML(
+      choice({
+        lookBack: { ...LOOK, yours: { ...LOOK.yours, playtime: null } },
+      }),
+      5,
+    );
+    expect(noTime.match(/<tr>/g)).toHaveLength(5);
+    const none = startChoiceHTML(choice(), 5);
+    expect(none).toContain('<div class="bd">\n<p>');
+    expect(none).not.toContain('<h3>');
+  });
 });
