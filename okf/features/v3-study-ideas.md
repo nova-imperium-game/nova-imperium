@@ -2000,3 +2000,40 @@ modules that were still missing in the study.
   and the age of death of the commander.
 * **[U]** Which traits exist in the end and how they are balanced, and
   how strongly stress shortens the life of a commander.
+
+## 78. Map bar, information at the place, and the own play test
+
+* **[E]** (owner, 2026-12-07) The legend is removed because the map
+  filter exists now, and the filter must not stick out over the map bar.
+* **[E]** (owner, 2026-12-07) Information that is only in the situation
+  slider, such as fleet movements and auspex reconnaissance, should also
+  stand at the places it concerns, so nobody has to search the slider,
+  but without looking overloaded.
+* **[E]** (owner, 2026-12-07) The details that so far stood only in the
+  knowledge base are to be built into the demo.
+* **[V]** The map filter is the last segment of the map bar and opens
+  below it. The key to the signs sits at the end of the filter panel.
+* **[V]** A short box "Here" with at most three lines stands in the
+  window of a world and in the selection of a planet: fleets arriving
+  or leaving, buildings about to finish, the last auspex report. On the
+  map the arrival time stands at the target system.
+* **[V]** Proposals of the council and calls of the guild open in
+  detail windows; lists keep one line each. Foreign houses send envoys
+  on their own and take silence badly. Seceded worlds deliver nothing
+  until the realm is one again. Stress shortens the expected lifetime
+  of the commander.
+* **[V]** Findings of the play test that were fixed: labels on the map
+  no longer print over each other, territory rings are hidden in the
+  far view where they merged into a blob, the demand of a world appears
+  only once politics exists, and the phone shows the sum of the realm.
+* **[E]** (owner, 2026-12-07) The owner asks whether an economy with
+  more resources and processing steps than three, like the chains of
+  goods in Anno, with production unlocked by new buildings on the
+  planets, fits the game.
+* **[U]** Whether chains of goods fit: the study recommends a small
+  second tier of three or four goods made on specialised worlds and
+  moved by the existing convoys, not a deep tree. Not decided.
+* **[U]** Still open after the play test: at system zoom the stock
+  chips, tribute labels and territory names compete for the same space;
+  the top bar grows to fifteen entries by stage 6 without grouping; the
+  sidebar button for the command centre duplicates the top entry.
