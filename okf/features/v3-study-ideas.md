@@ -1890,3 +1890,52 @@ modules that were still missing in the study.
 * **[V]** A right click on the map only opens the context menu.
 * **[U]** The image of the hole itself is computed for one viewing angle
   and does not yet change with the camera.
+
+## 75. Sum of the realm, races to look at, faces
+
+* **[E]** (owner, 2026-12-07) The total amount of resources is shown
+  nowhere, even at the end of the game with the research and buildings
+  needed for it. It has to go into the interface.
+* **[E]** (owner, 2026-12-07) The races and their ships should be built
+  in as examples to get a feeling for the effect. The admin panel lets
+  the owner change the race at any time, and with it the interface, the
+  sound, the fleet and the design of the buildings. Only one planet per
+  race is finished in the last stage, and one battle against each of the
+  other races. Changing the race only changes which planets and which
+  fleet belong to the player; the rest stays. The races set a different
+  focus and that should be visible: the Brut has many planets, all
+  undeveloped but one. Buildings and resource pits follow the race, like
+  the fleets.
+* **[E]** (owner, 2026-12-07) For talks with other players and with
+  peoples in missions the owner wants moving portraits as in
+  Civilization VI or Crusader Kings III, in fitting surroundings, and
+  pictures of the council at the top of such windows. They may be
+  prerendered. Whether a decision pleases the counterpart is read in the
+  face and in the mood picture of the council: an unpopular decision of
+  an unpopular ruler has them at each other's throats, the same decision
+  of a popular ruler only causes discontent. Peoples have a popularity
+  value towards the player; with other players it depends on actions:
+  at war their portrait is armoured, with much trade it is open. Players
+  choose their looks from a predefined stock in addition to the logo;
+  races have their own portraits and logos.
+* **[E]** (owner, 2026-12-07) The text in the boxes of the jump gate
+  window cannot be read; the same must be fixed wherever it occurs.
+* **[V]** A row „Reich“ above the list of worlds shows the sum of all
+  stores from stage 5 on; a click opens a table per world with the yield
+  per hour and the storage room.
+* **[V]** Three races in the study: Imperium, the Eternal (few tomb
+  worlds, most asleep, obelisks, sickle ships) and the Brut (many nests,
+  small grown ships). Frames, generated music, ship hulls and colours,
+  building shapes, colours of the pits and the list of worlds follow
+  the race. The battle view takes the hulls of both races.
+* **[V]** Portraits are drawn, animated figures (blinking, breathing,
+  shaking the head in anger) for five kinds: humans, the Eternal, the
+  Brut, the Glutgeborenen and a tree people, each in a surrounding.
+  Mood has five steps from enthusiastic to hostile, computed from the
+  popularity and the effect of a choice. Hovering over an option shows
+  how the counterpart and the council would take it; after the choice
+  the reaction stays for a moment.
+* **[U]** The quality of the portraits is a placeholder; whether the
+  final ones are painted, rendered or generated is open. Names of ships
+  and classes per race, the fleet make-up per race and logos per race
+  are not done.
