@@ -21,7 +21,11 @@ import {
   PATTERNS,
   productionFiles,
 } from '../../scripts/pattern-checks.ts';
-import { ACTIONS_RATCHET, AUDIT } from '../../scripts/pattern-structure.ts';
+import {
+  ACTIONS_RATCHET,
+  AUDIT,
+  COMPONENTS_RATCHET,
+} from '../../scripts/pattern-structure.ts';
 
 /** The findings of pattern <number> in <code> as the file <file>. */
 const count = (
@@ -278,6 +282,8 @@ describe('the files the checks read', () => {
     );
     putFile(AUDIT, 'the audit names `build` only\n');
     putFile(ACTIONS_RATCHET, '');
+    putFile(COMPONENTS_RATCHET, '');
+    putFile('src/core/components/a.ts', '');
     const said: string[] = [];
     vi.spyOn(console, 'log').mockImplementation(
       (line: string) => void said.push(line),
@@ -286,7 +292,7 @@ describe('the files the checks read', () => {
       (line: string) => void said.push(line),
     );
     expect(await main(root, [], false)).toBe(1);
-    expect(said.filter((line) => line.includes('allows 0'))).toHaveLength(5);
+    expect(said.filter((line) => line.includes('allows 0'))).toHaveLength(6);
     expect(await main(root, ['--write'], false)).toBe(0);
     // --write never adds a line.
     expect(

@@ -5,7 +5,10 @@
 //   7 audit   an action of `ACTIONS` that okf/architecture/action-checks.md
 //             does not name in a code span: nobody has checked where its
 //             rules live (pattern 7, the audit of #214, the guard of #544)
-import { readFileSync } from 'node:fs';
+//   12 tests  a component file of src/core/components/ with no test of its
+//             own: neither components/<name>.test.ts nor core/<name>.test.ts
+//             (pattern 12, #825)
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Counts, Ratchet } from './ratchet.ts';
 
@@ -31,6 +34,32 @@ export async function actionNames(root: string): Promise<string[]> {
   return generated.ACTION_INPUTS.flatMap(([, inputs]) => Object.keys(inputs));
 }
 
+/** The folder of the components. */
+export const COMPONENTS = 'src/core/components';
+
+/** The ratchet file of pattern 12. */
+export const COMPONENTS_RATCHET = 'ratchets/pattern-12-components.txt';
+
+/**
+ * The components among <files> (the file names of the folder of the components
+ * and of src/core) that have no test: a component `<name>.ts` needs
+ * `<name>.test.ts` beside it or in src/core. A component that holds only types
+ * (`offered.ts`) is tested where its rule runs (`src/core/offered.test.ts`).
+ */
+export function untested(
+  components: readonly string[],
+  beside: ReadonlySet<string>,
+  core: ReadonlySet<string>,
+): string[] {
+  return components
+    .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+    .map((file) => file.slice(0, -'.ts'.length))
+    .filter(
+      (name) => !beside.has(`${name}.test.ts`) && !core.has(`${name}.test.ts`),
+    )
+    .sort();
+}
+
 /** The ratchets of the structure checks. */
 export function structureRatchets(): Ratchet[] {
   return [
@@ -49,6 +78,25 @@ export function structureRatchets(): Ratchet[] {
             readFileSync(path.join(root, AUDIT), 'utf8'),
           ).map((name) => [name, 1]),
         ),
+    },
+    {
+      file: COMPONENTS_RATCHET,
+      what: 'components without a test of their own',
+      bare: true,
+      header: [
+        `Pattern 12 (okf/architecture/patterns/): the files of ${COMPONENTS}/ with no <name>.test.ts beside them or in src/core (#825).`,
+        'The list may only shrink; only the owner raises a line. Lower it with: node scripts/pattern-checks.ts --write',
+      ],
+      find: (root): Counts => {
+        const beside = new Set(readdirSync(path.join(root, COMPONENTS)));
+        const core = new Set(readdirSync(path.join(root, 'src/core')));
+        return new Map(
+          untested([...beside], beside, core).map((name) => [
+            `${COMPONENTS}/${name}.ts`,
+            1,
+          ]),
+        );
+      },
     },
   ];
 }

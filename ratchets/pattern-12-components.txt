@@ -1,0 +1,2 @@
+# Pattern 12 (okf/architecture/patterns/): the files of src/core/components/ with no <name>.test.ts beside them or in src/core (#825).
+# The list may only shrink; only the owner raises a line. Lower it with: node scripts/pattern-checks.ts --write

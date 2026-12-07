@@ -109,3 +109,4 @@ description: 'Which tests each component of the patterns brings: contract tests,
 ## Checked by
 
 * `src/core/components/combat.test.ts`, `src/core/components/unit.test.ts`, `src/core/components/limit.test.ts`, `src/core/components/mobile.test.ts`, `src/core/components/energy-threshold.test.ts`: the contract tests per component.
+* `scripts/pattern-structure.ts`, ratchet `ratchets/pattern-12-components.txt`: a component file of `src/core/components/` with no `<name>.test.ts` beside it or in `src/core` (#825). A component of types only (`offered`) is tested where its rule runs, in `src/core/offered.test.ts`.
