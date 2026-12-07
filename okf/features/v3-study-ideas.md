@@ -1598,3 +1598,27 @@ modules that were still missing in the study.
 * **[U]** Whether a card that has grown shows more of its content (more
   rows) instead of empty ground; whether the window „Lagebild“ is still
   needed beside the tab.
+
+## 60. The slider at the lower edge is a band of messages
+
+* **[E]** (owner, 2026-12-07) The slider at the lower edge is very full.
+  It shows either urgent things or, if there are none, information that
+  passes through. „Braucht dich“ is such a message, and so is an enemy
+  fleet on its way. In the slider the player can say „zur Kenntnis
+  genommen“, and then it goes on with other information.
+* **[E]** (owner, 2026-12-07) The slider may use the whole width.
+* **[V]** The band shows exactly one message: a tag (urgent, needs you,
+  information), the title, one line of explanation, a countdown if there
+  is one, „Öffnen“ and „Zur Kenntnis“. The badge with the count of open
+  things is gone; a small „noch n“ remains.
+* **[V]** Order: urgent events and urgent needs first, then the other
+  needs, then what is happening. While something urgent is open, only
+  urgent messages are shown; otherwise the others rotate.
+* **[V]** „Zur Kenntnis“ takes a message out of the band only. In the
+  opened sheet (tab „Braucht dich“, time line) it stays. With nothing
+  left the band says „Alles ruhig“.
+* **[V]** On a wide screen the band spans the width beside the bar of
+  worlds; on a phone it keeps title, countdown and the tick.
+* **[U]** Whether an acknowledged urgent message comes back shortly
+  before its deadline; whether acknowledging is remembered across
+  sessions; whether sound or colour announces a new urgent message.

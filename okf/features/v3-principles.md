@@ -60,6 +60,7 @@ values.
 | 36 | **Research takes the clicking away** | The larger the realm, the fewer single worlds the player must click; each level of two researches removes one kind of handling, and automation never fails silently | [Ideas of the study](/features/v3-study-ideas.md), section 57 |
 | 37 | **What the realm moves is seen on the map** | Tribute, supply and regular deliveries fly as convoys that can be clicked, escorted and intercepted | [Ideas of the study](/features/v3-study-ideas.md), section 58 |
 | 38 | **Fixed places, nothing floats over the map** | The sheet at the lower edge says what happens and what needs the player; the dashboard says where the round stands; decisions are taken in the window a line opens | [Ideas of the study](/features/v3-study-ideas.md), section 59 |
+| 39 | **One message at a time** | The band at the lower edge shows a single message over the whole width: urgent ones first and alone, otherwise information passes through; the player acknowledges and the next one follows | [Ideas of the study](/features/v3-study-ideas.md), section 60 |
 
 Sources of the owner behind single lines:
 
