@@ -885,3 +885,8 @@ and one CI run (26.11.24; #347 for 26.11.25).
   „blocks“ when it concerns security or is marked „Critical“: it is fixed
   before the merge. Every other finding gets an answer in its thread (fixed,
   or why not) before the merge.
+
+## Scope list in the release pull request
+
+* **[E]** The release pull request lists the issues of its scope; a deviation shows there (owner, 2026-11-30, #530).
+* **[V]** `scripts/release-pr.sh` calls `scripts/release-scope.ts` with the pull requests merged since the last tag. The section „Issues of this release“ lists every issue they close with its labels. An issue that was never `ready` is marked „außerhalb des Umfangs“; a comment of the owner that starts with „Ausnahme“ marks it as accepted. A failed read leaves the section out and stops nothing. The loop reads the list before it tells the owner that the release is ready.

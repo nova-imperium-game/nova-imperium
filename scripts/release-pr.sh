@@ -181,6 +181,15 @@ unmerged_marker='<!-- release-pr: unmerged-hotfix -->'
 
 # Squash merges end their subject with the pull request number.
 pulls=$(git log --format='- %s' "$range" | grep -E '\(#[0-9]+\)$' || true)
+# The issues those pull requests close, each with its labels, and a mark for
+# every one outside the scope of the release (owner, 2026-11-30, #530). A
+# help only: a failed read leaves the section out and stops nothing. Not run
+# without a repository (the tests of this script).
+scope=
+if [ -n "${GITHUB_REPOSITORY:-}" ] && [ -n "$pulls" ]; then
+  # shellcheck disable=SC2046
+  scope=$(node scripts/release-scope.ts $(printf '%s\n' "$pulls" | sed -E 's/.*\(#([0-9]+)\)$/\1/') || true)
+fi
 {
   printf 'Merging this pull request releases **%s** from `%s`: tag.yml tags it after the CI push run, release.yml publishes the image and the GitHub release.\n\n' "$version" "$base"
   printf '## Neuigkeiten (CHANGELOG.md, German)\n\n'
@@ -190,6 +199,7 @@ pulls=$(git log --format='- %s' "$range" | grep -E '\(#[0-9]+\)$' || true)
     printf 'Keine für Spieler sichtbaren Änderungen.\n\n'
   fi
   printf '## Pull requests since %s\n\n%s\n\n' "${last:-the start}" "${pulls:-- (direct commits only)}"
+  [ -z "$scope" ] || printf '%s\n\n' "$scope"
   printf '## Before the merge\n\n'
   printf -- '- [ ] Texts checked: German, match their pull requests, one entry per feature, nothing internal or secret\n'
   printf -- '- [ ] CI Gate green: this pull request changes only `VERSION`, `CHANGELOG.md` and `changes/` and runs no expensive job; it relies on the results of `%s`\n' "$base"
