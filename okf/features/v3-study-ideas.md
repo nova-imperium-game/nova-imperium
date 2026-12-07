@@ -1277,6 +1277,565 @@ modules that were still missing in the study.
   not only in a tooltip, once per page for equal buttons: laws, war and
   peace, measures per world, forms of rule, succession, education of
   heirs, actions towards persons and peoples.
-* **[U]** Whether a decision with a high price asks once more before it
-  is carried out, and whether a decision can be taken back within a short
-  time.
+* **[E]** (owner, 2026-12-06) Expensive decisions must be confirmed in a
+  modal window that asks once more.
+* **[V]** The window names whom the decision concerns, what is done, what
+  is expected, the price and whether it can be taken back. Only "Ja"
+  carries it out; "Abbrechen", Escape or a click beside the window leaves
+  everything as it was. It asks for choices in missions, proposals of the
+  council and the court, war and peace, laws, forms of rule, the
+  succession, marriages, intrigues, feasts and garrisons, the sale of a
+  technology and hard steps against persons and peoples. Small things
+  like a praise do not ask.
+* **[U]** Where exactly the line between expensive and small lies, and
+  whether a player may switch the question off for single kinds of
+  decisions.
+
+## 48. Sectors: the player cuts them, the governor carries them
+
+* **[E]** (owner, 2026-12-06) The player himself shall set which sectors
+  a governor administers. The larger the seat, the worse the appointed
+  persons become, unless they have special traits.
+* **[V]** A sector is a set of own worlds with one governor. Every world
+  is a load: an ordinary world 1, a world that elects its own leaders
+  0.5, a tyranny 1.5, an unruly world 0.5 more. The player himself
+  carries 3 points, a person 2. Every point above costs 15 % of the
+  administration, and the mood of the worlds sinks week by week. A sector
+  without a governor runs at half.
+* **[V]** Traits change what a person carries: a talent for organisation
+  2 more, thorough 1 more, slow 1 less; who already holds an office at
+  court 1 less; after four weeks in office 1 more. Other traits show in
+  other ways: the greedy keeps a share that grows with every world, the
+  proud is offended by a sector of one world, the popular keeps the mood
+  under overload. A governor of three worlds has a power base; an
+  ambitious one may break away with the sector, a loyal one does not.
+* **[V]** The page shows the worlds as circles with the frame of their
+  sector, the load as a bar with the mark of what the person carries, and
+  every line of the sum. Appointing and dismissing is remembered by the
+  person.
+* **[E]** (owner, 2026-12-06) Buttons whose meaning is not clear from the
+  label, such as "four weeks as warlord", need a tooltip or a question
+  mark that opens the lexicon.
+* **[V]** The time-lapse buttons of the study say that they exist only in
+  the study, carry a tooltip and a question mark to a lexicon entry.
+* **[U]** Whether sectors later hold systems and galaxies instead of
+  worlds, how they are drawn on the map, whether a governor may be
+  another player, and which other buttons still lack an explanation.
+
+## 49. Everything on the map is a thing
+
+* **[E]** (owner, 2026-12-06) Every element on the map must be clickable
+  and must open in the close 3D view, from its card or by scrolling in.
+  The wandering planet could not be zoomed; this is important for the
+  feeling of the game and is needed for the game itself.
+* **[V]** Things that were only a keyword of the lexicon became things
+  with a card and a scene: the wandering planet, the wandering wormhole,
+  the shield gate, the asteroid belt, the space dock, the power from
+  outside, the bridge between two galaxies. Types that had a card but no
+  scene got one: blockade, debris field, ion storm, collision, defence
+  ring, free position, foreign world, siege, clue, ring world.
+* **[U]** Pure signs stay without a scene: the player's own flags, the
+  sign of the exchange, labels. Whether a foreign world shows more than
+  the last report knows.
+
+## 50. Designs: the standard is free, a change is developed
+
+* **[E]** (owner, 2026-12-06) The first designs of a ship type are free
+  or cheap: taking the standard design costs nothing. Changing it costs
+  resources, decisions and time. Design decisions give experience: many
+  weapons make it cheaper to build many weapons into the next design and
+  to distribute the energy for them; strong shield energy also benefits
+  the structure. Uniform design decisions earn such advantages and
+  motivate to stay with a design, but the player can switch.
+* **[E]** (owner, 2026-12-06) There shall be an option to adapt all
+  ships to a template: the fleet has to come in and is refitted. The
+  costs are higher because of the conversions.
+* **[V]** A changed design must be developed before it may be built;
+  price and time grow with every change. Every developed design gives
+  experience to the lines it relies on (weapons, shield, drive, armour).
+  A level makes development in that line cheaper and the ships better; a
+  line the designs no longer rely on fades slowly.
+* **[V]** A new design first holds for new ships only; the fleet is mixed
+  and fights with the weaker speed. Refitting sends all ships of the hull
+  to the dock, costs more than the parts alone and takes time; afterwards
+  the fleet is pure.
+* **[U]** The numbers of the lines, whether single fleets can be refitted
+  instead of all ships, and what a mixed fleet loses exactly.
+
+## 51. Events of the universe in the sheet at the bottom
+
+* **[E]** (owner, 2026-12-06) Under the slider at the bottom the events
+  of the universe shall be shown, instead of some window simply opening,
+  for example for attacks. This may be very detailed about consequences.
+* **[V]** The sheet has a tab "Universum". A click on an event unfolds
+  what happened and its consequences, each named with the system it
+  touches (trade, politics, fleets, designs). Rows of the timeline and of
+  the reports unfold the same way. A window opens only through an
+  explicit button.
+* **[U]** Which events a player sees at all (knowledge and fog), and how
+  many the sheet keeps.
+
+## 52. A guided round through the stages
+
+* **[E]** (owner, 2026-12-06) The study shall check whether the
+  interface is reduced according to the stage of the game and logically
+  built, and whether the systems are connected in a meaningful way. Best
+  as a click guide that leads through the game with decisions, skips days
+  to months of game time, shows the stages clearly and simulates a
+  realistic sequence of decisions. The systems need not be finished but
+  shall give a good feeling for how decisions affect the game. The guide
+  need not show every element.
+* **[V]** The guide has twelve steps, one per stage, from the landing to
+  the storm. Each step switches the study to its stage, names what is new
+  in the menu, asks one decision and then skips time. Later steps know
+  earlier ones: the economy shapes research, the design decides the first
+  battle, the form of rule decides who helps in defence, the governor
+  decides the fate of the sector, shared clues decide the end. It ends
+  with a review of the round.
+* **[V]** Found in the check and changed: the second world opened eleven
+  menu entries at once; council and chronicle now open with the fourth
+  world, the list "what needs you" and the fleets with the second world,
+  jump gates and trade routes with the galaxy, the page of the sectors
+  when the realm outgrows one hand. The career of the ruler lets a
+  governor carry more.
+* **[V]** Connected since section 53: the administration of a sector
+  changes the shown yields, and the decisions of the guide change the
+  state behind the windows.
+
+## 53. The gaps are filled: one number in every place
+
+* **[E]** (owner, 2026-12-06) The gaps named after the guided round shall
+  be filled: the administration of sectors did not change the shown
+  yields, the guide changed only part of the state behind the windows,
+  sectors were not drawn on the map, and many buttons had no tooltip.
+* **[V]** The administration of a world multiplies its yield. The same
+  number stands in the bar at the top, in the window of the world and on
+  the page of the sectors; that page has a table per world with who
+  administers it, the administration in percent, the yield per hour and
+  what is lost. A greedy governor keeps his share visibly.
+* **[V]** Sectors are drawn on the map: a ring in the colour of the sector
+  around each of its worlds, a soft band between them, a label with name,
+  governor and administration. Worlds in the player's own hand have a
+  dashed golden ring. An overloaded sector pulses red. The label is a
+  thing: a click opens its card with the way to the page of the sectors.
+* **[V]** Each decision of the guide changes what the windows show: the
+  yields of the home world, the fighters in orbit and the battle report
+  after the first attack, the membership in the guild, the mood of worlds
+  with its entry in the chronicle, the membership in the gate guild, the
+  delivery to the monument, the shared clues. Worlds that secede leave
+  the list of worlds and stand on the map under their new owner. Each
+  step names under the result what changed in the game. A new round of
+  the guide takes all of it back.
+* **[V]** Every button that acts says on hover or focus what it does: a
+  title and one sentence with the consequence. Buttons that only exist
+  in the study say so.
+* **[V]** Since section 54 the guide also changes the research tree, the
+  levels of the extraction buildings on the home world and the prices at
+  the exchange.
+
+## 54. Sectors are lands; the exchange names its reasons
+
+* **[E]** (owner, 2026-12-07) Sectors shall not be shown as connections
+  between planets but like lands that cover a larger area. The guide
+  shall also change the research tree, the buildings on the home world
+  and the prices at the exchange.
+* **[V]** Inside a system every place belongs to the nearest own world
+  and carries the colour of the sector of that world, with a border line
+  where two lands meet or a land ends. The land reaches a fixed distance
+  around a world. The label with name, governor and administration stays.
+* **[V]** The exchange shows on top how each price moved and names the
+  reason for each move in one sentence.
+* **[U]** How lands look when a sector spans several systems: the study
+  has all own worlds in one system.
+
+## 55. Persons and situations: one construct for politics and missions
+
+* **[E]** (owner, 2026-12-07) Look at how Crusader Kings presents the
+  complexity of politics in its menus and how Stellaris presents missions
+  and their connections, and think how all of it fits into one construct
+  and into the existing feeling of the interface. Radical changes are
+  welcome. It must be easy to understand, and the complexity must stay.
+* **[V]** Taken from Crusader Kings III: every lever hangs on a person;
+  an attitude is a sum of visible reasons; urgent alerts are separated
+  from issues without hurry; a term in a text explains itself on hover.
+  Taken from Stellaris: a situation has a bar with stages, two named
+  ends, a list of what moves it, an approach the player chooses, and
+  events at thresholds; chains show the steps done and what opens next.
+  Sources: Paradox developer diaries CK3 no. 16 and Stellaris no. 245.
+* **[V]** The construct has two things. A person is everyone whose
+  attitude counts: advisers, governors, heirs, and every world with its
+  mood. A situation is everything that develops over time and asks for a
+  stance: an attack, unrest, an overloaded sector, the power base of a
+  governor, an open promise, the open succession, a mission.
+* **[V]** One window "Court and situations" shows both side by side.
+  A person shows nature, attitude with its reasons, the situations it is
+  part of, and what the player can do with the expected effect before the
+  click. A situation shows its course (bar with stages or chain of
+  steps), what moves it, its persons, and the choices in the form
+  occasion, action, expectation. Selecting a situation highlights its
+  persons; a person carries the number of its situations.
+* **[V]** The windows "Court and politics" and "Missions" stay as the
+  workbench with all switches; the new window is the entry.
+* **[U]** Whether the old windows shall be removed; whether fleets,
+  trade routes and guild matters become situations too; portraits.
+
+## 56. One window for everything the player sets for themselves
+
+* **[E]** (owner, 2026-12-07) Music and sound effects were not expected
+  under "Help and options" in the group of knowledge. All of this shall
+  be more gathered, together with the account and the group "Me" in the
+  menu.
+* **[V]** One window "Settings and account" lies in the group "Me". Its
+  tabs: sound (music, sound effects, volume, mute all), display and map,
+  sign-in, notifications, game, activity, help. The entry "Help and
+  options" leaves the menu; the cog at the top opens the same window.
+* **[U]** Whether profile and logo also move into this window.
+
+## 57. Researches that take the clicking away
+
+* **[E]** (owner, 2026-12-07) There must be researches that make the
+  management of planets and the spending of resources and researches
+  easier. Later the player does not want to click each world to start a
+  research or to send resources back and forth when they are in stock on
+  a planet. That is what the automation researches and the intergalactic
+  research network, which already exist, are for, and there must be
+  something for every eventuality.
+* **[V]** Found in the game: the research network (issue #49, named
+  "Sternennetz der Gelehrten") links further labs for the research time;
+  "Kogitator-Doktrin" (computer technology) gives fleet slots. A research
+  named automation does not exist yet.
+* **[V]** Proposal: both researches get levels, and each level takes one
+  kind of handling away. Network: linked labs (today), research from
+  anywhere, pay from the stock of the realm, a research list, a goal
+  researched through. Kogitator: one list of all build loops, build
+  templates, supply to a minimum stock, the stock of the realm for every
+  order, standing orders, administration by the governor of a sector.
+  Each level is shown as before and after.
+* **[V]** Automation is never better than the hand (principle 8 of the
+  concept): it costs flight time, freighters and 3 % loss per flight. By
+  hand everything stays possible.
+* **[V]** Automation never fails silently. Each case has a rule, and the
+  order names it: freighters missing (waits and says how many), a world
+  attacked or besieged (supply rests, its stock does not count), a route
+  blocked (detour, later arrival), unrest (the world gives half), energy
+  short (a standing order builds energy first), a stock running full
+  (surplus flies to the world with most room), a lab being upgraded (does
+  not count, as today), two orders wanting the same (order of the list),
+  holiday (all rests), long absence (runs until a stock is empty; nothing
+  is torn down, no war, no dark matter spent), a world in a sector (only
+  the budget of the sector).
+* **[V]** The study shows a window "Reichsverwaltung": what happens by
+  itself right now, the supply plan computed from the real stocks with
+  the reason when a flight rests, both ladders, and the table of cases.
+* **[U]** Levels, costs and the loss; whether the stock of the realm
+  needs its own research; which standing orders exist.
+
+## 58. The stock of the realm, tribute and convoys
+
+* **[E]** (owner, 2026-12-07) Paying from the stock of the realm is
+  good and gives the home planet a new function: an extra stock exists
+  there, and every world has to pay tribute. The higher the tribute, the
+  lower the mood. Governors get the responsibility to collect it and send
+  it to the home planet, so that fleets, research and the like are built
+  centrally. A setting shall exist for the maximum per world, or what a
+  governor may administer at most; surplus must go to the home planet.
+  The home planet and the stock of the realm shall be separate.
+* **[E]** (owner, 2026-12-07) Build loops are researched later in the
+  game, not at the beginning.
+* **[E]** (owner, 2026-12-07) The stock of the realm and what belongs to
+  it come later in the game, not from the start; the realm must first
+  develop and build up.
+* **[E]** (owner, 2026-12-07) With this the fleet movements with
+  resources become visible on the star map and a central element, also
+  for intercepting transports; something really happens on the map, and
+  trade routes develop by themselves.
+* **[E]** (owner, 2026-12-07) Through the exchange surplus can be offered
+  for regular deliveries, and the exchange can be developed so that
+  purchases and sales happen automatically when the wished target prices
+  are reached.
+* **[V]** The stock of the realm comes with level 5 of Kogitator-Doktrin,
+  in the stage of the sectors. Before it: the build loop itself (level 1,
+  after the first flight), the list of the realm, templates, supply.
+* **[V]** Tribute is a share of the yield of every world except the home
+  planet: 0, 10, 20, 30 or 40 %. Mood per world: 0, 0, −3, −8, −15. A
+  popular governor halves it, a greedy one keeps 6 %.
+* **[V]** The maximum stock per world (none, 20,000, 40,000, 80,000 per
+  resource): everything above flies to the stock of the realm.
+* **[V]** Convoys with tribute fly visibly from each world to the home
+  planet. A convoy is a thing with a card and a close view. A convoy that
+  is intercepted loses its load, and the world remembers it. A world
+  under attack sends none.
+* **[V]** Exchange: per resource a regular delivery of surplus (a trade
+  route arises from it) and two target prices (give from 120 %, buy up
+  to 90 %) that trade by themselves from the stock of the realm.
+* **[V]** More cases with a rule: a convoy intercepted; the home planet
+  fallen or besieged (the stock is locked, worlds pay from their own
+  stock again); a governor who does not deliver.
+* **[U]** Whether the stock can be moved to another world; escort as its
+  own order; how regular deliveries between players are drawn as routes;
+  the numbers.
+
+## 59. Fixed places instead of fade-ins on the map
+
+* **[E]** (owner, 2026-12-07) The points of „Braucht dich“ belong into the
+  slider at the lower edge. The interface must not be filled with
+  fade-ins. There are to be clear places where one gets information and
+  where one takes decisions. The round („Runde 8“) belongs into the
+  dashboard.
+* **[E]** (owner, 2026-12-07) The empty places in the dashboard are to be
+  filled, and in the card of all colonies the planet must not overlap the
+  text.
+* **[V]** The chips „Braucht dich“, star time and round are removed from
+  the map, and so is the floating button of the tour. The line of the
+  sheet shows the most urgent event and the number of open things; the
+  opened sheet has a first tab „Braucht dich“ with the same rows and
+  actions as the old window.
+* **[V]** The dashboard starts with round and rule set, star time and
+  age, and the entry to the tour.
+* **[V]** The cards of the dashboard move up into the shortest column,
+  and a card grows down to the next card below it, so no hole remains.
+  The order on the screen can differ from the order in the set.
+* **[U]** Whether a card that has grown shows more of its content (more
+  rows) instead of empty ground; whether the window „Lagebild“ is still
+  needed beside the tab.
+
+## 60. The slider at the lower edge is a band of messages
+
+* **[E]** (owner, 2026-12-07) The slider at the lower edge is very full.
+  It shows either urgent things or, if there are none, information that
+  passes through. „Braucht dich“ is such a message, and so is an enemy
+  fleet on its way. In the slider the player can say „zur Kenntnis
+  genommen“, and then it goes on with other information.
+* **[E]** (owner, 2026-12-07) The slider may use the whole width.
+* **[V]** The band shows exactly one message: a tag (urgent, needs you,
+  information), the title, one line of explanation, a countdown if there
+  is one, „Öffnen“ and „Zur Kenntnis“. The badge with the count of open
+  things is gone; a small „noch n“ remains.
+* **[V]** Order: urgent events and urgent needs first, then the other
+  needs, then what is happening. While something urgent is open, only
+  urgent messages are shown; otherwise the others rotate.
+* **[V]** „Zur Kenntnis“ takes a message out of the band only. In the
+  opened sheet (tab „Braucht dich“, time line) it stays. With nothing
+  left the band says „Alles ruhig“.
+* **[V]** On a wide screen the band spans the width beside the bar of
+  worlds; on a phone it keeps title, countdown and the tick.
+* **[U]** Whether an acknowledged urgent message comes back shortly
+  before its deadline; whether acknowledging is remembered across
+  sessions; whether sound or colour announces a new urgent message.
+
+## 61. The time line runs from new to old
+
+* **[E]** (owner, 2026-12-07) The time line is to be reversed: the most
+  recent on top, and one scrolls into the past.
+* **[V]** One axis from top to bottom: what is coming (the furthest on
+  top, the nearest directly above the mark), the mark „JETZT“, then the
+  past from the newest to the oldest. The whole past is in the list.
+* **[U]** Whether what is coming belongs above the mark or into a place
+  of its own, so that the mark „JETZT“ is always the first line.
+
+## 62. Texts that fit the game
+
+* **[E]** (owner, 2026-12-07) Texts like „Wer die Raumfahrergilde gründet
+  und später Kriegsherr wird, behält seine Tore …“ are to be written to
+  fit the interface or taken out. „Das entscheidet niemand für dich ·
+  dringend“ does not fit either. Texts are to fit the game, give context
+  and shape what the player expects to see or to happen. „nur du“ is not
+  needed, because the action shows it.
+* **[V]** The opening texts of the windows speak to the player from
+  inside the game (what is here, what an action leads to). Sentences
+  about the design („is a system“, „this is how I imagine“) are gone.
+* **[V]** The marker for example values stays on numbers and is removed
+  from plain sentences in opening texts.
+* **[V]** Rows of „Braucht dich“ say what waits and what happens if the
+  player waits. The tag „dringend“ is carried by colour and order.
+* **[U]** Tooltips, lexicon and the texts inside tabs have not been
+  reviewed in the same way.
+
+## 63. One bar for the map, and filters that fold
+
+* **[E]** (owner, 2026-12-07) Horizon, zoom in and out and the field
+  „Universum“ are to be integrated nicely. The filters of the star map
+  may fold in and out and be more detailed. Much has been built in, so
+  anomalies, flight routes and the like are to be hideable. Filters that
+  make sense are to be built from the elements on the map.
+* **[V]** One bar at the upper left: zoom out, zoom in, home, the place
+  (universe, galaxy, system), the horizon.
+* **[V]** One button „Kartenfilter“ at the upper right with the number
+  of hidden kinds. Opened it shows presets (all, my realm, war, trade,
+  stars only) and switches in four groups, each with one line of
+  explanation: realm (lands, influence, supply), movement (fleets and
+  flight routes, trade routes and convoys, tribute, jump gates), space
+  (anomalies and sites, obstacles and blockades, fog of war), others
+  (guild, exchange offers, own marks).
+* **[V]** A switch appears only from the stage in which its element
+  exists. A filter changes the view, never the game.
+* **[U]** Whether a hidden element can still be clicked; whether names
+  and labels get their own switch; whether the legend moves into the
+  filter.
+
+## 64. The sheet at the lower edge can be detached
+
+* **[E]** (owner, 2026-12-07) When the head of the opened slider is
+  pressed and pulled up, it comes off the lower edge. Closing this
+  window lets the slider go down and fold in. So everyone decides how
+  they want to see it without losing the information, and the window can
+  lie behind other windows, which the slider does not.
+* **[V]** Pulling the head up (or the button „Ablösen“) turns the sheet
+  into a window with the same tabs. The band at the edge stays and keeps
+  showing the most important message.
+* **[U]** Whether the detached state is remembered across sessions.
+
+## 65. Building ships on a planet is an order, not a design
+
+* **[E]** (owner, 2026-12-07) The ship construction kit does not belong
+  into the ship building of a planet. There only the template and the
+  number are chosen, the classic build view. The kit is reached only
+  through the menu and only creates templates, which are then ordered on
+  the planets or, later through the matching research, centrally.
+* **[V]** The tab „Schiffsbau“ of a world shows the template per ship
+  type, the number per type, cost and „Bauen“, with a link to the kit
+  and, later, to the administration of the realm.
+
+## 66. The map ends at the border of the known
+
+* **[E]** (owner, 2026-12-07) In the tour one can scroll out too far.
+  Scrolling is to go only as far as the border of the known, otherwise
+  one gets lost.
+* **[V]** Until the stage of the far galaxies, zooming out stops when
+  the border fills the screen, and the centre of the view stays inside
+  it.
+
+## 67. The research tree is operated by clicking the research
+
+* **[E]** (owner, 2026-12-07) Scrolling down to start a research is not
+  intuitive. A click on the research is to offer starting it. Goals are
+  always researches that cannot be researched directly, so there is no
+  conflict.
+* **[V]** A research that is ready has a green frame. A click selects it
+  and a bar above the tree offers „Erforschen“ with the cost. A click on
+  any other research makes it the goal; the bar then offers the next
+  step on the way.
+
+## 68. Guild politics
+
+* **[E]** (owner, 2026-12-07) A new system: guild politics. Politics,
+  decisions and common missions are part of a guild too. Missions that a
+  single player receives can be shared with the guild, if they are large
+  enough; not all missions are shareable. Decisions on planets are
+  mostly for one player only, but their chains can escalate into large
+  uprisings, for whose crushing the guild is called in. So the systems
+  mesh.
+* **[E]** (owner, 2026-12-07) A guild's politics could be (for example
+  the Hanse): every player solves problems alone, profit is the highest
+  good, and who does not keep to it meets consequences, up to leaving
+  the guild. Such decisions are social rather than technical systems.
+* **[E]** (owner, 2026-12-07) A fee inside the guild can be set, like
+  10 % of all exchange deals or 1 % of all income. The technical system
+  allows paying this fee only in part or not at all. The guild reacts
+  when it notices.
+* **[V]** A tab „Politik“ in the guild window. A guild has a doctrine
+  (Hanse, Schwurbund, Freie Sterne), which presets rules and fee.
+* **[V]** Four rules (follow calls for help, pay the fee, do not
+  undercut members, report attacks), each on or off and with one
+  consequence: warning, fine, loss of rank, expulsion. The game enforces
+  none of them.
+* **[V]** The fee: each member chooses to pay all, half or nothing. The
+  guild sees what arrives; its treasurer estimates what is due. Half is
+  noticed after about two weeks, nothing at once. Standing in the guild
+  falls, and the consequence of the rule follows.
+* **[V]** The leadership decides about a member under suspicion: talk,
+  fine, expel or look away. Looking away makes others pay less.
+* **[V]** Shared missions: a large mission can be offered to the guild;
+  a mission about a single world stays with the player. An escalated
+  chain („Aufstand auf Golgatha“) needs more troops than the player has.
+  Under the Hanse members name a price, in the Schwurbund they come
+  free, in the Freie Sterne they come if the player's standing is high.
+* **[U]** How votes on shared missions work; how the reward is split;
+  what the treasury is spent on; how a member can prove or hide income;
+  doctrines chosen by vote instead of by the leadership; all numbers.
+
+## 69. Guild systems arrive at the right places
+
+* **[E]** (owner, 2026-12-07) The guild systems are to be integrated
+  better and come up intuitively at the right places. Fees, for example,
+  are announced and fall due through the slider and not in the guild
+  interface. So the things mesh. The leadership of the guild, however,
+  sets such politics in the guild interface, because it is intuitive
+  there.
+* **[V]** The band announces the fee two days ahead and reports it as
+  due under „Braucht dich“. „Öffnen“ leads to a small window
+  „Gildenabgabe“ with the three choices (all, half, nothing) and what
+  each leads to. If the deadline passes, nothing is paid.
+* **[V]** What the guild does about it (warning, fine, loss of rank)
+  comes back as a message in the band. A member under suspicion is
+  reported to the leadership in the same way.
+* **[V]** A mission is offered to the guild at the mission itself, in
+  the window „Missionen“. The escalated uprising is a mission there and
+  an urgent line in the band.
+* **[V]** The tab „Politik“ of the guild window keeps what the
+  leadership sets: doctrine, rules and consequences, the rate of the
+  fee, the cash book, and the list of what the guild carries together.
+* **[U]** Calls for help from other members as messages with an answer;
+  votes; where a simple member reads the rules without the tab.
+
+## 70. Sanctions without a court, and where a guild sees its missions
+
+* **[E]** (owner, 2026-12-07) An example of the guild fee belongs into
+  the time line.
+* **[E]** (owner, 2026-12-07) The question is how a guild establishes a
+  breach. That would need a system of accusation and defence; probably
+  it is simply talked out in the guild chat. So the systems of sanction
+  are needed, but not a judiciary.
+* **[E]** (owner, 2026-12-07) Open question of the owner: where do other
+  players see the shared missions, is there an overview in the guild
+  view?
+* **[V]** The time line shows the fee as a coming entry with a
+  countdown and past payments as entries; a click unfolds what follows
+  from it and leads to the decision.
+* **[V]** The cash book shows what arrived this week and the week
+  before, beside the public points of each member. It never shows what
+  somebody owes. Nothing is detected automatically.
+* **[V]** A member who stands out is asked in the guild chat. The player
+  answers there: pay the rest, explain (believed once) or stay silent.
+  The leadership then applies a sanction by hand: warning, fine, loss of
+  rank, expulsion, or lets it rest. The rules of the guild only say what
+  is intended.
+* **[V]** A tab „Missionen“ in the guild window, for every member: calls
+  for help from other members with the answers accept, accept for a
+  price (Hanse) or decline, and the missions the guild carries together
+  with who contributes what. A call also arrives in the band.
+* **[U]** Whether members other than the leadership can propose a
+  sanction or vote on it; what a member can show to defend themselves.
+
+## 71. The close view is generated from the situation
+
+* **[E]** (owner, 2026-12-07) The 3D view should be generated
+  procedurally from the surroundings, so that actions and surroundings
+  really become visible there: a ship passing a jump gate is seen going
+  through, dark matter is seen, and so on. To be shown once, at the
+  Aschenkrone, and nowhere else for now.
+* **[E]** (owner, 2026-12-07) The black hole looked worse in the 3D view
+  than on the 2D map; the 2D view was the more realistic one. That is
+  not what the owner had in mind.
+* **[V]** The scene of a place is built from the state of the game and
+  from the map: neighbours stand in the direction they have on the map,
+  a mother ship stationed there lies beside the object, its salvage
+  ships shuttle, its freighters leave towards home, a guard appears if
+  it carries one, and a scout of an enemy appears on the enemy's bearing
+  while that enemy plunders the player's routes. A line under the title
+  names what the scene was built from.
+* **[V]** The black hole in the close view uses the same drawing as the
+  map, only larger, so both views agree.
+* **[U]** Which events are worth a place in the close view (gate
+  passages, battles, dark matter) and how many objects a scene may hold
+  on a phone.
+
+## 72. The situation is either a window or the slider
+
+* **[E]** (owner, 2026-12-07) Either the situation window or the slider
+  at the bottom, never both. The window must not be minimisable, because
+  minimising is the slider. So the window only has close.
+* **[V]** While the window is open the slider is hidden. The window has
+  no buttons for minimise, pin or full size. Closing it brings the
+  slider back, folded in. If something else minimises all windows, the
+  situation window closes and the slider returns.
