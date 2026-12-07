@@ -20,6 +20,7 @@ import {
   main,
   PATTERNS,
   productionFiles,
+  readCatalogKeys,
 } from '../../scripts/pattern-checks.ts';
 import {
   ACTIONS_RATCHET,
@@ -33,6 +34,53 @@ const count = (
   code: string,
   file = 'src/server/game/x.ts',
 ): number => findIn(file, code).get(number) ?? 0;
+
+describe('pattern 1, the catalog', () => {
+  const putIn = (root: string, file: string): void => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), '');
+  };
+  const keys = (): ReadonlySet<string> => new Set(['metall', 'abm']);
+  const check = (code: string, file = 'src/client/x.ts'): number => {
+    const pattern = PATTERNS.find((each) => each.number === 1)!;
+    expect(pattern.reads(file)).toBe(true);
+    return (
+      findIn(file, code, [{ ...pattern, prefilter: () => true }]).get(1) ?? 0
+    );
+  };
+
+  it('finds a comparison or a case with the key of an entry', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'catalog-'));
+    try {
+      for (const name of keys()) putIn(root, `src/features/${name}/entry.ts`);
+      putIn(root, 'src/features/missions/other.ts');
+      putIn(root, 'src/features/nokey/texts.de.ts');
+      expect(readCatalogKeys(root)).toEqual(keys());
+      expect(readCatalogKeys(path.join(root, 'none'))).toEqual(new Set());
+      PATTERNS.find((each) => each.number === 1)!.prepare!(root);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+    expect(check("if (name === 'metall') x();")).toBe(1);
+    expect(check("if ('abm' !== name) x();")).toBe(1);
+    expect(
+      check("switch (name) { case 'metall': break; case 'other': break; }"),
+    ).toBe(1);
+    expect(check("if (name === 'other') x(); const text = 'metall';")).toBe(0);
+    expect(check("const list = ['metall'].includes(name);")).toBe(0);
+  });
+
+  it('reads neither the entries, the rule modules, the texts nor Svelte files', () => {
+    const pattern = PATTERNS.find((each) => each.number === 1)!;
+    expect(pattern.reads('src/features/abm/entry.ts')).toBe(false);
+    expect(pattern.reads('src/core/components/limit.ts')).toBe(false);
+    expect(pattern.reads('src/core/economy.ts')).toBe(true);
+    expect(pattern.reads('src/client/lexicon.de.ts')).toBe(false);
+    expect(pattern.reads('src/client/View.svelte')).toBe(false);
+    expect(pattern.prefilter('const a = 1;')).toBe(false);
+    expect(pattern.prefilter('const text = "metall";')).toBe(true);
+  });
+});
 
 describe('pattern 2, texts apart from rules', () => {
   it('finds a string with a German letter or a German function word', () => {
@@ -261,6 +309,7 @@ describe('the files the checks read', () => {
     putFile('src/client/Plain.svelte', '<p>fine</p>\n');
     expect(findAll(root)).toEqual(
       new Map([
+        [1, new Map()],
         [
           2,
           new Map([

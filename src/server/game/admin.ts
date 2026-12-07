@@ -13,7 +13,7 @@ import { ROUND_RESETS } from '../round-reset.gen.ts';
 import type { Handler } from './actions.ts';
 import { addReport, type Ctx, fail, str, universe } from './context.ts';
 import { rangeError, roundRules, startRoundRules } from './round.ts';
-import { placePlanet } from './planets.ts';
+import { startPlanet, placeWaiting } from './start-choice.ts';
 import {
   closeActiveRound,
   openRound,
@@ -65,6 +65,8 @@ export const saveSettings: Handler<'settings'> = (ctx, u, d) => {
   // „Wache stellen“, „Verbündete“ or the guilds may have changed (#440).
   // The Auspex-Sondenschiff may have been switched off too (#747).
   recheckRunning(ctx);
+  // A player still choosing a start place gets one when the choice is off (#400).
+  placeWaiting(ctx);
   return 'Einstellungen gespeichert.';
 };
 
@@ -89,12 +91,8 @@ function newRound(ctx: Ctx, rules: RoundRules): void {
     x.vacation = null;
     ctx.players.save(x);
     ctx.reports.deleteAll(x.id);
-    placePlanet(
-      ctx,
-      x.id,
-      'Heimatplanet',
-      1 + Math.floor(ctx.rng() * u.galaxies),
-    );
+    // While the start choice is on, the player chooses instead (#400).
+    startPlanet(ctx, x, 'Heimatplanet', 1 + Math.floor(ctx.rng() * u.galaxies));
     if (away) vacationNotice(ctx, x.id);
   }
 }

@@ -109,6 +109,7 @@ of the audit and stay.
 | `options` | core `isExplainMode`; the probes clamped by `int` | yes | the same clamp, `clampInt` (`client/logic/format.ts`); the select offers the modes | – | player |
 | `pushOptions` | core `isPushTopic` (`server/push-options.ts`) | yes | the boxes offer `PUSH_TOPICS` only (`client/logic/push-options.ts`) | – | player |
 | `abandon` (#224, after the audit) | core `abandonTargetError` (codes `unknown`, `moon`, `main`) and `abandonError` (then `stale`, a confirmation opened for an earlier colony at the same position by its founding time `created` (owner, 2026-11-17), then `flights`, `research`, `orders`, `core/abandon.ts`); the server words them (`ABANDON_ERROR`, `server/game/abandon.ts`); the password before them, inline like the deletion of the account („What counts“: the session), and the address limited | yes | partly, with core `abandonTargetError`: the button „Kolonie aufgeben“ only on an own planet that is not the main planet (`abandonOffered`, `client/logic/abandon.ts`); the references only the server; the Sternenkarte offers no Landnahme at a locked position, with core `positionLocked` (`freePosition`) | – | player |
+| `chooseStart` (#400) | core `startError` (codes `range`, `close`, `full`, `core/start-choice.ts`): the system inside the universe, not within the minimum distance of another start planet in the same galaxy, a free position; the server words them (`START_ERROR`, `core/start-choice-texts.ts`), refuses a player who has a planet and draws the position itself | yes | – (the screen sends galaxy and system; the refusal is the only hint) | – | player |
 | `startVacation` | core `vacationEntryError` (codes `fleets`, `building`, `research`, `shipyard`, `core/vacation.ts`); the server gathers what runs and words the codes (`VACATION_ENTRY_ERROR`, `server/game/vacation.ts`) (#223) | yes | no; the box „Urlaubsmodus“ names what blocks the entry (`client/logic/vacation.ts`) | – | player |
 | `endVacation` | core `vacationExitError` (codes `inactive`, `early`); the server words them (`earlyText` with the earliest end) (#223) | yes | yes, with core `vacationEnd`: on the lock screen „Urlaubsmodus beenden“ disabled before the end, with the time left in text (`lockLeft`, `client/logic/vacation.ts`) | – | player |
 | `read` | – | none | – | – | player |
@@ -413,6 +414,56 @@ only.
   stay („What counts“). The browser of the fleet keeps its hints; F11, F13
   and F14 stay. Pinned before the move by `src/server/game/rename.test.ts`,
   `rewards-order.test.ts` and `fleet-order.test.ts`.
+
+## Audit of the actions not yet named (security audit, 2026-12-07, #544)
+
+**[E]** Read in the code of `main` (2026-12-07): the 30 actions that the
+table above did not name, all added after the audit of #214. Each is checked
+by the server with the player of the session, never with an id or a name the
+browser sends as the actor: the player is `u`, the other side is looked up
+and refused with the same words as one that does not exist. **[E]** No
+finding: no action reads, changes or deletes what belongs to another player
+without the check named here. Status: **yes** follows section 7 (a core
+function returns the code); **none** no rule beyond authorization, lookup and
+parsing (see „What counts“). Paths are below `src/`.
+
+| Action | Authorization and checks on the server | Status | Tests |
+|---|---|---|---|
+| `sendPrivateMessage` | core `sendError` (`core/private-messages.ts`: codes `unknown`, `self`, `refused` for a block or friends only), core `pmTooSoon`, text by `pmText`; the sender is the session | yes | `server/game/private-messages.test.ts` |
+| `readPrivateMessages` | marks only the messages the session received from the named partner | none | `server/game/private-messages.test.ts` |
+| `deletePrivateMessage` | `ownMessage`: the message must be one the session sent or received and did not hide; another player's message is „not there“; hides in the own view only | none | `server/game/private-messages.test.ts` |
+| `deletePrivateConversation` | `partner`: an unknown name is refused; hides in the own view only | none | `server/game/private-messages.test.ts` |
+| `reportPrivateMessage` | `ownMessage`, and only the recipient of exactly that message can report it; the report keeps a copy of the text | none | `server/game/private-messages.test.ts` |
+| `olderPrivateMessages` | the cursor is checked by `ownMessage`; the page holds only messages the session did not hide | none | `server/http/private-messages.test.ts` |
+| `openPrivateConversation` | `partner`; reads only the conversation of the session with that player | none | `server/http/private-messages.test.ts` |
+| `sentPrivateMessages` | the cursor must be a message the session sent and did not hide | none | `server/http/private-messages.test.ts` |
+| `blockPlayer` | an unknown name and the player itself are refused; the block is the session's own | none | `server/game/private-messages.test.ts` |
+| `unblockPlayer` | `partner`; removes only the block of the session | none | `server/game/private-messages.test.ts` |
+| `privateMessageOptions` | `d.friendsOnly === true`, stored for the session | none | `server/game/private-messages.test.ts` |
+| `askSharedConnection` | core `connectionError` (`core/shared-connections.ts`) through `check`; the other player by name | yes | `server/game/shared-connections.test.ts` |
+| `answerSharedConnection` | `check` with the other player by id (`str` clamps the id) | yes | `server/game/shared-connections.test.ts` |
+| `endSharedConnection` | `check`; either player of the connection may end it | yes | `server/game/shared-connections.test.ts` |
+| `confirmSharedConnection` | `requireAdmin`, then `check` | yes | `server/game/shared-connections.test.ts` |
+| `closeAccountCase` | `requireAdmin`; `id` clamped by `int` | none | `server/game/shared-connections.test.ts` |
+| `closeRound` | `requireAdmin`; a round that is closed is refused | none | `server/game/round-archive.test.ts` |
+| `deleteRound` | `requireAdmin`; only a closed round that is not the current one | none | `server/game/round-archive.test.ts` |
+| `botSettings` | `requireAdmin`; every value in its range or nothing is saved | none | `server/http/bot-brake.test.ts` |
+| `roundArchive` | lists the rounds the session took part in, the running one, and for the admin all | none | `server/http/round-archive-644.routes.test.ts` |
+| `roundReport` | `may`: the admin any round, a player only a closed round they took part in; any other answers like a round that does not exist | none | `server/http/round-archive-644.routes.test.ts` |
+| `roundRewind` | the same access check as `roundReport`; only a reader with a seat | none | `server/game/round-rewind.test.ts` |
+| `roundParticipant` | admin only inline, then `may`; a player answers like a round that does not exist | none | `server/game/round-report.test.ts` |
+| `roundHistory` | the finished rounds the session took part in, for the admin all | none | `server/game/round-report.test.ts` |
+| `holdOption` | `d.on === true`, stored for the session | none | `server/game/hold-rework.test.ts` |
+| `sendAway` | the fleet must hold at a planet of the session (`runningHold`), else „Ungültig.“ | none | `server/game/hold-rework.test.ts` |
+| `inviteUnion` | only the leader of the union; not the player itself, not the defender, only an ally, within the player limit | none | `server/game/union.test.ts` |
+| `cancelPlan` | only the leader of a union with a planned start | none | `server/game/union-start.test.ts` |
+| `sonarScan` | the fleet must be a station of the session that holds and is not spent | none | `server/game/sonar.test.ts` |
+| `tearDownMissiles` | the planet by `mine()`; core `tearDownError` (`core/missiles.ts`: unit, whole number from 1, stock) | yes | `server/game/missiles.test.ts` |
+
+**[V]** Taken as recommended (owner, 2026-12-07: all recommendations): the
+five admin actions among them rely on `requireAdmin` in each handler; one
+check for all admin actions in `runAction` is a second line and the subject
+of the security audit of 2026-12-07.
 
 ## Length of names
 

@@ -13,6 +13,7 @@ import {
   type PlayerFinal,
   placeCounts,
   type PlayerPlaytime,
+  resourceSum,
   playtimeMs,
   rankRows,
   type ReportRow,
@@ -22,6 +23,7 @@ import {
   standingOf,
 } from '../../core/round-report.ts';
 import { type Rewind, rewindOf } from '../../core/round-rewind.ts';
+import type { LookBack } from '../../core/state/start-choice.ts';
 import { record } from '../audit.ts';
 import type { User } from '../db/repos/players.ts';
 import type { RoundRow } from '../db/repos/rounds.ts';
@@ -29,6 +31,7 @@ import type { Handler, Answer } from './actions.ts';
 import { type Ctx, fail, int } from './context.ts';
 import type { ServerFeature } from './feature.ts';
 import { ensureRound, ROUND_EVENT, roundFacts } from './round-archive.ts';
+import { EVENT_KIND } from '../../core/round-events.ts';
 import { roundRules } from './round.ts';
 
 /** The most rounds the history lists: the newest, so a long archive stays one bounded query ([V]). */
@@ -249,6 +252,57 @@ const audit = (ctx: Ctx, u: User, action: string, detail: object): void => {
   if (u.admin)
     record(ctx, { category: 'admin.read', action, actor: u.id, detail });
 };
+
+/** The battles of a seat in a finished round: its own attacks and the attacks on it, from the journal (#400). */
+function battlesOf(context: Ctx, number: number, seat: number): number {
+  return context.rounds
+    .events(number, EVENT_KIND.arrival)
+    .filter(
+      (entry) =>
+        entry.payload.battle !== undefined &&
+        (entry.seat === seat || entry.payload.target === seat),
+    ).length;
+}
+
+/**
+ * The look back of the screen „Neue Runde“ (#400, owner, 2026-11-30): the last
+ * finished round with the top three, whom the archive publishes to every
+ * participant, and the reader's own numbers. A reader who took part in no
+ * round before sees the top three only; nothing of another player but what the
+ * archive publishes to the participants of that round.
+ */
+export function lookBackOf(context: Ctx, reader: User): LookBack | null {
+  const round = context.rounds
+    .all()
+    .find(
+      (entry): entry is RoundRow & { closed: number } =>
+        entry.status === 'closed' && entry.closed !== null,
+    );
+  if (!round) return null;
+  const ranked = rankRows(archivedRows(context, round.number, reader.id).rows);
+  const ownRow = ranked.find((entry) => entry.you);
+  const standing = ownRow ? standingOf(ranked, ownRow.seat) : null;
+  return {
+    round: round.number,
+    days: roundDays(round.started, round.closed),
+    best: ranked
+      .slice(0, 3)
+      .map((entry) => ({ name: entry.name, points: entry.valuation.total })),
+    yours:
+      ownRow && standing
+        ? {
+            rank: standing.rank,
+            among: standing.of,
+            points: standing.points,
+            battles: battlesOf(context, round.number, ownRow.seat),
+            resources: resourceSum(ownRow.economy),
+            planets: ownRow.planets,
+            moons: ownRow.moons,
+            playtime: playtimeOf(context, round)?.[ownRow.seat] ?? null,
+          }
+        : null,
+  };
+}
 
 const roundArchive: Handler<'roundArchive'> = (ctx, u): Answer => ({
   msg: null,

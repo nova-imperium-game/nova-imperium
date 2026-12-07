@@ -9,6 +9,7 @@ import { assembleActions, gatedBy } from './assemble.ts';
 import type { Handlers } from './feature.ts';
 import { SERVER_FEATURES } from '../features.gen.ts';
 import { DUE_JOBS } from './due-jobs.ts';
+import { requireAdmin } from './admin.ts';
 import { type Ctx, fail, GameError } from './context.ts';
 import {
   beginCause,
@@ -19,6 +20,9 @@ import {
 import { GUILDS_OFF, roundRules } from './round.ts';
 import { vacationRefuses } from '../../core/vacation.ts';
 import { VACATION_REFUSED } from './vacation.ts';
+import { mustChoose } from './start-choice.ts';
+import { startChoiceRefuses } from '../../core/start-choice.ts';
+import { START_FIRST } from '../../core/start-choice-texts.ts';
 
 /**
  * The actions of the core game: the queues of a planet, its name and shares,
@@ -107,7 +111,16 @@ function run(
   // Nothing but the end, the push settings and the private messages during
   // the vacation mode (#223; the messages since Q25, Q28, #226).
   if (vacationRefuses(type, u.vacation)) fail(VACATION_REFUSED);
+  // A player without a planet can only choose the start place (#400).
+  if (
+    startChoiceRefuses(type) &&
+    !ADMIN_ACTIONS.has(type) &&
+    mustChoose(ctx, u)
+  )
+    fail(START_FIRST);
   // An action of a feature that is off in the round (#191, #374).
+  // One check for every admin action, so a new one cannot forget its own.
+  if (ADMIN_ACTIONS.has(type)) requireAdmin(u);
   const gate = GATES.get(type);
   if (gate && !gate.enabled(roundRules(ctx))) fail(gate.off);
   // What the player has before the action lowers it, and today as a day of the streak (a read of the state writes neither, D3 of #480).

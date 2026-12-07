@@ -76,3 +76,34 @@ export function clientIp(req: IncomingMessage, trustProxy: boolean): string {
   if (trustProxy && typeof real === 'string' && real.trim()) return real.trim();
   return req.socket.remoteAddress ?? 'unknown';
 }
+
+/**
+ * The key a rate limit counts by: an IPv4 address as it is, an IPv6 address by
+ * its /64 network, because one client owns a whole /64 and could rotate
+ * through its addresses to start every limit anew. An IPv4-mapped address
+ * (`::ffff:1.2.3.4`) counts as the IPv4 address.
+ */
+export function rateKey(address: string): string {
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(address)?.[1];
+  if (mapped) return mapped;
+  const bare = (address.split('%')[0] ?? '').toLowerCase();
+  if (!bare.includes(':')) return address;
+  return networkOf(bare);
+}
+
+/** The first four groups of an IPv6 address (`::` expanded) as `a:b:c:d::/64`. */
+function networkOf(bare: string): string {
+  const [head = '', tail = ''] = bare.split('::');
+  const groups = (part: string): string[] =>
+    part === '' ? [] : part.split(':');
+  const first = groups(head);
+  const last = bare.includes('::') ? groups(tail) : [];
+  const filler = bare.includes('::')
+    ? Array<string>(Math.max(0, 8 - first.length - last.length)).fill('0')
+    : [];
+  return [...first, ...filler, ...last]
+    .slice(0, 4)
+    .map((group) => group.replace(/^0+(?=.)/, ''))
+    .join(':')
+    .concat('::/64');
+}

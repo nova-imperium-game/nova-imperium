@@ -10,6 +10,7 @@ import { mount, unmount } from 'svelte';
 import { writable, type Writable } from 'svelte/store';
 import { lockLeft, lockNote, locked } from '../logic/vacation.ts';
 import { client } from '../logic/state.svelte.ts';
+import { startChoiceHTML } from '../logic/start-choice.ts';
 import type { GameState } from '../logic/types.ts';
 import type { Ui, V } from './common.ts';
 import { clearFrame } from './frame.ts';
@@ -113,6 +114,15 @@ export function renderGate(
   before: () => void,
 ): boolean {
   clearInterval(timer);
+  // A player without a planet chooses the start place (#400).
+  if (s.startChoice) {
+    forgetLock();
+    before();
+    client.forget();
+    clearFrame();
+    view.innerHTML = startChoiceHTML(s.startChoice, s.cfg.systems);
+    return true;
+  }
   if (!locked(s.me)) {
     forgetLock();
     if (s.planet) return false;

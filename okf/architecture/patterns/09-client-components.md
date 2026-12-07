@@ -496,3 +496,4 @@ description: 'The client as generic Svelte components with a state module, the c
 ## Checked by
 
 * `src/client/views/registry.test.ts`: the views.
+* `src/test/catalog-views.test.ts`: a file that is or mounts `CatalogList` or `ProducerTable` has no sink of HTML in `html-sinks.json` (#825; owner, 2026-12-07). `src/test/html-sinks.test.ts` keeps the list of sinks and has no string view.

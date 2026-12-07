@@ -40,7 +40,7 @@
     "why": "A constant loading notice."
   },
   "src/client/views/vacation-lock.ts": {
-    "sinks": ["innerHTML", "innerHTML"],
-    "why": "A constant notice, and the lock screen of vacation mode: its boxes hold no text of a player (the messages are mounted as a component)."
+    "sinks": ["innerHTML", "innerHTML", "innerHTML"],
+    "why": "A constant notice, the lock screen of vacation mode (its boxes hold no text of a player; the messages are mounted as a component) and the screen „Neue Runde“ (#400): the names of the best three go through esc() in startChoiceHTML, the rest are numbers and fixed texts."
   }
 }

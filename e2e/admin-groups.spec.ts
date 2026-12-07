@@ -35,6 +35,8 @@ const ROUND_HEADINGS = [
   'Nachtruhe',
   // The switch of the Auspex-Sondenschiff (#747), live, off by default.
   'Auspex-Sondenschiff',
+  // The switch of the start place choice and its minimum distance (#400).
+  'Startplatz-Wahl',
 ];
 
 /** The tab „Universum“: the base values, then the features with live settings, in the same order. */
@@ -66,6 +68,8 @@ const UNIVERSE_HEADINGS = [
   'Nachtruhe',
   // The switch of the Auspex-Sondenschiff (#747), live, off by default.
   'Auspex-Sondenschiff',
+  // The switch of the start place choice and its minimum distance (#400).
+  'Startplatz-Wahl',
 ];
 
 async function violations(page: Page): Promise<string[]> {
