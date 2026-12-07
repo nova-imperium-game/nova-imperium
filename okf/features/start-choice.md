@@ -206,7 +206,7 @@ Checked on 2026-12-07 for the feature alone and with the existing ones.
   while waiting is open [U].
 * **[V]** The push kind `newRound` of the proposal above is not built in
   this pull request; it is a follow-up issue.
-* **[V]** Decision for #874 (recommendation taken while the owner is away,
+* **[V]** Decision for #874, a follow-up of #400 (recommendation taken while the owner is away,
   2026-12-07): the push kind `newRound` is built in the release after the one
   that carries the screen, not in the first one; it needs a new kind in the
   push settings and a migration of the stored choices, which is not small. The
