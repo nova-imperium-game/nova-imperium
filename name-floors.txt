@@ -156,7 +156,6 @@ scripts/type-escapes.ts 10
 src/client/api.ts 2
 src/client/boot.test.ts 16
 src/client/boot.ts 17
-src/client/clock.ts 7
 src/client/completions.test.ts 15
 src/client/dispatch.ts 11
 src/client/dom.test.ts 10
@@ -468,8 +467,8 @@ src/client/views/common.ts 5
 src/client/views/fleet-missions.test.ts 29
 src/client/views/fleet.test.ts 47
 src/client/views/fleet.ts 1
-src/client/views/frame.test.ts 24
-src/client/views/frame.ts 10
+src/client/views/frame.test.ts 23
+src/client/views/frame.ts 8
 src/client/views/friends.test.ts 4
 src/client/views/galaxy.test.ts 86
 src/client/views/galaxy.ts 2
@@ -1304,7 +1303,7 @@ src/test/fixtures.ts 10
 src/test/fleet-reference.test.ts 102
 src/test/fleet-view.ts 1
 src/test/focus-scroll.test.ts 11
-src/test/frame-reference.test.ts 70
+src/test/frame-reference.test.ts 69
 src/test/friends-reference.test.ts 35
 src/test/friends-view.ts 1
 src/test/galaxy-reference.test.ts 102

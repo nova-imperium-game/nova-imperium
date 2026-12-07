@@ -2,9 +2,9 @@
   // The resource bar (#118, bundle 1; okf/architecture/patterns.md,
   // section 9): from resourceBar() of logic/resource-bar.ts.
   import { resourceIconURL, type ResourceKey } from '../logic/icons.ts';
-  import type { ResourceBar } from '../logic/resource-bar.ts';
+  import type { BarProps } from '../logic/bar-state.svelte.ts';
 
-  let { bar }: { bar: ResourceBar } = $props();
+  let { snapshot }: BarProps = $props();
 </script>
 
 {#snippet icon(key: ResourceKey)}<img
@@ -15,7 +15,7 @@
     height="28"
   />{/snippet}
 
-{#each bar.cells as cell (cell.icon)}<div class="res" title={cell.title}>
+{#each snapshot.cells as cell (cell.icon)}<div class="res" title={cell.title}>
     {@render icon(cell.icon)}
     <div>
       <div class="l">{cell.label}</div>
@@ -26,6 +26,8 @@
   {@render icon('energy')}
   <div>
     <div class="l">Energie</div>
-    <div class="v {bar.energy.short ? 'bad' : ''}">{bar.energy.value}</div>
+    <div class="v {snapshot.energy.short ? 'bad' : ''}">
+      {snapshot.energy.value}
+    </div>
   </div>
 </div>

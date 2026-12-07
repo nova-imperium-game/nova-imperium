@@ -38,6 +38,7 @@ import { runAfterRender } from './features/assemble.ts';
 import { CLIENT_FEATURES } from './features/index.gen.ts';
 import type { ClientPart } from './part.ts';
 import { whenSignedOut } from './session.ts';
+import { watchPlanets } from './energy.ts';
 
 const ui: Ui = client.ui;
 
@@ -145,6 +146,7 @@ export function render(fresh = false): void {
   showChatWindow(chatWindowPage(client.view, ui.view), client.game.me.id);
   renderCompletions(view);
   paintPlanets(view);
+  watchPlanets(view);
   // The focus goes back where it was, and the page stays where it is: a
   // render that lands late must not scroll to the button of the old view (#648).
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
