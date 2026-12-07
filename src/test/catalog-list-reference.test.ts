@@ -263,7 +263,7 @@ function research(v: V): string {
   // The Kolonialverwaltung (#237) is listed only in a round with it, and the
   // states here have none.
   const items = Object.entries(RES)
-    .filter(([k]) => k !== 'colonial')
+    .filter(([k]) => k !== 'colonial' && k !== 'sonar')
     .map(([k, d]) => researchItem(v, k, d));
   const open = items.filter((i) => i.phase === 'open').length;
   return `<h2>Forschung auf ${esc(placeName(v.P))}</h2>${SWITCH}${labLine(v)}${boxStart(open)}${items.map((i) => i.html).join('')}</div>`;
@@ -338,35 +338,38 @@ function yard(
   if (!((P.b.yard ?? 0) > 0))
     return `<h2>${title}</h2>${SWITCH}<div class="notice">Dafür brauchst du eine Orbitale Schiffsschmiede.</div>`;
   const lock = yardLockedBy(P);
-  const items = Object.entries(defs).map(([k, d]) => {
-    const miss = reqMissing(d, P, R);
-    const action = miss.length
-      ? '<span class="req">Das Wissen ist noch verschlossen</span>'
-      : orderBox(k, orderMax(P, k), !!lock) + tearDownBox(k, have[k] ?? 0);
-    const body =
-      costHTML(d.cost, P) +
-      stats(v, k, d) +
-      `<div class="dim tl">Bauzeit: ${dur(unitTime(d, P, s.cfg))} je Einheit</div>` +
-      requirementsHTML(v, d.req);
-    // A unit with an order in the queue is running, one with missing requirements locked.
-    const phase: Phase = miss.length
-      ? 'locked'
-      : P.sq.some((q) => q.key === k)
-        ? 'running'
-        : 'open';
-    return {
-      html: itemHTML(
-        v,
-        cls,
-        k,
-        `(vorhanden: ${fmt(have[k] ?? 0)}${DEF[k]?.once ? ' · max. 1' : ''})`,
-        body,
-        action,
+  // The ship of the Auspex-Sondenschiff is listed only in a round with it (#747); the states here have none.
+  const items = Object.entries(defs)
+    .filter(([k]) => k !== 'sonarship')
+    .map(([k, d]) => {
+      const miss = reqMissing(d, P, R);
+      const action = miss.length
+        ? '<span class="req">Das Wissen ist noch verschlossen</span>'
+        : orderBox(k, orderMax(P, k), !!lock) + tearDownBox(k, have[k] ?? 0);
+      const body =
+        costHTML(d.cost, P) +
+        stats(v, k, d) +
+        `<div class="dim tl">Bauzeit: ${dur(unitTime(d, P, s.cfg))} je Einheit</div>` +
+        requirementsHTML(v, d.req);
+      // A unit with an order in the queue is running, one with missing requirements locked.
+      const phase: Phase = miss.length
+        ? 'locked'
+        : P.sq.some((q) => q.key === k)
+          ? 'running'
+          : 'open';
+      return {
+        html: itemHTML(
+          v,
+          cls,
+          k,
+          `(vorhanden: ${fmt(have[k] ?? 0)}${DEF[k]?.once ? ' · max. 1' : ''})`,
+          body,
+          action,
+          phase,
+        ),
         phase,
-      ),
-      phase,
-    };
-  });
+      };
+    });
   const warn = lock ? `<div class="notice warn">${lockNotice(lock)}</div>` : '';
   const open = items.filter((i) => i.phase === 'open').length;
   return `<h2>${title}</h2>${SWITCH}${queue(v)}${warn}${boxStart(open)}${items.map((i) => i.html).join('')}</div>`;
@@ -457,7 +460,10 @@ const buildOrder = (b: Levels): fc.Arbitrary<Planet['bq']> =>
   );
 
 const unitOrder: fc.Arbitrary<Planet['sq'][number]> = fc.record({
-  key: fc.constantFrom(...Object.keys(SHIPS), ...Object.keys(DEF)),
+  key: fc.constantFrom(
+    ...Object.keys(SHIPS).filter((k) => k !== 'sonarship'),
+    ...Object.keys(DEF),
+  ),
   n: fc.integer({ min: 1, max: 5000 }),
   unit: fc.integer({ min: 1, max: 600_000 }),
 });
@@ -475,7 +481,10 @@ const place = fc
       d: fc.integer({ min: 0, max: 2_000_000 }),
     }),
     b: levels(Object.keys(BUILD), 14),
-    ships: levels(Object.keys(SHIPS), 40),
+    ships: levels(
+      Object.keys(SHIPS).filter((k) => k !== 'sonarship'),
+      40,
+    ),
     def: levels(Object.keys(DEF), 1),
     sq: fc.array(unitOrder, { maxLength: 3 }),
     sqT: fc.option(time),

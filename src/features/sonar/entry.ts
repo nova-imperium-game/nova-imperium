@@ -6,6 +6,8 @@
 // (src/core/sonar.ts).
 import type { ResearchFields } from '../../core/catalog.ts';
 import type { Leveled } from '../../core/components/leveled.ts';
+import type { Offered } from '../../core/components/offered.ts';
+import { sonarOfferedIn } from '../../core/sonar.ts';
 
 export const kind = 'research';
 export const order = 190;
@@ -24,3 +26,5 @@ export const def: ResearchFields = {
     },
   },
 };
+/** Only while the Auspex-Sondenschiff is on in the round, its only use (owner, 2026-12-06; #375). */
+export const offered: Offered = sonarOfferedIn;

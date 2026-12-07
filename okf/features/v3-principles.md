@@ -40,6 +40,17 @@ values.
 | 16 | **One design language** | One set of colours, shapes and words; words are part of the design | [Ideas of the study](/features/v3-study-ideas.md), section 25; [V3 gaps](/features/v3-gaps.md), G13 |
 | 17 | **Knowledge has an age** | What the player knows about others gets old and shows it | [Ideas of the study](/features/v3-study-ideas.md) |
 | 18 | **The world builds, not a menu** | Large shared things come from institutions of the world, such as the guild of navigators | [Ideas of the study](/features/v3-study-ideas.md), section 30 |
+| 19 | **Zooming ends at the thing itself** | Zooming in on a thing leads into a close view of it in three dimensions and from there into its window | [Ideas of the study](/features/v3-study-ideas.md), section 32 |
+| 20 | **One scale** | The sizes of ships, stations and worlds follow one table in every view | [Ideas of the study](/features/v3-study-ideas.md), section 33 |
+| 21 | **The border of the known is the border of the map** | Nothing is drawn beyond the border; research and time push it outwards | [Ideas of the study](/features/v3-study-ideas.md), section 34 |
+| 22 | **Travel has a tempo** | Slow inside a system, fast between gates, never instant | [Ideas of the study](/features/v3-study-ideas.md), section 35 |
+| 23 | **Knowledge is earned through systems** | What the player knows about foreign traffic follows from his customs policy, his auspex and his patrols, and each has a price | [Ideas of the study](/features/v3-study-ideas.md), section 36 |
+| 24 | **What nobody maintains decays** | Shared structures such as gates need upkeep, fall apart without it and remain as wrecks | [Ideas of the study](/features/v3-study-ideas.md), section 37 |
+| 25 | **Gates are rare** | A jump gate is expensive and stands only where no anomaly carries the way; between galaxies the stream, a wormhole or a black hole carries | [Ideas of the study](/features/v3-study-ideas.md), section 38 |
+| 26 | **A jump costs time** | Charging, a fast passage and cooling down look the same on the map and in the close view | [Ideas of the study](/features/v3-study-ideas.md), section 39 |
+| 27 | **Careers are done, not chosen** | Activities bring the player into a career, the guild of navigators included; what he no longer looks after is neglected and decays | [Ideas of the study](/features/v3-study-ideas.md), section 40 |
+| 28 | **A base pattern, freely changed** | Things the player designs start from a pattern and can be changed in form and layout; the layout has effects | [Ideas of the study](/features/v3-study-ideas.md), section 44 |
+| 29 | **Decisions say what is done** | Every decision names its occasion, the action and the expectation; consequences may surprise, the action never | [Ideas of the study](/features/v3-study-ideas.md), section 47 |
 
 Sources of the owner behind single lines:
 
@@ -57,6 +68,25 @@ Sources of the owner behind single lines:
   language.
 * **[E]** (owner, 2026-12-06) Line 18: new jump gates are built by the
   guild of navigators.
+
+* **[E]** (owner, 2026-12-06) Line 19: one should be able to zoom
+  everywhere down into the „windows“; zooming in on a ship shall lead to a
+  view like a fleet battle, freely turnable and with a director.
+* **[E]** (owner, 2026-12-06) Line 20: the proportions must fit; fighters
+  are small compared with capital ships, and a supply fleet is not larger
+  than a planet.
+* **[E]** (owner, 2026-12-06) Line 21: the border of the known must match
+  what is shown; no galaxy is shown beyond it, and it grows with time.
+* **[E]** (owner, 2026-12-06) Line 22: slow in the system, fast between
+  the jump gates (not instant), then slow again, instead of one
+  interpolated speed.
+* **[E]** (owner, 2026-12-06) Line 23: systems interlock; a customs policy
+  gives more information about the universe and annoys the others or
+  raises their costs, no customs is good for the reputation and shows
+  less; the rest must be found out by auspex or by military controls.
+* **[E]** (owner, 2026-12-06) Line 24: gates need maintenance by the
+  guilds that agreed to it, break without it, stand broken in space, and
+  their resources may be salvaged.
 
 The other lines are proposals **[V]** of the pages they point to.
 
@@ -85,7 +115,8 @@ jump gates as rings, half built or barred; fleets in the orbit of a world;
 landing craft at a siege; fires on a restless world and dark ships over an
 occupied one; outposts, posts and guards in far systems.
 
-**[U]** Still told and not shown in the study: the level of a toll, the
+**[U]** Still told and not shown in the study: the level of a toll (only
+the customs guard at the gates and the tags of the convoys are shown), the
 standing in a market, the loyalty of a commander, the stance of a fleet,
 the shares of energy („+40 % Energie“, „im Schatten“), the age of
 knowledge (colour only), the mood of a world between calm and revolt,
@@ -93,17 +124,18 @@ pollution.
 
 ## 3. Zoom levels
 
-**[V]** The map has six levels. Each thing has a home level, a simpler
+**[V]** The map has seven levels. Each thing has a home level, a simpler
 sign one level further out, and disappears beyond that.
 
 | Level | Scale in the study | At home here | Shown as a sign from the level below |
 |---|---|---|---|
-| **Universum** | below 0.14 | sectors, ownership of galaxies, the power from outside | alerts of galaxies as a pulse |
-| **Galaxien** | 0.14 to 0.9 | galaxies, expedition sites, mother ships, the wanderer with its station | battles and sieges as a mark |
+| **Universum** | below 0.04 | sectors, ownership of galaxies, the power from outside | alerts of galaxies as a pulse |
+| **Galaxien** | 0.04 to 0.9 | galaxies, expedition sites, mother ships, the wanderer with its station | battles and sieges as a mark |
 | **Galaxie** | 0.9 to 10 | systems, the net of gates, trade routes with convoys, fleets under way | markets and ownership as colour of the system |
 | **System** | 10 to 150 | planets, gates as rings, market stations, fleets as formations, supply range, monuments | defence rings and docks as an outline |
 | **Welt** | above 150 | fleets in orbit, defence ring with towers, dock, moon, mood, garrison, landing craft | fields of the surface as texture |
 | **Oberfläche und Schlacht** | own views | fields and buildings; ships, towers and shields in three dimensions | none |
+| **Nahansicht** | own view, entered by zooming in on a thing | one mother ship, fleet, convoy, market, gate, wormhole or black hole with everything around it, in three dimensions | none |
 
 Rules that follow:
 
@@ -113,6 +145,8 @@ Rules that follow:
   signs; what is too small to see cannot be hit.
 * **[V]** The list form (line 15) is the same content without the map:
   one list per level.
+* **[V]** Far galaxies have the size of the first three, so that systems,
+  numbers and planets appear at the same scale everywhere.
 * **[U]** The exact thresholds, and whether a player may shift them.
 
 ## 4. How to use the list

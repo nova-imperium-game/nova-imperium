@@ -1011,3 +1011,272 @@ modules that were still missing in the study.
 * **[U]** The list of what is still only text is in section 2 of the
   concepts page. Expedition sites keep their drawn pictures; towers are
   models in the battle and on the defence ring, not yet on the surface.
+
+## 32. Zooming into the thing: the close view
+
+* **[E]** (owner, 2026-12-06) Bug: the mother ship vanished when zooming
+  in. Wish: zooming in shall lead to a view like a fleet battle, in which
+  one turns freely around the ships or the fleet, and with a director.
+  Everywhere one should be able to zoom down into the „windows“.
+* **[V]** Built: no thing disappears when zooming in any more (mother
+  ship, wormholes and the wanderer's station had an upper limit). Whoever
+  keeps zooming on a mother ship, a fleet, a convoy, a market station, a
+  jump gate or a wormhole enters the close view: the thing and what
+  belongs to it as models in space. The director leads the camera through
+  changing shots; dragging or zooming takes over (turn freely, approach, a
+  click selects one ship). Zooming in to the end opens the window of the
+  thing, zooming out to the end returns to the map. Every card has the
+  entry „Aus der Nähe ansehen“. The card with the actions stays open.
+* **[U]** Research, politics and the guild have no thing on the map to
+  zoom into. Battles keep their own, older view.
+
+## 33. One scale for all ships
+
+* **[E]** (owner, 2026-12-06) The proportions do not fit: fighters are too
+  large compared with capital ships, a supply fleet is far too large. The
+  colloquial name used for capital ships must not appear in the game.
+* **[V]** One table sets the length of every class relative to the
+  cathedral ship (fighter about an eighth, frigate two fifths, cruiser two
+  thirds, mother ship three and a half times) and is used on the map, in
+  orbit and in the close view. Fighters appear as groups of three. A fleet
+  under way shows its real classes: a supply flight is freighters. Fleets
+  are smaller than planets. The order is called „Großkampfschiffe
+  zuerst“.
+* **[U]** The battle view still uses its own lengths.
+
+## 34. The border of the known
+
+* **[E]** (owner, 2026-12-06) The border of the known must match what is
+  shown: at astronomy 6 no galaxies beyond it, and it grows only by moving
+  the time slider. Zooming into the other galaxies must show details like
+  in galaxies 1, 2 and 3 and not much later.
+* **[V]** The border encloses everything the map shows; a sector appears
+  only with the astronomy level and the stage that reveal it, and the
+  border names what comes next. The layout of the far galaxies is
+  stretched so that each has the size of galaxy 1; systems, numbers,
+  orbits and planets appear at the same scales.
+
+## 35. Travel tempo
+
+* **[E]** (owner, 2026-12-06) Speeds were the same throughout. Ships shall
+  move slowly inside a system, fast between the jump gates (not instant)
+  and slowly again, so that it feels real. An animation shall show how
+  gates, black holes and anomalies are used for travel.
+* **[V]** A flight is a path of legs: planet to gate (slow), gate to
+  counter-gate (nine times as fast, with a streak), gate to planet (slow);
+  several gates in a row if needed. Without a usable gate a fleet cruises
+  at three times system speed. Trade convoys and foreign traffic use the
+  same rule. The close view shows the jump (approach, charge, dash, flash;
+  arrivals decelerate), the passage through a wormhole, and the swing
+  around the black hole.
+* **[U]** Whether flight time is computed from these legs or only drawn
+  that way. The numbers.
+
+## 36. Routes, customs and what the player knows
+
+* **[E]** (owner, 2026-12-06) Routes shall be clickable to see where they
+  come from, where they go and what their order is. A route must not end
+  in the sun; a target planet belongs there. The player does not know what
+  really moves on a route. With a customs policy he learns it from the
+  declared papers; this gives more information about the universe and
+  annoys the others or raises their costs. Without customs his reputation
+  may gain, and he sees less: perhaps the target planet in his system, not
+  the origin. Customs may have to be enforced by intercepting and
+  controlling fleets. What he does not know he must find out by auspex or
+  by controls of the military (police).
+* **[V]** Built: every trade route starts and ends at a market or a planet
+  and can be clicked on its line (from, to, order, way). Foreign convoys
+  cross the home system. Three policies: free passage (nothing declared,
+  good reputation), transit customs (origin, target, cargo and owner from
+  the papers, income, lower reputation) and customs with controls (a
+  customs guard at the gates, the true cargo, six frigates bound, lowest
+  reputation). Without customs the card shows only what happens in the
+  own system: the gate a convoy came through and its target there. The
+  auspex reveals origin and owner of one convoy, not the cargo. A control
+  reveals the truth; without customs law it counts as an assault. Papers
+  can lie: one convoy declares ore and carries weapons for the fleet that
+  attacks a world of the player, one declares nothing and is a scout.
+  Contraband can be seized. Unknown convoys are grey with a question mark,
+  known ones carry colour and cargo.
+* **[U]** Effects on standing per owner, smuggling as a career, customs
+  between allies, and how far papers reach beyond the own system.
+
+## 37. Maintenance of jump gates
+
+* **[E]** (owner, 2026-12-06) Gates shall need maintenance by the guilds
+  that agreed to keep them up; without it they break, stand broken in
+  space, and their resources may be salvaged.
+* **[V]** Built: every gate has a condition and a keeper. Worn (below 60):
+  it flickers and jumps take twice as long. Dilapidated (below 30): the
+  guild lets nobody through. Zero: the ring breaks and stays as a wreck;
+  fleets must cruise or take another way. The player can pay the
+  maintenance, take it over (weekly cost, the gate fee is his), remind the
+  guild that promised it, salvage a wreck with a mother ship, or have a
+  new gate built. A time lapse shows the decay.
+* **[U]** Who may take over a gate against the will of its keeper, and
+  whether a wreck can be claimed by several players.
+
+
+## 38. Jump gates are rare; anomalies carry the long ways
+
+* **[E]** (owner, 2026-12-06) Jump gates shall be rare and expensive and
+  not stand everywhere. The guilds of navigators shall prefer natural
+  anomalies such as the dark matter between galaxies. Between galaxies
+  that have such an alternative there shall be no jump gates, so that
+  gates keep their meaning.
+* **[V]** Built: the home galaxy has four gate links instead of a net over
+  every neighbour. The cost of a new gate is raised. A gate between two
+  galaxies is refused where the dark matter stream carries the way; routes
+  between galaxies run through the stream, a wormhole or the slingshot of
+  a black hole. Where no gate path exists a fleet cruises.
+* **[U]** How many gates a galaxy may hold, and whether an anomaly can be
+  closed or claimed.
+
+## 39. The jump on the star map takes time
+
+* **[E]** (owner, 2026-12-06) The jump on the star map shall work like the
+  jump in the close view: with a loss of time, as in the game Freelancer.
+* **[V]** Built: on the map a fleet or convoy stops at the gate, a ring
+  fills ("lädt n %"), the passage is fast and not instant, and after the
+  exit the drive cools down before the ship moves on. A worn gate doubles
+  the charging time. The close view and the map use the same phases.
+* **[U]** Whether an enemy may strike a fleet while it charges, and
+  whether several ships queue at one gate.
+
+## 40. The guild of navigators is a career of players
+
+* **[E]** (owner, 2026-12-06) The guild of navigators are players, or AI
+  players if no player does it. It is a specialisation one can pursue,
+  like the military one, trade (compare the Hansa of Crusader Kings 3) or
+  the adventurer.
+* **[E]** (owner, 2026-12-06) Careers are done, not chosen. The system
+  gives hints what to do, and activities bring the player into a career.
+  He may change at any time. He loses his specialisation not as a
+  penalty, but because he cannot keep it up without staying after it: who
+  founds the guild of navigators and later turns to the military neglects
+  the infrastructure.
+* **[V]** Built: a career "Raumfahrer" beside the others. Paying or taking
+  over the maintenance of a gate, building a gate and salvaging a wreck
+  count towards it. Changing costs nothing at once. Each career has things
+  that hang on it (gates and pilots, fleets and their experience, routes
+  and workshops, maps and laboratories). A career without attention for
+  four weeks is neglected: its level sinks slowly and its things decay, for
+  the navigator the own gates, down to the wreck. A time lapse of four
+  weeks in one career shows what is left lying meanwhile. Keepers of gates
+  are named as players or AI players.
+* **[U]** How fast a career fades, what a navigator earns from fees, and
+  how an AI player hands a guild over to a player.
+
+## 41. Seamless zoom and a menu in six groups
+
+* **[E]** (owner, 2026-12-06) Zooming into the mother ship shall be as
+  smooth as into the other things. The menu is overfull and cannot be
+  scrolled; its categories shall be spread more evenly.
+* **[V]** Built: the close view starts from the pose of the map (same
+  place, same size, same angle) and eases into its own camera, without a
+  cut. The menu has six groups of similar length (play, fleet and ways,
+  realm, trade and guild, knowledge, me) and scrolls when the screen is
+  too small.
+
+## 42. Every anomaly has a close view
+
+* **[E]** (owner, 2026-12-06) The eye of the universe shall be zoomable
+  like the other anomalies, and the black holes too.
+* **[V]** Built: the close view exists for the eye of the universe, the
+  black hole between the galaxies, the core of each galaxy (a supermassive
+  black hole with stars in fast orbits), the dark matter stream, the
+  supernova remnant and the far galaxy with Dyson spheres. Zooming in on
+  the map leads there, as with ships and gates.
+
+## 43. The power from outside comes from outside
+
+* **[E]** (owner, 2026-12-06) At the widest zoom the power from outside
+  sat in the middle of the galaxy clusters, and the far galaxy with Dyson
+  spheres sat close to the local group. Both are wrong.
+* **[V]** Built: the power from outside stands on the border of the known
+  and its fleets point inwards; only the clusters next to it fall first.
+  The eye of the universe lies far out on the opposite side. The far
+  galaxy with Dyson spheres lies among the outer galaxies of the local
+  group, and the border of the known at the highest level of astronomy
+  reaches it.
+
+## 44. Construction kit: a base pattern, freely changed
+
+* **[E]** (owner, 2026-12-06) The construction kit shall give more
+  freedom: the player decides where wings, engines and the other parts
+  lie. The whole craft shall be editable from the ground up, and it shall
+  always have a base pattern.
+* **[V]** Built: every hull class is a base pattern. Its form can be
+  stretched (length, width, height, bow, stern). Every part has a place
+  on the hull: it is dragged over the model, mirrored to the other side,
+  and weapons point forward, sideways or backward. Wings are parts with a
+  free size. The place has an effect: engines beside the centre of mass
+  pull the ship aside and cost speed, engines far apart turn it faster, a
+  centre of mass far forward or aft makes it sluggish, a larger hull
+  carries more and is hit more easily. The model shows the centre of
+  mass. One button returns to the base pattern.
+* **[U]** Whether parts may shadow each other's field of fire, whether
+  the side of the armour counts in battle, and limits against absurd
+  forms.
+
+## 45. Check of all requirements against the study
+
+* **[E]** (owner, 2026-12-06) All requirements shall be gone through
+  again, to see whether everything is properly in the demo.
+* **[V]** Done on 2026-12-06: the owner lines of sections 1 to 44 were
+  listed, every stage, every window and every clickable kind of thing on
+  the map was opened on desktop and phone without an error, and single
+  points were searched in the built page. Closed gaps: background music
+  (generated in the device, quiet, switchable in the options, section
+  10); tactics that are locked until a research or battle experience
+  unlocks them (section 14); the changing universe on the map, with two
+  galaxies falling into each other late in the round and a place that is
+  nearly used up (section 7); the opening view of the late stages, which
+  still pointed at the old place of the power from outside.
+* **[V]** The points that were shown as text only or not at all at the
+  time of the check are built in section 46.
+
+## 46. The open points of the check, built
+
+* **[E]** (owner, 2026-12-06) For V3 the study shall not ask much and
+  take its own recommendations as the starting point.
+* **[V]** On this standing guidance the study built the open points of
+  the check without asking again; the owner has not yet seen them.
+* **[V]** Built: blockades and obstacles between the galaxies (a blockade
+  of a foreign fleet, a debris field, an ion storm) as things on the map
+  with actions: break, pay, clear, wait, or take a pilot of the guild of
+  navigators. Two worlds that collided, with a ring of debris that is
+  salvaged or becomes a moon. Technologies from mission chains, sold to
+  another player (much money, the lead is gone) or licensed (little money,
+  revocable). The answers at the eye follow the round: the main career,
+  what was built, shared knowledge, battles against the power from
+  outside and the customs policy; what the player did not do he cannot
+  answer. The flight time of a route is computed from its legs (in the
+  system, in the jump, charging and cooling, cruise) plus the obstacle on
+  the way. Reputation is kept per owner and moves with customs, controls
+  and seizures.
+* **[U]** The flight time of single fleets is still taken from their
+  order and not computed from the way. Whether a blockade can be set by
+  players, and what a pilot of the guild earns.
+
+## 47. Decisions say what is done
+
+* **[E]** (owner, 2026-12-06) Decisions in missions, council and
+  politics must be worded so that it is clear what they mean and what
+  their order is. The player must not be surprised by what was done. The
+  consequences may be unforeseen, because they follow from the other
+  systems; the action itself must be recognisable from the text. In the
+  proposal of the chamberlain the expectation was clear, the context and
+  the question "what do I decide here?" were not.
+* **[V]** Every decision names three things: the occasion (why it lies
+  before the player now), what is done (who does what, with which means
+  and at which price) and what is expected. A mission step also names the
+  question that is decided. The button carries the verb of the action,
+  not a general "do it".
+* **[V]** What a button at court does is written under the buttons and
+  not only in a tooltip, once per page for equal buttons: laws, war and
+  peace, measures per world, forms of rule, succession, education of
+  heirs, actions towards persons and peoples.
+* **[U]** Whether a decision with a high price asks once more before it
+  is carried out, and whether a decision can be taken back within a short
+  time.

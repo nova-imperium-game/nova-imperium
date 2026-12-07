@@ -141,7 +141,10 @@ const caseDb = caseDatabase();
 const H = 3600000;
 const NOW = 100 * H;
 // Without the Kolonialverwaltung (#237), which the code before did not know.
-const RESEARCH = Object.keys(RES).filter((k) => k !== 'colonial');
+// The Auspex-Sondierung is offered only in a round with the Sondenschiff (#747).
+const RESEARCH = Object.keys(RES).filter(
+  (k) => k !== 'colonial' && k !== 'sonar',
+);
 const BUILDINGS = Object.keys(BUILD);
 
 const oneOf = <T>(often: readonly T[], all: readonly T[]): fc.Arbitrary<T> =>

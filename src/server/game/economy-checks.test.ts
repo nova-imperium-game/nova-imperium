@@ -105,8 +105,8 @@ const cases = fc.record({
   ),
   diameter: fc.constantFrom(1000, 5000, 12800),
   building: fc.constantFrom(...Object.keys(BUILD)),
-  study: fc.constantFrom(...Object.keys(RES)),
-  unit: fc.constantFrom(...Object.keys(UNIT)),
+  study: fc.constantFrom(...Object.keys(RES).filter((k) => k !== 'sonar')),
+  unit: fc.constantFrom(...Object.keys(UNIT).filter((k) => k !== 'sonarship')),
   n: fc.constantFrom(0, 1, 2, 50),
 });
 

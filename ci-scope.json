@@ -189,7 +189,8 @@
     "src/server/game/state-budget.test.ts": ["budgets.json"],
     "src/test/budgets.test.ts": ["budgets.json"],
     "src/test/ratchet.test.ts": [".github/workflows/ci.yml"],
-    "src/test/source-check.test.ts": [".github/workflows/ci.yml"]
+    "src/test/source-check.test.ts": [".github/workflows/ci.yml"],
+    "src/test/stryker-pool.test.ts": ["stryker.config.json"]
   },
   "isolated": [
     "src/server/game/scores-restart.test.ts",

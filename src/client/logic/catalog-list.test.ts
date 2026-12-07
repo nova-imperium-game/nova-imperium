@@ -438,7 +438,7 @@ describe('research', () => {
     expect(page.warn).toBeNull();
     // Without the Kolonialverwaltung, which only a round with it lists (#237).
     expect(page.rows.map((r) => r.key)).toEqual(
-      Object.keys(RES).filter((k) => k !== 'colonial'),
+      Object.keys(RES).filter((k) => k !== 'colonial' && k !== 'sonar'),
     );
     const moon = view({ P: { kind: 'moon', name: 'Luna', b: { lab: 1 } } });
     expect(opened(catalogPage(moon, 'research')).title).toMatch(
@@ -456,7 +456,7 @@ describe('research', () => {
       roundColonyMaxLevel: 4,
     };
     const keys = opened(catalogPage(v, 'research')).rows.map((r) => r.key);
-    expect(keys).toEqual(Object.keys(RES));
+    expect(keys).toEqual(Object.keys(RES).filter((k) => k !== 'sonar'));
     // A round with a base limit but without the research does not list it.
     v.s.cfg = { ...v.s.cfg, roundColonyResearch: 0 };
     expect(
@@ -668,7 +668,9 @@ describe('shipyard and defense', () => {
     expect(ships.line).toBeNull();
     expect(ships.warn).toBeNull();
     expect(ships.queue).toEqual([]);
-    expect(ships.rows.map((r) => r.key)).toEqual(Object.keys(SHIPS));
+    expect(ships.rows.map((r) => r.key)).toEqual(
+      Object.keys(SHIPS).filter((k) => k !== 'sonarship'),
+    );
     const defense = opened(catalogPage(yard(), 'defense'));
     expect(defense.title).toBe('Verteidigung');
     expect(defense.rows.map((r) => r.key)).toEqual(Object.keys(DEF));

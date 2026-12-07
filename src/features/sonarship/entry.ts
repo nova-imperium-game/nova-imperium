@@ -3,6 +3,8 @@
 // the flights of its range for a run time set by the research Auspex-
 // Sondierung (src/core/sonar.ts). Cost, speed and requirements are the
 // builder's proposal [V] the owner confirmed on 2026-12-04.
+import type { Offered } from '../../core/components/offered.ts';
+import { sonarOfferedIn } from '../../core/sonar.ts';
 import type { ShipFields } from '../../core/catalog.ts';
 import type { Combat } from '../../core/components/combat.ts';
 import type { Mobile } from '../../core/components/mobile.ts';
@@ -34,3 +36,5 @@ export const def: ShipFields = {
     },
   },
 };
+/** Only while the Auspex-Sondenschiff is on in the round, its only use (owner, 2026-12-06; #375). */
+export const offered: Offered = sonarOfferedIn;

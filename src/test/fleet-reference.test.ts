@@ -16,7 +16,7 @@ import {
   extraSlots,
 } from '../core/expedition.ts';
 import { fleetSlots, shipSpeed } from '../core/flight.ts';
-import { HOLD_HOURS } from '../core/holding.ts';
+import { HOLD_MIN, holdHoursFrom } from '../core/holding.ts';
 import { isFleet, MISSION, missionRules } from '../core/missions.ts';
 import { placeId } from '../core/place.ts';
 import type { RoundRules } from '../core/round.ts';
@@ -153,10 +153,12 @@ const hours = (h: number): string => (h === 1 ? '1 Stunde' : `${h} Stunden`);
  * [V]; shown only while the chosen mission holds (main.ts switches it).
  */
 function holdRow(mission: string): string {
-  const options = HOLD_HOURS.map(
-    (h) =>
-      `<option value="${h}"${h === 2 ? ' selected' : ''}>${hours(h)}</option>`,
-  ).join('');
+  const options = holdHoursFrom(HOLD_MIN.default)
+    .map(
+      (h) =>
+        `<option value="${h}"${h === 2 ? ' selected' : ''}>${hours(h)}</option>`,
+    )
+    .join('');
   const hidden = missionRules(mission)?.holds ? '' : ' hidden';
   return `<tr id="t_hold"${hidden}><td><label for="t_h">Haltezeit</label></td><td><select id="t_h">${options}</select></td></tr>`;
 }
