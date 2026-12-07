@@ -230,7 +230,7 @@ function renderNew(f: Frame): {
     tabbar: render(TabBar, { props: { nav } }).body,
     more: render(MoreList, { props: { nav } }).body,
     bar: render(ResourceBar, {
-      props: { bar: resourceBar(f.s, f.P, f.now) },
+      props: { snapshot: resourceBar(f.s, f.P, f.now) },
     }).body,
   };
 }

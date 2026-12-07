@@ -170,7 +170,7 @@ describe('ResourceBar', () => {
       ],
       energy: { value: '-5/10', short: true },
     };
-    const out = render(ResourceBar, { props: { bar } }).body;
+    const out = render(ResourceBar, { props: { snapshot: bar } }).body;
     expect(out).toContain('<div class="res" title="+100/h · Lager 100.000">');
     expect(out).toContain('<div class="v full">1.234</div>');
     expect(out).toContain('<div class="v bad">-5/10</div>');

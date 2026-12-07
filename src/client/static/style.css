@@ -908,6 +908,15 @@ textarea:focus-visible {
 .no-anim .pl::after {
   animation: none;
 }
+/* Energy on the phone (#488, D3): a hidden tab, a low battery and a planet out of view stand still. */
+.anim-paused .pl-surface,
+.anim-paused .pl-clouds,
+.anim-paused .pl::after,
+.pl-off .pl-surface,
+.pl-off .pl-clouds,
+.pl-off::after {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
   .pl-surface,
   .pl-clouds,

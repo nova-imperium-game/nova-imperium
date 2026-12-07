@@ -469,7 +469,7 @@ const LOOPS: Record<string, string[]> = {
   ],
   'PushBox.svelte': ['page.pushKinds as kind (kind.topic)'],
   'Requirements.svelte': ['needs as { n, st, energy } (`${n.kind}:${n.key}`)'],
-  'ResourceBar.svelte': ['bar.cells as cell (cell.icon)'],
+  'ResourceBar.svelte': ['snapshot.cells as cell (cell.icon)'],
   'RoundArchive.svelte': [
     'list as [name, value] (name)',
     'who.places as place (place.where)',

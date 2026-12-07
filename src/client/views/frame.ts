@@ -2,6 +2,7 @@ import { type Component, mount, unmount } from 'svelte';
 import type { HeaderLine } from '../logic/header.ts';
 import type { Navigation } from '../logic/navigation.ts';
 import type { ResourceBar as Bar } from '../logic/resource-bar.ts';
+import { type BarProps, barProps } from '../logic/bar-state.svelte.ts';
 import { keepHeaderInView } from '../logic/sticky-header.ts';
 import Bell from './Bell.svelte';
 import Header from './Header.svelte';
@@ -16,7 +17,7 @@ import TabBar from './TabBar.svelte';
 // sheet „Mehr“, and the resource bar, each a Svelte component in its place
 // of index.html. Each is mounted anew whenever main.ts shows it, as its
 // HTML was written anew before: a link or the list „Aktiver Planet“ loses
-// its focus on a render as before, and the bar is mounted anew every second.
+// its focus on a render as before, and the bar is mounted once and only its changed texts are written (#488).
 
 /** The places of the frame in index.html, by id. */
 const PLACES = [
@@ -65,12 +66,28 @@ export function showNavigation(nav: Navigation): void {
   show('more-user', MoreUser, { nav });
 }
 
-/** The resource bar. */
-export const showResourceBar = (bar: Bar): void =>
-  show('resbar', ResourceBar, { bar });
+/** The props of the mounted resource bar, while it is mounted (#488, D2). */
+let barShown: BarProps | null = null;
+
+/**
+ * The resource bar: mounted once, then only its texts that changed are
+ * written (#488, D2), so the clock of every second mounts nothing.
+ */
+export function showResourceBar(snapshot: Bar): void {
+  if (barShown && shown.has('resbar')) {
+    barShown.snapshot = snapshot;
+    return;
+  }
+  barShown = barProps(snapshot);
+  shown.set(
+    'resbar',
+    mount(ResourceBar, { target: empty('resbar'), props: barShown }),
+  );
+}
 
 /** Signed out: the frame is empty. */
 export function clearFrame(): void {
+  barShown = null;
   for (const place of PLACES) empty(place);
 }
 

@@ -286,10 +286,15 @@
         "src/**/*sw*",
         "src/**/*toast*",
         "src/**/*view*",
-        "src/**/*news*"
+        "src/**/*news*",
+        "src/**/*energy*",
+        "src/**/*clock*",
+        "src/**/*list-signature*",
+        "src/**/*bar-state*"
       ],
       "specs": [
         "e2e/a11y.spec.ts",
+        "e2e/energy-measure.spec.ts",
         "e2e/header.spec.ts",
         "e2e/hide-switched-off.spec.ts",
         "e2e/layout.spec.ts",

@@ -5,6 +5,13 @@ import { E2E_ENV, E2E_MAIL_ENV, E2E_MAIL_URL, E2E_PORT } from './e2e/env.ts';
 // database (e2e/env.ts), and the mail tests against a second one with SMTP
 // to a mail sink (#68). `pnpm build` must have run before. Each server start
 // writes the feature index first (scripts/gen-features.ts, #112).
+const PHONE = {
+  name: 'phone',
+  use: { ...devices['Pixel 7'] },
+  grep: /@phone/,
+  grepInvert: /@energy/,
+};
+
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: false,
@@ -23,9 +30,13 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'] },
-      grepInvert: /@phone/,
+      grepInvert: /@phone|@energy/,
     },
-    { name: 'phone', use: { ...devices['Pixel 7'] }, grep: /@phone/ },
+    PHONE,
+    // The energy measurement runs only in the night run (#488, D5): ENERGY=1.
+    ...(process.env.ENERGY
+      ? [{ ...PHONE, name: 'energy', grep: /@energy/, grepInvert: undefined }]
+      : []),
   ],
   webServer: [
     {

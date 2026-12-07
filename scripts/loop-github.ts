@@ -108,6 +108,7 @@ const NIGHTLY = [
   'mutation.yml',
   'migrations-nightly.yml',
   'unit-nightly.yml',
+  'energy-nightly.yml',
 ];
 
 /** The first words of a decision of the owner: „Geklärt“, „Clarified“, „Owner decision“ (review of #701). */
