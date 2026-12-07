@@ -1970,3 +1970,30 @@ modules that were still missing in the study.
 * **[U]** How many houses a round really carries, how a house led by
   the game behaves over a whole round, and whether a player can inherit
   a house.
+
+## 77. Traits and stress of the commander
+
+* **[E]** (owner, 2026-12-07) The traits of the holder of the throne
+  should show themselves the way they do in Crusader Kings 3. Stress
+  stays as the name and the mechanic; it matches what the owner
+  imagines.
+* **[V]** The commander has two or three traits. They stand as chips
+  with a stress bar above the options in every decision window, on the
+  throne card and in the profile, and open a window of the commander.
+* **[V]** Each option of a mission, of a demand of a world and of a
+  foreign house is marked: green when it fits the traits (stress falls
+  by 6), red when it goes against them (stress rises by 14 per trait).
+  The player may always decide against the traits; it only has a price.
+* **[V]** Stress runs from 0 to 100. From 34 the own portrait shows
+  the strain, from 67 the danger of a succession dispute rises by 15,
+  at 100 the commander breaks down, keeps a lasting bad trait, and
+  court and houses lose respect. A feast, a retreat, a confidant and
+  passing time lower the stress.
+* **[V]** Some traits open their own option with foreign houses; the
+  options of traits the commander lacks are shown as locked. After the
+  death of the commander the player goes on with the traits of the heir
+  and stress starts low.
+* **[U]** Which traits exist in the end and how they are balanced,
+  whether stress also affects health and the age of death, and whether
+  the tone of an option is set by hand per option instead of being read
+  from its wording as in the study.
