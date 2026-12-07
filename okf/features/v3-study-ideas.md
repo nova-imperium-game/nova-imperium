@@ -1575,3 +1575,26 @@ modules that were still missing in the study.
   own order; how regular deliveries between players are drawn as routes;
   the numbers.
 
+## 59. Fixed places instead of fade-ins on the map
+
+* **[E]** (owner, 2026-12-07) The points of „Braucht dich“ belong into the
+  slider at the lower edge. The interface must not be filled with
+  fade-ins. There are to be clear places where one gets information and
+  where one takes decisions. The round („Runde 8“) belongs into the
+  dashboard.
+* **[E]** (owner, 2026-12-07) The empty places in the dashboard are to be
+  filled, and in the card of all colonies the planet must not overlap the
+  text.
+* **[V]** The chips „Braucht dich“, star time and round are removed from
+  the map, and so is the floating button of the tour. The line of the
+  sheet shows the most urgent event and the number of open things; the
+  opened sheet has a first tab „Braucht dich“ with the same rows and
+  actions as the old window.
+* **[V]** The dashboard starts with round and rule set, star time and
+  age, and the entry to the tour.
+* **[V]** The cards of the dashboard move up into the shortest column,
+  and a card grows down to the next card below it, so no hole remains.
+  The order on the screen can differ from the order in the set.
+* **[U]** Whether a card that has grown shows more of its content (more
+  rows) instead of empty ground; whether the window „Lagebild“ is still
+  needed beside the tab.
