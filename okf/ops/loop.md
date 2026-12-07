@@ -714,3 +714,4 @@ tasks).
   building; the result is compared with the five features before, in
   tokens, questions after „Geklärt“, review findings, red runs and rework
   ([Pilot "Map the fog"](/ops/fog-pilot.md)).
+* **[E]** Before the loop tells the owner that the release is ready, it reads the section „Issues of this release“ of the release pull request: an issue marked „außerhalb des Umfangs“ is named to the owner, unless it carries an „Ausnahme“ comment of the owner (owner, 2026-11-30, #530; [Branching and release](/ops/branching-release.md)).

@@ -160,6 +160,7 @@
     "src/test/release-noavx.test.ts",
     "src/test/release-pr.test.ts",
     "src/test/release-provenance.test.ts",
+    "src/test/release-scope.test.ts",
     "src/test/release-tag.test.ts",
     "src/test/sbom-gate.test.ts",
     "src/test/security-622.test.ts",
