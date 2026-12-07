@@ -1530,3 +1530,48 @@ modules that were still missing in the study.
 * **[U]** Levels, costs and the loss; whether the stock of the realm
   needs its own research; which standing orders exist.
 
+## 58. The stock of the realm, tribute and convoys
+
+* **[E]** (owner, 2026-12-07) Paying from the stock of the realm is
+  good and gives the home planet a new function: an extra stock exists
+  there, and every world has to pay tribute. The higher the tribute, the
+  lower the mood. Governors get the responsibility to collect it and send
+  it to the home planet, so that fleets, research and the like are built
+  centrally. A setting shall exist for the maximum per world, or what a
+  governor may administer at most; surplus must go to the home planet.
+  The home planet and the stock of the realm shall be separate.
+* **[E]** (owner, 2026-12-07) Build loops are researched later in the
+  game, not at the beginning.
+* **[E]** (owner, 2026-12-07) The stock of the realm and what belongs to
+  it come later in the game, not from the start; the realm must first
+  develop and build up.
+* **[E]** (owner, 2026-12-07) With this the fleet movements with
+  resources become visible on the star map and a central element, also
+  for intercepting transports; something really happens on the map, and
+  trade routes develop by themselves.
+* **[E]** (owner, 2026-12-07) Through the exchange surplus can be offered
+  for regular deliveries, and the exchange can be developed so that
+  purchases and sales happen automatically when the wished target prices
+  are reached.
+* **[V]** The stock of the realm comes with level 5 of Kogitator-Doktrin,
+  in the stage of the sectors. Before it: the build loop itself (level 1,
+  after the first flight), the list of the realm, templates, supply.
+* **[V]** Tribute is a share of the yield of every world except the home
+  planet: 0, 10, 20, 30 or 40 %. Mood per world: 0, 0, −3, −8, −15. A
+  popular governor halves it, a greedy one keeps 6 %.
+* **[V]** The maximum stock per world (none, 20,000, 40,000, 80,000 per
+  resource): everything above flies to the stock of the realm.
+* **[V]** Convoys with tribute fly visibly from each world to the home
+  planet. A convoy is a thing with a card and a close view. A convoy that
+  is intercepted loses its load, and the world remembers it. A world
+  under attack sends none.
+* **[V]** Exchange: per resource a regular delivery of surplus (a trade
+  route arises from it) and two target prices (give from 120 %, buy up
+  to 90 %) that trade by themselves from the stock of the realm.
+* **[V]** More cases with a rule: a convoy intercepted; the home planet
+  fallen or besieged (the stock is locked, worlds pay from their own
+  stock again); a governor who does not deliver.
+* **[U]** Whether the stock can be moved to another world; escort as its
+  own order; how regular deliveries between players are drawn as routes;
+  the numbers.
+
