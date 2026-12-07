@@ -1491,3 +1491,42 @@ modules that were still missing in the study.
   options" leaves the menu; the cog at the top opens the same window.
 * **[U]** Whether profile and logo also move into this window.
 
+## 57. Researches that take the clicking away
+
+* **[E]** (owner, 2026-12-07) There must be researches that make the
+  management of planets and the spending of resources and researches
+  easier. Later the player does not want to click each world to start a
+  research or to send resources back and forth when they are in stock on
+  a planet. That is what the automation researches and the intergalactic
+  research network, which already exist, are for, and there must be
+  something for every eventuality.
+* **[V]** Found in the game: the research network (issue #49, named
+  "Sternennetz der Gelehrten") links further labs for the research time;
+  "Kogitator-Doktrin" (computer technology) gives fleet slots. A research
+  named automation does not exist yet.
+* **[V]** Proposal: both researches get levels, and each level takes one
+  kind of handling away. Network: linked labs (today), research from
+  anywhere, pay from the stock of the realm, a research list, a goal
+  researched through. Kogitator: one list of all build loops, build
+  templates, supply to a minimum stock, the stock of the realm for every
+  order, standing orders, administration by the governor of a sector.
+  Each level is shown as before and after.
+* **[V]** Automation is never better than the hand (principle 8 of the
+  concept): it costs flight time, freighters and 3 % loss per flight. By
+  hand everything stays possible.
+* **[V]** Automation never fails silently. Each case has a rule, and the
+  order names it: freighters missing (waits and says how many), a world
+  attacked or besieged (supply rests, its stock does not count), a route
+  blocked (detour, later arrival), unrest (the world gives half), energy
+  short (a standing order builds energy first), a stock running full
+  (surplus flies to the world with most room), a lab being upgraded (does
+  not count, as today), two orders wanting the same (order of the list),
+  holiday (all rests), long absence (runs until a stock is empty; nothing
+  is torn down, no war, no dark matter spent), a world in a sector (only
+  the budget of the sector).
+* **[V]** The study shows a window "Reichsverwaltung": what happens by
+  itself right now, the supply plan computed from the real stocks with
+  the reason when a flight rests, both ladders, and the table of cases.
+* **[U]** Levels, costs and the loss; whether the stock of the realm
+  needs its own research; which standing orders exist.
+
