@@ -1632,3 +1632,86 @@ modules that were still missing in the study.
   past from the newest to the oldest. The whole past is in the list.
 * **[U]** Whether what is coming belongs above the mark or into a place
   of its own, so that the mark „JETZT“ is always the first line.
+
+## 62. Texts that fit the game
+
+* **[E]** (owner, 2026-12-07) Texts like „Wer die Raumfahrergilde gründet
+  und später Kriegsherr wird, behält seine Tore …“ are to be written to
+  fit the interface or taken out. „Das entscheidet niemand für dich ·
+  dringend“ does not fit either. Texts are to fit the game, give context
+  and shape what the player expects to see or to happen. „nur du“ is not
+  needed, because the action shows it.
+* **[V]** The opening texts of the windows speak to the player from
+  inside the game (what is here, what an action leads to). Sentences
+  about the design („is a system“, „this is how I imagine“) are gone.
+* **[V]** The marker for example values stays on numbers and is removed
+  from plain sentences in opening texts.
+* **[V]** Rows of „Braucht dich“ say what waits and what happens if the
+  player waits. The tag „dringend“ is carried by colour and order.
+* **[U]** Tooltips, lexicon and the texts inside tabs have not been
+  reviewed in the same way.
+
+## 63. One bar for the map, and filters that fold
+
+* **[E]** (owner, 2026-12-07) Horizon, zoom in and out and the field
+  „Universum“ are to be integrated nicely. The filters of the star map
+  may fold in and out and be more detailed. Much has been built in, so
+  anomalies, flight routes and the like are to be hideable. Filters that
+  make sense are to be built from the elements on the map.
+* **[V]** One bar at the upper left: zoom out, zoom in, home, the place
+  (universe, galaxy, system), the horizon.
+* **[V]** One button „Kartenfilter“ at the upper right with the number
+  of hidden kinds. Opened it shows presets (all, my realm, war, trade,
+  stars only) and switches in four groups, each with one line of
+  explanation: realm (lands, influence, supply), movement (fleets and
+  flight routes, trade routes and convoys, tribute, jump gates), space
+  (anomalies and sites, obstacles and blockades, fog of war), others
+  (guild, exchange offers, own marks).
+* **[V]** A switch appears only from the stage in which its element
+  exists. A filter changes the view, never the game.
+* **[U]** Whether a hidden element can still be clicked; whether names
+  and labels get their own switch; whether the legend moves into the
+  filter.
+
+## 64. The sheet at the lower edge can be detached
+
+* **[E]** (owner, 2026-12-07) When the head of the opened slider is
+  pressed and pulled up, it comes off the lower edge. Closing this
+  window lets the slider go down and fold in. So everyone decides how
+  they want to see it without losing the information, and the window can
+  lie behind other windows, which the slider does not.
+* **[V]** Pulling the head up (or the button „Ablösen“) turns the sheet
+  into a window with the same tabs. The band at the edge stays and keeps
+  showing the most important message.
+* **[U]** Whether the detached state is remembered across sessions.
+
+## 65. Building ships on a planet is an order, not a design
+
+* **[E]** (owner, 2026-12-07) The ship construction kit does not belong
+  into the ship building of a planet. There only the template and the
+  number are chosen, the classic build view. The kit is reached only
+  through the menu and only creates templates, which are then ordered on
+  the planets or, later through the matching research, centrally.
+* **[V]** The tab „Schiffsbau“ of a world shows the template per ship
+  type, the number per type, cost and „Bauen“, with a link to the kit
+  and, later, to the administration of the realm.
+
+## 66. The map ends at the border of the known
+
+* **[E]** (owner, 2026-12-07) In the tour one can scroll out too far.
+  Scrolling is to go only as far as the border of the known, otherwise
+  one gets lost.
+* **[V]** Until the stage of the far galaxies, zooming out stops when
+  the border fills the screen, and the centre of the view stays inside
+  it.
+
+## 67. The research tree is operated by clicking the research
+
+* **[E]** (owner, 2026-12-07) Scrolling down to start a research is not
+  intuitive. A click on the research is to offer starting it. Goals are
+  always researches that cannot be researched directly, so there is no
+  conflict.
+* **[V]** A research that is ready has a green frame. A click selects it
+  and a bar above the tree offers „Erforschen“ with the cost. A click on
+  any other research makes it the goal; the bar then offers the next
+  step on the way.

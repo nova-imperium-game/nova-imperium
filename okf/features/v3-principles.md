@@ -61,6 +61,9 @@ values.
 | 37 | **What the realm moves is seen on the map** | Tribute, supply and regular deliveries fly as convoys that can be clicked, escorted and intercepted | [Ideas of the study](/features/v3-study-ideas.md), section 58 |
 | 38 | **Fixed places, nothing floats over the map** | The sheet at the lower edge says what happens and what needs the player; the dashboard says where the round stands; decisions are taken in the window a line opens | [Ideas of the study](/features/v3-study-ideas.md), section 59 |
 | 39 | **One message at a time** | The band at the lower edge shows a single message over the whole width: urgent ones first and alone, otherwise information passes through; the player acknowledges and the next one follows | [Ideas of the study](/features/v3-study-ideas.md), section 60 |
+| 40 | **Texts speak from inside the game** | A text gives context and tells the player what they will see or what will happen; notes about the design and labels the action already shows are left out | [Ideas of the study](/features/v3-study-ideas.md), section 62 |
+| 41 | **The map is filtered, not crowded** | Every kind of element on the star map can be hidden; the filter folds in and out and explains each switch | [Ideas of the study](/features/v3-study-ideas.md), section 63 |
+| 42 | **The map ends where knowledge ends** | Zooming and panning stop at the border of the known | [Ideas of the study](/features/v3-study-ideas.md), section 66 |
 
 Sources of the owner behind single lines:
 
