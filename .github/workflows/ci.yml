@@ -482,6 +482,12 @@ jobs:
       - run: pnpm lint:abuse HEAD^1
         env:
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+      # A new file under the `mutate` globs carries its mutation score
+      # (scripts/new-file-score.ts, owner, 2026-12-07, #845): a pull
+      # request runs no mutation job, so the score file in mutation-scores/
+      # (from a local Stryker run, at least 80 %, 90 % for a security file)
+      # is what shows the file is tested before it reaches main.
+      - run: pnpm lint:new-score HEAD^1
       # No changed file of src/client, src/server or src/core may hold more
       # type escapes (`as`, `!`, `any`, switched-off checks) than on its base
       # (scripts/type-escapes.ts, #560), the same base as above.

@@ -119,8 +119,32 @@ function renovateSection(pulls: readonly Pull[]): RenovateLine[] {
     );
 }
 
+/**
+ * Whether an own pull request may still merge while the release pull request
+ * runs (#843): every merge into main rebuilds the release pull request and
+ * cancels its complete mutation run, so only what the release needs goes in:
+ * a pull request that closes a `bug` or `blocks-ci` issue. Everything else
+ * waits for the tag.
+ */
+function holdsForRelease(
+  pull: Pull,
+  issues: readonly Issue[],
+  releasePull: boolean,
+): boolean {
+  if (!releasePull || isDesignStudy(pull)) return false;
+  return !issues.some(
+    (issue) =>
+      pull.closes.includes(issue.number) &&
+      (hasLabel(issue, 'bug') || hasLabel(issue, 'blocks-ci')),
+  );
+}
+
 /** The own pull requests, the limit, and the next one to merge (the oldest that is ready). */
-function pullSection(pulls: readonly Pull[]): Queue['pulls'] {
+function pullSection(
+  pulls: readonly Pull[],
+  issues: readonly Issue[],
+  releasePull: boolean,
+): Queue['pulls'] {
   const claude = pulls
     .filter(isOwn)
     .sort((left, right) => left.number - right.number);
@@ -141,6 +165,7 @@ function pullSection(pulls: readonly Pull[]): Queue['pulls'] {
       number: pull.number,
       title: pull.title,
       status: pullStatus(pull),
+      hold: holdsForRelease(pull, issues, releasePull),
     })),
   };
 }
@@ -527,7 +552,7 @@ export function buildQueue(data: Snapshot): Queue {
     toClarify: clarifyList(data.issues),
     releasePull: data.releasePull,
     release: { version, missingRetros: retros },
-    pulls: pullSection(data.pulls),
+    pulls: pullSection(data.pulls, data.issues, data.releasePull),
     builders: buildersOf(data.issues, stale.progress),
     renovate: renovateSection(data.pulls),
     questions: questionList(data.issues),
@@ -624,7 +649,8 @@ function pullLines(queue: Queue): string[] {
     `Own pull requests: ${pulls.owned} of ${pulls.limit}${room}, design studies not counted; next to merge: ${next}`,
     `Builders: ${builders.active} of ${builders.limit} (issues in progress)${free}`,
     ...pulls.lines.map(
-      (line) => `- #${line.number} ${line.title}: ${line.status}`,
+      (line) =>
+        `- #${line.number} ${line.title}: ${line.status}${line.hold ? ', hold until the tag (the release pull request is open)' : ''}`,
     ),
   ];
 }

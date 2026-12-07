@@ -17,6 +17,21 @@ description: 'A pull request mutates only what it changes: when the jobs start, 
   either; a push to `hotfix/**` keeps its complete run unless proven. The
   rest of this page records the rules before #627.
 
+* **[E]** A pull request that adds a file under the `mutate` globs of
+  `stryker.config.json` adds its mutation score too (owner, 2026-12-07,
+  #845, after eight files reached `main` below their floor in 26.12.2): the
+  file `mutation-scores/<path with "/" as "__">.txt` holds one number, the
+  score of a local Stryker run on that file, at least 80 % (90 % for a file of
+  `security` in `mutation-standard.json`). The check `pnpm lint:new-score
+  HEAD^1` (`scripts/new-file-score.ts`, step of the job „Lint, types, unit
+  tests with coverage, build“) fails without it, below the minimum, or for the
+  score file of a file Stryker does not mutate. The score is a claim: a floor
+  still comes only from the report of a complete CI run
+  (`scripts/mutation-floors.ts`), and the nightly run decides. **[V]** The score
+  file of a file that has its floor is of no use and may be removed; the
+  floors script does not remove it yet. `node scripts/new-file-score.ts
+  --write [report.json]` writes the files from a Stryker report.
+
 * **[E]** A pull request runs the mutation jobs only when it changes what
   they test (owner, 2026-11-13, #146): a file of the `mutate` globs of
   `stryker.config.json`, a test file, or one of `stryker.config.json`,

@@ -259,6 +259,14 @@ async function commentsOf(
   }
 }
 
+/**
+ * What the failed check tells the author to do (#842): a thread that opened
+ * the issue itself for an error, a test or a safeguard writes the comment
+ * without waiting for the owner; feature and design questions stay with him.
+ */
+export const HOW_TO_CLARIFY =
+  'An issue you opened yourself for an error, a test or a safeguard: write the comment now, "Geklärt (on behalf of the owner)" followed by the decisions of the body. A feature or design issue waits for the owner.';
+
 /** The failure of the pull request check, or null when it passes. */
 export async function prFailure(
   pr: PullRequest,
@@ -278,7 +286,7 @@ export async function prFailure(
       console.log(`#${n} is clarified.`);
       return null;
     }
-  return `None of the linked issues (${refs.map((n) => `#${n}`).join(', ')}) has a comment that starts with „Geklärt“.`;
+  return `None of the linked issues (${refs.map((n) => `#${n}`).join(', ')}) has a comment that starts with „Geklärt“. ${HOW_TO_CLARIFY}`;
 }
 
 function markdownFiles(dir: string): string[] {
