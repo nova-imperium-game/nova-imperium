@@ -136,6 +136,8 @@ export interface PullLine {
   number: number;
   title: string;
   status: PullStatus;
+  /** Held until the tag: a release pull request is open and this one is no fix it needs (#843). */
+  hold: boolean;
 }
 
 export type UpdateKind = 'patch' | 'minor' | 'major' | 'digest';
