@@ -3,8 +3,11 @@
 // path, the kind (added, removed, changed), the reason and its sources (a
 // commit, a line of the OKF or of the code, an issue comment). A difference
 // without an entry fails the compare, and so does an entry that matches
-// nothing; the folder is emptied at each release, because the tag the state
-// is compared with moves then.
+// nothing. An entry that the release tag holds unchanged is released already:
+// it was declared for the upgrade from an earlier release, so the compare
+// leaves it out (readLive), and nobody has to empty the folder at a release
+// (#792). Delete such entries whenever convenient.
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Allowed } from './diff.ts';
@@ -66,6 +69,46 @@ export function readDeclared(folder: string): Declared[] {
   return readdirSync(folder)
     .filter((file) => file.endsWith('.json'))
     .sort()
+    .map((file) =>
+      entryOf(file, readFileSync(path.join(folder, file), 'utf8')),
+    );
+}
+
+/** The text of a file of the folder in a release, or null when the release has none. */
+export type Released = (file: string) => string | null;
+
+/** The files of `folder` as the git tag `release` of the checkout `root` holds them. */
+export function releasedIn(
+  root: string,
+  release: string,
+  folder: string,
+): Released {
+  return (file) => {
+    try {
+      return execFileSync('git', ['show', `${release}:${folder}/${file}`], {
+        ...Object.fromEntries([['cwd', root]]),
+        encoding: 'utf8',
+        stdio: 'pipe',
+      });
+    } catch {
+      return null;
+    }
+  };
+}
+
+/**
+ * The entries of the folder that count for the compare with a release: every
+ * one that the release does not hold unchanged (#792). Same file, same text
+ * in the release: declared for an earlier upgrade, so no longer one.
+ */
+export function readLive(folder: string, released: Released): Declared[] {
+  return readdirSync(folder)
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .filter(
+      (file) =>
+        released(file) !== readFileSync(path.join(folder, file), 'utf8'),
+    )
     .map((file) =>
       entryOf(file, readFileSync(path.join(folder, file), 'utf8')),
     );

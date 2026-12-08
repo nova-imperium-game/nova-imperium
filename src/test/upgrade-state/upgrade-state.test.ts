@@ -7,7 +7,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALLOWED } from './allowed.ts';
+import { readLive, releasedIn } from './allowed.ts';
 import { judge, stateDifferences } from './diff.ts';
 import { loadEngine } from './engine.ts';
 import { lastRelease, unpackRelease } from './release.ts';
@@ -19,6 +19,11 @@ describe.skipIf(!process.env.NOVA_UPGRADE_STATE)(
     it('differs from the state before only where the list allows', async () => {
       const root = process.cwd();
       const version = lastRelease(root);
+      const folder = path.join(import.meta.dirname, 'allowed');
+      const allowed = readLive(
+        folder,
+        releasedIn(root, version, 'src/test/upgrade-state/allowed'),
+      );
       const work = mkdtempSync(path.join(tmpdir(), 'upgrade-state-'));
       const release = unpackRelease(root, version, path.join(work, 'release'));
       const { before, after } = await upgradeStates(
@@ -27,7 +32,7 @@ describe.skipIf(!process.env.NOVA_UPGRADE_STATE)(
         path.join(work, 'data'),
       );
       expect(Object.keys(after)).toEqual(Object.keys(before));
-      const verdict = judge(stateDifferences(before, after), ALLOWED);
+      const verdict = judge(stateDifferences(before, after), allowed);
       expect(verdict.uncovered, `not allowed, since ${version}`).toEqual([]);
       expect(verdict.unused, 'listed, but no difference').toEqual([]);
     }, 120_000);
