@@ -2163,3 +2163,41 @@ modules that were still missing in the study.
   of the planet itself; real numbers, costs and upkeep; how several
   players fight on one field; steering in real time, which the owner
   leaves open for later.
+
+## 82. One ground war, tidy views, goods and buildings as one
+
+* **[E]** (owner, 2026-12-08) The siege and the campaign on the hex
+  field are basically the same thing. They do not stand next to each
+  other; they are brought together into one.
+* **[E]** (owner, 2026-12-08) The interface still looks agitated: too
+  much information too densely packed, prepared in a way that is
+  unfriendly to the user, and too little room for what matters. A
+  clear UX design is followed; at least the star map interface and the
+  world view are tidied as examples and made easier to understand.
+* **[E]** (owner, 2026-12-08) The way to judge this is to click
+  through the menus oneself and count how many clicks lead to a piece
+  of information and how much is shown that could be shown more
+  simply.
+* **[E]** (owner, 2026-12-08) Goods chains and the classic building
+  management are interlocked more tightly so that they are found
+  naturally. Many systems are separate today although they would fit
+  together perfectly.
+* **[V]** One ground war in three steps in one window: prepare
+  (transports, squads, landing zone), land, campaign. The squads that
+  land become the regiments of the campaign. Command points pay for an
+  orbital strike or smoke before a battle.
+* **[V]** Star map: own worlds carry their name; resource stocks and
+  territories are map filters that are off at the start, and the
+  stocks of the selected world still show. The worlds list is compact.
+* **[V]** World overview without scrolling: one summary line, what is
+  here, three resources side by side, inhabitants, the actions. Star,
+  environment and administration are folded and stay open once opened.
+* **[V]** The build tab reads as a chain: extract and build, process,
+  supply. Mines, workshops with their free places, inhabitants and the
+  goods that are missing stand in one view, with the way to the
+  surface and to the goods of all worlds.
+* **[U]** The other world tabs and the other windows are not tidied
+  yet; workshops are not buildings on the surface yet; rates per step
+  of the chain; whether territories should be visible at the start;
+  what remains of the old battle at squad level; a general rule for
+  the window management.
