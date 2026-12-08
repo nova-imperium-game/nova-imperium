@@ -86,21 +86,22 @@ export function clientIp(req: IncomingMessage, trustProxy: boolean): string {
 export function rateKey(address: string): string {
   const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(address)?.[1];
   if (mapped) return mapped;
-  const bare = (address.split('%')[0] ?? '').toLowerCase();
+  const bare = address.replace(/%.*/, '').toLowerCase();
   if (!bare.includes(':')) return address;
   return networkOf(bare);
 }
 
 /** The first four groups of an IPv6 address (`::` expanded) as `a:b:c:d::/64`. */
 function networkOf(bare: string): string {
-  const [head = '', tail = ''] = bare.split('::');
+  const gap = bare.indexOf('::');
   const groups = (part: string): string[] =>
     part === '' ? [] : part.split(':');
-  const first = groups(head);
-  const last = bare.includes('::') ? groups(tail) : [];
-  const filler = bare.includes('::')
-    ? Array<string>(Math.max(0, 8 - first.length - last.length)).fill('0')
-    : [];
+  const first = groups(gap < 0 ? bare : bare.slice(0, gap));
+  const last = gap < 0 ? [] : groups(bare.slice(gap + 2));
+  const filler =
+    gap < 0
+      ? []
+      : Array<string>(Math.max(0, 8 - first.length - last.length)).fill('0');
   return [...first, ...filler, ...last]
     .slice(0, 4)
     .map((group) => group.replace(/^0+(?=.)/, ''))
