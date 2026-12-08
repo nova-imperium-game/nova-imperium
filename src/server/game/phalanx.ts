@@ -3,7 +3,8 @@
 // range. The checks are `scanError` of src/core/phalanx.ts; a refusal costs
 // nothing, a scan costs 5,000 Promethium on the moon in the transaction of
 // the action, also when no fleet is on its way. The scanned player gets no
-// report and no push; only the audit log of the admin records the scan.
+// report and no push; only the audit log of the admin records the scan. A
+// transport that can be intercepted is marked with its id (#444).
 import { pay } from '../../core/economy.ts';
 import {
   SCAN_PRICE,
@@ -15,6 +16,7 @@ import { parsePlaceId, placeId } from '../../core/place.ts';
 import { type Handler, mine } from './actions.ts';
 import { fail } from './context.ts';
 import type { ServerFeature } from './feature.ts';
+import { marks } from './intercept.ts';
 
 /** The German message of each refusal [V]. */
 export const SCAN_ERROR: Readonly<Record<ScanError, string>> = {
@@ -43,7 +45,7 @@ const scan: Handler<'scan'> = (ctx, u, d, event) => {
   if (error) fail(SCAN_ERROR[error]);
   pay(moon, SCAN_PRICE);
   ctx.planets.save(moon);
-  const flights = scanFlights(ctx.fleets.all(), target);
+  const flights = scanFlights(ctx.fleets.all(), target, marks(ctx, u));
   if (event)
     event.detail = { planet: moon.id, target, flights: flights.length };
   return { msg: null, data: { scan: { by: moon.id, target, flights } } };

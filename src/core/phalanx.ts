@@ -122,6 +122,11 @@ export interface ScannedFlight {
   arr: number;
   /** A fleet that holds at `to` (#55, owner, 2026-11-17), not one in flight. */
   holds?: true;
+  /**
+   * The id of the fleet, only on a flight the scan marks as „Transport“
+   * (#444): the one that can be intercepted. Missing: not marked.
+   */
+  prey?: string;
 }
 
 /**
@@ -140,12 +145,17 @@ export function legOf(f: Fleet): ScannedFlight {
 /**
  * Every flight to and from the planet `id`, by arrival: the fleets of every
  * player that start or end there. Flights of its moon are not the planet's.
+ * A fleet the scan marks (`marked`, #444) carries its id as `prey`.
  */
 export const scanFlights = (
   fleets: readonly Fleet[],
   id: string,
+  marked: (fleet: Fleet) => boolean = () => false,
 ): ScannedFlight[] =>
   fleets
     .filter((f) => f.from === id || f.to === id)
-    .map(legOf)
+    .map((fleet) => ({
+      ...legOf(fleet),
+      ...(marked(fleet) && { prey: fleet.id }),
+    }))
     .sort((a, b) => a.arr - b.arr);

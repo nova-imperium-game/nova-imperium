@@ -37,6 +37,8 @@ const ROUND_HEADINGS = [
   'Auspex-Sondenschiff',
   // The switch of the start place choice and its minimum distance (#400).
   'Startplatz-Wahl',
+  // The switch of intercepting transports and the level of the mark (#444), off by default.
+  'Transporte abfangen',
 ];
 
 /** The tab „Universum“: the base values, then the features with live settings, in the same order. */
@@ -70,6 +72,8 @@ const UNIVERSE_HEADINGS = [
   'Auspex-Sondenschiff',
   // The switch of the start place choice and its minimum distance (#400).
   'Startplatz-Wahl',
+  // The switch of intercepting transports and the level of the mark (#444), off by default.
+  'Transporte abfangen',
 ];
 
 async function violations(page: Page): Promise<string[]> {
