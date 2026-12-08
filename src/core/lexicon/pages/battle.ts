@@ -140,7 +140,7 @@ const afterSection = (): PageSection =>
       },
     ),
     say(
-      'Gewinnt der Angreifer, lädt er bis zu {share} jedes Rohstoffs des Planeten ein, soweit der Laderaum seiner übrigen Schiffe reicht. Der Laderaum wird in fester Reihenfolge gefüllt: zuerst Adamant, dann Psikristall, dann Promethium, und was danach noch Platz hat, füllt wieder mit Adamant und Psikristall auf.',
+      'Gewinnt der Angreifer, lädt er bis zu {share} jedes Rohstoffs des Planeten ein, soweit der Laderaum seiner übrigen Schiffe reicht. Der Laderaum wird in fester Reihenfolge verteilt: ein Drittel für Adamant, die Hälfte des Rests für Psikristall, der Rest für Promethium; was danach noch Platz hat, füllt zuerst Adamant, dann Psikristall auf.',
       { share: percent(LOOT_SHARE) },
     ),
     // The cargo of a destroyed hold goes to the host's planet and can be
