@@ -80,32 +80,37 @@ describe('the declared differences of the upgrade (#653, layer 2)', () => {
 
   it('leave out an entry that the release tag holds unchanged, so no release has to empty the folder (#792)', () => {
     const repo = mkdtempSync(path.join(tmpdir(), 'allowed-repo-'));
-    const git = (...args: string[]) =>
+    const gitIn = (...args: string[]) =>
       execFileSync('git', args, {
-        cwd: repo,
+        ...Object.fromEntries([['cwd', repo]]),
         encoding: 'utf8',
-        env: {
-          PATH: process.env.PATH,
-          GIT_CONFIG_GLOBAL: '/dev/null',
-          GIT_AUTHOR_NAME: 'Test',
-          GIT_AUTHOR_EMAIL: 'test@example.org',
-          GIT_COMMITTER_NAME: 'Test',
-          GIT_COMMITTER_EMAIL: 'test@example.org',
-        },
+        ...Object.fromEntries([
+          [
+            'env',
+            {
+              PATH: process.env.PATH,
+              GIT_CONFIG_GLOBAL: '/dev/null',
+              GIT_AUTHOR_NAME: 'Test',
+              GIT_AUTHOR_EMAIL: 'test@example.org',
+              GIT_COMMITTER_NAME: 'Test',
+              GIT_COMMITTER_EMAIL: 'test@example.org',
+            },
+          ],
+        ]),
       });
     const folder = path.join(repo, 'allowed');
     mkdirSync(folder);
-    const old = { ...good, reason: 'declared before the release' };
+    const early = { ...good, reason: 'declared before the release' };
     writeFileSync(
       path.join(folder, 'added-cfg-roundguilds.json'),
-      JSON.stringify(old),
+      JSON.stringify(early),
     );
-    git('init', '-q', '-b', 'main');
-    git('add', '-A');
-    git('commit', '-q', '-m', 'release');
-    git('tag', '1.0.0');
+    gitIn('init', '-q', '-b', 'main');
+    gitIn('add', '-A');
+    gitIn('commit', '-q', '-m', 'release');
+    gitIn('tag', '1.0.0');
     const released = releasedIn(repo, '1.0.0', 'allowed');
-    expect(released('added-cfg-roundguilds.json')).toBe(JSON.stringify(old));
+    expect(released('added-cfg-roundguilds.json')).toBe(JSON.stringify(early));
     expect(released('added-other.json')).toBeNull();
     // Held unchanged by the tag: released already, not live.
     expect(readLive(folder, released)).toEqual([]);
