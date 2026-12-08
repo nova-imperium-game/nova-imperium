@@ -577,6 +577,11 @@ jobs:
             pnpm exec vitest run "${files[@]}"
           fi
       - run: pnpm build
+      # The dev control bridge is no part of a production build (#891): no
+      # file of the build holds a marker of it, and a dev build (made once
+      # here) does, so this check cannot go blind.
+      - run: node scripts/dev-bridge-gate.ts absent
+      - run: node scripts/dev-bridge-gate.ts probe
       # The budgets of speed and size (#555, scripts/budgets.ts, budgets.json):
       # the cost of a state build is checked by the unit test
       # state-budget.test.ts above; here the gzip size of every file of the

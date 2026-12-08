@@ -185,6 +185,10 @@
     "src/server/db/repos/sql-texts.test.ts": ["budgets.json"],
     "src/server/game/state-budget.test.ts": ["budgets.json"],
     "src/test/budgets.test.ts": ["budgets.json"],
+    "src/test/dev-bridge-gate.test.ts": [
+      "scripts/dev-bridge-gate.ts",
+      "src/client/dev-bridge.ts"
+    ],
     "src/test/energy-gate.test.ts": ["e2e/energy-limits.json"],
     "src/test/ratchet.test.ts": [".github/workflows/ci.yml"],
     "src/test/security-automerge.test.ts": [
@@ -285,7 +289,8 @@
       "src/test/stryker-tests.test.ts",
       "src/test/type-escapes.test.ts",
       "src/test/readme.test.ts",
-      "src/test/untrusted-text.test.ts"
+      "src/test/untrusted-text.test.ts",
+      "src/test/dev-bridge-gate.test.ts"
     ]
   }
 }

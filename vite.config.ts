@@ -204,9 +204,12 @@ const buildId = (): Plugin => {
       mkdirSync('dist', { recursive: true });
       writeFileSync('dist/build-id', `${id}\n`);
     },
-    writeBundle() {
+    // The folder the build wrote, not always dist/public: the probe of the
+    // dev bridge builds into dist/dev-probe and must leave the production
+    // build alone (#891).
+    writeBundle(options) {
       const entry = names.get('app.js');
-      if (entry && current) nameBuilt(BUILT, current, entry);
+      if (entry && current) nameBuilt(options.dir ?? BUILT, current, entry);
     },
   };
 };
