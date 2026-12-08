@@ -1,5 +1,22 @@
 # Neuigkeiten
 
+## Version 26.12.3 – 08.12.2026
+
+### Neu
+
+- Transporte abfangen: Der Phalanx-Scan markiert Transporte; mit „Abfangen“ wartest du am Ziel und kämpfst bei der Landung. Der Sieger nimmt die Ladung, soweit der Laderaum reicht. Der Admin schaltet es pro Runde ein (standardmäßig aus) und legt das Auspex-Lehre-Niveau fest.
+- Startplatz-Wahl: Der Admin kann pro Runde einschalten, dass du dir Galaxie und System deines ersten Planeten selbst aussuchst, nach einem Rückblick auf die letzte Runde. Den Mindestabstand zu anderen Startplaneten legt er in „Neue Runde“ fest.
+
+### Geändert
+
+- Das Spiel schont am Handy den Akku: Im versteckten Tab ruht der Takt, die Ressourcenleiste ändert nur geänderte Zahlen, und Planetenanimationen pausieren außerhalb des Bildes, im versteckten Tab und bei unter 20 % Akku ohne Ladegerät.
+- Gilden-Chat: Ein gelöschter Angreifer heißt im Angriffsereignis jetzt „gelöschter Spieler“ statt „Unbekannt“.
+- Anmeldeversuche und ähnliche Anfragen werden bei IPv6-Anschlüssen jetzt je Netz gezählt, nicht je einzelner Adresse.
+
+### Behoben
+
+- Der Aktiv-Status hängt nicht mehr an einer offen liegenden App: Nur echte Aktionen von dir zeigen dich als aktiv, nicht das automatische Als-gelesen-Markieren von Berichten und Chats.
+
 ## Version 26.12.2 – 07.12.2026
 
 ### Neu
