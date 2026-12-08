@@ -498,7 +498,7 @@ code and here in the same pull request.
 * **[V]** Table: „Einheit | Angriff | Schild | Struktur“
 * **[V]** Heading: „Nach dem Kampf“
 * **[V]** Text: „Zerstörte Schiffe beider Seiten hinterlassen ein Trümmerfeld. Von der zerstörten Verteidigung wird ein Teil wieder aufgebaut: 70 % je Art. Gehen weniger als 50 Stück einer Art verloren, wird jedes Stück einzeln ausgelost, ab 50 Stück wird der Anteil gerundet. Zerstörte Schiffe werden nie ersetzt, und Raketen kämpfen nicht mit.“
-* **[V]** Text: „Gewinnt der Angreifer, lädt er bis zu 50 % jedes Rohstoffs des Planeten ein, soweit der Laderaum seiner übrigen Schiffe reicht. Der Laderaum wird in fester Reihenfolge gefüllt: zuerst Adamant, dann Psikristall, dann Promethium, und was danach noch Platz hat, füllt wieder mit Adamant und Psikristall auf.“
+* **[V]** Text: „Gewinnt der Angreifer, lädt er bis zu 50 % jedes Rohstoffs des Planeten ein, soweit der Laderaum seiner übrigen Schiffe reicht. Der Laderaum wird in fester Reihenfolge verteilt: ein Drittel für Adamant, die Hälfte des Rests für Psikristall, der Rest für Promethium; was danach noch Platz hat, füllt zuerst Adamant, dann Psikristall auf.“
 * **[V]** Text (#467, the rule of the owner, 2026-11-28, replacing the text of #440): „Wird eine Wache im Kampf vernichtet, geht ihre Ladung an den Planeten des Gastgebers, bei Verlusten der Teil, der nicht mehr in die übrigen Schiffe passt. Dort gehört sie zum Vorrat und lässt sich wie jeder Vorrat plündern.“
 * **[V]** Table: „Beute bei einem Planeten mit 200.000 Adamant, 100.000 Psikristall und 50.000 Promethium“
 * **[V]** Table: „Freier Laderaum | Adamant | Psikristall | Promethium“
@@ -798,7 +798,7 @@ code and here in the same pull request.
 
 * **[V]** Line: „Was ein Planet fördert, warum eine Mine weniger bringt als angegeben und wo die Förderung endet.“
 * **[V]** Heading: „Was ein Planet fördert“
-* **[V]** Text: „Jeder Planet fördert von selbst eine Grundmenge je Stunde, auch ohne Gebäude: 100 Adamant und 50 Psikristall, mit dem Tempo des Universums malgenommen. Dazu kommt die Förderung der Gebäude. Ein Mond fördert nichts. Im Urlaubsmodus ruht die Förderung.“
+* **[V]** Text: „Jeder Planet fördert von selbst eine Grundmenge je Stunde, auch ohne Gebäude: 100 Adamant und 50 Psikristall (bei dem Tempo dieses Universums). Dazu kommt die Förderung der Gebäude. Ein Mond fördert nichts. Im Urlaubsmodus ruht die Förderung.“
 * **[V]** Heading: „Energie“
 * **[V]** Text: „Die Förderstätten brauchen Energie, und zwar mehr, je höher ihre Stufe ist. Reicht die erzeugte Energie des Planeten nicht für alle, fördern alle im selben Verhältnis weniger: Das ist der Energiefaktor. Er ist nie größer als eins, mehr Energie als nötig bringt also keine zusätzliche Förderung. Energie liefern die Sonnenkathedrale, das Fusionssanktum und die Sonnenreliquiare. Die Tabelle zeigt den Energiefaktor eines Planeten mit nur diesen beiden Gebäuden.“
 * **[V]** Table: „Energiefaktor mit Adamant-Tiefbohrung und Sonnenkathedrale“

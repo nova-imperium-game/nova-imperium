@@ -16,7 +16,7 @@ const incomeSection = (s: LexState): PageSection =>
     'income',
     'Was ein Planet fördert',
     say(
-      'Jeder Planet fördert von selbst eine Grundmenge je Stunde, auch ohne Gebäude: {metal} Adamant und {crystal} Psikristall, mit dem Tempo des Universums malgenommen. Dazu kommt die Förderung der Gebäude. Ein Mond fördert nichts. Im Urlaubsmodus ruht die Förderung.',
+      'Jeder Planet fördert von selbst eine Grundmenge je Stunde, auch ohne Gebäude: {metal} Adamant und {crystal} Psikristall (bei dem Tempo dieses Universums). Dazu kommt die Förderung der Gebäude. Ein Mond fördert nichts. Im Urlaubsmodus ruht die Förderung.',
       {
         metal: number(BASE_INCOME.m * s.u.speed),
         crystal: number(BASE_INCOME.c * s.u.speed),
