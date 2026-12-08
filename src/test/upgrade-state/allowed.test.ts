@@ -1,8 +1,15 @@
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALLOWED, readDeclared, slugOf } from './allowed.ts';
+import {
+  ALLOWED,
+  readDeclared,
+  readLive,
+  releasedIn,
+  slugOf,
+} from './allowed.ts';
 
 const folderWith = (files: Record<string, unknown>): string => {
   const folder = mkdtempSync(path.join(tmpdir(), 'allowed-test-'));
@@ -36,7 +43,7 @@ describe('the declared differences of the upgrade (#653, layer 2)', () => {
     expect(new Set(pairs).size).toBe(pairs.length);
   });
 
-  it('may be none: the folder is emptied at each release, when the tag moves', () => {
+  it('may be none: an entry the release tag holds unchanged is released already, so no release empties the folder', () => {
     expect(readDeclared(folderWith({}))).toEqual([]);
     expect(readDeclared(folderWith({ '.gitkeep': '' }))).toEqual([]);
   });
@@ -69,5 +76,57 @@ describe('the declared differences of the upgrade (#653, layer 2)', () => {
         }),
       ),
     ).toThrow(/kind is one of/);
+  });
+
+  it('leave out an entry that the release tag holds unchanged, so no release has to empty the folder (#792)', () => {
+    const repo = mkdtempSync(path.join(tmpdir(), 'allowed-repo-'));
+    const git = (...args: string[]) =>
+      execFileSync('git', args, {
+        cwd: repo,
+        encoding: 'utf8',
+        env: {
+          PATH: process.env.PATH,
+          GIT_CONFIG_GLOBAL: '/dev/null',
+          GIT_AUTHOR_NAME: 'Test',
+          GIT_AUTHOR_EMAIL: 'test@example.org',
+          GIT_COMMITTER_NAME: 'Test',
+          GIT_COMMITTER_EMAIL: 'test@example.org',
+        },
+      });
+    const folder = path.join(repo, 'allowed');
+    mkdirSync(folder);
+    const old = { ...good, reason: 'declared before the release' };
+    writeFileSync(
+      path.join(folder, 'added-cfg-roundguilds.json'),
+      JSON.stringify(old),
+    );
+    git('init', '-q', '-b', 'main');
+    git('add', '-A');
+    git('commit', '-q', '-m', 'release');
+    git('tag', '1.0.0');
+    const released = releasedIn(repo, '1.0.0', 'allowed');
+    expect(released('added-cfg-roundguilds.json')).toBe(JSON.stringify(old));
+    expect(released('added-other.json')).toBeNull();
+    // Held unchanged by the tag: released already, not live.
+    expect(readLive(folder, released)).toEqual([]);
+    // Changed after the tag: live again.
+    const fresh = { ...good, reason: 'declared after the release' };
+    writeFileSync(
+      path.join(folder, 'added-cfg-roundguilds.json'),
+      JSON.stringify(fresh),
+    );
+    expect(readLive(folder, released)).toEqual([fresh]);
+    // A new file: live.
+    const other = { ...good, path: '*.cfg.other' };
+    writeFileSync(
+      path.join(folder, 'added-cfg-other.json'),
+      JSON.stringify(other),
+    );
+    expect(readLive(folder, released)).toEqual([other, fresh]);
+    // A tag that does not exist holds nothing: every entry is live.
+    expect(readLive(folder, releasedIn(repo, '9.9.9', 'allowed'))).toEqual([
+      other,
+      fresh,
+    ]);
   });
 });
