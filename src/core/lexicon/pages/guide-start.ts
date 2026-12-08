@@ -6,10 +6,13 @@ import { BUILD, SHIPS } from '../../catalog.ts';
 import { lvlCost } from '../../economy.ts';
 import { fieldsOf, HOME_DIAMETER } from '../../fields.ts';
 import { costText, number, requires, say, section, steps } from '../say.ts';
+import type { Cost } from '../../types.ts';
 import type { LexState, PageDef, PageSection } from '../types.ts';
 
-/** The cost of the first level of a building, as words. */
-const first = (key: string): string => costText(lvlCost(BUILD[key]!, 1));
+/** The cost of the first level of a building. */
+const level1 = (entry: string): Cost => lvlCost(BUILD[entry]!, 1);
+
+const first = (entry: string): string => costText(level1(entry));
 
 const beginSection = (s: LexState): PageSection =>
   section(
@@ -34,10 +37,12 @@ const stepsSection = (): PageSection =>
     steps(
       `Baue die [[metal|Adamant-Tiefbohrung]] und den [[crystal|Psikristall-Steinbruch]]. Die erste Stufe kostet ${first('metal')} beziehungsweise ${first('crystal')}. Ohne Förderstätten kommt nur die Grundmenge herein.`,
       `Baue die [[solar|Sonnenkathedrale]] (erste Stufe: ${first('solar')}). Die Förderstätten brauchen Energie, und fehlt sie, fördern sie weniger ([[rule-production]]).`,
+      `Baue die [[deut|Promethium-Raffinerie]] (erste Stufe: ${first('deut')}). Das [[lab|Scholarium]] und die [[robot|Servitorenschmiede]] kosten ${number(level1('lab')[2])} beziehungsweise ${number(level1('robot')[2])} Promethium, das die Raffinerie fördert. Ohne sie bleiben beide gesperrt, solange dein Vorrat nicht reicht.`,
       `Baue das [[lab|Scholarium]] (erste Stufe: ${first('lab')}), denn ohne es lässt sich nichts erforschen. Die [[spy|Auspex-Lehre]] etwa braucht ${requires('spy')}.`,
       'Baue die [[robot|Servitorenschmiede]]: Sie verkürzt jede Bauzeit. Es läuft immer nur ein Bauauftrag je Planet, und eine Forschung zugleich ([[rule-queues]]).',
       'Sobald ein Lager voll ist, hört seine Förderung auf. Baue dann das Lager aus: [[smetal|Adamant-Gewölbe]], [[scrystal|Psikristall-Reliquiar]] oder [[sdeut|Promethium-Zisterne]].',
-      `Baue die [[yard|Orbitale Schiffsschmiede]], sie braucht ${requires('yard')}, und danach dein erstes Schiff, etwa einen [[sc|Frachtläufer]] (${costText(SHIPS.sc!.cost)}).`,
+      `Erforsche die [[energy|Machina-Energetik]] (sie braucht ${requires('energy')}) und danach die [[comb|Promethium-Brennkammer]] (sie braucht ${requires('comb')}).`,
+      `Baue die [[yard|Orbitale Schiffsschmiede]], sie braucht ${requires('yard')}, und danach dein erstes Schiff, etwa einen [[sc|Frachtläufer]] (${costText(SHIPS.sc!.cost)}; er braucht ${requires('sc')}).`,
       'Schicke deine erste Flotte ([[guide-fleet]]) und gründe deine erste Kolonie ([[guide-colony]]). Was dich im Spiel schützt, steht unter [[guide-defense]].',
       'Sieh unter [[guide-next]] nach, was dein Stand als Nächstes nahelegt.',
     ),
