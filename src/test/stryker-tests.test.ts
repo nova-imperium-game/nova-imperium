@@ -130,4 +130,11 @@ describe('the tests that read the source tree, under Stryker', () => {
     expect(table.excluded).not.toContain('src/test/pattern-checks.test.ts');
     expect(table.excluded).toContain('src/test/pattern-ratchets.test.ts');
   });
+
+  it('gives the initial run of Stryker the timeout of the normal suite (#894)', () => {
+    // A test that is slow under instrumentation must not stop a whole shard in
+    // the dry run when the normal suite lets it pass.
+    expect(stryker.test?.testTimeout).toBe(30_000);
+    expect(stryker.test?.testTimeout).toBe(normal.test?.testTimeout);
+  });
 });
