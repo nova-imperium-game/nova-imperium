@@ -5,7 +5,14 @@
 import { describe, expect, it } from 'vitest';
 import { planet } from '../../test/fixtures.ts';
 import { STATES } from '../../test/lexicon-states.ts';
-import { buildable, MOBILE } from '../catalog.ts';
+import {
+  BUILD,
+  buildable,
+  DEF as DEFENSE,
+  MOBILE,
+  RES as RESEARCH,
+  SHIPS,
+} from '../catalog.ts';
 import { arrivalBlocked, limitReached, planetLimit } from '../colony-limit.ts';
 import { drawEvent, drawSize, EVENT_KINDS, raidFleet } from '../expedition.ts';
 import { holdFuel } from '../flight.ts';
@@ -14,6 +21,7 @@ import type { Universe } from '../types.ts';
 import { unionFlight } from '../union.ts';
 import { CENTRED, surveyFindings, surveyTier, TIERS } from '../survey.ts';
 import { GUILD_RIGHTS } from '../guild-ranks.ts';
+import { lvlCost } from '../economy.ts';
 import { pageParts } from './docs.ts';
 import { PAGES } from './pages/index.ts';
 import { defaultState } from './state.ts';
@@ -47,6 +55,31 @@ const withLive = (
   const s = withRound(over);
   return { ...s, u: { ...s.u, ...stored } };
 };
+
+const catalogEntry = (entry: string) =>
+  BUILD[entry] ?? RESEARCH[entry] ?? SHIPS[entry] ?? DEFENSE[entry];
+
+/** What an entry of the catalog needs, as keys. */
+const needsOf = (entry: string): string[] => {
+  const needs = catalogEntry(entry)?.req;
+  return [...Object.keys(needs?.b ?? {}), ...Object.keys(needs?.r ?? {})];
+};
+
+/** The catalog entries each step of „Erste Schritte“ links, in the order of its text. */
+function guideStartLinks(state: LexState): string[][] {
+  const facts = page('guide-start')
+    .sections(state)
+    .flatMap((part) => part.blocks)
+    .find(
+      (block) => block.t === 'facts' && block.items[0]?.label === 'Schritt 1',
+    );
+  if (facts?.t !== 'facts') throw new Error('no steps');
+  return facts.items.map((item) =>
+    [...item.text.matchAll(/\[\[([a-z]+)[|\]]/g)]
+      .map((found) => found[1]!)
+      .filter((entry) => catalogEntry(entry)),
+  );
+}
 
 /** The rows of the table with this caption, as strings. */
 function rowsOf(id: string, caption: string, s = defaultState()): string[][] {
@@ -700,5 +733,34 @@ describe('the guides', () => {
       u: { ...s.u, startMetal: 0, startCrystal: 0, startDeuterium: 9 },
     };
     expect(words('guide-start', rich)).toContain('mit 9 Promethium');
+  });
+  it('„Erste Schritte“ never leads into a dead end (#885)', () => {
+    const world = defaultState();
+    const linked = guideStartLinks(world);
+    const reached = new Set<string>();
+    linked.forEach((keys, step) => {
+      keys.forEach((entry) => reached.add(entry));
+      // Every prerequisite of an entry the step names is named by now.
+      for (const entry of keys)
+        for (const need of needsOf(entry))
+          expect(
+            reached.has(need),
+            `${entry} (step ${step + 1}) needs ${need}`,
+          ).toBe(true);
+    });
+    // A building that costs more Promethium than the start holds is built
+    // only after the refinery step.
+    const built = linked.map((keys) => keys[0]);
+    built.forEach((entry, step) => {
+      const house = entry ? BUILD[entry] : undefined;
+      if (!house || entry === 'deut') return;
+      if (lvlCost(house, 1)[2] <= world.u.startDeuterium) return;
+      expect(
+        built.indexOf('deut'),
+        `${entry} (step ${step + 1})`,
+      ).toBeGreaterThan(-1);
+      expect(built.indexOf('deut')).toBeLessThan(step);
+    });
+    expect(built).toContain('deut');
   });
 });
