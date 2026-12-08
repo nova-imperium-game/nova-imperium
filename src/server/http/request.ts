@@ -93,13 +93,13 @@ export function rateKey(address: string): string {
 
 /** The first four groups of an IPv6 address (`::` expanded) as `a:b:c:d::/64`. */
 function networkOf(bare: string): string {
-  const gap = bare.indexOf('::');
+  const hole = bare.indexOf('::');
   const groups = (part: string): string[] =>
     part === '' ? [] : part.split(':');
-  const first = groups(gap < 0 ? bare : bare.slice(0, gap));
-  const last = gap < 0 ? [] : groups(bare.slice(gap + 2));
+  const first = groups(hole < 0 ? bare : bare.slice(0, hole));
+  const last = hole < 0 ? [] : groups(bare.slice(hole + 2));
   const filler =
-    gap < 0
+    hole < 0
       ? []
       : Array<string>(Math.max(0, 8 - first.length - last.length)).fill('0');
   return [...first, ...filler, ...last]
