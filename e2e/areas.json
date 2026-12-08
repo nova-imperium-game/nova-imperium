@@ -312,6 +312,14 @@
         "e2e/views-fresh.spec.ts",
         "e2e/views-kept.spec.ts"
       ]
+    },
+    "dev-bridge": {
+      "paths": [
+        "src/client/dev/**",
+        "src/client/dev-bridge.ts",
+        "scripts/dev-bridge-gate.ts"
+      ],
+      "specs": ["e2e/dev-bridge.spec.ts"]
     }
   }
 }
