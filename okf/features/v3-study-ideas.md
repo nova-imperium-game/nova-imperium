@@ -2074,3 +2074,56 @@ modules that were still missing in the study.
   exchange, how blockades of convoy lines play out, and whether the
   tribute bonus replaces or adds to existing income. In the study the
   bonus is shown but not yet paid out.
+
+## 80. Inhabitants and estates, convoy escorts, window handling, and the AI control
+
+* **[E]** (owner, 2026-12-08) A world has a number of inhabitants; the
+  more food and other goods exist, the more people live there, and the
+  goods need resources to be made. From this the groups arise. Not all
+  inhabitants rise automatically.
+* **[E]** (owner, 2026-12-08) The larger the share of a higher group,
+  the more benefits: research bonuses, political interest and debate
+  about moving on, and bonuses on other things. As in Anno, new
+  buildings and skills open up.
+* **[E]** (owner, 2026-12-08) The shares of the estates should be shown
+  as one bar with a colour per estate.
+* **[E]** (owner, 2026-12-08) No fixed number of convoy lines. What
+  counts is how pirates and other powers rage and how the lines are
+  defended by the own fleet or by fellow players; that needs playing
+  together.
+* **[E]** (owner, 2026-12-08) The chain of goods has levels with
+  difficulty and duration, similar to research.
+* **[E]** (owner, 2026-12-08) This must not overload the game; the
+  views are already very full. In the study it is only simulated, no
+  thick systems; example values are fine, but the course of events must
+  become clear.
+* **[E]** (owner, 2026-12-08) The windows need better handling; at the
+  moment they clutter the screen.
+* **[E]** (owner, 2026-12-08) V3 is worked on in one thread only; the
+  AI control of the dev setup belongs to it.
+* **[V]** Four estates (settlers, citizens, guild folk, high nobility)
+  as shares of the inhabitants of a world, one coloured bar per world
+  and one for the realm. A share rises only while its goods arrive and
+  falls back when they stay away. Shares unlock workshops and pay
+  bonuses on tribute, research, influence and political weight.
+* **[V]** Every good travels on a convoy line that the player assigns
+  to an escort of the own fleet, to the guild, or leaves unprotected.
+  Pirate pressure takes a share of unprotected cargo; escorts are a
+  limited pool, so not every line can be safe.
+* **[V]** Workshops have levels that take time and a prerequisite, shown
+  like a research queue.
+* **[V]** One reading window for details with a back button instead of
+  a new window per click; at most three free windows stay open, the
+  oldest minimises itself; one button tidies all; Escape closes the top
+  window.
+* **[V]** A click on a ship that stands in front of a world selects the
+  ship; the world stays clickable beside it. The wheel on a world stays
+  on the world; a convoy's close-up opens only when the pointer is on
+  the convoy.
+* **[V]** The AI control (dev bridge, design repository, folder `dev/`)
+  gives every thing on the map and every control a stable id, moves by
+  real wheel and pointer events, and plays a recorded tour. It is dev
+  only and never part of the game build.
+* **[U]** Whether estate bonuses are paid out in the real economy, how
+  escorts by fellow players are agreed and rewarded, and the real
+  numbers. In the study the bonuses are displayed, not paid out.
