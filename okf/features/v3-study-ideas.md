@@ -2037,3 +2037,40 @@ modules that were still missing in the study.
   chips, tribute labels and territory names compete for the same space;
   the top bar grows to fifteen entries by stage 6 without grouping; the
   sidebar button for the command centre duplicates the top entry.
+
+## 79. Grouped top bar, detachable list of worlds, goods and needs
+
+* **[E]** (owner, 2026-12-08) The entries of the top bar are bundled
+  into groups. The command centre is reached only from the top, not
+  from the sidebar as well.
+* **[E]** (owner, 2026-12-08) Later the player thinks in systems and
+  galaxies and has many worlds; a list of worlds then takes valuable
+  space. It should be collapsible, or be a window of its own that can
+  be detached like the situation slider.
+* **[E]** (owner, 2026-12-08) Chains of goods are wanted, larger than a
+  thin example. As in Anno the citizens get needs and consume the goods
+  as the civilisation develops. The chains must be complex enough that
+  the player has to deal with them and cannot manage everything at
+  once.
+* **[V]** From eight entries on, the top bar shows the command centre
+  and one button per column of the menu; each opens a short list.
+* **[V]** The list of worlds collapses to a narrow rail of planets, or
+  detaches into a window ordered by galaxy and system, where a closed
+  system shows only its sum. Closing the window docks it again.
+* **[V]** Nine goods in three tiers: food, steel plates, lenses and
+  fuel cells from the raw resources; tools, cogitators, medicine and
+  star wine from those; relics from tools and cogitators. Citizens rise
+  in four tiers (settlers, citizens, guild folk, high nobility), each
+  with two more needs; a tier whose needs are met pays more tribute and
+  is more content, an unmet need lets the world fall back.
+* **[V]** Three limits keep the player from having everything: few
+  workshop places per world, some goods only on certain planet types,
+  and only four convoy lines to spread goods across the realm. A good
+  without a line stays on the world that makes it.
+* **[V]** Every good and the citizens of every world open in a detail
+  window; a hungry world appears in the situation list; a neutral house
+  asks to buy a good the player has in surplus.
+* **[U]** The real numbers, whether goods are stored and traded on the
+  exchange, how blockades of convoy lines play out, and whether the
+  tribute bonus replaces or adds to existing income. In the study the
+  bonus is shown but not yet paid out.
