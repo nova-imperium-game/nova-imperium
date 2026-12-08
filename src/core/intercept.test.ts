@@ -3,18 +3,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   INTERCEPT_LEVEL,
-  INTERCEPTABLE,
   interceptOn,
-  markError,
+  timeError,
+  waitMs,
   roundHeading,
   roundSettings,
 } from './intercept.ts';
+import * as texts from './intercept-texts.ts';
 import { levelRefusal } from './intercept-texts.ts';
 import { scanFlights } from './phalanx.ts';
 import type { Fleet } from './types.ts';
-
-const flying = { mission: 'transport', state: 'out' } as const;
-const levels = { scanner: 8, owner: 8, needed: 8 };
 
 const fleet = (over: Partial<Fleet>): Fleet => ({
   id: 'f1',
@@ -67,41 +65,6 @@ describe('the settings of „Transporte abfangen“', () => {
   });
 });
 
-describe('the mark of a scan (267c, 266a)', () => {
-  it('lists only the transport as interceptable', () => {
-    expect(INTERCEPTABLE).toEqual(['transport']);
-  });
-
-  it('marks a transport on its way out when both levels hold', () => {
-    expect(markError(flying, levels)).toBeNull();
-    expect(markError(flying, { scanner: 12, owner: 3, needed: 8 })).toBeNull();
-  });
-
-  it('marks no other kind of flight', () => {
-    for (const mission of ['attack', 'spy', 'hold', 'deploy'] as const)
-      expect(markError({ mission, state: 'out' }, levels)).toBe('kind');
-  });
-
-  it('marks no flight that holds or flies back', () => {
-    expect(markError({ ...flying, state: 'back' }, levels)).toBe('state');
-    expect(markError({ ...flying, state: 'hold' }, levels)).toBe('state');
-  });
-
-  it('needs the level of the round: one below it marks nothing', () => {
-    expect(markError(flying, { scanner: 7, owner: 1, needed: 8 })).toBe(
-      'level',
-    );
-    expect(markError(flying, { scanner: 8, owner: 1, needed: 8 })).toBeNull();
-  });
-
-  it('needs at least the Auspex-Lehre of the flight owner: a better one is not marked', () => {
-    expect(markError(flying, { scanner: 9, owner: 10, needed: 8 })).toBe(
-      'weaker',
-    );
-    expect(markError(flying, { scanner: 10, owner: 10, needed: 8 })).toBeNull();
-  });
-});
-
 describe('the scan with a mark', () => {
   it('carries the id of a marked fleet as prey and of no other', () => {
     const fleets = [
@@ -114,5 +77,29 @@ describe('the scan with a mark', () => {
     expect(
       scanFlights(fleets, 'p1_7_7').some((flight) => 'prey' in flight),
     ).toBe(false);
+  });
+});
+
+describe('timeError', () => {
+  it('needs an arrival strictly before the transport and a stay that reaches it', () => {
+    expect(timeError({ arr: 10, hold: 5, preyArr: 11 })).toBeNull();
+    expect(timeError({ arr: 10, hold: 1, preyArr: 11 })).toBeNull();
+    expect(timeError({ arr: 10, hold: 0, preyArr: 11 })).toBe('preyStay');
+    expect(timeError({ arr: 11, hold: 5, preyArr: 11 })).toBe('preyTime');
+    expect(timeError({ arr: 12, hold: 5, preyArr: 11 })).toBe('preyTime');
+  });
+
+  it('waits from the arrival to the landing', () => {
+    expect(waitMs(10, 25)).toBe(15);
+  });
+});
+
+describe('the texts of the feature', () => {
+  it('are the German words of the admin panel, the mission and its refusals', () => {
+    expect(texts.HEADING).toBe('Transporte abfangen');
+    expect(texts.SWITCH_LABEL).toBe('Transporte abfangen');
+    expect(texts.LEVEL_LABEL).toBe('Abfangen ab Auspex-Lehre');
+    expect(texts.SWITCH_EXPLAIN).toContain('Phalanx-Scan');
+    expect(texts.LEVEL_EXPLAIN).toContain('Auspex-Lehre');
   });
 });

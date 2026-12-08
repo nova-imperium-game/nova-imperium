@@ -102,6 +102,8 @@ export interface FleetForm {
   union?: string;
   /** The chosen arrival, 0 while empty, or 'now' at the selected speed. */
   plan?: FleetOrder['plan'];
+  /** The transport an Abfangen intercepts (#444); only that mission reads it. */
+  prey?: string;
 }
 
 /** Whether the mission stays at its target for hours the player chooses (#93): an expedition, not a Halten (`holds`). */

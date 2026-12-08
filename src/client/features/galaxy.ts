@@ -8,6 +8,7 @@ import { $ } from '../dom.ts';
 import { galaxyStep } from '../logic/game.ts';
 import { galaxyPosition, wanted } from '../logic/galaxy-position.svelte.ts';
 import { GALAXY_VIEW } from '../logic/galaxy-shown.ts';
+import { parsePlaceId } from '../../core/place.ts';
 import { targetOf } from '../logic/galaxy.ts';
 import { client } from '../logic/state.svelte.ts';
 import type { ClientCtx, ClientFeature, Handler } from './contract.ts';
@@ -64,6 +65,24 @@ const debrisActs = ({ render }: ClientCtx): Record<string, Handler> => ({
   },
 });
 
+/** „Abfangen“ at a transport the scan marked (#444): the fleet form takes the flight as its target. */
+const pickPrey =
+  (open: ClientCtx['go']): Handler =>
+  (data) => {
+    const flight = ui.scan?.flights.find((entry) => entry.prey === data.id);
+    const place = flight && parsePlaceId(flight.to);
+    if (!place || !data.id) return;
+    const { kind: found, ...target } = place;
+    const kind = found === 'moon' ? 'moon' : 'planet';
+    Object.assign(ui, {
+      prey: { id: data.id, ['to']: target },
+      ['ft']: { ...target, kind },
+      ['fm']: 'intercept',
+      ['fk']: kind,
+    });
+    open('fleet');
+  };
+
 /** What a planet of the map offers: its moon, a scan, the fleet form, a probe. */
 const targetActs = ({
   act,
@@ -81,6 +100,7 @@ const targetActs = ({
     render(true);
     $('#scan-h')?.focus();
   },
+  gintercept: pickPrey(go),
   gscanClose: () => {
     const target = ui.scan?.target;
     ui.scan = null;

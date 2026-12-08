@@ -260,7 +260,7 @@ CREATE TABLE fleets (
       to_g INTEGER NOT NULL,
       to_s INTEGER NOT NULL,
       to_p INTEGER NOT NULL,
-      mission TEXT NOT NULL CHECK (mission IN ('attack', 'transport', 'spy', 'colonize', 'deploy', 'harvest', 'hold', 'moonbreak', 'survey', 'missile', 'expedition', 'sonar', 'sonarstrike')),
+      mission TEXT NOT NULL CHECK (mission IN ('attack', 'transport', 'spy', 'colonize', 'deploy', 'harvest', 'hold', 'moonbreak', 'survey', 'missile', 'expedition', 'sonar', 'sonarstrike', 'intercept')),
       cargo_m REAL NOT NULL,
       cargo_c REAL NOT NULL,
       cargo_d REAL NOT NULL,
@@ -274,6 +274,7 @@ CREATE TABLE fleets (
       hold INTEGER NOT NULL DEFAULT 0 CHECK (hold >= 0),
       aim TEXT,
       union_id TEXT,
+      prey TEXT,
       seq INTEGER NOT NULL DEFAULT 0 CHECK (seq >= 0),
       due INTEGER NOT NULL DEFAULT 0
     ) STRICT;

@@ -91,9 +91,9 @@ describe(`upgrade to migration ${MIGRATION_ID}`, () => {
   it('allows every mission of the game, exactly those, and the three states', () => {
     const database = runningRound();
     migrate(database, through);
-    // The attack on the ship (#782) comes with a later migration.
+    // The attack on the ship (#782) and the Abfangen (#444) come with later migrations.
     const missions = Object.keys(MISSION).filter(
-      (mission) => mission !== 'sonarstrike',
+      (mission) => mission !== 'sonarstrike' && mission !== 'intercept',
     );
     expect(missions).toContain('sonar');
     const fleetsql = database

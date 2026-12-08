@@ -252,6 +252,44 @@ describe('what a planet of the map offers', () => {
   });
 });
 
+describe('intercepting a marked transport from the scan (#444)', () => {
+  const flight = {
+    ships: { ['lc']: 1 },
+    from: 'p1_9_9',
+    to: 'p1_7_7',
+    arr: 5,
+    prey: 'f9',
+  };
+
+  it('fills the fleet form with the flight and its mission, and opens it', () => {
+    const harness = fakeCtx();
+    client['ui'].scan = {
+      ['by']: 'm1',
+      target: 'p1',
+      flights: [flight],
+    } as never;
+    acts(harness).gintercept!({ id: 'f9' });
+    expect(client['ui'].prey).toEqual({ id: 'f9', to: { g: 1, s: 7, p: 7 } });
+    expect(client['ui']['ft']).toEqual({ g: 1, s: 7, p: 7, kind: 'planet' });
+    expect(client['ui']['fm']).toBe('intercept');
+    expect(harness.go).toHaveBeenCalledWith('fleet');
+  });
+
+  it('does nothing for a flight the scan does not show', () => {
+    const harness = fakeCtx();
+    client['ui'].prey = null;
+    client['ui'].scan = {
+      ['by']: 'm1',
+      target: 'p1',
+      flights: [flight],
+    } as never;
+    acts(harness).gintercept!({ id: 'other' });
+    acts(harness).gintercept!({});
+    expect(client['ui'].prey).toBeFalsy();
+    expect(harness.go).not.toHaveBeenCalled();
+  });
+});
+
 describe('a spy probe from the map', () => {
   it('sends as many probes as the player sets, at most those on the planet', () => {
     const ctx = fakeCtx();

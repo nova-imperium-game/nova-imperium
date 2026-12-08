@@ -124,6 +124,15 @@ describe('the answer of a scan', () => {
 });
 
 describe('the rows of the panel', () => {
+  it('carry the id of a marked transport (#444) and no key for the others', () => {
+    const rows = scanRows({
+      ...SCAN,
+      flights: [{ ...SCAN.flights[0]!, prey: 'f1' }, SCAN.flights[1]!],
+    });
+    expect(rows[0]).toMatchObject({ prey: 'f1' });
+    expect(rows[1]).not.toHaveProperty('prey');
+  });
+
   it('name the ships, the origin, the target and the arrival of each flight', () => {
     expect(scanRows(SCAN)).toEqual([
       {

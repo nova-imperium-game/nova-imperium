@@ -65,6 +65,8 @@ export interface ScanRow {
   from: string;
   to: string;
   arr: number;
+  /** The id of a flight the scan marks „Transport“ (#444): it can be intercepted. */
+  prey?: string;
 }
 
 export const scanRows = (scan: Scan): ScanRow[] =>
@@ -74,6 +76,7 @@ export const scanRows = (scan: Scan): ScanRow[] =>
     // A fleet that holds there shows so, until its holding ends (#55).
     to: f.holds ? `hält bei ${placeText(f.to)}` : placeText(f.to),
     arr: f.arr,
+    ...(f.prey && { prey: f.prey }),
   }));
 
 /** The heading of the panel: the scanned planet by its name, if known. */

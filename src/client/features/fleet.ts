@@ -97,13 +97,16 @@ function stayRefused(form: FleetForm): string | null {
 }
 
 function readFleetForm(): FleetForm {
-  const { to, kind, mission, union, plan, stays, hold, stay } = choiceOf();
+  const { to, kind, mission, union, plan, stays, hold, stay, intercepts } =
+    choiceOf();
   return {
     ships: shipsOf(),
     // The planet or its moon (#53).
     to: { ...to, kind },
     mission,
     ...unionFields(union, plan),
+    // The transport chosen in the scan of the Sternenkarte (#444).
+    ...(intercepts && client.ui.prey && { prey: client.ui.prey.id }),
     // The row of the time at the target holds one of the two: the stay of an expedition (#93) or the holding time (#55).
     hold: stays ? 0 : Number(hold),
     stay: stays ? clampInt(stay, 1, 1e6) : 1,
@@ -318,12 +321,19 @@ const flightActs = ({
     if (refused) return toast(refused, true);
     if (await actHere('send', form)) {
       client.ui.ft = null;
+      client.ui.prey = null;
       client.ui.fk = undefined;
       client.ui.union = null;
       render(true);
     }
   },
   recall: (d) => act('recall', { id: d.id }),
+  // The transport chosen in the scan is dropped (#444): the form fits its target again.
+  fpreyClear: () => {
+    client.ui.prey = null;
+    client.ui['fm'] = 'attack';
+    render(true);
+  },
   // The scan of a standing Auspex-Sondenschiff (#747): its answer shows in the panel above the movements.
   sonarwatch: async (target) => {
     if (!(await act('sonarScan', { fleet: target.id }))) return;

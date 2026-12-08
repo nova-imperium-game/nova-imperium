@@ -10,6 +10,7 @@
   // half-typed number is never written over. What the lists and the row of the
   // time show for that state is worked out by logic/fleet-choice.ts.
   import { typedCargo } from '../../core/cargo-fill.ts';
+  import { PREY_CLEAR } from '../../core/intercept-texts.ts';
   import { fleetForm } from '../logic/fleet-form.svelte.ts';
   import { hoursLabel } from '../logic/fleet-time.ts';
   import { QUICK_FIRST } from '../logic/fleet-target.ts';
@@ -124,6 +125,12 @@
   <div class="box">
     <div class="hd">2. Ziel und Auftrag</div>
     <div class="bd">
+      {#if form.prey}
+        <p id="t_prey">
+          {form.prey}
+          <span class="lnk" data-act="fpreyClear">{PREY_CLEAR}</span>
+        </p>
+      {/if}
       <table class="kv">
         <tbody>
           <tr>

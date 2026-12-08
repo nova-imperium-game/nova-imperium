@@ -55,6 +55,8 @@ export interface FleetChoice {
   stays: boolean;
   /** The mission holds (#55): the row of the holding time is shown, else hidden. */
   holds: boolean;
+  /** The mission intercepts a flight (#444): the form sends the transport chosen in the scan. */
+  intercepts: boolean;
   /** The most hours of stay the research and the round allow, at least 1 (#93); 0 where the mission does not stay. */
   stayMost: number;
   /** „höchstens N Stunden“ beside the field (#558); empty where the mission does not stay. */
@@ -105,7 +107,11 @@ function timeOf(v: FleetSeen, mission: string, draft: FleetDraft) {
     : 0;
   return {
     stays,
-    holds: !!missionRules(mission)?.holds,
+    // An Abfangen waits like a Halten (#444): it has the row of the holding time.
+    intercepts: !!missionRules(mission)?.intercepts,
+    holds: !!(
+      missionRules(mission)?.holds || missionRules(mission)?.intercepts
+    ),
     stayMost,
     stayHint: stays ? stayHint(stayMost) : '',
     stay,
@@ -134,7 +140,11 @@ export function fleetChoice(
 ): FleetChoice {
   const { to, wanted, moon } = targetOf(v, draft);
   const { options, selected } = missionChoices(
-    offeredMissions(v.s, v.P.id, { ...to, kind: wanted }, now),
+    // A transport chosen in the scan fits only the Abfangen (#444).
+    // (the choice of another mission elsewhere, `ui.fm`, drops it)
+    v.ui.prey && v.ui['fm'] === 'intercept'
+      ? ['intercept']
+      : offeredMissions(v.s, v.P.id, { ...to, kind: wanted }, now),
     draft.mission || v.ui.fm,
   );
   return {

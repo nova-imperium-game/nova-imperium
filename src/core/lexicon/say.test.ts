@@ -266,6 +266,7 @@ describe('the names of the targets of a mission', () => {
       foreignMoon: 'fremder Mond',
       expedition: 'Expeditionsposition',
       ship: 'Position mit Auspex-Sondenschiff',
+      flight: 'Ziel eines markierten Transports',
     });
   });
 });

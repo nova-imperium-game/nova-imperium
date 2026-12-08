@@ -22,6 +22,8 @@ export interface FleetOrder {
   hold?: number;
   /** The hours an expedition stays at its position (#93). */
   stay?: number;
+  /** The id of the flight an Abfangen aims at, from the scan (#444). */
+  prey?: string;
   /** The attack union the fleet joins (#225). */
   union?: string;
   /**
@@ -44,6 +46,7 @@ export const actionInputs = {
       pct: 'keep',
       hold: 'keep',
       stay: 'keep',
+      prey: 'keep',
       union: 'keep',
       plan: 'keep',
     },

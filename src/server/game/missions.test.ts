@@ -48,6 +48,8 @@ const FITS: Record<TargetKind, Coords> = {
   ally: FOREIGN,
   expedition: EXPEDITION,
   ship: SHIP,
+  // Bert's planet is where a marked transport flies to (#444).
+  flight: FOREIGN,
 };
 const MISFITS: Record<TargetKind, Coords[]> = {
   own: [FOREIGN, FREE],
@@ -62,6 +64,8 @@ const MISFITS: Record<TargetKind, Coords[]> = {
   expedition: [COLONY, FREE, { ...EXPEDITION, p: 17 }],
   // A planet, and a free position without a ship (#782).
   ship: [COLONY, FREE],
+  // A free position has no planet to wait at (#444).
+  flight: [FREE],
 };
 
 const id = (c: Coords): string => `p${c.g}_${c.s}_${c.p}`;
@@ -229,6 +233,9 @@ describe('the server part of every mission (contract)', () => {
     // A Sondenschiff takes no cargo of the player but loads its tank and probes;
     // src/server/game/sonar.test.ts checks its launch (#747).
     if (r.load) return;
+    // An Abfangen needs a flight with its marks; its launch is tested in
+    // src/features/missions/intercept/intercept.test.ts (#444).
+    if (r.target === 'flight') return;
     const sent: Fleet[] = [];
     for (const ships of [
       { sc: 1, colony: 1, recycler: 1, dstar: 1 },

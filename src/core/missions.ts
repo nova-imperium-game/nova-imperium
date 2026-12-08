@@ -20,7 +20,8 @@ import { vacationProtects } from './vacation.ts';
  * (#119), a foreign moon and nothing else (the Mondbruch, #95), or the
  * expedition position of a system, which is never a planet position (#93).
  * The planet of an ally is a foreign planet; whether its owner is an ally is
- * the mission's own check.
+ * the mission's own check. A flight (#444, the Abfangen) flies to the place
+ * another fleet flies to, found by a scan; the server names that fleet.
  */
 export type TargetKind =
   | 'own'
@@ -31,7 +32,8 @@ export type TargetKind =
   | 'debris'
   | 'foreignMoon'
   | 'expedition'
-  | 'ship';
+  | 'ship'
+  | 'flight';
 
 /**
  * Why a fleet cannot be sent, as a code; the server turns it into today's
@@ -70,7 +72,14 @@ export type SendError =
   | 'sonarShip'
   | 'sonarLocked'
   | 'sonarTaken'
-  | 'sonarNone';
+  | 'sonarNone'
+  | 'preyNone'
+  | 'preyGone'
+  | 'preyUnmarked'
+  | 'preyOwn'
+  | 'preyAlly'
+  | 'preyTime'
+  | 'preyStay';
 
 /**
  * How a mission starts: as a fleet from the fleet form, or as missiles from
@@ -165,6 +174,27 @@ export interface SendTarget {
    * one per fleet (#55); only a Halten asks.
    */
   holding?(): readonly string[];
+  /**
+   * The flight an Abfangen aims at and what the server knows of it (#444);
+   * only the Abfangen asks. Missing, or null: none was named or it is gone.
+   */
+  prey?: PreyFacts | null;
+}
+
+/**
+ * The flight an interception aims at (#444): the fleet, the Auspex-Lehre of
+ * its owner now, and whether an own Auspex-Phalanx reaches its origin or its
+ * target, so a scan could show it. The server determines all of it.
+ */
+export interface PreyFacts {
+  flight: Pick<
+    Fleet,
+    'id' | 'owner' | 'mission' | 'state' | 'to' | 'toC' | 'arr'
+  >;
+  /** The Auspex-Lehre of the flight's owner now. */
+  ownerSpy: number;
+  /** Whether an own Auspex-Phalanx reaches a foreign planet of the flight. */
+  scanned: boolean;
 }
 
 /** The typed data and the send check of one mission (its rules.ts). */
@@ -196,6 +226,13 @@ export interface MissionRules {
    * fuel for it, so it is not a holding fleet.
    */
   readonly holds: boolean;
+  /**
+   * Whether the fleet waits at the target for the arrival of the flight it
+   * intercepts, for a holding time the player chooses, burning fuel for it
+   * (#444): the Abfangen only. It is no Halten: it defends nothing and takes
+   * no place of the planet's limits. Missing: no.
+   */
+  readonly intercepts?: true;
   /**
    * Whether the fleet founds a colony at the target, so the server counts it
    * against the limit of planets (#237): the Landnahme only. Missing: no.
@@ -308,6 +345,12 @@ export const isFleet = (f: Pick<Fleet, 'mission' | 'gift'>): boolean => {
   return !f.gift && !!rules && launchOf(rules) === 'fleet';
 };
 
+/** The kinds that need a position without a planet. */
+const NO_PLANET: readonly TargetKind[] = ['free', 'expedition', 'ship'];
+
+/** The kinds that suit any planet; an Abfangen waits at one, whoever owns it (#444). */
+const ANY_PLANET: readonly TargetKind[] = ['any', 'flight'];
+
 /**
  * Whether the planet at the target (or none) suits a target kind for the
  * owner of a fleet; the same rule for sending and for the arrival. A
@@ -320,10 +363,9 @@ export function suits(
   debris = false,
 ): boolean {
   if (kind === 'debris') return debris;
-  if (kind === 'free' || kind === 'expedition' || kind === 'ship')
-    return !planet;
+  if (NO_PLANET.includes(kind)) return !planet;
   if (!planet) return false;
-  if (kind === 'any') return true;
+  if (ANY_PLANET.includes(kind)) return true;
   if (kind === 'foreignMoon')
     return planet.kind === 'moon' && planet.owner !== owner;
   // The planet of an ally is a foreign planet (#55).
@@ -392,17 +434,42 @@ function freeError(target: SendTarget): SendError | undefined {
   return target.locked ? 'locked' : undefined;
 }
 
+/**
+ * An Abfangen needs its flight before it needs a place (#444): the place is
+ * where the flight lands, any planet but the one it starts from.
+ */
+function flightError(
+  fleet: FitFleet,
+  target: SendTarget,
+): SendError | undefined {
+  if (!target.prey) return 'preyNone';
+  if (!target.planet) return nothing(target);
+  return target.planet.id === fleet.from ? 'samePlanet' : undefined;
+}
+
+/** The checks of the kinds that are no planet of a player, by kind (#93, #782, #444). */
+const PLACE_ERROR: Partial<
+  Record<
+    TargetKind,
+    (fleet: FitFleet, target: SendTarget) => SendError | undefined
+  >
+> = {
+  expedition: (_fleet, target) =>
+    target.expedition ? undefined : 'notExpedition',
+  free: (_fleet, target) => freeError(target),
+  ship: (_fleet, target) => (target.sonarShip ? undefined : 'sonarNone'),
+  flight: flightError,
+};
+
 /** The generic check of the target kind, in today's order of the messages. */
 function targetError(
   kind: TargetKind,
   fleet: FitFleet,
   target: SendTarget,
 ): SendError | undefined {
+  const placeCheck = PLACE_ERROR[kind];
+  if (placeCheck) return placeCheck(fleet, target);
   const t = target.planet;
-  if (kind === 'expedition')
-    return target.expedition ? undefined : 'notExpedition';
-  if (kind === 'free') return freeError(target);
-  if (kind === 'ship') return target.sonarShip ? undefined : 'sonarNone';
   if (!t) return nothing(target);
   if (t.id === fleet.from) return 'samePlanet';
   if (!suits(kind, fleet.owner, t)) return OTHER[kind] ?? 'ownTarget';

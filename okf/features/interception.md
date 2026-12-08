@@ -121,6 +121,30 @@ feature](/ops/feature-switches.md).
   until the owner changes them; the Lexicanum article of the mission follows
   the structure of #545.
 
+## As built
+
+* **[V]** `src/core/intercept.ts` holds the settings (`interceptOn`, off by
+  default; `interceptLevel`, 1 to 30, default 8), `timeError` and `waitMs`;
+  `src/core/intercept-booty.ts` the cut of the cargo (`booty`, the cut of an
+  attack: `cutLoot` and `splitLoot`). The mark (`markError`) lives with the
+  mission, in `src/features/missions/intercept/marks.ts`; the server asks it
+  for the scan (`marks`) and again at every launch and arrival (`endReason`).
+* **[V]** The mission `intercept` flies to the target of the flight it names
+  (`prey`); the server takes target and times from the flight, not from the
+  form. At the arrival it waits until the transport lands (a `hold` that ends
+  exactly then, `startWaiting`); the end of the holding time is the battle
+  (`MissionServer.onHoldEnd`, `src/server/game/intercept-battle.ts`).
+* **[V]** The battle: every interception that waits for the transport fights
+  as one side, with its owner's research; those that may no longer go on turn
+  home first with a report. Winner's cargo by free hold; debris at the target;
+  no moon; reports to the owners of the interceptors („Abfangen …“) and to the
+  owner of the transport („Feindkontakt!“), none to the recipient; the audit
+  log records the battle.
+* **[V]** The browser: a marked flight in the scan panel has the button
+  „Abfangen“; it opens the fleet form with that flight as the target (the
+  mission list shows only „Abfangen“, with the holding time row) and a link
+  „Auswahl aufheben“.
+
 ## Abuse potential
 
 Checked on 2026-12-07 for the feature alone and with the existing ones.

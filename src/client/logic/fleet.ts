@@ -18,7 +18,8 @@ import type { V } from '../views/common.ts';
 import { type FleetChoice, fleetChoice, fleetTarget } from './fleet-choice.ts';
 import type { FleetDraft } from './fleet-form.svelte.ts';
 import { maxPosition, type QuickTarget, quickTargets } from './fleet-target.ts';
-import { fmt } from './format.ts';
+import { PREY_NOTE } from '../../core/intercept-texts.ts';
+import { coords, fmt } from './format.ts';
 import { type WatchPanel, watchPanel } from './sonar-watch.ts';
 import { staysAt } from './game.ts';
 import { jumpPanel } from './jump-gate.ts';
@@ -123,6 +124,8 @@ interface JumpBox {
 /** The form „2. Ziel und Auftrag“. */
 interface FleetFormPage {
   quick: readonly QuickTarget[];
+  /** The note of a transport chosen in the scan for an Abfangen (#444), or null. */
+  prey: string | null;
   target: FleetTarget;
   /** What the fields of the form show for the state of the form (logic/fleet-choice.ts); the component asks it, so a change of the state shows. */
   choose: (draft: FleetDraft) => FleetChoice;
@@ -229,6 +232,10 @@ function formPage(v: V, full: boolean): FleetFormPage {
   const t = fleetTarget(v);
   return {
     quick: quickTargets(s, P.id),
+    prey:
+      v.ui.prey && v.ui['fm'] === 'intercept'
+        ? PREY_NOTE(coords(v.ui.prey.to))
+        : null,
     target: {
       ...t,
       galaxies: s.cfg.galaxies,

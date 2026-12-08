@@ -225,6 +225,20 @@ describe('sending, recalling and jumping', () => {
     });
   });
 
+  it('sends the transport chosen in the scan with the Abfangen and forgets it afterwards (#444)', async () => {
+    client['ui'].prey = { id: 'f9', to: { g: 2, s: 30, p: 4 } };
+    client['ui']['fm'] = 'intercept';
+    client.view = { ...client.view!, ['ui']: client['ui'] } as unknown as V;
+    fleetForm.mission = 'intercept';
+    const harness = fakeCtx();
+    await acts(harness).send!({});
+    expect(harness.actHere).toHaveBeenCalledWith(
+      'send',
+      expect.objectContaining({ mission: 'intercept', prey: 'f9' }),
+    );
+    expect(client['ui'].prey).toBeNull();
+  });
+
   it('sends the stay typed for an expedition (#93) and no holding time', async () => {
     client.view = {
       ...client.view!,
@@ -362,6 +376,16 @@ describe('sending, recalling and jumping', () => {
     await acts(ctx).send!({});
     expect(client.ui.ft).not.toBeNull();
     expect(ctx.render).not.toHaveBeenCalled();
+  });
+
+  it('drops the transport chosen for an Abfangen and goes back to the usual missions (#444)', () => {
+    const harness = fakeCtx();
+    client['ui'].prey = { id: 'f9', to: { g: 1, s: 7, p: 7 } };
+    client['ui']['fm'] = 'intercept';
+    acts(harness).fpreyClear!({});
+    expect(client['ui'].prey).toBeNull();
+    expect(client['ui']['fm']).toBe('attack');
+    expect(harness.render).toHaveBeenCalledWith(true);
   });
 
   it('recalls a fleet by its id', () => {
