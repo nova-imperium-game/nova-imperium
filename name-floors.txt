@@ -653,7 +653,7 @@ src/core/lexicon/pages/guide-colony.ts 3
 src/core/lexicon/pages/guide-defense.ts 6
 src/core/lexicon/pages/guide-fleet.ts 3
 src/core/lexicon/pages/guide-next.ts 23
-src/core/lexicon/pages/guide-start.ts 3
+src/core/lexicon/pages/guide-start.ts 2
 src/core/lexicon/pages/guilds.ts 6
 src/core/lexicon/pages/highscore.ts 1
 src/core/lexicon/pages/index.test.ts 6

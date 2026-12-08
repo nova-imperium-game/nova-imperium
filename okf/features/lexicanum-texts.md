@@ -1110,7 +1110,7 @@ is reported in the options.
 * **[V]** Facts: „Schritt 4: Baue das Scholarium (erste Stufe: 200 Adamant, 400 Psikristall und 200 Promethium), denn ohne es lässt sich nichts erforschen. Die Auspex-Lehre etwa braucht Scholarium Stufe 3.“
 * **[V]** Facts: „Schritt 5: Baue die Servitorenschmiede: Sie verkürzt jede Bauzeit. Es läuft immer nur ein Bauauftrag je Planet, und eine Forschung zugleich (Bauen, Forschen und Schiffsschmiede).“
 * **[V]** Facts: „Schritt 6: Sobald ein Lager voll ist, hört seine Förderung auf. Baue dann das Lager aus: Adamant-Gewölbe, Psikristall-Reliquiar oder Promethium-Zisterne.“
-* **[V]** Facts: „Schritt 7: Erforsche die Machina-Energetik (sie braucht Scholarium Stufe 1) und danach die Promethium-Brennkammer (sie braucht Scholarium Stufe 1, Machina-Energetik Stufe 1). Der Frachtläufer verlangt die Brennkammer auf Stufe 2.“
+* **[V]** Facts: „Schritt 7: Erforsche die Machina-Energetik (sie braucht Scholarium Stufe 1) und danach die Promethium-Brennkammer (sie braucht Scholarium Stufe 1, Machina-Energetik Stufe 1).“
 * **[V]** Facts: „Schritt 8: Baue die Orbitale Schiffsschmiede, sie braucht Servitorenschmiede Stufe 2, und danach dein erstes Schiff, etwa einen Frachtläufer (2.000 Adamant und 2.000 Psikristall; er braucht Orbitale Schiffsschmiede Stufe 2, Promethium-Brennkammer Stufe 2).“
 * **[V]** Facts: „Schritt 9: Schicke deine erste Flotte (Deine erste Flotte) und gründe deine erste Kolonie (Deine erste Kolonie). Was dich im Spiel schützt, steht unter Dich verteidigen.“
 * **[V]** Facts: „Schritt 10: Sieh unter Deine nächsten Ziele nach, was dein Stand als Nächstes nahelegt.“
