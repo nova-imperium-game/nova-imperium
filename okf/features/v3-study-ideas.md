@@ -2127,3 +2127,39 @@ modules that were still missing in the study.
 * **[U]** Whether estate bonuses are paid out in the real economy, how
   escorts by fellow players are agreed and rewarded, and the real
   numbers. In the study the bonuses are displayed, not paid out.
+
+## 81. Land war: armies on a hex field, automatic battles in 3D, troop designer
+
+* **[E]** (owner, 2026-12-08) Wars on land get a 3D view like the fleet
+  battles, modelled on Total War: Warhammer: units move on a hexagonal
+  field, and when it comes to a conflict the battle is carried out
+  automatically.
+* **[E]** (owner, 2026-12-08) Units are not steered in real time like
+  in an RTS; that is not implemented, not yet. The battle is a view
+  only, like the fleet battles, influenced by rules and tactics:
+  flanking, rather defensive, set on range, and so on.
+* **[E]** (owner, 2026-12-08) Ground troops are configured by the
+  player like the ships of the fleet, and the equipment influences
+  them.
+* **[V]** Two layers. On the hex field the player moves whole armies
+  with a few steps per turn; terrain costs steps and helps the
+  defender. A stance (march, forced march, entrenched) trades reach
+  against readiness.
+* **[V]** When two armies meet, a window opens before the battle with
+  the balance of forces, the terrain, what reconnaissance reports of
+  the enemy's tactic, and four tactics to choose from: assault, flank,
+  hold defensively, on range. Each has one it beats and one it loses
+  to.
+* **[V]** The battle then runs by open rules, without hidden dice:
+  class against class, morale that breaks under losses and under an
+  attack from behind, routing regiments that partly return, and an
+  army next to the field that arrives as reinforcement. The player
+  watches it in 3D with a directed camera or lets it resolve at once.
+* **[V]** A regiment is a troop class with three parts for weapon,
+  armour and equipment. The model shows the choice, and the regiment
+  fights with exactly these values.
+* **[U]** Whether this replaces the existing turn-based siege or sits
+  above it as the campaign layer; whether the hex field is the surface
+  of the planet itself; real numbers, costs and upkeep; how several
+  players fight on one field; steering in real time, which the owner
+  leaves open for later.
