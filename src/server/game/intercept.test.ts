@@ -7,6 +7,8 @@ import { addPlanet, addUser, testCtx } from '../test-helpers.ts';
 import { answerOf } from './actions.ts';
 import { runAction } from './dispatch.ts';
 import { addMoon } from './moons.ts';
+import { saveSettings } from './admin.ts';
+import { DEFAULT_UNIVERSE } from '../../core/universe.ts';
 
 const MOON = 'm1_5_4';
 
@@ -115,5 +117,55 @@ describe('the mark of a scan on the server (#444)', () => {
     expect(prey(context)).toEqual([undefined]);
     context.admin.putSettings([['roundInterceptLevel', 9]]);
     expect(prey(context)).toHaveLength(1);
+  });
+});
+
+describe('the settings of the round and a running interception (#444)', () => {
+  it('turns an interception home when the admin saves the settings with the switch off', () => {
+    const context = world({ anna: 9, cleo: 9 });
+    context.fleets.save(fleet({ id: 'trans' }));
+    context.fleets.save(
+      fleet({
+        id: 'hunt',
+        owner: 'u_Anna',
+        from: 'p1_5_4',
+        fromC: { g: 1, s: 5, p: 4 },
+        mission: 'intercept',
+        prey: 'trans',
+        ships: { cruiser: 2 },
+        cargo: { m: 0, c: 0, d: 0 },
+      }),
+    );
+    const anna = { ...context.players.get('u_Anna')!, admin: true };
+    saveSettings(context, anna, {
+      settings: { ...DEFAULT_UNIVERSE, roundInterceptOn: 0 },
+    });
+    expect(context.fleets.get('hunt')!.state).toBe('back');
+  });
+
+  it('keeps it on its way while the switch stays on', () => {
+    const context = world({ anna: 9, cleo: 9 });
+    context.fleets.save(fleet({ id: 'trans' }));
+    context.fleets.save(
+      fleet({
+        id: 'hunt',
+        owner: 'u_Anna',
+        from: 'p1_5_4',
+        fromC: { g: 1, s: 5, p: 4 },
+        mission: 'intercept',
+        prey: 'trans',
+        ships: { cruiser: 2 },
+        cargo: { m: 0, c: 0, d: 0 },
+      }),
+    );
+    const anna = { ...context.players.get('u_Anna')!, admin: true };
+    saveSettings(context, anna, {
+      settings: {
+        ...DEFAULT_UNIVERSE,
+        roundInterceptOn: 1,
+        roundInterceptLevel: 8,
+      },
+    });
+    expect(context.fleets.get('hunt')!.state).toBe('out');
   });
 });
