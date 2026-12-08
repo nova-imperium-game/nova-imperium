@@ -13,6 +13,13 @@ export default defineConfig({
   // Components and state modules (.svelte, .svelte.ts) in the tests (#118).
   plugins: [svelte()],
   test: {
+    // Tests of scripts start git and shell processes, and the property tests
+    // of the economy run many cases; under the load of the coverage run or of
+    // Stryker's initial run some took 9 s (#483), the default is 5 s. A hung
+    // test still fails, after 30 s. It lives here so that Stryker's dry run
+    // has it too: without it the nightly run of 2026-12-08 stopped in shard 8
+    // on a property test that timed out at 5 s (#894).
+    testTimeout: 30_000,
     // A fixed date for the run of #552 (NOVA_TEST_NOW); without it, nothing.
     setupFiles: ['src/test/fixed-clock.ts'],
     coverage: {
