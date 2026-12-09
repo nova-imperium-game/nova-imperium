@@ -1,5 +1,12 @@
 # Neuigkeiten
 
+## Version 26.12.4 – 09.12.2026
+
+### Behoben
+
+- Lexicanum: Die „Erste Schritte“ führen nicht mehr in eine Sackgasse. Die Promethium-Raffinerie steht vor dem Scholarium und der Servitorenschmiede, und vor dem ersten Frachtläufer sind Machina-Energetik und Promethium-Brennkammer genannt.
+- Lexicanum: Die Beute-Reihenfolge im Kampf und die Grundförderung sind jetzt so beschrieben, wie das Spiel rechnet.
+
 ## Version 26.12.3 – 08.12.2026
 
 ### Neu
