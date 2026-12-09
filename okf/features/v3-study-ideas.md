@@ -2319,18 +2319,42 @@ modules that were still missing in the study.
   ID; the server response time as a later metric (O42).
 
 
-## 85. The home world has a bonus on its mood
+## 85. The seat of the ruler gives its world a bonus on the mood
 
 **[E]** (owner, 2026-12-09) Home worlds get a bonus on the mood,
 because the ruler perceives them in a special way.
 
-* **[V]** In the study the home world (Aurelia) carries a fixed bonus
-  of +8 on its mood, on top of its base value and its memories; the
-  mood there rises from 72 to 80. The value is an example.
-* **[V]** The bonus is shown where the mood is shown: in the overview
-  of the realm („Stimmung 80 · Heimatwelt +8“) and in the tab of the
-  worlds as its own line with the reason. The interplay test Z17
-  checks that the home world has the bonus and another world has none.
-* **[U]** The size of the bonus; whether it moves when the seat of the
-  ruler moves; whether it falls away when the ruler is absent for long
-  or the world is occupied; whether neglected other worlds envy it.
+**[E]** (owner, 2026-12-09) The bonus moves with the seat of the ruler.
+For that reason the seat cannot be changed all the time, and changing
+it costs resources.
+
+**[E]** (owner, 2026-12-09) Under occupation the bonus is even
+negative, because the occupiers oppress the home planet above all.
+Changing the seat is then not possible without the consent of the
+occupier.
+
+* **[V]** In the study the world with the seat (Aurelia at the start)
+  carries +8 on its mood, on top of its base value and its memories;
+  the mood there is 80 instead of 72. The value is an example.
+* **[V]** Moving the seat: in the tab of the worlds every other world
+  has the action „Herrschersitz hierher verlegen“. It names the cost
+  (120,000 Adamant and 60,000 Psikristall of the active world), the
+  consequence for both worlds (+8 there, −8 here) and the lock of 26
+  weeks after a move. While locked or unaffordable the button is
+  disabled and says why. All values are examples.
+* **[V]** Occupation: when the world with the seat is occupied the
+  bonus turns into −8 (the mood of Aurelia falls from 80 to 64). The
+  seat can be moved only after the occupier consented; in the study
+  Kaltmark consents from a standing of 50 of 100 and refuses at the
+  standing of 22. Cost and lock still apply. The occupation itself is
+  only played through by a study button; the study has no system of
+  occupation yet.
+* **[V]** The interplay tests Z17 to Z23 check: only the seat has the
+  bonus, it moves with the seat, the move costs resources, a second
+  move is locked, occupation turns the bonus negative, no move without
+  consent, consent depends on the standing.
+* **[U]** The size of the bonus and of the malus, the cost and the
+  length of the lock; what the occupier asks for his consent (a
+  standing, a payment, a treaty); what happens to the old seat world
+  that stays occupied; whether the bonus falls away when the ruler is
+  absent for long; whether neglected other worlds envy the seat.
