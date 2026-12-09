@@ -274,7 +274,7 @@ generated: { by: claude-code/web, at: 2026-11-25T09:30:00Z }
   is rejected: nothing is gained over the standards. The research of
   2026-11-24 also found version 0.5.27, a Bun runtime and the license
   SSPL-1.0.
-* **[E]** Where each piece goes ([v3](/ops/v3.md), O30, owner,
+* **[E]** Where each piece goes ([Test features](/ops/test-features.md), O30, owner,
   2026-11-25): the cached points and highscore to `main`, as a refactor;
   the events, parts, ETags and updates in place to the v3 branch with a
   switch of the admin (off: the poll only); the expected price of the

@@ -26,7 +26,8 @@ are.
 * **[E]** TypeScript, SQLite with better-sqlite3 ([Overview](/overview.md)).
 * **[E]** v3 is not a fresh start: its foundation goes to `main` as
   refactors without a change of behaviour, and the bug fixes of `main` are
-  merged into v3 ([v3](/ops/v3.md)); a rewrite would end that merge.
+  merged into v3 (#351, [Test features](/ops/test-features.md)); a rewrite would end
+  that merge.
 * **[E]** The server is a Celeron J4104 without AVX (#449).
 * `src/core` is shared by the server and the browser (164 files of the
   client import it, measured 2026-11-28).
