@@ -33,7 +33,7 @@ Everything below this line is a report of the study thread **[V]**.
   (sections 1 to 84),
   [Design system of v3](/features/v3-design-system.md),
   [Interplay matrix of v3](/features/v3-interplay-matrix.md),
-  [open points](/open-points.md) O41 to O44.
+  [open points](/open-points.md) O41 to O45.
 * The study is one HTML page that simulates the game; all numbers in it
   are example values. It is not part of the game code and has no test
   in the CI gate.
