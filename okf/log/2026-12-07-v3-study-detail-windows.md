@@ -5,4 +5,4 @@ kind: Decision
 issues: [351]
 ---
 
-The owner decides that decisions on missions and politics open in their own detail windows with context, value tables and links, and that lists stay short; the close view gets light bending, a minimum distance around black holes and surroundings for every place (tracking issue #351). See [Ideas of the interface study V3](/features/v3-study-ideas.md), sections 73 and 74.
+The owner decides that decisions on missions and politics open in their own detail windows with context, value tables and links, and that lists stay short; the close view gets light bending, a minimum distance around black holes and surroundings for every place (tracking issue #351). See [Ideas of the interface study V3](https://github.com/nova-imperium-game/nova-polis/blob/main/okf/features/v3-study-ideas.md), sections 73 and 74.

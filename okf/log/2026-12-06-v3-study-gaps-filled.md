@@ -5,4 +5,4 @@ kind: Decision
 issues: [351]
 ---
 
-The owner asks to fill the gaps named after the guided round; the study now applies the administration of sectors to the shown yields, draws sectors on the map, lets the guide change the state behind the windows and gives every acting button a tooltip (tracking issue #351). See [Ideas of the interface study V3](/features/v3-study-ideas.md), section 53.
+The owner asks to fill the gaps named after the guided round; the study now applies the administration of sectors to the shown yields, draws sectors on the map, lets the guide change the state behind the windows and gives every acting button a tooltip (tracking issue #351). See [Ideas of the interface study V3](https://github.com/nova-imperium-game/nova-polis/blob/main/okf/features/v3-study-ideas.md), section 53.
