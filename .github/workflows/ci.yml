@@ -609,7 +609,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -655,7 +655,7 @@ jobs:
   # 2026-12-02, #655); the whole suite runs in the parts above at night, on
   # a push and into a hotfix branch.
   # How many parallel jobs the selection gets: one for the smoke set and a
-  # few specs, the four parts of the whole suite for a larger selection, so
+  # few specs, the parts of the whole suite for a larger selection, so
   # a big selection is no slower than the old parts (scripts/ci-scope.ts).
   e2e-plan:
     name: E2E plan of this change
@@ -678,7 +678,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
-          parts=$(node scripts/ci-scope.ts e2e-parts "$BASE") || parts='[1,2,3,4]'
+          parts=$(node scripts/ci-scope.ts e2e-parts "$BASE") || parts='[1,2,3,4,5,6]'
           echo "parts=$parts" >> "$GITHUB_OUTPUT"
           echo "E2E parts: $parts"
 
