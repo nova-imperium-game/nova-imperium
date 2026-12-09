@@ -5,4 +5,4 @@ kind: Decision
 issues: [351]
 ---
 
-The owner asks that the player sets the sectors of a governor himself and that persons become worse with the size of the seat unless a trait carries more; unclear buttons need a tooltip or a question mark to the lexicon (tracking issue #351). See [Ideas of the interface study V3](/features/v3-study-ideas.md), section 48.
+The owner asks that the player sets the sectors of a governor himself and that persons become worse with the size of the seat unless a trait carries more; unclear buttons need a tooltip or a question mark to the lexicon (tracking issue #351). See [Ideas of the interface study V3](https://github.com/nova-imperium-game/nova-polis/blob/main/okf/features/v3-study-ideas.md), section 48.

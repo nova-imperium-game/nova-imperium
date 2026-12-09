@@ -5,4 +5,4 @@ kind: Decision
 issues: [351]
 ---
 
-The owner decides that the time line in the sheet at the lower edge shows the most recent on top and scrolls into the past (tracking issue #351). See [Ideas of the interface study V3](/features/v3-study-ideas.md), section 61.
+The owner decides that the time line in the sheet at the lower edge shows the most recent on top and scrolls into the past (tracking issue #351). See [Ideas of the interface study V3](https://github.com/nova-imperium-game/nova-polis/blob/main/okf/features/v3-study-ideas.md), section 61.
