@@ -2201,3 +2201,85 @@ modules that were still missing in the study.
   of the chain; whether territories should be visible at the start;
   what remains of the old battle at squad level; a general rule for
   the window management.
+
+## 83. Influence along routes, visible consequences, the world shows its systems
+
+* **[E]** (owner, 2026-12-09) Only the live version of the study is
+  worked on from now on. The earlier, click-only version may go stale.
+* **[E]** (owner, 2026-12-09) It is always clear where a decision is
+  made, and all information relevant to that decision stands there.
+  The band at the bottom must give everything needed to take the
+  decisions in order of priority.
+* **[E]** (owner, 2026-12-09) The systems interlock so that the
+  universe feels alive and logical, while the chaos factor remains a
+  realistic necessity.
+* **[E]** (owner, 2026-12-09) One metric shows that the changes make
+  the study better and move it towards the wanted experience. The
+  scenarios are iterated and optimised against it, and the metric is
+  adapted when it turns out not to be sufficient.
+* **[E]** (owner, 2026-12-09) Complex scenarios without a clear goal
+  are part of the check: jumping between pieces of information, and
+  wanting an overview for a certain question. Several scenarios cover
+  this.
+* **[E]** (owner, 2026-12-09) Consequences of decisions, politics and
+  missions are clearly recognisable on the star map and in the 3D
+  views. The world should show the systems. For food and goods the
+  build view is already full of resource buildings, so the two are to
+  be brought together.
+* **[E]** (owner, 2026-12-09) Fields of influence bring advantages,
+  for example the fleets that are 10 % faster and static so far. That
+  gives a reason to enlarge them. Open from the owner: systems are far
+  apart, so a field is quickly limited to the own system; and how
+  several factions in the same system are handled.
+* **[E]** (owner, 2026-12-09) The ideas proposed for this are all to
+  be shown in the study.
+* **[V]** Influence is not a circle. It flows from the home system
+  along trade routes and warp routes and loses 28 points per jump, 45
+  over a plundered or blocked route, 18 over the corridor of an ally,
+  60 through the stream to another galaxy.
+* **[V]** Beacons extend it as a build decision with a cost:
+  „Astropathenchor“ (loss 8 on the jump to it), „Relais“ (loss 16,
+  fresh reports), „Navigatorhaus“ (loss 16, fleets a further 5 %
+  faster). A beacon needs a say in the system.
+* **[V]** Several factions share a system. A split ring around the
+  star shows the shares. From 50 % control (taxes, building), from
+  25 % a say (trade rights, spies, beacons), under 10 % presence
+  only. Two powers at 40 % or more make the system contested: more
+  unrest and more events. Allies count as one side.
+* **[V]** Advantages by the own share: fleets fly faster by 15 % of
+  the share (replaces the fixed 10 %), reports age more slowly,
+  convoys pay less toll and meet fewer pirates, governors are more
+  loyal. Both ends under control make a house road.
+* **[V]** Allies share their corridors. A broken alliance tears the
+  corridor visibly; the study can play the betrayal through.
+* **[V]** Every decision that changes influence names the change
+  before it is taken (for example a system from 55 to 62 %, no longer
+  contested), and the map shows it while the pointer is on the
+  decision. After the decision a pulse runs from the source to every
+  affected system and names the effect there.
+* **[V]** Trade routes are arteries: the width follows the yield, the
+  dashes flow, and a plundered or halted route turns red and stalls.
+* **[V]** The 3D build view shows the state of the world without new
+  buildings: lights for supplied quarters and dark quarters for
+  hunger, traffic between the fields, a dock in orbit with freighters
+  or silent and red, flickering lights and amber lamps for too little
+  energy, a conveyor from each extractor to the city that slows or
+  stands, smoke columns for unrest, searchlights and patrols for a
+  reinforced garrison, banners and fireworks for a feast. One line of
+  chips names the values and leads to the place where they change.
+* **[V]** Two measures over played scenarios. Decision readiness (0 to
+  100): the facts stand at the place of the decision, the action can
+  be taken there, few clicks, a calm view; 67.1 before, 81.1 after
+  two rounds over 36 scenarios. Overview readiness: how much of an
+  answer stands in one place and how many places are needed; 64.6
+  before, 89.1 with a window that answers by question, over nine
+  questions. The author of the questions also built the window, so
+  the second number is flattering.
+* **[U]** Only the faster fleets are wired into the study; fresher
+  reports, cheaper convoys, fewer pirates and more loyal governors are
+  shown as numbers only. What „contested“ triggers exactly. The shares
+  of the other factions are fixed example values and do not move.
+  Whether a beacon can be destroyed or captured. Whether control is
+  needed to settle or to build in a system. Edicts beyond garrison and
+  feast. The state of a world on the star map itself, not only in the
+  build view. All numbers are example values.
