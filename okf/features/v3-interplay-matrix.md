@@ -53,7 +53,7 @@ The row acts, the column is affected.
 | **Missions and talks** | | | | W (houses) | W | | | | | W | |
 | **Chronicle** | | W Z08 | | | W | | | | | | |
 
-16 couplings are tested and hold. 10 expected couplings were tested as
+17 couplings are tested and hold. 10 expected couplings were tested as
 gaps: 9 are missing, 1 turned out to exist (missions do read and change
 the mood of a world).
 
@@ -77,6 +77,7 @@ the mood of a world).
 | Z14 | politics → 3D view | a feast shows on the surface | banners |
 | Z15 | supply → 3D view | missing food leaves quarters dark, thins the traffic, silences the dock | 100 to 25 % |
 | Z16 | mood → band | a world under mood 40 raises a concern in the band | three concerns |
+| Z17 | politics → mood | the home world has a fixed bonus on its mood, other worlds have none | Aurelia 80 at base 72, bonus +8 |
 | L01 | supply → mood | hunger lowers the mood of the world | **missing** |
 | L02 | mood → output | low mood lowers the output (the band threatens 40 % less) | **missing** |
 | L03 | pirates → goods | clearing the nests also ends „Piraten plündern deine Konvois“ of the goods lanes | **missing**: two pirate systems side by side |
