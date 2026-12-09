@@ -9,4 +9,4 @@ The owner (2026-12-09) moved all of V3 into the new repository [nova-polis](http
 
 * The 18 concept and study pages `okf/features/v3-*.md` and the open points O37 to O39, O41 to O43, O45 and O46 now live in nova-polis; the index and the open points here point there.
 * The update log entries of V3 stay here as history, their links lead to nova-polis; copies are kept there.
-* O36 and the plan [v3](/ops/v3.md) stay here unchanged; whether they still hold after the split is for the owner to decide.
+* O36 and the plan [v3](/ops/test-features.md) stay here unchanged; whether they still hold after the split is for the owner to decide.

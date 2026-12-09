@@ -1,10 +1,10 @@
 ---
 type: plan
-title: v3
-description: How v3 is built and released - the foundation to main in normal releases, the features on a v3 branch released together, test features in the admin panel; tracking issue #351.
+title: Test features and the large release
+description: How the test features of the classic game are built and released - the foundation to main in normal releases, the features released together, switches in the admin panel; tracking issue #351.
 ---
 
-# v3
+# Test features and the large release
 
 The decisions of the owner on v3 (2026-11-22). Their source is the
 tracking issue [#351](https://github.com/Heiss/nova-imperium/issues/351):
@@ -15,11 +15,14 @@ evening of 2026-11-22. **[V]** This concept stands under Operations
 because it is a plan of how releases are built, beside
 [Branching and release](/ops/branching-release.md).
 
-**[E]** This page and O36 stay in this repository and belong to the
-classic game: they plan its test features behind switches (#160, #155,
-#158), not the V3 interface study, which moved to
+**[E]** This page and O36 belong to the classic game: they plan its
+test features behind switches (#160, #155, #158), not the V3 interface
+study, which moved to
 [nova-polis](https://github.com/nova-imperium-game/nova-polis)
-(owner, 2026-12-09).
+(owner, 2026-12-09). **[V]** Until 2026-12-09 the page was called „v3“;
+below, „v3“ names the next large release of the classic game with its
+test features, as in issue #351, the branch `develop/v3` and the image
+tag `nightly-v3`, not nova-polis.
 
 * **[E]** v3 has no release number: a number would fix it to one release
   (owner, 2026-11-22, #351).

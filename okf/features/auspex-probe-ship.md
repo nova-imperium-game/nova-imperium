@@ -75,7 +75,7 @@ The proposals below, with 50 probe slots and the run time T = 25 + 25 · L hours
 
 The owner: the Sondenschiff shall also **intercept battles and their reports**.
 Today it gives guilds extra information on who still has what and how they
-act. In **v3** ([v3](/ops/v3.md)) this becomes important, because then wars
+act. In **v3** ([Test features](/ops/test-features.md)) this becomes important, because then wars
 can be **leaked to the Herold** through such a report.
 
 Decided [E] (owner, 2026-12-05): a battle whose position lies in the range of a standing

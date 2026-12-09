@@ -90,7 +90,7 @@ okf_version: "0.2"
 * [Test strategy](/ops/testing.md) - unit, equivalence, E2E, accessibility, mutation, gates
 * [Configuration](/ops/config.md) - environment variables, secret files, fail closed
 * [Branching and release](/ops/branching-release.md) - pull requests with changelog fragments, CI Gate, release pull request, CalVer tags, hotfixes, Renovate
-* [v3](/ops/v3.md) - the foundation to main in normal releases, the features on a v3 branch released together, test features in the admin panel (#351)
+* [Test features and the large release](/ops/test-features.md) - test features of the classic game behind switches per round, the foundation to main in normal releases, the features released together (#351); formerly „v3“
 * [Release loop](/ops/loop.md) - the Claude Projects coordinator with `.claude/loop.md` and at most two issue threads (brief: `.claude/memory.md`): plan with the owner, clarify, build, make the release ready, keep it ready until the owner merges it
 * [Pilot "Map the fog"](/ops/fog-pilot.md) - larger features: map the unknowns before „Geklärt“, slice by verifiable behaviour, audit the decisions made while building; worked example: the attack union
 * [Abuse review](/ops/abuse-review.md) - before a feature goes in, check its abuse potential alone and combined with other features (hiding fleets, loops, multi-accounts); mandatory section on every feature page, a ratchet for the old pages (owner, 2026-12-05)
