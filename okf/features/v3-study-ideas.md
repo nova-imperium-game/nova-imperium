@@ -2318,3 +2318,19 @@ modules that were still missing in the study.
   right grain for requirements or single statements should carry an
   ID; the server response time as a later metric (O42).
 
+
+## 85. The home world has a bonus on its mood
+
+**[E]** (owner, 2026-12-09) Home worlds get a bonus on the mood,
+because the ruler perceives them in a special way.
+
+* **[V]** In the study the home world (Aurelia) carries a fixed bonus
+  of +8 on its mood, on top of its base value and its memories; the
+  mood there rises from 72 to 80. The value is an example.
+* **[V]** The bonus is shown where the mood is shown: in the overview
+  of the realm („Stimmung 80 · Heimatwelt +8“) and in the tab of the
+  worlds as its own line with the reason. The interplay test Z17
+  checks that the home world has the bonus and another world has none.
+* **[U]** The size of the bonus; whether it moves when the seat of the
+  ruler moves; whether it falls away when the ruler is absent for long
+  or the world is occupied; whether neglected other worlds envy it.

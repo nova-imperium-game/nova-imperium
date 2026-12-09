@@ -19,7 +19,7 @@ Everything below this line is a report of the study thread **[V]**.
 * Live version of the study:
   <https://claude.ai/artifact/3q3KWeJVNDjhxizqa9SbVT> (artifact
   `16e76852-a52c-4e4f-b82c-a2c5a01836c2`, last published version
-  `1796820502-9afd`). The older clickable study (artifact
+  `1796829861-648f`). The older clickable study (artifact
   `30427833-…`) is no longer republished.
 * Sources, measures and tests: repository
   `nova-imperium-game/nova-imperium-design`, branch
@@ -30,7 +30,7 @@ Everything below this line is a report of the study thread **[V]**.
   history with `main` of that repository and is not merged there.
 * Decisions and proposals:
   [Ideas of the interface study V3](/features/v3-study-ideas.md)
-  (sections 1 to 84),
+  (sections 1 to 85),
   [Design system of v3](/features/v3-design-system.md),
   [Interplay matrix of v3](/features/v3-interplay-matrix.md),
   [open points](/open-points.md) O41 to O45.
