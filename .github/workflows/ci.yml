@@ -642,7 +642,16 @@ jobs:
           mapfile -t files < <(node scripts/e2e-shards.ts files "$PART")
           [ "${#files[@]}" -gt 0 ] || { echo "::error::Part $PART has no spec file."; exit 1; }
           printf '%s\n' "${files[@]}"
-          pnpm test:e2e "${files[@]}"
+          # The night run shuffles the order of the files with the number of
+          # the run as the seed (#483, D4): a spec that depends on another
+          # fails there, with its seed in the log to repeat the order
+          # (`pnpm test:e2e --shuffle <seed> <files>`).
+          order=()
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            order=(--shuffle "$GITHUB_RUN_NUMBER")
+            echo "Shuffle seed of this part: $GITHUB_RUN_NUMBER"
+          fi
+          pnpm test:e2e "${order[@]}" "${files[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

@@ -20,6 +20,7 @@ import {
   trackedFiles,
   unitTests,
 } from '../../scripts/ci-scope.ts';
+import { PARTS } from '../../scripts/e2e-shards.ts';
 
 const read = <T>(file: string): T =>
   JSON.parse(readFileSync(file, 'utf8')) as T;
@@ -160,11 +161,11 @@ describe('the parts of the E2E jobs of a selection (#655)', () => {
     files: names.slice(0, count),
   });
 
-  it('gives the smoke set and a few specs one job, a larger selection and everything the four parts of the whole suite', () => {
+  it('gives the smoke set and a few specs one job, a larger selection and everything the parts of the whole suite', () => {
     expect(e2eParts(picked(5))).toBe(1);
     expect(e2eParts(picked(SMALL_SELECTION))).toBe(1);
-    expect(e2eParts(picked(SMALL_SELECTION + 1))).toBe(4);
-    expect(e2eParts({ complete: true, reason: 'x' })).toBe(4);
+    expect(e2eParts(picked(SMALL_SELECTION + 1))).toBe(PARTS);
+    expect(e2eParts({ complete: true, reason: 'x' })).toBe(PARTS);
   });
 
   it('shares a selection out so that every spec runs in exactly one part, and everything runs all specs', () => {

@@ -189,4 +189,17 @@ describe('the parts of the E2E suite (#372)', () => {
     );
     expect(existsSync(PLAN_FILE)).toBe(true);
   });
+
+  it('shuffle the order of the files in the night run only, with the run number as the seed (#483, D4)', () => {
+    const step =
+      /mapfile -t files < <\(node scripts\/e2e-shards\.ts files "\$PART"\)[\s\S]*?pnpm test:e2e "[^\n]*/.exec(
+        CI,
+      )?.[0];
+    expect(step).toContain('[ "$GITHUB_EVENT_NAME" = schedule ]');
+    expect(step).toContain('order=(--shuffle "$GITHUB_RUN_NUMBER")');
+    expect(step).toContain(
+      'echo "Shuffle seed of this part: $GITHUB_RUN_NUMBER"',
+    );
+    expect(step).toContain('pnpm test:e2e "${order[@]}" "${files[@]}"');
+  });
 });
