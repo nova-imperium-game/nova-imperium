@@ -2283,3 +2283,38 @@ modules that were still missing in the study.
   needed to settle or to build in a system. Edicts beyond garrison and
   feast. The state of a world on the star map itself, not only in the
   build view. All numbers are example values.
+
+## 84. Lines by kind, pirate areas, every scenario names a requirement
+
+* **[E]** (owner, 2026-12-09) The information on the star map is also
+  tidied when zooming in: the new influence lines are very fat up
+  close and are reduced there.
+* **[E]** (owner, 2026-12-09) There are different lines, not only
+  influence, also resources and others. Areas where pirates roam are
+  shown as well. All of it is set through the map filter.
+* **[E]** (owner, 2026-12-09) The interaction with the band at the
+  bottom and its information is covered by scenarios too.
+* **[E]** (owner, 2026-12-09) A test for the requirements is built
+  into the scenarios: every requirement is tested by at least one
+  scenario, gladly more.
+* **[E]** (owner, 2026-12-09) Every scenario names a requirement. No
+  scenario exists for its own sake; otherwise the requirement it
+  checks is searched for or newly created.
+* **[V]** Three kinds of lines: the soft blue band of influence, the
+  flowing golden dashes of trade, thin lines in the colour of the
+  resource with arrows for its direction. Pirate areas are hatched
+  red; a click names the patron, the loss, and what helps. The map
+  filter has „Rohstoffströme“ (off at the start) and „Piratengebiete“.
+* **[V]** Every map layer fades in and out over the zoom; up close
+  only a thin line remains.
+* **[V]** The requirements are the sections of this page. Each
+  scenario carries the sections it checks. A test lists scenarios
+  without a requirement (none) and requirements without a scenario:
+  47 of 84 covered, 11 exempt with a reason, 26 open.
+* **[V]** The design rules and the interplay of the systems have their
+  own pages: [Design system of v3](/features/v3-design-system.md) and
+  [Interplay matrix of v3](/features/v3-interplay-matrix.md).
+* **[U]** The 26 sections without a scenario; whether sections are the
+  right grain for requirements or single statements should carry an
+  ID; the server response time as a later metric (O42).
+
