@@ -5,7 +5,7 @@ kind: Decision
 issues: [904]
 ---
 
-The owner (2026-12-09): the planet build view of the V3 study is terrible on a phone, with graphics glitches and stutter; reduce quality and effects on weak devices.
+Issue #904. The owner (2026-12-09): the planet build view of the V3 study is terrible on a phone, with graphics glitches and stutter; reduce quality and effects on weak devices.
 
 Measured with an emulated Pixel 7 (CPU only, no GPU): 156 ms per frame at device pixel ratio 2.6, 63 ms at ratio 1. The JavaScript profile is flat (96 % native raster and composite), so the cost is the pixel count. Glitch cause [V]: the surface canvas took its size from the live zoom factor, so every zoom step re-allocated a canvas of up to 1,830 px and cleared it.
 
