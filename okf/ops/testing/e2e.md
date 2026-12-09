@@ -122,11 +122,11 @@ description: 'Playwright E2E tests: the acceptance criteria of a pull request, s
 
 * **[E]** A pull request into `main` runs the complete E2E suite, split over
   several jobs; the release pull request does not run it (owner,
-  2026-11-23, 64a, #387, #372). **[V]** Four jobs „E2E tests (part N)“
-  (taken as recommended: the number and the shares by measurement), each
+  2026-11-23, 64a, #387, #372). **[V]** Six jobs „E2E tests (part N)“ since #483, D4 (four before; the number
+  and the shares by measurement), each
   with its own servers and data on its own runner, each running the spec
   files of its part (`scripts/e2e-shards.ts files <N>`); the job „E2E tests
-  (browser)“ needs all four, so the CI Gate and the proofs of a push (#342)
+  (browser)“ needs all six, so the CI Gate and the proofs of a push (#342)
   see one job as before. The plan `e2e/shards.json` puts the longest file
   first into the part with the least time (`scripts/e2e-shards.ts plan
   <report.json>` from a JSON report of Playwright); a spec file it does not

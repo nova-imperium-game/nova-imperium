@@ -609,7 +609,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -642,7 +642,16 @@ jobs:
           mapfile -t files < <(node scripts/e2e-shards.ts files "$PART")
           [ "${#files[@]}" -gt 0 ] || { echo "::error::Part $PART has no spec file."; exit 1; }
           printf '%s\n' "${files[@]}"
-          pnpm test:e2e "${files[@]}"
+          # The night run shuffles the order of the files with the number of
+          # the run as the seed (#483, D4): a spec that depends on another
+          # fails there, with its seed in the log to repeat the order
+          # (`pnpm test:e2e --shuffle <seed> <files>`).
+          order=()
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            order=(--shuffle "$GITHUB_RUN_NUMBER")
+            echo "Shuffle seed of this part: $GITHUB_RUN_NUMBER"
+          fi
+          pnpm test:e2e "${order[@]}" "${files[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -655,7 +664,7 @@ jobs:
   # 2026-12-02, #655); the whole suite runs in the parts above at night, on
   # a push and into a hotfix branch.
   # How many parallel jobs the selection gets: one for the smoke set and a
-  # few specs, the four parts of the whole suite for a larger selection, so
+  # few specs, the parts of the whole suite for a larger selection, so
   # a big selection is no slower than the old parts (scripts/ci-scope.ts).
   e2e-plan:
     name: E2E plan of this change
@@ -678,7 +687,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
-          parts=$(node scripts/ci-scope.ts e2e-parts "$BASE") || parts='[1,2,3,4]'
+          parts=$(node scripts/ci-scope.ts e2e-parts "$BASE") || parts='[1,2,3,4,5,6]'
           echo "parts=$parts" >> "$GITHUB_OUTPUT"
           echo "E2E parts: $parts"
 

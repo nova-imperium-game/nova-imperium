@@ -169,7 +169,7 @@ export const SMALL_SELECTION = 8;
 /**
  * How many parallel E2E jobs a selection gets: one for the smoke set and a
  * few specs, the parts of the whole suite (PARTS) for a larger one and for
- * everything, so a big selection is no slower than the old four parts.
+ * everything, so a big selection is no slower than the parts.
  */
 export function e2eParts(selection: Selection): number {
   return !selection.complete && selection.files.length <= SMALL_SELECTION

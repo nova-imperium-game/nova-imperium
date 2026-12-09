@@ -17,7 +17,7 @@ import path from 'node:path';
 import { runCli } from './cli.ts';
 
 /** How many E2E jobs run in CI; the matrix of ci.yml lists 1 to PARTS. */
-export const PARTS = 4;
+export const PARTS = 6;
 
 /** The plan: the part of every spec file it knows, from 1 to PARTS. */
 export const PLAN_FILE = 'e2e/shards.json';
