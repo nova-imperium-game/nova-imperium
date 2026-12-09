@@ -35,6 +35,7 @@ okf_version: "0.2"
 * [Advisors and court](/features/v3-advisors-court.md) - the Rat with five seats, the delegation ladder, characters, schemes with a shown chance
 * [The ledger](/features/v3-systemic-interplay.md) - one record of facts that all systems write and rules read, the event director, „Warum?“, the coupling matrix
 * [Interplay matrix of v3](/features/v3-interplay-matrix.md) - which system acts on which on the study, each coupling with an integration test, the gaps and the conclusions
+* [State of the v3 interface study](/features/v3-study-status.md) - hand-over of 2026-12-09: live version, where sources and tests are kept, last measured values, open findings, next steps
 * [Design system of v3](/features/v3-design-system.md) - rules for buttons, spacing, order, number, labels and duplicated information, each with a deterministic test and the places found on the study
 * [Economy and trade in v3](/features/v3-economy-hansa.md) - three depths of trade, price memory, convoys, couplings, the loops to close
 * [Fleets and commanders](/features/v3-fleets-commanders.md) - three levels of command, the commander, supply
