@@ -53,7 +53,7 @@ The row acts, the column is affected.
 | **Missions and talks** | | | | W (houses) | W | | | | | W | |
 | **Chronicle** | | W Z08 | | | W | | | | | | |
 
-17 couplings are tested and hold. 10 expected couplings were tested as
+23 couplings are tested and hold. 10 expected couplings were tested as
 gaps: 9 are missing, 1 turned out to exist (missions do read and change
 the mood of a world).
 
@@ -78,6 +78,12 @@ the mood of a world).
 | Z15 | supply → 3D view | missing food leaves quarters dark, thins the traffic, silences the dock | 100 to 25 % |
 | Z16 | mood → band | a world under mood 40 raises a concern in the band | three concerns |
 | Z17 | politics → mood | the home world has a fixed bonus on its mood, other worlds have none | Aurelia 80 at base 72, bonus +8 |
+| Z18 | politics → mood | the bonus moves with the seat of the ruler | Aurelia 80 to 72, Nox 81 to 89 |
+| Z19 | politics → resources | moving the seat costs resources of the active world | 120,000 Adamant, 60,000 Psikristall |
+| Z20 | politics → politics | after a move the seat is locked; a second move fails and costs nothing | locked for 26 weeks |
+| Z21 | occupation → mood | under occupation the bonus of the seat is negative | Aurelia 80 to 64 |
+| Z22 | occupation → politics | under occupation the seat does not move without consent | seat stays |
+| Z23 | relations → politics | the consent of the occupier depends on the standing | refused at 22, granted from 50 |
 | L01 | supply → mood | hunger lowers the mood of the world | **missing** |
 | L02 | mood → output | low mood lowers the output (the band threatens 40 % less) | **missing** |
 | L03 | pirates → goods | clearing the nests also ends „Piraten plündern deine Konvois“ of the goods lanes | **missing**: two pirate systems side by side |
