@@ -1,0 +1,10 @@
+{
+  "kind": "added",
+  "path": "*.botList",
+  "reason": "The list of conspicuous players of the tab „Automatisierung“ is a new key of the state, only for the admin and null for every other account (#468, stage 1).",
+  "source": [
+    "okf/features/bot-check.md",
+    "src/server/game/bot-settings.ts: serverFeature.state",
+    "owner, 2026-12-10, „Geklärt“ comment on issue #468"
+  ]
+}

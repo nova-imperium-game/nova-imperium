@@ -70,6 +70,10 @@ const LISTS: Record<string, Record<string, Verdict>> = {
     's.key': constant('the keys of BOT_SETTINGS'),
     'c.value': constant('the two values of an on/off switch'),
   },
+  'AdminBotList.svelte': {
+    'entry.player': source('bot_list.player, the primary key'),
+    line: constant('one line per signal, each signal at most once'),
+  },
   'AdminBotCheck.svelte': {
     line: source('one line per day, grouped in a Map, starting with the date'),
     's.stage': constant('the stages of BOT_STAGES'),
@@ -313,6 +317,10 @@ const LOOPS: Record<string, string[]> = {
   'ScanTable.svelte': ['flights as flight, i (i)'],
   'SharedConnectionBox.svelte': ['page.connections as row (row.userId)'],
   'AdminAutomation.svelte': ['specs as s (s.key)', 's.choices as c (c.value)'],
+  'AdminBotList.svelte': [
+    'list as entry (entry.player)',
+    'entry.lines as line (line)',
+  ],
   'AdminBotCheck.svelte': [
     'BOT_STAGES as s (s.stage)',
     'check.lines as line (line)',

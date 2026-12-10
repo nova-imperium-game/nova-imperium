@@ -21,6 +21,12 @@ const DEFAULTS = {
   botStrongGap: 5,
   botBrakeMessage: 0,
   accountDetect: 0,
+  // The thresholds of the list „auffällige Spieler“ (#468, stage 1) [V].
+  botListMinActions: 50,
+  botListOutsideShare: 50,
+  botListLimitHits: 3,
+  botListSpread: 1,
+  botListHours: 20,
 };
 
 describe('the stages of the check (#468, decision 3)', () => {
@@ -112,6 +118,11 @@ describe('the settings of the tab „Automatisierung“ (#468)', () => {
         botStrongGap: 0,
         botBrakeMessage: '1',
         accountDetect: 1,
+        botListMinActions: 2,
+        botListOutsideShare: 100,
+        botListLimitHits: '1',
+        botListSpread: 0,
+        botListHours: 24,
       }),
     ).toEqual([]);
     expect(
@@ -122,6 +133,11 @@ describe('the settings of the tab „Automatisierung“ (#468)', () => {
         botStrongGap: 'x',
         botBrakeMessage: 2,
         accountDetect: -1,
+        botListMinActions: 1,
+        botListOutsideShare: 101,
+        botListLimitHits: 25,
+        botListSpread: -1,
+        botListHours: 0,
       }),
     ).toEqual([
       'Leichte Bremse: Aktionen je Minute: ganze Zahl von 1 bis 119.',
@@ -130,6 +146,11 @@ describe('the settings of the tab „Automatisierung“ (#468)', () => {
       'Starke Bremse: Mindestabstand (s): ganze Zahl von 0 bis 60.',
       'Nachricht bei Bremse: ganze Zahl von 0 bis 1.',
       'Erkennung von Kontoteilung und Mehrfachkonten: ganze Zahl von 0 bis 1.',
+      'Liste: Mindestzahl Aktionen: ganze Zahl von 2 bis 10000.',
+      'Liste: Anteil ohne aktive Spielzeit (%): ganze Zahl von 1 bis 100.',
+      'Liste: Treffer der Aktionsgrenze: ganze Zahl von 1 bis 24.',
+      'Liste: Breite der mittleren Hälfte der Abstände (s): ganze Zahl von 0 bis 60.',
+      'Liste: aktive Stunden von 24: ganze Zahl von 1 bis 24.',
     ]);
     expect(botSettingsErrors({})).toHaveLength(BOT_SETTINGS.length);
   });

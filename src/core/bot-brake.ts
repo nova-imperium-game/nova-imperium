@@ -10,6 +10,7 @@ import {
   ACCOUNT_DETECT_EXPLAIN,
   ACCOUNT_DETECT_LABEL,
 } from './account-watch-texts.ts';
+import { LIST_SETTINGS } from './bot-list.ts';
 import { rangeError } from './round.ts';
 
 /** The stages of the check (owner, decision 3): none, checked, light or strong brake. */
@@ -112,6 +113,8 @@ export const BOT_SETTINGS: readonly BotSetting[] = [
     'An: Der Spieler erhält einen Bericht, wenn eine Bremse eingeschaltet wird, und eine abgelehnte Aktion nennt die Bremse. Aus: Eine abgelehnte Aktion zeigt nur den allgemeinen Hinweis auf zu viele Aktionen; nichts verrät die Bremse.',
   ),
   onOff(ACCOUNT_DETECT, ACCOUNT_DETECT_LABEL, ACCOUNT_DETECT_EXPLAIN),
+  // The thresholds of the list „auffällige Spieler“ (#468, stage 1).
+  ...LIST_SETTINGS,
 ];
 
 /** The values of the settings by key. */
