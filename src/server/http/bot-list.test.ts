@@ -48,8 +48,16 @@ async function world() {
 }
 
 describe('the list „auffällige Spieler“ (#468, stage 1)', () => {
-  it('runs in the hourly sweep', () => {
-    expect(HOURLY_JOBS.map((entry) => entry.name)).toContain('bot list');
+  it('runs in the hourly sweep', async () => {
+    const game = await world();
+    hits(game.ctx);
+    const sweep = HOURLY_JOBS.find((entry) => entry.name === 'bot list');
+    sweep!.perform({
+      context: game.ctx,
+      report: () => () => undefined,
+      dueJobs: {},
+    });
+    expect(botListOf(game.ctx).map((entry) => entry.player)).toEqual(['u_Lea']);
   });
 
   it('is empty while nobody reaches a threshold, and sets nobody to „Prüfen“', async () => {

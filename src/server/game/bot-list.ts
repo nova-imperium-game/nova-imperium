@@ -13,19 +13,18 @@
 //   stage the list set stays until the admin changes it [V].
 // No warning, no suspension, no brake (D2; the brake stays the admin's).
 import { record } from '../audit.ts';
+import { botValues } from '../../core/bot-brake.ts';
 import { playing } from '../../core/bot-hints.ts';
 import {
   LIST_WINDOW_MS,
   reached,
+  type BotListEntry,
   type SignalKey,
   signalLine,
   signalsOf,
 } from '../../core/bot-list.ts';
-import type { BotListEntry, StateShape } from '../../core/state/bot-list.ts';
-import type { User } from '../db/repos/players.ts';
-import { botSettings } from './bot-settings.ts';
 import type { Ctx } from './context.ts';
-import type { ServerFeature, StatePart } from './feature.ts';
+import type { ServerFeature } from './feature.ts';
 
 /**
  * Computes the list anew for every player at the moment of the clock. A row
@@ -34,7 +33,7 @@ import type { ServerFeature, StatePart } from './feature.ts';
 export function refreshBotList(context: Ctx): void {
   const moment = context.now();
   const from = moment - LIST_WINDOW_MS;
-  const values = botSettings(context);
+  const values = botValues((name) => context.admin.setting(name));
   const listed = new Set(context.admin.botList().map((entry) => entry.player));
   for (const player of context.players.all()) {
     const intervals = context.playtime.active(player.id, from, moment);
@@ -92,15 +91,7 @@ export function botListOf(context: Ctx): BotListEntry[] {
   }));
 }
 
-const listFor = (context: Ctx, user: User): BotListEntry[] | null =>
-  user.admin ? botListOf(context) : null;
-
 export const serverFeature = {
-  state: {
-    order: 300,
-    keys: ['botList'],
-    build: (context, user) => ({ botList: listFor(context, user) }),
-  } satisfies StatePart<StateShape>,
   jobs: [
     {
       every: 'hourly',

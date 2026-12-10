@@ -97,6 +97,26 @@ describe('the signals of a player', () => {
     expect([signals.lower, signals.upper]).toEqual([2, 4]);
     expect(spreadOf(signals)).toBe(2);
     expect(spreadOf(signalsOf([entryAt(MOMENT)], away, MOMENT))).toBeNull();
+    expect(spreadOf({ ...quiet, lower: 1 })).toBeNull();
+    expect(spreadOf({ ...quiet, upper: 1 })).toBeNull();
+  });
+
+  it('sort the actions before the gaps', () => {
+    const times = [0, 1000, 3000, 6000, 10000, 20000].map(
+      (offset) => MOMENT - 30000 + offset,
+    );
+    const signals = signalsOf(
+      [...times].reverse().map((time) => entryAt(time)),
+      away,
+      MOMENT,
+    );
+    expect([signals.lower, signals.upper]).toEqual([2, 4]);
+  });
+
+  it('count the hours back from the moment, not from the full hour', () => {
+    const moment = MOMENT + HOUR / 4;
+    const actions = [0.4, 0.6].map((hours) => entryAt(moment - hours * HOUR));
+    expect(signalsOf(actions, away, moment).activeHours).toBe(1);
   });
 
   it('count the hours of the window with an action', () => {
@@ -136,6 +156,18 @@ describe('the signals that reach their thresholds', () => {
     expect(
       reached({ ...scarce, limitHits: 3, activeHours: 24 }, START),
     ).toEqual(['limit', 'clock']);
+  });
+
+  it('take the starting value of a threshold the admin never saved', () => {
+    const many = { ...quiet, actions: 50, lower: 2, upper: 3 };
+    expect(reached({ ...many, limitHits: 3, activeHours: 20 }, {})).toEqual([
+      'limit',
+      'rhythm',
+      'clock',
+    ]);
+    expect(reached({ ...quiet, limitHits: 2, activeHours: 19 }, {})).toEqual(
+      [],
+    );
   });
 
   it('follow the values of the admin', () => {

@@ -63,6 +63,18 @@ export interface Signals {
   activeHours: number;
 }
 
+/** A player on the list as the admin sees it. */
+export interface BotListEntry {
+  player: string;
+  name: string;
+  /** When the player landed on the list. */
+  since: number;
+  /** The stage of the check now (0 „Aus“ after the admin switched it off). */
+  stage: number;
+  /** The signals that put the player on the list, one line each. */
+  lines: string[];
+}
+
 /** A signal that reached its threshold. */
 export type SignalKey = 'outside' | 'limit' | 'rhythm' | 'clock';
 
