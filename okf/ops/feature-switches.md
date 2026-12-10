@@ -148,10 +148,10 @@ was wir bauen, auch einen an und aus Schalter … Sodass man ein klassisches
   the view `news` stands on the core list.
 * **[V]** `cancelOrder` is core: it serves the shipyard and the defense,
   both core.
-* **[U]** The Schnellwahl lists the members of the own guild, and the hold
-  and the union read the guild of a player; guilds are a feature. By the
-  rule above the membership belongs to the core or these uses must go; not
-  changed yet.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The membership of a guild is core: the Schnellwahl, the hold and the
+  union read it. The guild features themselves (page, chat, ranks) stay
+  behind their switch.
 
 # Comfort and interface (#465, group 3) [V]
 
