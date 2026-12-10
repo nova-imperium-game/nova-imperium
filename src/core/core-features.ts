@@ -56,13 +56,15 @@ export const CORE = {
     // The points: the noob protection reads them (core); the page stays
     // while the highscore shows nothing (#422).
     'rule-highscore',
+    // The fleet recognition is core (owner, 2026-12-10, #465).
+    'rule-vision',
   ],
 } as const;
 
 /** Features outside the core without a switch yet (260a): the list may only shrink. */
 export const AWAITING_SWITCH = {
   views: [],
-  pages: ['rule-vision'],
+  pages: [],
 } as const;
 
 /**

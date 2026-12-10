@@ -202,9 +202,9 @@ are core (owner, 2026-12-10):
   switched off, every running demolition is cancelled with its whole cost
   back.
 * `cancelOrder` stays core (above). The view `friends` is on the core list.
-* **[U]** The chat window is a feature that shows two others, the private
-  messages and the guild chat; by the core rule one of them belongs to the
-  core or the window shows only what is on. Today it shows what is on.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The chat window shows only what is on: the private messages and the
+  guild chat each by their own switch; without any of them it is not shown.
 
 # Fleets and moon (#465, group 1) [V]
 
@@ -231,4 +231,6 @@ its switch (owner, 2026-12-10), listed in `BOUND_BY_SETTING`:
 * `endzeitOn` „Endzeit“: the admin action is refused and its box hidden.
   Gift fleets already out keep flying (they have no origin to return to).
 * The scan of the Auspex-Phalanx has the switch of the interception already.
-* **[U]** The fleet recognition (`rule-vision`) waits for the owner.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The fleet recognition is core: no switch, `rule-vision` stands on
+  the core list.
