@@ -35,14 +35,18 @@ description: 'The scripts and jobs of the sharded mutation runs (#131): plan, ga
     the shard of the whole file, a cut file that is whole again goes to the
     shard of its line 1. The others are new and go onto the lightest shard
     (the first of equal ones), heaviest first (equal weights by name);
-    without a state of as many shards as `SHARDS` (12; 6 until 2026-11-20)
+    without a state of as many shards as `SHARDS` (18 since 2026-12-10, #902; 12 since 2026-11-20; 6 before)
     every entry is new, which is the greedy split of #131. Then each shard above 1.5 times the mean weight gives
     entries to the lightest shard, as long as one fits there without
     lifting it above that limit: the lightest entry that brings the shard
     within the limit alone, else the heaviest that fits, and again; an entry
     without weight never moves. Then neighbouring pieces of a shard become
     one range and a file with all its pieces on one shard is whole again.
-    It prints the plan as JSON: 6 sorted lists of `mutate` entries, `file`
+    With `--rebalance` (the nightly run of `mutation.yml`, #902) it
+    ignores the plan of the state and every entry is new: that run tests
+    every mutant again (`--force`) and saves the cache of each shard under
+    the new plan, so keeping entries on their shard gains nothing there.
+    It prints the plan as JSON: `SHARDS` sorted lists of `mutate` entries, `file`
     or `file:from-to`; the log names the new and the moved entries. It
     writes the state again: the new plan and the weights it used, the
     mutants with place, change, `static` and `duration` only.

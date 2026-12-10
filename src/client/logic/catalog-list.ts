@@ -3,6 +3,7 @@
 // CatalogList shows, one row per catalog entry of a kind, from the tables of
 // the catalog, its components and the texts of each entry (#113, #114). A
 // new entry needs no new code here and no new HTML.
+import { demolitionOn } from '../../core/social.ts';
 import {
   BUILD,
   buildable,
@@ -49,6 +50,7 @@ import type { V } from '../views/common.ts';
 import { canOfferDemolition } from './demolition.ts';
 import { tearDownMax } from './missiles.ts';
 import { type Explanation, explanation } from './explain.ts';
+import { lexicanumOn } from '../../core/comfort.ts';
 import { fieldsLine } from './fields.ts';
 import { dur, fmt } from './format.ts';
 import {
@@ -219,9 +221,11 @@ function entry(
     level,
     // No „?“ for an article the player does not see: an entry the round does
     // not offer (#442, #375; its row stays where it stands).
-    explanation: entryOffered(key, v.s.cfg)
-      ? explanation(key, t, v.s.me.explain, v.ui.openEx)
-      : null,
+    // None while the Lexicanum is off (#465).
+    explanation:
+      entryOffered(key, v.s.cfg) && lexicanumOn(v.s.round)
+        ? explanation(key, t, v.s.me.explain, v.ui.openEx)
+        : null,
   };
 }
 
@@ -341,7 +345,8 @@ function buildingRow(v: V, key: string): CatalogRow {
     ],
     req: def.req,
     action: buildAction(v, status, level, short),
-    demolish: canOfferDemolition(v, key),
+    // Not while the demolition is off in the round (#465).
+    demolish: demolitionOn(v.s.round) && canOfferDemolition(v, key),
   };
 }
 

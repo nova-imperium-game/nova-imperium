@@ -2,6 +2,7 @@ import type { AccountDeletion } from './db/account-deletion.ts';
 import type { PushTopic } from '../core/push.ts';
 import type { Planet } from '../core/types.ts';
 import type { Ctx } from './game/context.ts';
+import { pushOn } from '../core/comfort.ts';
 import type { RoundReset } from './db/round-reset.ts';
 
 /** The view a push opens in the game. */
@@ -22,6 +23,9 @@ export interface PushJob {
 }
 
 export function queuePush(ctx: Ctx, uid: string, job: PushJob): void {
+  // Nothing is queued while Web Push is off in the round (#465); its stored
+  // value is read directly, as round.ts imports the context (no cycle).
+  if (!pushOn({ pushOn: ctx.admin.setting('roundPushOn') })) return;
   ctx.db
     .prepare(
       `

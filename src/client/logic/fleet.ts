@@ -30,6 +30,7 @@ import {
   fleetRows,
 } from './overview.ts';
 import { unionOpen } from '../../core/union.ts';
+import { cargoFillOn, quickTargetsOn } from '../../core/comfort.ts';
 import {
   freeShips,
   joinChoices,
@@ -123,7 +124,10 @@ interface JumpBox {
 
 /** The form „2. Ziel und Auftrag“. */
 interface FleetFormPage {
-  quick: readonly QuickTarget[];
+  /** The list „Schnellwahl“, or null while its switch is off (#465). */
+  quick: readonly QuickTarget[] | null;
+  /** The buttons „alles“ of the cargo: their switch is on (#465). */
+  fill: boolean;
   /** The note of a transport chosen in the scan for an Abfangen (#444), or null. */
   prey: string | null;
   target: FleetTarget;
@@ -231,7 +235,8 @@ function formPage(v: V, full: boolean): FleetFormPage {
   const { P, s } = v;
   const t = fleetTarget(v);
   return {
-    quick: quickTargets(s, P.id),
+    quick: quickTargetsOn(s.round) ? quickTargets(s, P.id) : null,
+    fill: cargoFillOn(s.round),
     prey:
       v.ui.prey && v.ui['fm'] === 'intercept'
         ? PREY_NOTE(coords(v.ui.prey.to))

@@ -2,6 +2,7 @@
 // component Overview shows, without HTML: the fleet movements, the shown
 // place and what is being built, researched or ordered. The fleet movements
 // are also the list of the fleet view.
+import { abandonOn } from '../../core/social.ts';
 import { highscoreShows, SHOWS } from '../../core/highscore-categories.ts';
 import { isFleet, MISSION, missionRules } from '../../core/missions.ts';
 import { placeName } from '../../core/moon.ts';
@@ -289,7 +290,8 @@ export function overviewPage(v: V): OverviewPage {
         : `${fmt(s.players[me]?.points)} (Platz ${ranks(s.players)[me] ?? '-'} von ${Object.keys(s.players).length})`,
     time: dt(v.now),
     activities: activityRows(v),
-    abandon: abandonOffered(P, s),
+    // Not while giving up is off in the round (#465).
+    abandon: abandonOn(s.round) && abandonOffered(P, s),
     planets: planetsLine(s),
   };
 }

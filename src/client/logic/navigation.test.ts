@@ -148,6 +148,28 @@ describe('navigation', () => {
     );
   });
 
+  it('marks nothing while the marks of the menu are off (#465)', () => {
+    const marked = state({
+      reports: [{ time: 100 }, { time: 101 }],
+      round: { ...round, menuHintsOn: 0 },
+    });
+    const links = nav(
+      marked,
+      'overview',
+      new Map([['research', 'Forschung fertig']]),
+      NEWS,
+    );
+    expect(links.more.filter((link) => link.hint !== undefined)).toEqual([]);
+    expect(
+      links.menu.filter((link) => link !== '-' && link.hint !== undefined),
+    ).toEqual([]);
+  });
+
+  it('has no entry „Lexicanum“ while the Lexicanum is off (#465)', () => {
+    const links = nav(state({ round: { ...round, lexicanumOn: 0 } }));
+    expect(views(links.menu)).not.toContain('lexicanum');
+  });
+
   it('counts the unread private messages in the one mark of „Nachrichten“ and in the bell (#226)', () => {
     const own = (unread: number) => ({
       privateMessages: {

@@ -15,7 +15,13 @@ import {
   UNIVERSE_SPECS,
 } from '../../core/universe.ts';
 import { roundDefaults } from '../../test/fixtures.ts';
-import { roundDialogPage, type RoundRow, settingSections } from './admin.ts';
+import {
+  botListLines,
+  roundDialogPage,
+  type RoundRow,
+  settingSections,
+} from './admin.ts';
+import { dt } from './format.ts';
 
 const make = (over: object): RoundSetting =>
   ({ key: 'roundX', label: 'X', order: 1, ...over }) as unknown as RoundSetting;
@@ -374,5 +380,38 @@ describe('the settings under headings (#357)', () => {
     expect(sections.map((x) => x.heading)).toEqual(
       universeSections(rows.map((r) => r.key)).map((x) => x.heading),
     );
+  });
+});
+
+describe('the list „auffällige Spieler“ of the tab „Automatisierung“ (#468) [V]', () => {
+  it('names the player, the landing and the stage, with a line per signal', () => {
+    expect(
+      botListLines([
+        {
+          player: 'u_Lea',
+          name: 'Lea',
+          since: 1.7e12,
+          stage: 1,
+          lines: ['3 Treffer der Aktionsgrenze (ab 3)'],
+        },
+        { player: 'u_Max', name: 'Max', since: 1.7e12, stage: 0, lines: [] },
+      ]),
+    ).toEqual([
+      {
+        player: 'u_Lea',
+        heading: `Lea: auf der Liste seit ${dt(1.7e12)}; Stufe „Prüfen“`,
+        lines: ['3 Treffer der Aktionsgrenze (ab 3)'],
+      },
+      {
+        player: 'u_Max',
+        heading: `Max: auf der Liste seit ${dt(1.7e12)}; Stufe „Aus“`,
+        lines: [],
+      },
+    ]);
+  });
+
+  it('is empty in a state without it', () => {
+    expect(botListLines(undefined)).toEqual([]);
+    expect(botListLines(null)).toEqual([]);
   });
 });

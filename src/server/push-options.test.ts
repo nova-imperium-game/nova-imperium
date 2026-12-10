@@ -79,3 +79,17 @@ describe('push options', () => {
     expect(ctx.db.prepare('SELECT * FROM push_off').all()).toEqual([]);
   });
 });
+
+describe('the switch of Web Push (#465)', () => {
+  it('refuses the push kinds while it is off and keeps the stored ones', () => {
+    const context = testCtx();
+    const anna = addUser(context, 'Anna');
+    addPlanet(context, anna.id);
+    pushOptions(context, anna, { off: ['news'] });
+    context.admin.saveUniverse({ ...context.admin.universe(), roundPushOn: 0 });
+    expect(() =>
+      runAction(context, anna.id, { type: 'pushOptions', off: [] }),
+    ).toThrow('Browser-Benachrichtigungen sind in dieser Runde ausgeschaltet.');
+    expect(pushOff(context, anna.id)).toEqual(['news']);
+  });
+});

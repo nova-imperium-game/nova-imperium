@@ -85,6 +85,7 @@ import { afterStation } from '../../core/sonar-station.ts';
 import { SONAR_LOAD_ERROR, SONAR_SEND_ERROR } from '../../core/sonar-texts.ts';
 import { exactPoints } from './scores.ts';
 import { nightOrderRefusal, roundRules } from './round.ts';
+import { cargoFillOn, quickTargetsOn } from '../../core/comfort.ts';
 import { inVacation } from './vacation.ts';
 import type { ServerFeature } from './feature.ts';
 import {
@@ -596,7 +597,9 @@ export const send: Handler<'send'> = (ctx, u, d, event) => {
   const fuel = launchFuel({ ...x, pct }, dist);
   // The „alles“ buttons ask for amounts the server computes on its stock of
   // now, after the fuel (#407); a field typed by hand stays its number.
-  const cargo = withIntent(p, x, fuel, d.cargoAll);
+  // Off, the buttons are gone and an intent is ignored (#465).
+  const fill = cargoFillOn(roundRules(ctx)) ? d.cargoAll : undefined;
+  const cargo = withIntent(p, x, fuel, fill);
   refuse(cargoError(ships, cargo, p.res.d, fuel));
   const loaded = loadOf(p, mission, ships, cargo, fuel);
   takeOff(p, loaded.ships, loaded.cargo, fuel);
@@ -620,7 +623,7 @@ export const send: Handler<'send'> = (ctx, u, d, event) => {
   // A hostile launch is one of the last targets for the Schnellwahl (#292).
   // Only a launch at a planet is remembered: the missions that are, need its owner.
   if (missionRules(mission)!.remembered)
-    ctx.targets.record(u.id, { place: to, owner: targetOwner!, at: t });
+    rememberTarget(ctx, u, { place: to, owner: targetOwner!, at: t });
   // The guild of the defender learns of an attack or a Mondbruch at its
   // launch (#169 D3, #95); both fly to a foreign place only, so it has an
   // owner.
@@ -630,6 +633,16 @@ export const send: Handler<'send'> = (ctx, u, d, event) => {
   if (event) logLaunch(event, fleet, targetOwner);
   return `Flotte unterwegs nach ${coords(fleet.toC)}.`;
 };
+
+/** A last target of the Schnellwahl (#292); none while its switch is off (#465). */
+function rememberTarget(
+  context: Ctx,
+  player: User,
+  target: { place: string; owner: string; at: number },
+): void {
+  if (quickTargetsOn(roundRules(context)))
+    context.targets.record(player.id, target);
+}
 
 /**
  * The leader plans a union whose arrival his fleet cannot reach at once
@@ -650,7 +663,7 @@ function sendLater(
     fail(LATER_NO_CARGO);
   const fleet = { ...route(ctx, u, p, x.to, x.dest), ships: x.ships };
   planLater(ctx, planned, fleet);
-  ctx.targets.record(u.id, {
+  rememberTarget(ctx, u, {
     place: x.to,
     owner: x.targetOwner!,
     at: ctx.now(),

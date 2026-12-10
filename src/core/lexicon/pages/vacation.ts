@@ -47,6 +47,8 @@ const endSection = (s: LexState): PageSection =>
 const page: PageDef = {
   id: 'rule-vacation',
   kind: 'rule',
+  // Hidden while the vacation mode is off in the round (#465).
+  switch: 'vacationOn',
   title: 'Urlaubsmodus',
   line: 'Wie du das Spiel pausierst, was dann ruht und wann du zurückkehren kannst.',
   keywords: ['Urlaub', 'Pause', 'pausieren', 'abwesend'],

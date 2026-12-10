@@ -1,4 +1,5 @@
 // Admin actions on the universe: change the settings live, start a new round.
+import { cancelDemolitionsWhenOff } from './demolition.ts';
 import type { RoundRules } from '../../core/round.ts';
 import { settle } from '../../core/settle.ts';
 import {
@@ -20,7 +21,7 @@ import {
   recordRoundEvent,
   ROUND_EVENT,
 } from './round-archive.ts';
-import { vacationNotice } from './vacation.ts';
+import { endVacationsWhenOff, vacationNotice } from './vacation.ts';
 import type { ServerFeature } from './feature.ts';
 import { newScores } from './scores.ts';
 import { recheckRunning } from './holding.ts';
@@ -70,6 +71,9 @@ export const saveSettings: Handler<'settings'> = (ctx, u, d) => {
   recheckIntercepts(ctx);
   // A player still choosing a start place gets one when the choice is off (#400).
   placeWaiting(ctx);
+  // The vacation mode or the demolition may have been switched off (#465).
+  endVacationsWhenOff(ctx);
+  cancelDemolitionsWhenOff(ctx);
   return 'Einstellungen gespeichert.';
 };
 

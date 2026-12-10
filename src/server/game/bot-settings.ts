@@ -12,6 +12,7 @@ import {
 import type { User } from '../db/repos/players.ts';
 import type { Handler } from './actions.ts';
 import { requireAdmin } from './admin.ts';
+import { botListOf } from './bot-list.ts';
 import { type Ctx, fail } from './context.ts';
 import type { ServerFeature, StatePart } from './feature.ts';
 import type { StateShape } from '../../core/state/bot-settings.ts';
@@ -39,8 +40,11 @@ const botSettingsOf = (ctx: Ctx, u: User) =>
 export const serverFeature = {
   state: {
     order: 250,
-    keys: ['botSettings'],
-    build: (ctx, u) => ({ botSettings: botSettingsOf(ctx, u) }),
+    keys: ['botSettings', 'botList'],
+    build: (ctx, u) => ({
+      botSettings: botSettingsOf(ctx, u),
+      botList: u.admin ? botListOf(ctx) : null,
+    }),
   } satisfies StatePart<StateShape>,
   adminActions: { botSettings: saveBotSettings },
 } satisfies ServerFeature;
