@@ -1,6 +1,6 @@
 name: Mutation tests (nightly)
 
-# Complete Stryker run every night on main, in the shards of the CI (24 since
+# Complete Stryker run every night on main, in the shards of the CI (18 since
 # 2026-12-10, #902; 12 since 2026-11-20; SHARDS in scripts/mutation-shards.ts;
 # owner, 2026-11-12, #131).
 # It also refreshes the cached result of every shard, the merged report and

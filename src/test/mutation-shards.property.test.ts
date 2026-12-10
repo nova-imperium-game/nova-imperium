@@ -172,23 +172,23 @@ describe('mutation shards: the stable plan', () => {
     expect(join(settled.plan)).toEqual([['x.ts'], ['cat.ts']]);
   });
 
-  it('uses 24 shards and a tolerance of 1.5 times the mean by default', () => {
+  it('uses 18 shards and a tolerance of 1.5 times the mean by default', () => {
     expect(TOLERANCE).toBe(1.5);
-    const names = 'abcdefghijklmnopqrstuvwx'.split('');
+    const names = 'abcdefghijklmnopqr'.split('');
     const w = Object.fromEntries(names.map((f) => [f, 10]));
-    const previous24 = [['a', 'b'], ...names.slice(2).map((f) => [f]), []];
+    const previous18 = [['a', 'b'], ...names.slice(2).map((f) => [f]), []];
     // 20 is 2 times the mean of 10: a goes to the empty shard
-    expect(settle(w, previous24).moved).toEqual(['a']);
+    expect(settle(w, previous18).moved).toEqual(['a']);
     const within = { ...w, a: 5, b: 5 };
-    // 10 is 1.04 times the mean of 230 / 24
-    expect(settle(within, previous24).moved).toEqual([]);
-    expect(settle(w, previous24).plan).toHaveLength(SHARDS);
+    // 10 is 1.06 times the mean of 170 / 18
+    expect(settle(within, previous18).moved).toEqual([]);
+    expect(settle(w, previous18).plan).toHaveLength(SHARDS);
   });
 
   it('starts again from the weights when the previous plan has another number of shards', () => {
     const names = 'abcdefghijkl'.split('');
     const w = Object.fromEntries(names.map((f) => [f, 10]));
-    // the plan of the six shards before 2026-11-20 is no plan of 24 shards
+    // the plan of the six shards before 2026-11-20 is no plan of 18 shards
     const previous6 = [
       ['a', 'b'],
       ['c', 'd'],
