@@ -140,6 +140,21 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   with a perfect split; with the measured spread (about 1.3 times the mean)
   about 3 h with 18 shards [U]. Only less job time reaches 1 h 50; the
   owner decides how (#902, #483).
+* **[E]** The night runs incremental from Monday to Saturday and complete on
+  Sunday (owner, 2026-12-10, #902; the aim of 1 h 50 of #483 stays):
+  `mutation.yml` has two schedules, `23 2 * * 1-6` and `23 2 * * 0`; the
+  Sunday one and „Run workflow“ run complete (`--force`, `--rebalance`),
+  the others keep the stable plan, start from the cache of each shard and
+  run `drop-static` first, as the incremental job of `ci.yml`. Only a
+  complete report is saved as the weights without a state (#131); the
+  weights of the state take every run's times. Expected [U]: Monday to
+  Saturday about the 90 minutes of the incremental release run, Sunday
+  about 3 h. The cost: a mutant runs again only when its file or a test
+  that covers it changed (and every static one not killed, every one
+  without coverage); a change only in a file that is neither mutated nor a
+  test is seen on Sunday at the latest. The other options were Stryker
+  concurrency 4 (D2), no static mutants at night (a weaker gate) and 3 h
+  every night.
 * **[V]** The nightly split anew is consistent with the stable shards of
   #141: their reason is the cache of each shard for the incremental runs;
   the nightly run tests every mutant (`--force`) and saves every shard's

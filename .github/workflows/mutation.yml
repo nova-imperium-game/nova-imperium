@@ -1,6 +1,6 @@
 name: Mutation tests (nightly)
 
-# Complete Stryker run every night on main, in the shards of the CI (18 since
+# Stryker run every night on main, in the shards of the CI (18 since
 # 2026-12-10, #902; 12 since 2026-11-20; SHARDS in scripts/mutation-shards.ts;
 # owner, 2026-11-12, #131).
 # It also refreshes the cached result of every shard, the merged report and
@@ -8,9 +8,23 @@ name: Mutation tests (nightly)
 # requests start from. "Run workflow" on another branch runs the same
 # complete sharded run there: the proof run of #131
 # (gh workflow run mutation.yml --ref <branch>).
+#
+# Monday to Saturday the night run is incremental, Sunday complete (#902,
+# 2026-12-10): a complete run needs about 44 h of job time, which 20
+# concurrent jobs (GitHub Free) cannot finish in the aim of 1 h 50 (#483).
+# The incremental night run starts from the cache of each shard, as the
+# incremental job of ci.yml does: a mutant runs again when its file or a
+# test that covers it changed, and every static mutant that is not killed
+# and every mutant without coverage runs again (drop-static, #201, #371,
+# #777). A change only in a file that is not mutated and not a test (a
+# helper a mutated file imports) is seen on Sunday at the latest. Sunday and
+# "Run workflow" run complete (--force) and split anew (--rebalance).
 on:
   schedule:
-    - cron: '23 2 * * *'
+    # Monday to Saturday: incremental
+    - cron: '23 2 * * 1-6'
+    # Sunday: complete; FULL below names this line
+    - cron: '23 2 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +37,7 @@ jobs:
     outputs:
       plan: ${{ steps.plan.outputs.plan }}
       shards: ${{ steps.plan.outputs.shards }}
+      full: ${{ steps.plan.outputs.full }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,16 +77,24 @@ jobs:
             stryker-report-refs/heads/main-
       # The number of shards is SHARDS in scripts/mutation-shards.ts; the
       # matrix of the shard jobs is the list of their numbers (#141, 2026-11-20).
-      # --rebalance (#902): this run tests every mutant again (--force) and
-      # saves each shard's cache under the new plan, so it splits all entries
-      # anew instead of keeping them on the shards of the last plan.
+      # A complete run (Sunday, "Run workflow") tests every mutant again
+      # (--force) and saves each shard's cache under the new plan, so it
+      # splits all entries anew (--rebalance, #902); an incremental run keeps
+      # every entry on the shard whose cache holds its results (#141).
       - name: Split the mutated files into shards
         id: plan
+        env:
+          FULL: ${{ github.event_name != 'schedule' || github.event.schedule == '23 2 * * 0' }}
         run: |
-          plan=$(node scripts/mutation-shards.ts plan --rebalance)
+          if [ "$FULL" = "true" ]; then
+            plan=$(node scripts/mutation-shards.ts plan --rebalance)
+          else
+            plan=$(node scripts/mutation-shards.ts plan)
+          fi
           echo "plan=$plan" >> "$GITHUB_OUTPUT"
           shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts numbers)
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
+          echo "full=$FULL" >> "$GITHUB_OUTPUT"
       # The new plan and the weights it used, for the gate job.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -110,7 +133,16 @@ jobs:
           MUTATION_PLAN: ${{ needs.mutation-plan.outputs.plan }}
           SHARD: ${{ matrix.shard }}
         run: node scripts/mutation-shards.ts config "$SHARD"
-      - run: pnpm test:mutation reports/stryker-shard.config.json --force
+      - name: Complete run
+        if: needs.mutation-plan.outputs.full == 'true'
+        run: pnpm test:mutation reports/stryker-shard.config.json --force
+      # As the incremental job of ci.yml (#201, #371, #777).
+      - name: Static mutants run again
+        if: needs.mutation-plan.outputs.full != 'true'
+        run: node scripts/mutation-shards.ts drop-static
+      - name: Incremental run
+        if: needs.mutation-plan.outputs.full != 'true'
+        run: pnpm test:mutation reports/stryker-shard.config.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-shard-${{ matrix.shard }}
@@ -168,8 +200,10 @@ jobs:
       - name: Total score and no file below its floor (mutation-floors.txt)
         id: gate
         run: node scripts/mutation-gate.ts --report reports/mutation/mutation.json
+      # Only a complete report: an incremental one reuses old results, whose
+      # times did not match the run (#131).
       - name: Keep the merged report as the weights of the next plans
-        if: always() && steps.merge.outcome == 'success'
+        if: always() && steps.merge.outcome == 'success' && needs.mutation-plan.outputs.full == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: reports/mutation/mutation.json
