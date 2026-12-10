@@ -638,16 +638,15 @@ describe('mutation shards: the plan on the command line (#902)', () => {
   const folder = mkdtempSync(joinPath(tmpdir(), 'nova-plan-'));
   afterAll(() => rmSync(folder, { recursive: true, force: true }));
   const script = joinPath(process.cwd(), 'scripts/mutation-shards.ts');
-  const files = Array.from(
-    { length: 2 * SHARDS },
-    (unused, index) => `src/f${String(index).padStart(2, '0')}.ts`,
+  const files = [...Array(2 * SHARDS).keys()].map(
+    (index) => `src/f${String(index).padStart(2, '0')}.ts`,
   );
   // the last plan within tolerance: three entries on shard 1, one on
   // shard 2, two on every other
   const last = [
     files.slice(0, 3),
     files.slice(3, 4),
-    ...Array.from({ length: SHARDS - 2 }, (unused, index) =>
+    ...[...Array(SHARDS - 2).keys()].map((index) =>
       files.slice(4 + 2 * index, 6 + 2 * index),
     ),
   ];
