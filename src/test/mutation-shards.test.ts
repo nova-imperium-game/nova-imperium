@@ -1080,39 +1080,83 @@ describe('mutation shards: the incremental run in the workflows (#201)', () => {
     expect(ci.filter((l) => l.includes('drop-static'))).toHaveLength(1);
   });
 
-  it('splits anew only in the nightly run, which tests every mutant (#902)', () => {
+  it('runs the night incremental from Monday to Saturday and complete on Sunday (#902)', () => {
+    const nightly = workflow('mutation.yml');
+    const text = nightly.join('\n');
+    expect(nightly.filter((line) => line.includes('- cron:'))).toEqual([
+      "    - cron: '23 2 * * 1-6'",
+      "    - cron: '23 2 * * 0'",
+    ]);
+    // the Sunday line and the expression that names it stay the same text
+    expect(text).toContain(
+      "FULL: ${{ github.event_name != 'schedule' || github.event.schedule == '23 2 * * 0' }}",
+    );
+    const step = (name: string) => {
+      const at = nightly.indexOf(`      - name: ${name}`);
+      expect(at).toBeGreaterThan(-1);
+      return nightly.slice(at, at + 3);
+    };
+    expect(step('Complete run')).toEqual([
+      '      - name: Complete run',
+      "        if: needs.mutation-plan.outputs.full == 'true'",
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --force',
+    ]);
+    // as the incremental job of ci.yml: the static results right before
+    expect(step('Static mutants run again')).toEqual([
+      '      - name: Static mutants run again',
+      "        if: needs.mutation-plan.outputs.full != 'true'",
+      '        run: node scripts/mutation-shards.ts drop-static',
+    ]);
+    expect(step('Incremental run')).toEqual([
+      '      - name: Incremental run',
+      "        if: needs.mutation-plan.outputs.full != 'true'",
+      '        run: pnpm test:mutation reports/stryker-shard.config.json',
+    ]);
+    expect(nightly.indexOf('      - name: Static mutants run again')).toBe(
+      nightly.indexOf('      - name: Incremental run') - 3,
+    );
+    // only a complete report becomes the weights without a state (#131)
+    expect(text).toContain(
+      "if: always() && steps.merge.outcome == 'success' && needs.mutation-plan.outputs.full == 'true'",
+    );
+  });
+
+  it('splits anew only in a complete run, which tests every mutant (#902)', () => {
     const nightly = workflow('mutation.yml');
     const ci = workflow('ci.yml');
     const plans = (lines: string[]) =>
       lines.filter((line) =>
         line.includes('node scripts/mutation-shards.ts plan'),
       );
-    expect(plans(nightly)).toEqual([
-      '          plan=$(node scripts/mutation-shards.ts plan --rebalance)',
+    // a new plan loses the cached results of the moved entries: only the
+    // complete run may split anew
+    const full = nightly.indexOf('          if [ "$FULL" = "true" ]; then');
+    expect(nightly.slice(full, full + 5)).toEqual([
+      '          if [ "$FULL" = "true" ]; then',
+      '            plan=$(node scripts/mutation-shards.ts plan --rebalance)',
+      '          else',
+      '            plan=$(node scripts/mutation-shards.ts plan)',
+      '          fi',
     ]);
+    expect(plans(nightly)).toHaveLength(2);
     expect(plans(ci)).toEqual([
       '          plan=$(node scripts/mutation-shards.ts plan)',
-    ]);
-    // a new plan loses the cached results of the moved entries: only a run
-    // that tests every mutant again may split anew
-    expect(
-      nightly.filter((line) => line.includes('pnpm test:mutation')),
-    ).toEqual([
-      '      - run: pnpm test:mutation reports/stryker-shard.config.json --force',
     ]);
   });
 
   it('runs every other mutation run complete', () => {
     const runs = [...workflow('ci.yml'), ...workflow('mutation.yml')].filter(
-      (l) => l.includes('pnpm test:mutation'),
+      (line) => line.includes('pnpm test:mutation'),
     );
     // The partial run of a pull request (#309) has no cache and its
     // configuration switches the incremental file off (the tests of
-    // scripts/mutation-partial.ts), so it tests every mutant of its files.
-    expect(runs.filter((l) => !l.endsWith(' --force'))).toEqual([
+    // scripts/mutation-partial.ts), so it tests every mutant of its files;
+    // the incremental runs of ci.yml and of the night (Monday to Saturday,
+    // #902) remove the static results first (above).
+    expect(runs.filter((line) => !line.endsWith(' --force'))).toEqual([
       '        run: pnpm test:mutation reports/stryker-shard.config.json',
       '      - run: pnpm test:mutation reports/stryker-partial.config.json',
+      '        run: pnpm test:mutation reports/stryker-shard.config.json',
     ]);
-    expect(workflow('mutation.yml').join('\n')).not.toContain('drop-static');
   });
 });
