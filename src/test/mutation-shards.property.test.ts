@@ -172,23 +172,23 @@ describe('mutation shards: the stable plan', () => {
     expect(join(settled.plan)).toEqual([['x.ts'], ['cat.ts']]);
   });
 
-  it('uses 12 shards and a tolerance of 1.5 times the mean by default', () => {
+  it('uses 24 shards and a tolerance of 1.5 times the mean by default', () => {
     expect(TOLERANCE).toBe(1.5);
-    const names = 'abcdefghijkl'.split('');
+    const names = 'abcdefghijklmnopqrstuvwx'.split('');
     const w = Object.fromEntries(names.map((f) => [f, 10]));
-    const previous12 = [['a', 'b'], ...names.slice(2).map((f) => [f]), []];
+    const previous24 = [['a', 'b'], ...names.slice(2).map((f) => [f]), []];
     // 20 is 2 times the mean of 10: a goes to the empty shard
-    expect(settle(w, previous12).moved).toEqual(['a']);
+    expect(settle(w, previous24).moved).toEqual(['a']);
     const within = { ...w, a: 5, b: 5 };
-    // 10 is 1.1 times the mean of 110 / 12
-    expect(settle(within, previous12).moved).toEqual([]);
-    expect(settle(w, previous12).plan).toHaveLength(SHARDS);
+    // 10 is 1.04 times the mean of 230 / 24
+    expect(settle(within, previous24).moved).toEqual([]);
+    expect(settle(w, previous24).plan).toHaveLength(SHARDS);
   });
 
   it('starts again from the weights when the previous plan has another number of shards', () => {
     const names = 'abcdefghijkl'.split('');
     const w = Object.fromEntries(names.map((f) => [f, 10]));
-    // the plan of the six shards before 2026-11-20 is no plan of 12 shards
+    // the plan of the six shards before 2026-11-20 is no plan of 24 shards
     const previous6 = [
       ['a', 'b'],
       ['c', 'd'],
@@ -200,7 +200,10 @@ describe('mutation shards: the stable plan', () => {
     const settled = settle(w, previous6);
     expect(settled.added).toEqual(names);
     expect(settled.moved).toEqual([]);
-    expect(settled.plan).toEqual(names.map((f) => [f]));
+    expect(settled.plan).toEqual([
+      ...names.map((f) => [f]),
+      ...Array.from({ length: SHARDS - names.length }, () => []),
+    ]);
   });
 });
 
@@ -227,6 +230,28 @@ const input = fc
   });
 
 describe('mutation shards: properties of the stable plan', () => {
+  it('splits anew within the heaviest entry above the mean (the nightly --rebalance, #902)', () => {
+    fc.assert(
+      fc.property(input, ({ w: weights, shards, tolerance }) => {
+        // heaviest first onto the lightest shard: the last entry the
+        // heaviest shard took found it at or below the mean
+        const { plan, load, added } = settle(
+          weights,
+          undefined,
+          shards,
+          tolerance,
+        );
+        expect(added).toHaveLength(Object.keys(weights).length);
+        const heaviest = Math.max(0, ...Object.values(weights));
+        for (const shardLoad of load)
+          expect(shardLoad).toBeLessThanOrEqual(
+            total(weights) / shards + heaviest,
+          );
+        expect(plan).toEqual(settle(weights, [], shards, tolerance).plan);
+      }),
+    );
+  });
+
   it('assigns every entry exactly once, each shard sorted', () => {
     fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
