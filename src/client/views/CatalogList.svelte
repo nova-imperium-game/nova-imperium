@@ -20,6 +20,7 @@
   import { client } from '../logic/state.svelte.ts';
   import Cost from './Cost.svelte';
   import Requirements from './Requirements.svelte';
+  import { requirementsOn } from '../../core/comfort.ts';
 
   let { kind }: { kind: CatalogKind } = $props();
 
@@ -182,7 +183,10 @@
             {#each row.lines as line, i (i)}
               <div class="dim" class:tl={isTimeLine(line)}>{line}</div>
             {/each}
-            <Requirements {v} req={row.req} />
+            {#if requirementsOn(v.s.round)}<Requirements
+                {v}
+                req={row.req}
+              />{/if}
             {#if lv?.show}
               <div class="lvt" id={lv.panel}>
                 {#await loadLazy(() => import('./LevelOverview.svelte')) then m}

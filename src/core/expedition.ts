@@ -103,7 +103,7 @@ const speedSwitch = switchSetting({
   order: 315,
   def: 0,
   blocks: [
-    { in: 'view:fleet', part: 'the real time of the stay beside its hours' },
+    { where: 'view:fleet', part: 'the real time of the stay beside its hours' },
   ],
 });
 

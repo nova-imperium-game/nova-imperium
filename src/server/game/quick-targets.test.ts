@@ -29,8 +29,8 @@ function world() {
   return { ctx, anna };
 }
 
-const ids = (ctx: TestCtx) =>
-  quickState(ctx, ctx.players.get('u_Anna')!, roundRules(ctx));
+const ids = (context: TestCtx) =>
+  quickState(context, context.players.get('u_Anna')!, roundRules(context));
 const go = (mission: string, s: number, ships: Levels = { lf: 1 }) => ({
   mission,
   ships,
@@ -108,6 +108,18 @@ describe('friends and guild members', () => {
       friends: ['p1_2_6'],
       guild: ['p1_3_6'],
     });
+  });
+
+  it('lists nothing and remembers no target while its switch is off, and keeps the stored ones (#465)', () => {
+    const { ctx, anna } = world();
+    friends(ctx, 'Bert');
+    send(ctx, anna, go('spy', 3, { probe: 1 }));
+    const before = ids(ctx);
+    ctx.admin.saveUniverse({ ...ctx.admin.universe(), roundQuickTargetsOn: 0 });
+    expect(ids(ctx)).toEqual({ friends: [], guild: [], last: [] });
+    send(ctx, anna, go('spy', 4, { probe: 1 }));
+    ctx.admin.saveUniverse({ ...ctx.admin.universe(), roundQuickTargetsOn: 1 });
+    expect(ids(ctx)).toEqual(before);
   });
 
   it('leaves out a player without a planet', () => {

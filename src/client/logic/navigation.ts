@@ -3,6 +3,7 @@
 // (#61), each link with its address, whether it is the open view, and the
 // mark of what is new there. Pure, so the components Menu.svelte,
 // TabBar.svelte and MoreList.svelte only render what this module computes.
+import { menuHintsOn } from '../../core/comfort.ts';
 import type { Ui } from '../views/common.ts';
 import { menu, MENU_HINTS, type MenuEntry, phoneMenu } from '../views/index.ts';
 import { offered } from '../views/offered.ts';
@@ -52,8 +53,12 @@ export function navigation(
 ): Navigation {
   // The one mark of „Nachrichten“ counts the reports and the private messages (#226).
   const fresh = unread(state.reports, state.me.readAt) + privateUnread(state);
-  const hints = menuHints(MENU_HINTS, state, completed, fresh);
-  const news = newsHint(ui.news, ui.newsSeen);
+  // No mark at all while the marks of the menu are off (#465).
+  const marks = menuHintsOn(state.round);
+  const hints = marks
+    ? menuHints(MENU_HINTS, state, completed, fresh)
+    : new Map<string, string>();
+  const news = marks ? newsHint(ui.news, ui.newsSeen) : undefined;
   if (news) hints.set('news', news);
   const link = (entry: MenuEntry): NavLink => ({
     ...entry,

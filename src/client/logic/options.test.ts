@@ -107,7 +107,17 @@ describe('the page „Optionen“', () => {
     expect(optionsPage(view()).universe).toEqual({
       article: 'rule-universe',
       href: '?view=lexicanum&a=rule-universe',
+      shown: true,
     });
+  });
+
+  it('hides „Dieses Universum“ while the Lexicanum is hidden (#465)', () => {
+    const shown = view();
+    const hidden = {
+      ...shown,
+      s: { ...shown.s, round: { lexicanumOn: 0 } },
+    } as V;
+    expect(optionsPage(hidden).universe.shown).toBe(false);
   });
 
   it('passes the minimum length of a password on', () => {

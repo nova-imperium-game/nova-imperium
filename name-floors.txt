@@ -540,9 +540,8 @@ src/core/catalog.test.ts 275
 src/core/catalog.ts 51
 src/core/chat-events/membership.ts 3
 src/core/chat-events/rank.ts 1
-src/core/chat-window.ts 1
 src/core/colony-limit.test.ts 25
-src/core/colony-limit.ts 15
+src/core/colony-limit.ts 13
 src/core/components/combat.test.ts 25
 src/core/components/combat.ts 4
 src/core/components/consumes.test.ts 32
@@ -584,7 +583,7 @@ src/core/espionage.ts 5
 src/core/expedition-ships.test.ts 53
 src/core/expedition-ships.ts 20
 src/core/expedition.test.ts 97
-src/core/expedition.ts 39
+src/core/expedition.ts 38
 src/core/explain.test.ts 31
 src/core/explain.ts 3
 src/core/fields.test.ts 38
@@ -700,7 +699,7 @@ src/core/moon.ts 9
 src/core/moonbreak.test.ts 13
 src/core/moonbreak.ts 1
 src/core/night-protection.test.ts 3
-src/core/night-protection.ts 3
+src/core/night-protection.ts 2
 src/core/owned-once.ts 1
 src/core/phalanx.test.ts 57
 src/core/phalanx.ts 6
@@ -749,7 +748,7 @@ src/core/text.test.ts 11
 src/core/text.ts 4
 src/core/union-flight.test.ts 33
 src/core/union.test.ts 41
-src/core/union.ts 18
+src/core/union.ts 16
 src/core/universe.test.ts 21
 src/core/universe.ts 32
 src/core/vacation.test.ts 9

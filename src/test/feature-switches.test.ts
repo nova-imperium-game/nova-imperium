@@ -48,7 +48,7 @@ function gates(): [string, string][] {
     ...PAGES.flatMap((p) =>
       names(p.switch).map((n): [string, string] => [n, `page ${p.id}`]),
     ),
-    ...BLOCKS.map((b): [string, string] => [b.name, `${b.in}: ${b.part}`]),
+    ...BLOCKS.map((b): [string, string] => [b.name, `${b.where}: ${b.part}`]),
   ];
 }
 
@@ -76,11 +76,11 @@ describe('every switch of the round settings (#579)', () => {
     for (const b of BLOCKS) {
       expect(SWITCH_NAMES, b.name).toContain(b.name);
       expect(b.part.length, b.name).toBeGreaterThan(5);
-      const [kind, target] = b.in.split(':');
+      const [kind, target] = b.where.split(':');
       if (kind === 'action')
-        expect(Object.keys(ACTIONS), b.in).toContain(target);
-      else if (kind === 'view') expect([...views], b.in).toContain(target);
-      else expect(b.in).toBe('frame');
+        expect(Object.keys(ACTIONS), b.where).toContain(target);
+      else if (kind === 'view') expect([...views], b.where).toContain(target);
+      else expect(b.where).toBe('frame');
     }
   });
 
