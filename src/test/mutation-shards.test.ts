@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -329,18 +330,21 @@ describe('mutation shards: the split', () => {
     expect(split({ a: 2, b: 1 }, 4)).toEqual([['a'], ['b'], [], []]);
   });
 
-  it('splits into 12 shards by default (owner, 2026-11-20; 6 before)', () => {
-    expect(SHARDS).toBe(12);
-    const w = Object.fromEntries(
-      'abcdefghijklmn'.split('').map((f, i) => [f, 14 - i]),
+  it('splits into 24 shards by default (owner, 2026-12-10, #902; 12 before, 6 until 2026-11-20)', () => {
+    expect(SHARDS).toBe(24);
+    const letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+    const weights = Object.fromEntries(
+      letters.map((name, index) => [name, 26 - index]),
     );
-    const plan = split(w);
-    expect(plan).toHaveLength(12);
+    const plan = split(weights);
+    expect(plan).toHaveLength(24);
     // the two lightest files join the two lightest shards, the lighter first
-    expect(plan.slice(0, 10)).toEqual('abcdefghij'.split('').map((f) => [f]));
-    expect(plan.slice(10)).toEqual([
-      ['k', 'n'],
-      ['l', 'm'],
+    expect(plan.slice(0, 22)).toEqual(
+      letters.slice(0, 22).map((name) => [name]),
+    );
+    expect(plan.slice(22)).toEqual([
+      ['w', 'z'],
+      ['x', 'y'],
     ]);
   });
 
@@ -450,8 +454,16 @@ describe('mutation shards: the plan of a run', () => {
     const times = Object.fromEntries(
       known.map((f, i) => [f, 100 + (i % 5) * 20]),
     );
-    const last = split(times);
-    const { plan, settled } = planOf(files, timed(times), last, length, none);
+    // 12 shards of two files each (24 shards would hold one each)
+    const last = split(times, 12);
+    const { plan, settled } = planOf(
+      files,
+      timed(times),
+      last,
+      length,
+      none,
+      12,
+    );
     expect(settled.added).toEqual(files.slice(24));
     expect(settled.moved).toEqual([]);
     for (const [s, shard] of last.entries())
@@ -619,6 +631,72 @@ describe('mutation shards: the number of shards', () => {
     expect(workflow('ci.yml')).toContain(
       "fromJSON(needs.mutation-plan.outputs.shards || '[1]')",
     );
+  });
+});
+
+describe('mutation shards: the plan on the command line (#902)', () => {
+  const folder = mkdtempSync(joinPath(tmpdir(), 'nova-plan-'));
+  afterAll(() => rmSync(folder, { recursive: true, force: true }));
+  const script = joinPath(process.cwd(), 'scripts/mutation-shards.ts');
+  const files = [...Array(2 * SHARDS).keys()].map(
+    (index) => `src/f${String(index).padStart(2, '0')}.ts`,
+  );
+  // the last plan within tolerance: three entries on shard 1, one on
+  // shard 2, two on every other
+  const last = [
+    files.slice(0, 3),
+    files.slice(3, 4),
+    ...[...Array(SHARDS - 2).keys()].map((index) =>
+      files.slice(4 + 2 * index, 6 + 2 * index),
+    ),
+  ];
+  mkdirSync(joinPath(folder, 'src'));
+  mkdirSync(joinPath(folder, 'reports'));
+  for (const file of files)
+    writeFileSync(joinPath(folder, file), 'export const a = 1;\n');
+  writeFileSync(
+    joinPath(folder, 'stryker.config.json'),
+    JSON.stringify({ ...stryker, mutate: ['src/*.ts'] }),
+  );
+  const plan = (...args: string[]) => {
+    writeFileSync(
+      joinPath(folder, 'reports/mutation-state.json'),
+      JSON.stringify({
+        plan: last,
+        weights: {
+          files: Object.fromEntries(
+            files.map((file) => [
+              file,
+              { mutants: [at(1, 1, { duration: 10 })] },
+            ]),
+          ),
+        },
+      }),
+    );
+    return spawnSync('node', [script, 'plan', ...args], {
+      cwd: folder,
+      encoding: 'utf8',
+    });
+  };
+
+  it('keeps the last plan without --rebalance', () => {
+    const result = plan();
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual(last);
+  });
+
+  it('splits every entry anew with --rebalance: two on every shard', () => {
+    const result = plan('--rebalance');
+    expect(result.status).toBe(0);
+    expect(result.stderr).toContain('Rebalanced');
+    const shards = JSON.parse(result.stdout) as string[][];
+    expect(shards).toHaveLength(SHARDS);
+    for (const shard of shards) expect(shard).toHaveLength(2);
+    expect(shards.flat().sort()).toEqual(files);
+  });
+
+  it('fails on another argument', () => {
+    expect(plan('--balance').status).toBe(1);
   });
 });
 
@@ -998,6 +1076,28 @@ describe('mutation shards: the incremental run in the workflows (#201)', () => {
       '        run: pnpm test:mutation reports/stryker-shard.config.json',
     ]);
     expect(ci.filter((l) => l.includes('drop-static'))).toHaveLength(1);
+  });
+
+  it('splits anew only in the nightly run, which tests every mutant (#902)', () => {
+    const nightly = workflow('mutation.yml');
+    const ci = workflow('ci.yml');
+    const plans = (lines: string[]) =>
+      lines.filter((line) =>
+        line.includes('node scripts/mutation-shards.ts plan'),
+      );
+    expect(plans(nightly)).toEqual([
+      '          plan=$(node scripts/mutation-shards.ts plan --rebalance)',
+    ]);
+    expect(plans(ci)).toEqual([
+      '          plan=$(node scripts/mutation-shards.ts plan)',
+    ]);
+    // a new plan loses the cached results of the moved entries: only a run
+    // that tests every mutant again may split anew
+    expect(
+      nightly.filter((line) => line.includes('pnpm test:mutation')),
+    ).toEqual([
+      '      - run: pnpm test:mutation reports/stryker-shard.config.json --force',
+    ]);
   });
 
   it('runs every other mutation run complete', () => {

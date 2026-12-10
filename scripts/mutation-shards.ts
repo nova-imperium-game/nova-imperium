@@ -4,7 +4,7 @@
 // (scripts/mutation-gate.ts). SHARDS is the only place that holds the number:
 // the matrix and the names of the jobs in the workflows follow the plan.
 //
-//   node scripts/mutation-shards.ts plan
+//   node scripts/mutation-shards.ts plan [--rebalance]
 //        prints the plan, a JSON list of SHARDS lists of "mutate" entries: the
 //        files of the "mutate" globs in stryker.config.json, weighed by the
 //        test time of their mutants in the weights of the state
@@ -18,6 +18,11 @@
 //        new ones go onto the lightest shard, and a shard above 1.5 times
 //        the mean gives entries to the lightest (owner, 2026-11-13, #141).
 //        It writes the state again with the new plan for the gate job.
+//        --rebalance ignores the plan in the state and splits every unit
+//        anew, heaviest first onto the lightest shard: the complete run of
+//        the night (mutation.yml), which runs every mutant again (--force)
+//        and saves the cache of each shard under the new plan, so nothing
+//        cached is lost (#902)
 //   node scripts/mutation-shards.ts numbers
 //        prints the shard numbers of the plan in MUTATION_PLAN as a JSON
 //        list, 1 to the number of shards: the matrix of the shard jobs
@@ -57,8 +62,11 @@ import { dirname, matchesGlob } from 'node:path';
 import type * as TS from 'typescript';
 import { runCli } from './cli.ts';
 
-/** The number of shards of a complete run (owner, 2026-11-20: 12, was 6). */
-export const SHARDS = 12;
+/**
+ * The number of shards of a complete run (owner, 2026-12-10, #902: 24;
+ * 12 since 2026-11-20, 6 before).
+ */
+export const SHARDS = 24;
 /**
  * A shard may weigh up to this times the mean of all shards before the
  * plan moves entries away from it (#141).
@@ -893,7 +901,7 @@ export function planOf(
   return { whole, settled, plan: join(settled.plan) };
 }
 
-function plan(): number {
+function plan(rebalance: boolean): number {
   const config = readJson<StrykerConfig>(CONFIG);
   const state = lastState();
   const report = state?.weights ?? lastReport();
@@ -901,10 +909,12 @@ function plan(): number {
   const { settled, plan: shards } = planOf(
     files,
     report,
-    state?.plan,
+    rebalance ? undefined : state?.plan,
     lineCount,
     read,
   );
+  if (rebalance)
+    console.error('Rebalanced: every entry split anew, the last plan ignored');
   writeJson(STATE, { plan: shards, weights: slim(report) } satisfies State);
   console.error(
     `${files.length} files, ${shards.length} shards, weighed by ${source(state, report)}:`,
@@ -1017,7 +1027,8 @@ function mergeReports(out: string | undefined, inputs: string[]): number {
 
 function main(): number {
   const [command, ...args] = process.argv.slice(2);
-  if (command === 'plan') return plan();
+  if (command === 'plan' && (args.length === 0 || args[0] === '--rebalance'))
+    return plan(args[0] === '--rebalance');
   if (command === 'config') return config(args[0]);
   if (command === 'merge') return mergeReports(args[0], args.slice(1));
   if (command === 'weights') return updateWeights(args[0], args[1]);
@@ -1030,7 +1041,7 @@ function main(): number {
     return 0;
   }
   console.error(
-    'Usage: mutation-shards.ts plan | numbers | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
+    'Usage: mutation-shards.ts plan [--rebalance] | numbers | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
   );
   return 1;
 }
