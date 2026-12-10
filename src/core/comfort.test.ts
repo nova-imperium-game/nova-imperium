@@ -80,7 +80,9 @@ describe('the switches of the comfort and interface features (#465)', () => {
     const blocked = Object.fromEntries(
       roundSettings.map((entry) => [
         entry.name,
-        (('blocks' in entry ? entry.blocks : undefined) ?? []).map((block) => block.where),
+        (('blocks' in entry ? entry.blocks : undefined) ?? []).map(
+          (block) => block.where,
+        ),
       ]),
     );
     expect(blocked).toEqual({
