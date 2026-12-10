@@ -969,6 +969,73 @@ jobs:
           overwrite: true
           retention-days: 30
 
+  # The complete mutation run of a release pull request (head release/*)
+  # opens or updates one issue at once when it fails, at the gate or before
+  # it (#900, retrospective of 26.12.3: the issue for the failed run came
+  # 1 h 22 min later by hand; only the nightly run opened one, #844). The
+  # issue names the results of the plan, the shards and the merge and gate
+  # job, and every file below its floor when the merged report exists. Its
+  # labels bug and blocks-ci put it first in `pnpm loop:queue` without a
+  # „Geklärt“ (scripts/loop-packages.ts, stageOf). One issue per release
+  # pull request: a rerun that fails again updates it.
+  release-mutation-issue:
+    name: Issue for a failed mutation run of the release pull request
+    needs: [changes, mutation-plan, mutation-shard, mutation]
+    if: >-
+      always() && github.event_name == 'pull_request' &&
+      startsWith(github.head_ref, 'release/') &&
+      (needs.mutation-plan.result == 'failure' ||
+      needs.mutation-shard.result == 'failure' ||
+      needs.mutation.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # the issue for the failed run of the release pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      # Missing when the run failed before the merge: the issue says so.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: mutation-report
+          path: reports/mutation
+      - name: Open or update the issue for the failed release run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PULL: ${{ github.event.pull_request.number }}
+          PLAN: ${{ needs.mutation-plan.result }}
+          SHARDS: ${{ needs.mutation-shard.result }}
+          MERGE: ${{ needs.mutation.result }}
+        run: |
+          title="Mutation run of the release pull request #$PULL failed"
+          : > failures.txt
+          if [ -f reports/mutation/mutation.json ]; then
+            # The gate has failed already: its exit code does not count here.
+            node scripts/mutation-gate.ts --report reports/mutation/mutation.json |
+              sed -n 's/^::error:://p' | sed 's/^/- /' > failures.txt || true
+          fi
+          [ -s failures.txt ] || echo "- (none named: the run failed before the gate, or see its log)" > failures.txt
+          {
+            printf 'The complete mutation run of the release pull request #%s (%s) failed:\n\n' "$PULL" "$RUN"
+            printf -- '- Mutation plan: %s\n- Mutation shards: %s\n- Merge and gate job: %s\n' "$PLAN" "$SHARDS" "$MERGE"
+            printf '\nFiles below their floor in mutation-floors.txt, or a total below the break threshold:\n\n'
+            cat failures.txt
+            printf '\nRaise the tests of each file; no floor is lowered. Updated by every failed rerun of this pull request; close this issue when its run is green.\n'
+          } > body.md
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --label bug --label blocks-ci --body-file body.md
+          else
+            gh issue edit "$number" --body-file body.md
+          fi
+
   # The mutation tests of a pull request for the files it changes (owner,
   # 2026-11-18, #309; output mutation "partial"): the changed files of the
   # mutate globs and the source of each changed test file, listed by
