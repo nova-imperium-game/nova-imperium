@@ -304,7 +304,7 @@ export interface Deps {
   plan: string | undefined;
 }
 
-const real: Omit<Deps, 'files' | 'plan'> = {
+export const real: Omit<Deps, 'files' | 'plan'> = {
   git: runGit,
   exists: existsSync,
   read: (file) => readFileSync(file, 'utf8'),
