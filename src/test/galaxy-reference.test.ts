@@ -356,6 +356,7 @@ const state = generated.map((x): V => {
   const ui = uiOf(x, galaxy, P);
   const s = {
     cfg: U,
+    round: {},
     me: { id: 'u1', probes: x.probes },
     players: x.players,
     galaxy,

@@ -56,6 +56,8 @@ const levelsSection = (): PageSection =>
 const page: PageDef = {
   id: 'rule-endzeit',
   kind: 'rule',
+  // Hidden while its switch is off in the round (#465).
+  switch: 'endzeitOn',
   title: 'Endzeit',
   line: 'Das Geschenk am Ende einer Runde: eine Flotte aus allem, was fliegt, und die Stufen, die dafür nötig sind.',
   keywords: ['Geschenk', 'Rundenende', 'Gabe', 'Gottkaiser'],

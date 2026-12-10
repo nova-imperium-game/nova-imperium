@@ -60,6 +60,7 @@ interface Setup {
 function view(o: Setup = {}): V {
   const s = {
     cfg: U,
+    round: {},
     me: { id: 'u1', probes: o.probes ?? 2 },
     players: {
       u1: { name: 'Anna', points: 1000 },

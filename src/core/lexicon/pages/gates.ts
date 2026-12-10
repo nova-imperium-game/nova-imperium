@@ -60,6 +60,8 @@ const scanSection = (): PageSection =>
 const page: PageDef = {
   id: 'rule-gates',
   kind: 'rule',
+  // Hidden while its switch is off in the round (#465).
+  switch: 'jumpGateOn',
   title: 'Warp-Tor und Auspex-Phalanx',
   line: 'Wie Schiffe zwischen eigenen Monden springen, wie lange die Tore danach abkühlen und was ein Scan der Auspex-Phalanx zeigt.',
   keywords: ['Warp', 'springen', 'Scan', 'Wartezeit', 'Phalanx'],

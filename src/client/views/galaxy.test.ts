@@ -39,6 +39,7 @@ function view(
 ): V {
   const s = {
     cfg: { galaxies: 2, systems: 50, positions: 15 },
+    round: {},
     me: { id: 'u_Anna', probes: 1 },
     players: {
       u_Anna: { name: 'Anna', points: 100 },

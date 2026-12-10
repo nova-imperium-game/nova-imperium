@@ -168,6 +168,12 @@ function worldOff(name?: string, value = 0) {
   return { ctx, anna };
 }
 
+/** Every action of a feature, its admin actions included (#465). */
+const actionsOf = (feature: ServerFeature): string[] => [
+  ...Object.keys(feature.actions ?? {}),
+  ...Object.keys(feature.adminActions ?? {}),
+];
+
 /**
  * The switch `one` of a feature is on by default, and off refuses its
  * actions; the state of the feature stays (owner, 2026-12-01, #579). A
@@ -183,10 +189,14 @@ function expectOff(
   const on = worldOff(one.name, 1);
   expect(switchOn(roundRules(on.ctx), one.name), name).toBe(true);
   const { ctx, anna } = worldOff(one.name);
-  const types = one.actions ?? Object.keys(feature.actions ?? {});
+  // An admin action is refused by its switch for the admin too (#465).
+  const admin = addUser(ctx, 'Boss', { admin: true });
+  const types = one.actions ?? actionsOf(feature);
   expect(types.length, name).toBeGreaterThan(0);
-  for (const type of types)
-    expect(() => runAction(ctx, anna.id, { type }), type).toThrow(one.off);
+  for (const type of types) {
+    const actor = feature.adminActions?.[type as never] ? admin : anna;
+    expect(() => runAction(ctx, actor.id, { type }), type).toThrow(one.off);
+  }
   const before = stateFor(on.ctx, on.anna);
   const state = stateFor(ctx, anna);
   for (const key of feature.state?.keys ?? []) {

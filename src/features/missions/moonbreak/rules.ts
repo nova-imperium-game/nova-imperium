@@ -2,6 +2,8 @@
 // least one Weltenbrecher fights at a foreign moon like a Sturmangriff and,
 // after a won battle, may break the moon. The other ships fly along and
 // fight.
+import { moonbreakSwitch } from '../../../core/fleet-switches.ts';
+import { MOONBREAK_OFF } from '../../../core/fleet-switches-texts.ts';
 import type {
   SendError,
   SendFleet,
@@ -21,3 +23,11 @@ export const canSend = (fleet: SendFleet): SendError | undefined =>
   fleet.ships.dstar ? undefined : 'noWorldbreaker';
 /** An attack on its way: the card „Achtung“ warns of it (#189). */
 export const hostile = true;
+
+/** Offered while its switch of the round is on (#465). */
+const missionSwitch = {
+  name: moonbreakSwitch.setting.name,
+  off: MOONBREAK_OFF,
+  isOn: moonbreakSwitch.isOn,
+} as const;
+export { missionSwitch as switch };

@@ -185,6 +185,8 @@ const impactSection = (): PageSection =>
 const page: PageDef = {
   id: 'rule-missiles',
   kind: 'rule',
+  // Hidden while its switch is off in the round (#465).
+  switch: 'missilesOn',
   title: 'Raketen',
   line: 'Wo Raketen lagern, wie weit und wie schnell sie fliegen und was sie am Ziel zerstören.',
   keywords: [

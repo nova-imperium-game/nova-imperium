@@ -6,6 +6,7 @@
 // starting gate, divided by the universe speed; the times are stored with the moons, so they hold after a
 // restart. Checking, moving and storing run in the one transaction of
 // `runAction`, so two requests can never move the same ships twice.
+import { JUMP_GATE_OFF } from '../../core/fleet-switches-texts.ts';
 import {
   type Gate,
   type GateView,
@@ -92,6 +93,8 @@ export const gateState = (ctx: Ctx, uid: string): GateView[] =>
 
 export const serverFeature = {
   actions: { jump },
+  // Off, no jump; the gates stay (#465).
+  switch: { name: 'jumpGateOn', off: JUMP_GATE_OFF },
   // The own Warp-Tore with their readiness (#230).
   state: {
     order: 80,

@@ -4,6 +4,8 @@
 // „Kreuzzugs-Kartografie“, stay there for hours of their own choice, and
 // fly home with what the expedition brought. It takes a fleet slot and an
 // expedition slot. No cargo [V]: finds fill the holds.
+import { expeditionsSwitch } from '../../../core/fleet-switches.ts';
+import { EXPEDITIONS_OFF } from '../../../core/fleet-switches-texts.ts';
 import {
   expeditionLevel,
   expeditionSlots,
@@ -44,3 +46,11 @@ export const canSend = (fleet: SendFleet): SendError | undefined => {
     ? 'expeditionSlots'
     : undefined;
 };
+
+/** Offered while its switch of the round is on (#465). */
+const missionSwitch = {
+  name: expeditionsSwitch.setting.name,
+  off: EXPEDITIONS_OFF,
+  isOn: expeditionsSwitch.isOn,
+} as const;
+export { missionSwitch as switch };

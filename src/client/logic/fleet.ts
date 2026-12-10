@@ -4,6 +4,7 @@
 // speed and cargo (#240, #253), and the box of the Warp-Tor (#230). The
 // component Fleet renders it; what the fleet form writes while the player
 // types is in features/fleet.ts.
+import { jumpGateSwitch } from '../../core/fleet-switches.ts';
 import { canFly, SHIPS } from '../../core/catalog.ts';
 import {
   expeditionLevel,
@@ -218,6 +219,8 @@ export const PLAN_OPTION: FleetOption = {
 };
 
 function jumpBox(v: V): JumpBox | null {
+  // None while the jump is off in the round (#465).
+  if (!jumpGateSwitch.isOn(v.s.round)) return null;
   const panel = jumpPanel(v.s, v.P, v.now);
   if (!panel) return null;
   return {

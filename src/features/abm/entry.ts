@@ -4,6 +4,8 @@
 // (from the cost), shield 1, attack 1, Raketenkrypta 2 and Orbitale
 // Schiffsschmiede 1 [V]. It does not fight in a battle (owiki
 // „Abfangrakete“: it stops nothing but Interplanetarraketen).
+import type { Offered } from '../../core/components/offered.ts';
+import { missilesOfferedIn } from '../../core/fleet-switches.ts';
 import type { DefenseFields } from '../../core/catalog.ts';
 import type { Combat } from '../../core/components/combat.ts';
 import type { Missile } from '../../core/components/silo.ts';
@@ -30,3 +32,6 @@ export const def: DefenseFields = {
     },
   },
 };
+
+/** Offered while missiles are on in the round (#465). */
+export const offered: Offered = missilesOfferedIn;

@@ -1,6 +1,8 @@
 // Vermessung (#190): only Spähschädel and no cargo, to a free position, with
 // at least level 1 of „Auspex-Kartographie“; they come home without a report
 // of their own unless recalled, like an Auspex-Erkundung.
+import { surveySwitch } from '../../../core/fleet-switches.ts';
+import { SURVEY_OFF } from '../../../core/fleet-switches-texts.ts';
 import type {
   SendError,
   SendFleet,
@@ -23,3 +25,11 @@ export const canSend = (fleet: SendFleet): SendError | undefined => {
     ? 'surveyProbesOnly'
     : undefined;
 };
+
+/** Offered while its switch of the round is on (#465). */
+const missionSwitch = {
+  name: surveySwitch.setting.name,
+  off: SURVEY_OFF,
+  isOn: surveySwitch.isOn,
+} as const;
+export { missionSwitch as switch };

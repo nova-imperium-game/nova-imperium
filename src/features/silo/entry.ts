@@ -6,6 +6,8 @@
 import type { BuildingFields } from '../../core/catalog.ts';
 import type { Leveled } from '../../core/components/leveled.ts';
 import type { Silo } from '../../core/components/silo.ts';
+import type { Offered } from '../../core/components/offered.ts';
+import { missilesOfferedIn } from '../../core/fleet-switches.ts';
 
 export const kind = 'building';
 export const order = 180;
@@ -19,3 +21,6 @@ export const silo: Silo = {
 export const def: BuildingFields = {
   req: { b: { yard: 1 } },
 };
+
+/** Offered while missiles are on in the round (#465). */
+export const offered: Offered = missilesOfferedIn;

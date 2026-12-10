@@ -8,6 +8,8 @@ import type { DefenseFields } from '../../core/catalog.ts';
 import type { Combat } from '../../core/components/combat.ts';
 import type { Missile } from '../../core/components/silo.ts';
 import type { Unit } from '../../core/components/unit.ts';
+import type { Offered } from '../../core/components/offered.ts';
+import { missilesOfferedIn } from '../../core/fleet-switches.ts';
 
 export const kind = 'defense';
 export const order = 100;
@@ -32,3 +34,6 @@ export const def: DefenseFields = {
     },
   },
 };
+
+/** Offered while missiles are on in the round (#465). */
+export const offered: Offered = missilesOfferedIn;

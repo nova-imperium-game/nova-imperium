@@ -3,6 +3,7 @@
 // home planet (`fleets.gift`): no fleet slot, no fuel, no recall. When it
 // arrives, the ships and the cargo land, and the research and the buildings
 // of the home planet are raised (src/core/endzeit.ts).
+import { ENDZEIT_OFF } from '../../core/fleet-switches-texts.ts';
 import {
   type EndzeitError,
   endzeitError,
@@ -218,4 +219,6 @@ export function giftArrive(ctx: Ctx, f: Fleet, t: Planet): void {
 
 export const serverFeature = {
   adminActions: { endzeit },
+  // Off, the admin cannot start it (#465).
+  switch: { name: 'endzeitOn', off: ENDZEIT_OFF },
 } satisfies ServerFeature;
