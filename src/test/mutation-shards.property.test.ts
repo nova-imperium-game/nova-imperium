@@ -232,15 +232,22 @@ const input = fc
 describe('mutation shards: properties of the stable plan', () => {
   it('splits anew within the heaviest entry above the mean (the nightly --rebalance, #902)', () => {
     fc.assert(
-      fc.property(input, ({ w, shards, tolerance }) => {
+      fc.property(input, ({ w: weights, shards, tolerance }) => {
         // heaviest first onto the lightest shard: the last entry the
         // heaviest shard took found it at or below the mean
-        const { plan, load, added } = settle(w, undefined, shards, tolerance);
-        expect(added).toHaveLength(Object.keys(w).length);
-        const heaviest = Math.max(0, ...Object.values(w));
-        for (const l of load)
-          expect(l).toBeLessThanOrEqual(total(w) / shards + heaviest);
-        expect(plan).toEqual(settle(w, [], shards, tolerance).plan);
+        const { plan, load, added } = settle(
+          weights,
+          undefined,
+          shards,
+          tolerance,
+        );
+        expect(added).toHaveLength(Object.keys(weights).length);
+        const heaviest = Math.max(0, ...Object.values(weights));
+        for (const shardLoad of load)
+          expect(shardLoad).toBeLessThanOrEqual(
+            total(weights) / shards + heaviest,
+          );
+        expect(plan).toEqual(settle(weights, [], shards, tolerance).plan);
       }),
     );
   });
