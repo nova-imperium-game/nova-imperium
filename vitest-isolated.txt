@@ -42,6 +42,7 @@ src/server/http/app.routes.test.ts
 src/server/http/app.test.ts
 src/server/http/bot-brake.test.ts
 src/server/http/bot-check.test.ts
+src/server/http/bot-list.test.ts
 src/server/http/errors.test.ts
 src/server/http/guild-chat.test.ts
 src/server/http/playtime.test.ts
