@@ -42,6 +42,8 @@ const ROUND_HEADINGS = [
   // The switches of the comfort and the social features (#465), live.
   'Komfort und Oberfläche',
   'Soziales und Wirtschaft',
+  // The switches of the fleet and moon features (#465), live.
+  'Flotten und Mond',
 ];
 
 /** The tab „Universum“: the base values, then the features with live settings, in the same order. */
@@ -80,6 +82,8 @@ const UNIVERSE_HEADINGS = [
   // The switches of the comfort and the social features (#465), live.
   'Komfort und Oberfläche',
   'Soziales und Wirtschaft',
+  // The switches of the fleet and moon features (#465), live.
+  'Flotten und Mond',
 ];
 
 async function violations(page: Page): Promise<string[]> {
