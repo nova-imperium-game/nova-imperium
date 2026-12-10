@@ -1008,7 +1008,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PULL: ${{ github.event.pull_request.number }}
           PLAN: ${{ needs.mutation-plan.result }}
           SHARDS: ${{ needs.mutation-shard.result }}
@@ -1023,7 +1023,7 @@ jobs:
           fi
           [ -s failures.txt ] || echo "- (none named: the run failed before the gate, or see its log)" > failures.txt
           {
-            printf 'The complete mutation run of the release pull request #%s (%s) failed:\n\n' "$PULL" "$RUN"
+            printf 'The complete mutation run of the release pull request #%s (%s) failed:\n\n' "$PULL" "$RUN_URL"
             printf -- '- Mutation plan: %s\n- Mutation shards: %s\n- Merge and gate job: %s\n' "$PLAN" "$SHARDS" "$MERGE"
             printf '\nFiles below their floor in mutation-floors.txt, or a total below the break threshold:\n\n'
             cat failures.txt

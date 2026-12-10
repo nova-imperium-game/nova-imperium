@@ -1293,19 +1293,19 @@ describe('Nightly mutation run: a failure before the gate opens an issue (#844)'
 
 describe('Release pull request: a failed mutation run opens an issue at once (#900)', () => {
   const start = CI.indexOf('\n  release-mutation-issue:\n');
-  const job = CI.slice(start, CI.indexOf('\n\n  #', start + 1));
+  const releaseJob = CI.slice(start, CI.indexOf('\n\n  #', start + 1));
   const step = script(
     '- name: Open or update the issue for the failed release run',
-    job,
+    releaseJob,
   );
-  const bin = join(dir, 'release-issue-bin');
+  const stubs = join(dir, 'release-issue-stubs');
   const work = join(dir, 'release-issue');
   const calls = join(dir, 'release-issue-calls');
   const body = join(dir, 'release-issue-body');
-  mkdirSync(bin, { recursive: true });
+  mkdirSync(stubs, { recursive: true });
   // Answers the list of open issues; records every call and the body file.
   writeFileSync(
-    join(bin, 'gh'),
+    join(stubs, 'gh'),
     [
       '#!/bin/sh',
       'printf \'%s\\n\' "$*" >> "$GH_CALLS"',
@@ -1320,9 +1320,9 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
       '',
     ].join('\n'),
   );
-  chmodSync(join(bin, 'gh'), 0o755);
+  chmodSync(join(stubs, 'gh'), 0o755);
 
-  const run = (
+  const runStep = (
     report: unknown,
     results: { PLAN: string; SHARDS: string; MERGE: string },
     open = '',
@@ -1346,11 +1346,11 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
     const result = bash(
       step,
       {
-        PATH: `${bin}:${process.env.PATH}`,
+        PATH: `${stubs}:${process.env.PATH}`,
         GH_CALLS: calls,
         GH_BODY: body,
         OPEN: open,
-        RUN: 'https://example.org/run/7',
+        RUN_URL: 'https://example.org/run/7',
         PULL: '881',
         ...results,
       },
@@ -1374,16 +1374,16 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
   };
 
   it('runs after the plan, the shards and the gate, on a release pull request only, when one of them failed', () => {
-    const needs = /needs: \[([^\]]*)\]/.exec(job)![1]!.split(/,\s*/);
+    const needs = /needs: \[([^\]]*)\]/.exec(releaseJob)![1]!.split(/,\s*/);
     expect(needs.sort()).toEqual(
       ['changes', 'mutation', 'mutation-plan', 'mutation-shard'].sort(),
     );
-    expect(job).toContain('always()');
-    expect(job).toContain("github.event_name == 'pull_request'");
-    expect(job).toContain("startsWith(github.head_ref, 'release/')");
+    expect(releaseJob).toContain('always()');
+    expect(releaseJob).toContain("github.event_name == 'pull_request'");
+    expect(releaseJob).toContain("startsWith(github.head_ref, 'release/')");
     for (const need of ['mutation-plan', 'mutation-shard', 'mutation'])
-      expect(job).toContain(`needs.${need}.result == 'failure'`);
-    expect(job).toContain(
+      expect(releaseJob).toContain(`needs.${need}.result == 'failure'`);
+    expect(releaseJob).toContain(
       '    permissions:\n      contents: read\n      issues: write',
     );
   });
@@ -1395,7 +1395,7 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
   });
 
   it('opens an issue labelled bug and blocks-ci with the files below their floor', () => {
-    const { code, calls, body: text } = run(below, gateFailed);
+    const { code, calls, body: text } = runStep(below, gateFailed);
     expect(code).toBe(0);
     expect(calls).toEqual([
       search,
@@ -1409,7 +1409,7 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
   });
 
   it('updates the open issue of the same release pull request', () => {
-    const { code, calls } = run(below, gateFailed, '42\n43');
+    const { code, calls } = runStep(below, gateFailed, '42\n43');
     expect(code).toBe(0);
     expect(calls).toEqual([search, 'issue edit 42 --body-file body.md']);
   });
@@ -1419,7 +1419,7 @@ describe('Release pull request: a failed mutation run opens an issue at once (#9
       code,
       calls,
       body: text,
-    } = run(undefined, {
+    } = runStep(undefined, {
       PLAN: 'success',
       SHARDS: 'failure',
       MERGE: 'skipped',
