@@ -5,7 +5,6 @@ okf/features/account-watch.md
 okf/features/activity-indicators.md
 okf/features/admin.md
 okf/features/auspex-probe-ship.md
-okf/features/bot-check.md
 okf/features/buddy-list.md
 okf/features/changelog.md
 okf/features/colonization.md
