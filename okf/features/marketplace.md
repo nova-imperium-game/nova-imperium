@@ -138,9 +138,10 @@ pull request.
   ([16. Svelte views](/architecture/patterns/16-views.md)). The server keeps
   its own switch: a trade while the market is off is refused with „Der
   Marktplatz ist in dieser Runde geschlossen.“ (`CLOSED`, the code
-  `closed` of `trade`), and the state still carries the prices. The closed
-  notice of `marketPage` stays for a state without prices; in the game the
-  view is not mounted while the market is off.
+  `closed` of `trade`), and the state still carries the prices. **[E]**
+  `marketPage` has no closed notice (#375, O47; owner, 2026-11-25): in a
+  state without prices the page shows only its heading (owner, 2026-12-10,
+  decision card).
 * **[E]** The Handelsposten while the market is off (#442; owner,
   2026-11-27, 226b, 227b): a special rule of this building, no general
   mechanism. It is not listed under „Gebäude“, except where it has a level

@@ -8,10 +8,12 @@
 // sample reaches rarely: the market off for the round, no prices yet, no
 // Handelsposten, the limit of the day reached and cutting an amount, the fee
 // per level, a price at its lowest, an empty stock, a full storage. The hooks
-// the handlers read (features/market.ts, main.ts) are pinned below.
+// the handlers read (features/market.ts, main.ts) are pinned below. Changed
+// on purpose since: the closed notice is gone, without prices only the heading
+// shows (#375, O47; owner, 2026-12-10).
 import fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CLOSED, tradeNote } from '../core/market-text.ts';
+import { tradeNote } from '../core/market-text.ts';
 import {
   PAIRS,
   PRICE_UNIT,
@@ -65,7 +67,7 @@ function previewHTML(p: Preview): string {
 function market(v: V): string {
   const m = marketOf(v.s, v.P);
   const head = '<h2>Marktplatz</h2>';
-  if (!m?.open) return `${head}<div class="notice">${CLOSED}</div>`;
+  if (!m) return head;
   if (m.level < 1)
     return `${head}<div class="notice">${esc(tradeNote('noPost', m, 'm'))} Baue ihn unter „Gebäude“.</div>`;
   const d = fixed(draft);
@@ -268,7 +270,6 @@ describe('Marktplatz against the view before #118, bundle 7', () => {
     const all = HAND_BUILT.map(([, x]) => both(caseOf(x))[0]).join('\n');
     for (const mark of [
       'class="notice"',
-      CLOSED,
       'Auf diesem Planeten fehlt ein Handelsposten. Baue ihn unter „Gebäude“.',
       'kein Limit',
       'Tageslimit erreicht',

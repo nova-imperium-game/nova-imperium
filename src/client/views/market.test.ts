@@ -75,10 +75,10 @@ describe('the view „Marktplatz“', () => {
     );
   });
 
-  it('is closed while the server sent no prices', () => {
+  it('is only the heading while the server sent no prices (#375, O47; owner, 2026-12-10)', () => {
     const v = view();
     (v.s as { market?: unknown }).market = undefined;
-    expect(market(v)).toContain('geschlossen');
+    expect(market(v)).toBe('<h2>Marktplatz</h2>');
   });
 
   it('shows the form: what to give, what to get, the amount with „max“, the preview and „Tauschen“', () => {

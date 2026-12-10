@@ -1,9 +1,9 @@
 <script lang="ts">
   // „Marktplatz“ (#118, bundle 7; #171, okf/features/marketplace.md;
   // okf/architecture/patterns.md, section 9), from marketPage() of
-  // logic/market-page.ts: the notice while the market is closed or the planet
-  // has no Handelsposten, else the form: what to give, what to get, the
-  // amount with „max“, the preview and „Tauschen“. The fields are the state of
+  // logic/market-page.ts: only the heading before the server sent its prices,
+  // the notice while the planet has no Handelsposten, else the form: what to
+  // give, what to get, the amount with „max“, the preview and „Tauschen“. The fields are the state of
   // logic/market-form.svelte.ts (#332): the form binds them, the preview
   // follows them, and features/market.ts reads them when „Tauschen“ sends and
   // writes the amount for „max“. The preview is MarketPreview.svelte (#337).
@@ -24,7 +24,7 @@
 <h2>{MARKET_NAME}</h2>
 {#if page.kind === 'notice'}
   <div class="notice">{page.text}</div>
-{:else}
+{:else if page.kind === 'form'}
   {@const p = preview(page.market, shown)}
   <Box title="Tauschen">
     <form id="marketform">
