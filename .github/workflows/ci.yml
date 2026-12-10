@@ -21,7 +21,7 @@ name: CI
 # parts of about 12 files split by the weights of the last complete run
 # (#309; owner, 2026-11-26, #370, 189a and 190a); a change of the floors
 # alone in mutation-floors.txt adds those files to the partial run. The
-# complete run in 12 shards comes from the nightly run of mutation.yml on
+# complete run in 24 shards comes from the nightly run of mutation.yml on
 # main; it runs in a pull request only for a change of the mutation
 # configuration or the test tool chain, into a hotfix branch, and while the
 # last nightly complete run on main is red or missing (a pull request whose
@@ -772,14 +772,15 @@ jobs:
             exit 1
           fi
 
-  # Mutation tests in 12 parallel shards (SHARDS in scripts/mutation-shards.ts,
-  # 6 until 2026-11-20; owner, 2026-11-12, 2026-11-13 and 2026-11-20,
+  # Mutation tests in 24 parallel shards (SHARDS in scripts/mutation-shards.ts,
+  # 12 until 2026-12-10, #902; 6 until 2026-11-20; owner, 2026-11-12, 2026-11-13 and 2026-11-20,
   # #131). The plan splits the files Stryker mutates once for all shards, by
   # the test time of their mutants in the weights of the last run, else in
   # the last complete run, else in the last merged report, else by their
   # lines; a file without a weight costs as much as the mean file with one;
   # every file stays on the shard of the last plan unless a shard is above
-  # 1.5 times the mean (#141, scripts/mutation-shards.ts). A pull
+  # 1.5 times the mean (#141, scripts/mutation-shards.ts); the nightly run
+  # of mutation.yml splits every file anew (--rebalance, #902). A pull
   # request runs them only when it changes what they test (output mutation,
   # #146), and skips them when it takes over the result of the head before
   # (#167); a push to main or hotfix/** always runs them. They run in a pull

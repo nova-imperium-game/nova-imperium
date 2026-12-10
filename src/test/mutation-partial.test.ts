@@ -15,6 +15,7 @@ import {
   floorChanges,
   main,
   mergeParts,
+  MAX_PARTS,
   PART_FILES,
   PART_WEIGHT,
   partCount,
@@ -672,9 +673,10 @@ describe('partial mutation run: the parts (#370, 190a)', () => {
   });
   const lines = (): number => 10;
 
-  it('is one part for each 12 files begun without weights, at most the number of shards', () => {
+  it('is one part for each 12 files begun without weights, at most 12 parts (#902: not the 24 shards)', () => {
     expect(PART_FILES).toBe(12);
-    expect(SHARDS).toBe(12);
+    expect(MAX_PARTS).toBe(12);
+    expect(SHARDS).toBe(24);
     expect(
       [1, 11, 12, 13, 24, 25, 36, 37, 144, 145, 1000].map(partCount),
     ).toEqual([1, 1, 1, 2, 2, 3, 3, 4, 12, 12, 12]);

@@ -120,6 +120,28 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   to the other jobs of a pull request: where the account allows fewer
   concurrent jobs the rest waits in the queue. [U]
 
+* **[E]** 24 shards and a nightly split anew (owner, 2026-12-10, #902):
+  the complete run took 5 h 10 to 5 h 28 against the 6 h limit of a job.
+  Measured (job logs of runs 48246698604 and 48331742824): 12 shards of
+  113 to 309 minutes, mean 221, about 44 h of job time; static mutants are
+  14 to 27 % of the mutants and 83 to 96 % of the time (Stryker's
+  estimate); the weights foretell a shard badly: shard 4 with the same 42
+  entries took 261 and 150 minutes, a weight of 12.1 million ms 309 and
+  one of 12.0 million 117 minutes. So a better plan alone does not help
+  much; more shards do. `SHARDS = 24` (the complete run of `mutation.yml`
+  and of `ci.yml`); the nightly plan runs with `--rebalance`. Expected
+  [U]: 2 h 30 to 2 h 45 per night; the aim of 1 h 50 of #483 is not met
+  (the owner's choice of the three options). 24 shard jobs need as many
+  concurrent jobs; where the account allows fewer, shards wait. [U]
+* **[V]** The nightly split anew is consistent with the stable shards of
+  #141: their reason is the cache of each shard for the incremental runs;
+  the nightly run tests every mutant (`--force`) and saves every shard's
+  cache under its new plan, so the next incremental run starts from caches
+  that match the plan. The incremental runs keep the stable plan.
+* **[V]** The partial run of a pull request keeps at most 12 parts
+  (`MAX_PARTS` in `scripts/mutation-partial.ts`, was `SHARDS`): #902 is
+  about the night, not about the jobs of a pull request.
+
 * **[V]** Why the split was unbalanced (job logs of run 44619270864): the
   plan job restored the state of `main`, whose plan lacked 125 of the 387 files, and
   planned six shards of 13.7 to 14.1 million ms each. Shard 1 held 26 files,

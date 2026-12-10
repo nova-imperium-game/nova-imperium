@@ -1,7 +1,8 @@
 name: Mutation tests (nightly)
 
-# Complete Stryker run every night on main, in the shards of the CI (12 since
-# 2026-11-20, SHARDS in scripts/mutation-shards.ts; owner, 2026-11-12, #131).
+# Complete Stryker run every night on main, in the shards of the CI (24 since
+# 2026-12-10, #902; 12 since 2026-11-20; SHARDS in scripts/mutation-shards.ts;
+# owner, 2026-11-12, #131).
 # It also refreshes the cached result of every shard, the merged report and
 # the weights of every mutant (#141) that the incremental runs of the pull
 # requests start from. "Run workflow" on another branch runs the same
@@ -61,10 +62,13 @@ jobs:
             stryker-report-refs/heads/main-
       # The number of shards is SHARDS in scripts/mutation-shards.ts; the
       # matrix of the shard jobs is the list of their numbers (#141, 2026-11-20).
+      # --rebalance (#902): this run tests every mutant again (--force) and
+      # saves each shard's cache under the new plan, so it splits all entries
+      # anew instead of keeping them on the shards of the last plan.
       - name: Split the mutated files into shards
         id: plan
         run: |
-          plan=$(node scripts/mutation-shards.ts plan)
+          plan=$(node scripts/mutation-shards.ts plan --rebalance)
           echo "plan=$plan" >> "$GITHUB_OUTPUT"
           shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts numbers)
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
