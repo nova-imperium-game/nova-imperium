@@ -23,7 +23,7 @@
     "updateBytes": 3629256
   },
   "bundle": {
-    "app.js": 186850,
+    "app.js": 191200,
     "assets/LevelOverview.js": 703,
     "assets/LevelTable.js": 55320,
     "assets/LexicanumArticle.js": 2130,
@@ -31,7 +31,7 @@
     "assets/LexicanumPanel.js": 795,
     "assets/qrcode.js": 7223,
     "assets/webauthn-library.js": 2783,
-    "push-worker.js": 387,
+    "push-worker.js": 1216,
     "style.css": 15432
   },
   "ciTime": {
