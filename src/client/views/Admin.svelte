@@ -24,6 +24,8 @@
   import AdminBotCheck from './AdminBotCheck.svelte';
   import AdminTotp from './AdminTotp.svelte';
   import AdminAutomation from './AdminAutomation.svelte';
+  import AdminBotList from './AdminBotList.svelte';
+  import { BOT_LIST_TEXT } from '../../core/bot-list-texts.ts';
   import AdminAccounts from './AdminAccounts.svelte';
   import AdminDiagnostics from './AdminDiagnostics.svelte';
   import AdminErrors from './AdminErrors.svelte';
@@ -251,6 +253,9 @@
     aria-labelledby="admin-tab-automation"
     hidden={shown !== 'automation'}
   >
+    <Box title={BOT_LIST_TEXT.heading}>
+      <AdminBotList list={page.botList} />
+    </Box>
     <Box title="Automatisierung">
       <AdminAutomation
         specs={page.automation?.specs ?? []}

@@ -25,10 +25,12 @@ import {
   roundPreview,
   roundShown,
 } from '../../core/round.ts';
+import { stageLabel, stageOf } from '../../core/bot-brake.ts';
+import { listedHeading } from '../../core/bot-list-texts.ts';
 import { universeSections } from '../../core/universe.ts';
 import type { V } from '../views/common.ts';
 import { ENDZEIT_NOTE } from './endzeit.ts';
-import { fmt } from './format.ts';
+import { dt, fmt } from './format.ts';
 import { gainWarning } from './market.ts';
 import { draftOwner } from './settings-draft.ts';
 import {
@@ -178,7 +180,30 @@ export interface AdminPage {
   automation: GameState['botSettings'];
   /** The account watch of the tab „Mehrfachkonten“ (#540); null in a state without it. */
   accounts: GameState['accountWatch'] | null;
+  /** The list of conspicuous players of the tab „Automatisierung“ (#468), a line per player. */
+  botList: BotListLine[];
 }
+
+/** A player of the list of conspicuous players as the tab shows it [V]. */
+export interface BotListLine {
+  player: string;
+  heading: string;
+  lines: string[];
+}
+
+/** The lines of the list of conspicuous players (#468) [V]. */
+export const botListLines = (
+  list: GameState['botList'] | undefined,
+): BotListLine[] =>
+  (list ?? []).map((entry) => ({
+    player: entry.player,
+    heading: listedHeading(
+      entry.name,
+      dt(entry.since),
+      stageLabel(stageOf(entry.stage) ?? 0),
+    ),
+    lines: entry.lines,
+  }));
 
 const settingsOf = (
   rows: SettingRow[],
@@ -215,6 +240,7 @@ export function adminPage(v: V): AdminPage | null {
     moonCap: v.s.round.moonChanceMax,
     automation: v.s.botSettings,
     accounts: v.s.accountWatch ?? null,
+    botList: botListLines(v.s.botList),
   };
 }
 

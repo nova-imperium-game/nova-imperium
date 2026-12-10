@@ -33,13 +33,14 @@ describe('the jobs of the clock (#614)', () => {
     ]);
   });
 
-  it('sweep in the order of today: sessions, audit, surveys, attack unions, the limits of the app', () => {
+  it('sweep in the order of today: sessions, audit, surveys, attack unions, the limits of the app, the list of conspicuous players', () => {
     expect(HOURLY_JOBS.map((entry) => [entry.order, entry.name])).toEqual([
       [10, 'sessions'],
       [20, 'audit'],
       [30, 'surveys'],
       [40, 'attack unions'],
       [50, 'app limits'],
+      [60, 'bot list'],
     ]);
   });
 
