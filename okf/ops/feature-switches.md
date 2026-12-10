@@ -179,3 +179,29 @@ Live switches of `switchSetting` in `src/core/comfort.ts`, heading
 
 The per-player options (explanation texts, level overview, push kinds) stay
 options of each player under these switches (owner, 2026-11-28).
+
+# Social and economy (#465, group 2) [V]
+
+Live switches of `switchSetting` in `src/core/social.ts`, heading „Soziales
+und Wirtschaft“, „An“ by default; friends, the play time and the activity
+are core (owner, 2026-12-10):
+
+* `privateMessagesOn` „Private Nachrichten“: every action of the private
+  messages is refused; the tabs „Posteingang“ and „Gesendet“, their count in
+  the mark of „Nachrichten“ and the tab „Persönlich“ of the chat window are
+  hidden (no tab, no window). Messages, blocks and options stay.
+* `vacationOn` „Urlaubsmodus“: start and end are refused, the box and the
+  page `rule-vacation` are hidden; switched off, every running vacation ends
+  at once with a notice (owner, 2026-12-10, running state).
+* `mainPlanetOn` „Hauptplanet wechseln“: `mainPlanet` is refused and the box
+  hidden; the chosen main planet stays.
+* `abandonOn` „Kolonie aufgeben“: `abandon` is refused and the button
+  hidden; no position lock holds and the Sternenkarte shows none; the stored
+  locks are back when it is on again.
+* `demolitionOn` „Abriss“: `demolish` is refused and „Zurückbauen“ hidden;
+  switched off, every running demolition is cancelled with its whole cost
+  back.
+* `cancelOrder` stays core (above). The view `friends` is on the core list.
+* **[U]** The chat window is a feature that shows two others, the private
+  messages and the guild chat; by the core rule one of them belongs to the
+  core or the window shows only what is on. Today it shows what is on.

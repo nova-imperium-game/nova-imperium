@@ -73,6 +73,19 @@ describe('the tabs of „Nachrichten“', () => {
     expect(guildUnread(state(0, 3))).toBe(3);
   });
 
+  it('has no „Posteingang“ and „Gesendet“ and counts nothing while the private messages are off (#465)', () => {
+    const shown = state(2, 3);
+    const hidden = {
+      ...shown,
+      round: { ...shown.round, privateMessagesOn: 0 },
+    } as GameState;
+    expect(messageTabs(hidden, false)).toEqual([
+      { key: 'reports', label: 'Berichte' },
+      { key: 'guild', label: 'Gilde (3)' },
+    ]);
+    expect(keptTab(['reports', 'guild'], 'inbox')).toBe('reports');
+  });
+
   it('has neither „Berichte“ nor „Gilde“ on the lock screen of the vacation mode (PR #500)', () => {
     expect(messageTabs(state(0, 1), true).map((t) => t.key)).toEqual([
       'inbox',

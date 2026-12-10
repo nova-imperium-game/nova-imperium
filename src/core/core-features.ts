@@ -23,6 +23,8 @@ export const CORE = {
     'admin',
     // The news of the server version: no switch (owner, 2026-11-28, #465).
     'news',
+    // Friends are core: other parts use them (owner, 2026-12-10, #465).
+    'friends',
   ],
   pages: [
     'rule-battle',
@@ -54,14 +56,13 @@ export const CORE = {
 
 /** Features outside the core without a switch yet (260a): the list may only shrink. */
 export const AWAITING_SWITCH = {
-  views: ['friends', 'highscore'],
+  views: ['highscore'],
   pages: [
     'rule-moons',
     'rule-gates',
     'rule-missiles',
     'rule-survey',
     'rule-expeditions',
-    'rule-vacation',
     'rule-vision',
     'rule-highscore',
     'rule-endzeit',

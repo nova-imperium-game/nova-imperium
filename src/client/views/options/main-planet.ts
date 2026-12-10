@@ -11,5 +11,6 @@ export const optionBoxes = [
     section: 'game',
     component: MainPlanet,
     data: mainPlanetPart,
+    shown: (page) => page.mainOffered,
   }),
 ];

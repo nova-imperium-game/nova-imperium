@@ -3,6 +3,7 @@
 // CatalogList shows, one row per catalog entry of a kind, from the tables of
 // the catalog, its components and the texts of each entry (#113, #114). A
 // new entry needs no new code here and no new HTML.
+import { demolitionOn } from '../../core/social.ts';
 import {
   BUILD,
   buildable,
@@ -344,7 +345,8 @@ function buildingRow(v: V, key: string): CatalogRow {
     ],
     req: def.req,
     action: buildAction(v, status, level, short),
-    demolish: canOfferDemolition(v, key),
+    // Not while the demolition is off in the round (#465).
+    demolish: demolitionOn(v.s.round) && canOfferDemolition(v, key),
   };
 }
 
