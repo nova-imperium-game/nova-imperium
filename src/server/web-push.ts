@@ -12,6 +12,8 @@ import {
 import type { RoundReset } from './db/round-reset.ts';
 import type { ServerFeature } from './game/feature.ts';
 import { noteServerError } from './error-log.ts';
+import { pushOn } from '../core/comfort.ts';
+import { roundRules } from './game/round.ts';
 
 const TITLES: Record<PushKind, string> = {
   buildings: 'Das Werk ist vollbracht',
@@ -168,7 +170,13 @@ export function vapidKeys(ctx: Ctx): { publicKey: string; privateKey: string } {
 }
 
 function pending(ctx: Ctx, now: number): Job[] {
-  ctx.db.prepare('DELETE FROM push_jobs WHERE due <= ?').run(now - TTL * 1000);
+  // Web Push switched off during the round ends what is queued (#465; owner,
+  // 2026-12-10: what runs ends at once).
+  const sending = pushOn(roundRules(ctx));
+  ctx.db
+    .prepare('DELETE FROM push_jobs WHERE due <= ?')
+    .run(sending ? now - TTL * 1000 : Number.MAX_SAFE_INTEGER);
+  if (!sending) return [];
   // A due push of a kind its player switched off is dropped (#192).
   ctx.db
     .prepare(

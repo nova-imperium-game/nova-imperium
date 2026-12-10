@@ -11,5 +11,6 @@ export const optionBoxes = [
     section: 'other',
     component: UniverseLink,
     data: universePart,
+    shown: (page) => page.universe.shown,
   }),
 ];

@@ -29,10 +29,10 @@ const tick = () => new Promise((r) => setImmediate(r));
 const SIGNED_OUT = `${COOKIE}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0`;
 
 async function player(over: Parameters<typeof start>[0] = {}) {
-  const s = await start(over);
-  addUser(s.ctx, 'Anna');
-  addPlanet(s.ctx, 'u_Anna');
-  return s;
+  const started = await start(over);
+  addUser(started.ctx, 'Anna');
+  addPlanet(started.ctx, 'u_Anna');
+  return started;
 }
 
 describe('answers', () => {
@@ -632,6 +632,28 @@ describe('push routes', () => {
       endpoint: subscription.endpoint,
     });
     expect(count()).toBe(0);
+  });
+
+  it('refuses a new device while push is off in the round, and still unsubscribes (#465)', async () => {
+    const started = await player({ cfg: { webPush: true } });
+    const { admin } = started.ctx;
+    const { call } = started;
+    admin.saveUniverse({ ...admin.universe(), roundPushOn: 0 });
+    await call('POST', '/api/login', { name: 'Anna', password: 'secret1' });
+    const refusal = {
+      error: 'Browser-Benachrichtigungen sind in dieser Runde ausgeschaltet.',
+    };
+    expect((await call('GET', '/api/push/key')).json).toEqual(refusal);
+    expect(
+      (await call('POST', '/api/push/subscribe', subscription)).json,
+    ).toEqual(refusal);
+    expect(
+      (
+        await call('POST', '/api/push/unsubscribe', {
+          endpoint: subscription.endpoint,
+        })
+      ).json,
+    ).toEqual({ ok: true });
   });
 });
 

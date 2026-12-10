@@ -14,6 +14,7 @@ export function levelView(
   return {
     s: {
       cfg: U,
+      round: {},
       me: { id: 'u1', explain: 'icon', ...me },
       labs,
       galaxy: [],

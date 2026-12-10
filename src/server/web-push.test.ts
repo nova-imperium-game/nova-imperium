@@ -218,6 +218,27 @@ describe('push kinds of the player (#192)', () => {
     expect(queuedPushes(ctx)).toEqual([]);
   });
 
+  it('queues nothing and drops what is queued while push is off in the round (#465)', async () => {
+    const context = testCtx();
+    const anna = addUser(context, 'Anna');
+    addPlanet(context, anna.id);
+    subscribePush(context, anna.id);
+    build(context, anna, { key: 'metal' });
+    expect(queuedPushes(context)).toHaveLength(1);
+    context.admin.saveUniverse({ ...context.admin.universe(), roundPushOn: 0 });
+    const muted = recorder();
+    await deliverPush(context, muted.send);
+    expect(muted.sent).toEqual([]);
+    expect(queuedPushes(context)).toEqual([]);
+    queuePush(context, anna.id, {
+      kind: 'fleet',
+      topic: 'fleet',
+      key: 'x',
+      due: context.now(),
+    });
+    expect(queuedPushes(context)).toEqual([]);
+  });
+
   it('keeps a push that is not due yet and a push without a kind', async () => {
     const ctx = testCtx();
     const anna = addUser(ctx, 'Anna');

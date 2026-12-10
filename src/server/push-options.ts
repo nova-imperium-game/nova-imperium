@@ -2,6 +2,7 @@
 // the account and apply to all of its devices; a kind not in `push_off` is
 // on. Delivery drops a due push of a kind that is off (web-push.ts).
 import type { AccountDeletion } from './db/account-deletion.ts';
+import { PUSH_OFF } from '../core/comfort-texts.ts';
 import { isPushTopic, PUSH_TOPICS, type PushTopic } from '../core/push.ts';
 import type { Handler } from './game/actions.ts';
 import { type Ctx, fail } from './game/context.ts';
@@ -27,6 +28,8 @@ export const pushOptions: Handler<'pushOptions'> = (ctx, u, d) => {
 
 export const serverFeature = {
   actions: { pushOptions },
+  // Off, the kinds cannot be changed; the stored ones stay (#465, #579).
+  switch: { name: 'pushOn', off: PUSH_OFF },
 } satisfies ServerFeature;
 
 export const roundReset = [

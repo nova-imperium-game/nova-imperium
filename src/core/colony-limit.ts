@@ -83,8 +83,8 @@ const colonySwitch = switchSetting({
   order: 450,
   def: 0,
   blocks: [
-    { in: 'action:research', part: 'the research Kolonialverwaltung' },
-    { in: 'view:research', part: 'the entry Kolonialverwaltung' },
+    { where: 'action:research', part: 'the research Kolonialverwaltung' },
+    { where: 'view:research', part: 'the entry Kolonialverwaltung' },
   ],
   refusal: NEEDS_BASE,
   agrees: (value, round) => value === 0 || round.roundColonyBase! > 0,

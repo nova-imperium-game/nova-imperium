@@ -15,6 +15,7 @@ import type { Ui, V } from './common.ts';
 const view = (name = 'Heimat', me: object = {}, openLv?: object): V => ({
   s: {
     cfg: U,
+    round: {},
     me: { id: 'u1', explain: 'icon', ...me },
     labs: [],
     galaxy: [],
@@ -43,6 +44,16 @@ const ENTRIES: Record<CatalogKind, string[]> = {
 };
 
 describe('CatalogList', () => {
+  it('shows „Benötigt:“ by the switch of the requirements (#465)', () => {
+    const shown = view();
+    expect(html('research', shown)).toContain('Benötigt:');
+    const hidden = {
+      ...shown,
+      s: { ...shown.s, round: { requirementsOn: 0 } },
+    } as V;
+    expect(html('research', hidden)).not.toContain('Benötigt:');
+  });
+
   it('shows nothing before the first render', () => {
     // Svelte's hydration markers are comments; nothing else is rendered.
     expect(html('building', null)).toMatch(/^(?:<!--[^>]*-->)*$/);

@@ -49,6 +49,7 @@ import type { V } from '../views/common.ts';
 import { canOfferDemolition } from './demolition.ts';
 import { tearDownMax } from './missiles.ts';
 import { type Explanation, explanation } from './explain.ts';
+import { lexicanumOn } from '../../core/comfort.ts';
 import { fieldsLine } from './fields.ts';
 import { dur, fmt } from './format.ts';
 import {
@@ -219,9 +220,11 @@ function entry(
     level,
     // No „?“ for an article the player does not see: an entry the round does
     // not offer (#442, #375; its row stays where it stands).
-    explanation: entryOffered(key, v.s.cfg)
-      ? explanation(key, t, v.s.me.explain, v.ui.openEx)
-      : null,
+    // None while the Lexicanum is off (#465).
+    explanation:
+      entryOffered(key, v.s.cfg) && lexicanumOn(v.s.round)
+        ? explanation(key, t, v.s.me.explain, v.ui.openEx)
+        : null,
   };
 }
 

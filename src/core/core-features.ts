@@ -21,6 +21,8 @@ export const CORE = {
     // „Optionen“: the account.
     'help',
     'admin',
+    // The news of the server version: no switch (owner, 2026-11-28, #465).
+    'news',
   ],
   pages: [
     'rule-battle',
@@ -52,7 +54,7 @@ export const CORE = {
 
 /** Features outside the core without a switch yet (260a): the list may only shrink. */
 export const AWAITING_SWITCH = {
-  views: ['friends', 'highscore', 'lexicanum', 'news'],
+  views: ['friends', 'highscore'],
   pages: [
     'rule-moons',
     'rule-gates',
