@@ -80,7 +80,7 @@ describe('the switches of the comfort and interface features (#465)', () => {
     const blocked = Object.fromEntries(
       roundSettings.map((entry) => [
         entry.name,
-        ('blocks' in entry ? entry.blocks : []).map((block) => block.where),
+        (('blocks' in entry ? entry.blocks : undefined) ?? []).map((block) => block.where),
       ]),
     );
     expect(blocked).toEqual({
@@ -93,7 +93,7 @@ describe('the switches of the comfort and interface features (#465)', () => {
       requirementsOn: ['view:buildings'],
     });
     for (const entry of roundSettings)
-      for (const block of 'blocks' in entry ? entry.blocks : [])
+      for (const block of ('blocks' in entry ? entry.blocks : undefined) ?? [])
         expect(block.part.length, entry.name).toBeGreaterThan(10);
   });
 });
