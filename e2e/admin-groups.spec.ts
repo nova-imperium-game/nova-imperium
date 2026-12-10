@@ -39,6 +39,9 @@ const ROUND_HEADINGS = [
   'Startplatz-Wahl',
   // The switch of intercepting transports and the level of the mark (#444), off by default.
   'Transporte abfangen',
+  // The switches of the comfort and the social features (#465), live.
+  'Komfort und Oberfläche',
+  'Soziales und Wirtschaft',
 ];
 
 /** The tab „Universum“: the base values, then the features with live settings, in the same order. */
@@ -74,6 +77,9 @@ const UNIVERSE_HEADINGS = [
   'Startplatz-Wahl',
   // The switch of intercepting transports and the level of the mark (#444), off by default.
   'Transporte abfangen',
+  // The switches of the comfort and the social features (#465), live.
+  'Komfort und Oberfläche',
+  'Soziales und Wirtschaft',
 ];
 
 async function violations(page: Page): Promise<string[]> {
