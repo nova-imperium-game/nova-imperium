@@ -326,6 +326,9 @@ describe('buildings', () => {
     const idle = view({ P: { b: { metal: 2 } } });
     expect(row(idle, 'building', 'metal').demolish).toBe(true);
     expect(row(idle, 'building', 'crystal').demolish).toBe(false);
+    // None while the demolition is off in the round (#465).
+    Object.assign(idle.s.round, { demolitionOn: 0 });
+    expect(row(idle, 'building', 'metal').demolish).toBe(false);
   });
 
   it('names what a building waits for', () => {

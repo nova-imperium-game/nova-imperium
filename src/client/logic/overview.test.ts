@@ -33,6 +33,7 @@ interface Setup {
 function view(o: Setup = {}): V {
   const s = {
     cfg: { ...U, ...o.cfg },
+    round: {},
     me: { id: 'u1' },
     galaxy: [],
     fleets: o.fleets ?? [],
@@ -569,6 +570,12 @@ describe('overview page', () => {
     main.s.mainPlanet = 'p1_1_5';
     expect(overviewPage(main).abandon).toBe(false);
     expect(overviewPage(view({ P: { kind: 'moon' } })).abandon).toBe(false);
+  });
+
+  it('offers no „Kolonie aufgeben“ while it is off in the round (#465)', () => {
+    const colony = view();
+    colony.s.round = { ...colony.s.round, abandonOn: 0 };
+    expect(overviewPage(colony).abandon).toBe(false);
   });
 
   it('shows the planets against the limit of the round (#237)', () => {

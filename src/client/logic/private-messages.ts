@@ -5,6 +5,7 @@
 // server checks everything (src/server/game/private-messages.ts); the browser
 // only shows what the player may do. Everything that comes from players is
 // text in the components, never markup.
+import { privateMessagesOn } from '../../core/social.ts';
 import type { ActionInput } from '../../core/actions.ts';
 import { DELETED_PLAYER } from '../../core/round-report.ts';
 import type { PmLine, PmOpen, SentLine } from '../../core/private-messages.ts';
@@ -235,12 +236,15 @@ const NONE: NonNullable<GameState['privateMessages']> = {
 
 /** The received messages not read yet of a state: the part of the mark on „Nachrichten“. */
 export const privateUnread = (
-  state: Pick<GameState, 'privateMessages'>,
+  state: Pick<GameState, 'privateMessages'> & Partial<Pick<GameState, 'round'>>,
 ): number =>
-  (state.privateMessages ?? NONE).conversations.reduce(
-    (n, c) => n + c.unread,
-    0,
-  );
+  // None while the private messages are off in the round (#465).
+  !privateMessagesOn(state.round ?? {})
+    ? 0
+    : (state.privateMessages ?? NONE).conversations.reduce(
+        (n, c) => n + c.unread,
+        0,
+      );
 
 /** What the tab „Posteingang“ shows at the view state `v`; „Gesendet“ loads its own list. */
 export function privatePage(v: Pick<V, 's'>): PrivatePage {

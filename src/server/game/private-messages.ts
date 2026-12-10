@@ -6,6 +6,7 @@
 // words the codes. The state holds only the conversations of the player; the
 // text never goes into the journal or the audit log, and a push never carries
 // it. A new round deletes the messages and the reports (the repository).
+import { PM_OFF } from '../../core/social-texts.ts';
 import { relationOf } from '../../core/friends.ts';
 import {
   MAX_PM_TEXT,
@@ -337,7 +338,9 @@ export function adminMessageReports(ctx: Ctx): AdminReport[] {
 }
 
 export const serverFeature = {
-  // Not guild actions: private messages work with guilds off.
+  // Not guild actions: private messages work with guilds off. Their own
+  // switch of the round gates all of them (#465).
+  switch: { name: 'privateMessagesOn', off: PM_OFF },
   actions: {
     sendPrivateMessage,
     readPrivateMessages,

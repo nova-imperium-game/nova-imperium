@@ -67,6 +67,17 @@ describe('the chat window', () => {
     expect(page.button).toBe('Chat (1)');
   });
 
+  it('has no „Persönlich“ while the private messages are off, and no window without a tab (#465)', () => {
+    const hidden = (base: Pick<V, 's'>) => {
+      Object.assign(base.s.round, { privateMessagesOn: 0 });
+      return base;
+    };
+    const page = chatWindowPage(hidden(view({ chat: 2 })), 'overview')!;
+    expect(page.tabs).toEqual([{ key: 'guild', label: 'Gilde (2)' }]);
+    expect(page.button).toBe('Chat (2)');
+    expect(chatWindowPage(hidden(view({ chat: null })), 'overview')).toBeNull();
+  });
+
   it('is gone while its switch is off, and while „Nachrichten“ is the view', () => {
     expect(chatWindowPage(view({ on: 0 }), 'overview')).toBeNull();
     expect(chatWindowPage(view({ on: 1 }), 'overview')).not.toBeNull();

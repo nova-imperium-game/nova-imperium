@@ -5,6 +5,7 @@
 // of the vacation mode has neither „Berichte“ nor „Gilde“: the vacation
 // refuses every action of the guild chat (core/vacation.ts), as Q4 has no
 // chat window there (PR #500).
+import { privateMessagesOn } from '../../core/social.ts';
 import {
   MESSAGE_TABS,
   privateUnread,
@@ -43,13 +44,20 @@ export function messageTabs(
     inbox: privateUnread(s),
     guild: guildUnread(s),
   };
-  return (Object.keys(MESSAGE_TABS) as MessageTab[])
-    .filter((key) => !(lock && (key === 'reports' || key === 'guild')))
-    .filter((key) => key !== 'guild' || !!guildChat(s))
-    .map((key) => ({
-      key,
-      label: counted(MESSAGE_TABS[key], counts[key] ?? 0),
-    }));
+  return (
+    (Object.keys(MESSAGE_TABS) as MessageTab[])
+      .filter((key) => !(lock && (key === 'reports' || key === 'guild')))
+      .filter((key) => key !== 'guild' || !!guildChat(s))
+      // „Posteingang“ and „Gesendet“ only while the private messages are on (#465).
+      .filter(
+        (shown) =>
+          (shown !== 'inbox' && shown !== 'sent') || privateMessagesOn(s.round),
+      )
+      .map((key) => ({
+        key,
+        label: counted(MESSAGE_TABS[key], counts[key] ?? 0),
+      }))
+  );
 }
 
 /**
@@ -60,4 +68,9 @@ export function messageTabs(
 export const keptTab = (
   tabs: readonly MessageTab[],
   chosen: MessageTab,
-): MessageTab => (tabs.includes(chosen) ? chosen : 'inbox');
+): MessageTab =>
+  tabs.includes(chosen)
+    ? chosen
+    : tabs.includes('inbox')
+      ? 'inbox'
+      : (tabs[0] ?? 'reports');

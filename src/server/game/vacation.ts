@@ -5,6 +5,8 @@
 // own game actions are refused in dispatch.ts, a new mission of another
 // player by `sendError` (code `vacation`); a new round ends every vacation
 // with a notice (admin.ts).
+import { VACATION_OFF, VACATION_OFF_NOTICE } from '../../core/social-texts.ts';
+import { vacationOn } from '../../core/social.ts';
 import { settle, settleR } from '../../core/settle.ts';
 import {
   type VacationEntryError,
@@ -121,4 +123,33 @@ export function vacationNotice(ctx: Ctx, uid: string): void {
 
 export const serverFeature = {
   actions: { startVacation, endVacation },
+  // Off, nobody starts or ends one; a running one ended when it went off (#465).
+  switch: { name: 'vacationOn', off: VACATION_OFF },
 } satisfies ServerFeature;
+
+/**
+ * The vacation mode switched off during the round (#465; owner, 2026-12-10:
+ * what runs ends at once): every running vacation ends now, the production
+ * goes on from now, and the player gets a notice.
+ */
+export function endVacationsWhenOff(context: Ctx): void {
+  if (vacationOn(roundRules(context))) return;
+  for (const player of context.players.all()) {
+    if (player.vacation === null) continue;
+    for (const place of settledPlaces(context, player))
+      context.planets.save(place);
+    player.vacation = null;
+    context.players.save(player);
+    addReport(
+      context,
+      player.id,
+      {
+        time: context.now(),
+        type: 'info',
+        participants: [],
+        ...VACATION_OFF_NOTICE,
+      },
+      { topic: 'announcement' },
+    );
+  }
+}
