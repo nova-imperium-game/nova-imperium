@@ -6,6 +6,7 @@
 // (registry.test.ts) and the page (logic/lexicanum.ts). Which switch gates
 // what, and the views and pages without one, are checked in
 // src/test/feature-switches.test.ts.
+import { LEXICANUM_VIEW } from '../logic/address.ts';
 import { describe, expect, it } from 'vitest';
 import { PAGES } from '../../core/lexicon/pages/index.ts';
 import { defaultRound } from '../../core/lexicon/state.ts';
@@ -69,7 +70,8 @@ describe('the switches of the round (#404, #579)', () => {
   });
 
   it('hide the Lexicanum page of a view by the same switches (113a)', () => {
-    for (const view of BOUND)
+    // The Lexicanum itself has no page of its own: off, all of it is gone (#465).
+    for (const view of BOUND.filter((bound) => bound.key !== LEXICANUM_VIEW))
       expect(
         PAGES.some(
           (p) =>

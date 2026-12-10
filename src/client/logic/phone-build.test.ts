@@ -65,6 +65,7 @@ function view(P: Partial<V['P']> = {}): V {
   return {
     s: {
       cfg: U,
+      round: {},
       me: { id: 'u1', explain: 'icon' },
       labs: [],
       galaxy: [],

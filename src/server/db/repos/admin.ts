@@ -10,11 +10,27 @@ import type { Db } from '../database.ts';
 import type { RepositoryModule } from './contract.ts';
 import type { Row } from './rows.ts';
 import type { RoundReset } from '../round-reset.ts';
+import { readRows } from '../typed-rows.ts';
 
 /** A check of #181 that is on: since when, and its stage (#468: 1 to 3). */
 export interface BotCheckRow {
   since: number;
   stage: 1 | 2 | 3;
+}
+
+/** A player on the list „auffällige Spieler“ (#468): since when, and the lines of the signals that put them on it. */
+interface BotListRow {
+  player: string;
+  since: number;
+  lines: string[];
+}
+
+/** The lines kept as a JSON list of texts; anything else throws. */
+function linesOf(text: string): string[] {
+  const value: unknown = JSON.parse(text);
+  if (Array.isArray(value) && value.every((line) => typeof line === 'string'))
+    return value;
+  throw new Error('A row of bot_list holds no list of lines.');
 }
 
 /** The filter of the audit list (built by `auditFilter` in audit.ts). */
@@ -83,6 +99,12 @@ export interface Admin {
   setBotCheck(uid: string, check: BotCheckRow | null): void;
   /** The game actions of the audit log of `actor` from `from`, by time (#181). */
   gameActions(actor: string, from: number): { time: number; action: string }[];
+  /** The players on the list „auffällige Spieler“ (#468), by the moment they landed on it. */
+  botList(): BotListRow[];
+  /** Puts a player on the list or updates their lines; `since` is kept for a player already on it. */
+  putBotList(entry: BotListRow): void;
+  /** Takes a player off the list. */
+  dropBotList(player: string): void;
   /** Takes the names of the deleted accounts out of the audit entries of the admin's deletions (#541). */
   forgetDeletedNames(): void;
 }
@@ -298,6 +320,30 @@ class SqliteAdmin implements Admin {
       .all(actor, from) as { time: number; action: string }[];
   }
 
+  botList(): BotListRow[] {
+    return readRows(
+      this.db
+        .prepare(
+          'SELECT player, since, lines FROM bot_list ORDER BY since, player',
+        )
+        .all(),
+      { player: 'string', since: 'number', lines: 'string' },
+    ).map((entry) => ({ ...entry, lines: linesOf(entry.lines) }));
+  }
+
+  putBotList(entry: BotListRow): void {
+    this.db
+      .prepare(
+        `INSERT INTO bot_list (player, since, lines) VALUES (?, ?, ?)
+         ON CONFLICT(player) DO UPDATE SET lines = excluded.lines`,
+      )
+      .run(entry.player, entry.since, JSON.stringify(entry.lines));
+  }
+
+  dropBotList(player: string): void {
+    this.db.prepare('DELETE FROM bot_list WHERE player = ?').run(player);
+  }
+
   forgetDeletedNames(): void {
     this.db
       .prepare(
@@ -323,6 +369,7 @@ export const roundReset = [
       'suspensions',
       'player_activity',
       'bot_checks',
+      'bot_list',
     ],
   },
 ] satisfies readonly RoundReset[];
@@ -357,5 +404,10 @@ export const accountDeletion = [
     table: 'bot_checks',
     handling: 'cascade',
     reason: 'the bot check of the account',
+  },
+  {
+    table: 'bot_list',
+    handling: 'cascade',
+    reason: 'the place of the account on the list of conspicuous players',
   },
 ] satisfies readonly AccountDeletion[];

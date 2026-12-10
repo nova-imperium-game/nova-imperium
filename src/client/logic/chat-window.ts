@@ -4,6 +4,7 @@
 // the vacation mode, Q1 [V]), each with its unread count. What the window
 // shows is decided here; ChatWindow.svelte renders it, and leaves it out on a
 // phone (3).
+import { privateMessagesOn } from '../../core/social.ts';
 import { chatWindowOpen } from '../../core/chat-window.ts';
 import type { V } from '../views/common.ts';
 import { chatBox, type ChatBoxModel } from './guilds.ts';
@@ -57,8 +58,18 @@ export function chatWindowPage(
           },
         ]
       : []),
-    { key: 'private', label: counted(CHAT_WINDOW_LABELS.private, mail.unread) },
+    // „Persönlich“ only while the private messages are on (#465).
+    ...(privateMessagesOn(v.s.round)
+      ? [
+          {
+            key: 'private' as const,
+            label: counted(CHAT_WINDOW_LABELS.private, mail.unread),
+          },
+        ]
+      : []),
   ];
+  // No tab, no window.
+  if (!tabs.length) return null;
   return {
     tabs,
     button: counted(CHAT_WINDOW_LABELS.title, guildCount + mail.unread),

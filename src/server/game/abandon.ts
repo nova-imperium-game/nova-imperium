@@ -4,6 +4,8 @@
 // server turns their codes into German messages. The planet and its moon go
 // with everything on them (Q1); the position stays locked for colonization
 // for the hours of the round (D2).
+import { ABANDON_OFF } from '../../core/social-texts.ts';
+import { abandonOn } from '../../core/social.ts';
 import {
   type AbandonError,
   abandonError,
@@ -81,10 +83,15 @@ const abandon: Handler<'abandon'> = (ctx, u, d, event) => {
 
 export const serverFeature = {
   actions: { abandon },
+  // Off, giving up is refused and no position lock holds (#465).
+  switch: { name: 'abandonOn', off: ABANDON_OFF },
   state: {
     order: 170,
     keys: ['locks'],
     // Every position locked after an abandonment, for the Sternenkarte (#224).
-    build: (ctx) => ({ locks: ctx.planets.locks(ctx.now()) }),
+    // None while giving up is off: no lock holds then (#465).
+    build: (ctx, _player, view) => ({
+      locks: abandonOn(view.round) ? ctx.planets.locks(ctx.now()) : [],
+    }),
   } satisfies StatePart<StateShape>,
 } satisfies ServerFeature;

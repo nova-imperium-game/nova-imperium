@@ -133,20 +133,22 @@
       {/if}
       <table class="kv">
         <tbody>
-          <tr>
-            <td><label for="t_q">Schnellwahl</label></td>
-            <td>
-              <select id="t_q" disabled={!form.quick.length}>
-                <option value="">
-                  {QUICK_FIRST}
-                </option>{#each form.quick as place (place.id)}<option
-                    value={place.id}
-                  >
-                    {place.label}
-                  </option>{/each}
-              </select>
-            </td>
-          </tr>
+          {#if form.quick}
+            <tr>
+              <td><label for="t_q">Schnellwahl</label></td>
+              <td>
+                <select id="t_q" disabled={!form.quick.length}>
+                  <option value="">
+                    {QUICK_FIRST}
+                  </option>{#each form.quick as place (place.id)}<option
+                      value={place.id}
+                    >
+                      {place.label}
+                    </option>{/each}
+                </select>
+              </td>
+            </tr>
+          {/if}
           <tr>
             <td>Ziel</td>
             <td>
@@ -328,18 +330,20 @@
                     min="0"
                     placeholder="0"
                     aria-label={field.name}
-                  /><button
-                    type="button"
-                    id="cone_{field.key}"
-                    class="small"
-                    data-act="cone"
-                    data-k={field.key}
-                    aria-label="Alles {field.name}"
-                  >
-                    alles
-                  </button>
+                  />{#if form.fill}<button
+                      type="button"
+                      id="cone_{field.key}"
+                      class="small"
+                      data-act="cone"
+                      data-k={field.key}
+                      aria-label="Alles {field.name}"
+                    >
+                      alles
+                    </button>{/if}
                 </span>{/each}
-              <span class="lnk" data-act="cmax">alles (gleichmäßig)</span>
+              {#if form.fill}<span class="lnk" data-act="cmax">
+                  alles (gleichmäßig)
+                </span>{/if}
             </td>
           </tr>
           <tr><td>Entfernung</td><td id="i_dist">-</td></tr>

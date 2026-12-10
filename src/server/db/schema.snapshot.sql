@@ -190,6 +190,12 @@ CREATE TABLE bot_checks (
       since INTEGER NOT NULL
     , stage INTEGER NOT NULL DEFAULT 1 CHECK (stage BETWEEN 1 AND 3)) STRICT;
 
+CREATE TABLE bot_list (
+      player TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      since INTEGER NOT NULL,
+      lines TEXT NOT NULL
+    ) STRICT;
+
 CREATE TABLE daily_reward_days (
       day INTEGER PRIMARY KEY,
       m REAL NOT NULL,

@@ -5,9 +5,13 @@ import { positionLocked } from '../../core/abandon.ts';
 import type { Coords } from '../../core/types.ts';
 import type { Ctx } from './context.ts';
 import { lockEndText } from './main-planet.ts';
+import { abandonOn } from '../../core/social.ts';
+import { roundRules } from './round.ts';
 
 /** The end of the lock of a position while it holds at `at`, else null. */
 export function lockedUntil(ctx: Ctx, c: Coords, at: number): number | null {
+  // No lock holds while giving up a colony is off in the round (#465).
+  if (!abandonOn(roundRules(ctx))) return null;
   const end = ctx.planets.positionLock(c);
   return positionLocked(end, at) ? end : null;
 }

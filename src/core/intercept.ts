@@ -36,7 +36,7 @@ const interceptSwitch = switchSetting({
   label: SWITCH_LABEL,
   order: 600,
   def: 0,
-  blocks: [{ ['in']: 'action:scan', part: 'the mark „Transport“ of a flight' }],
+  blocks: [{ where: 'action:scan', part: 'the mark „Transport“ of a flight' }],
   explain: { text: SWITCH_EXPLAIN },
 });
 

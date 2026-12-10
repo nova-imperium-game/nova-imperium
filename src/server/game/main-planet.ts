@@ -4,6 +4,7 @@
 // planet of the research view; rewards, the Endzeit gift and the fields
 // stay with the first planet (`planets.home()`, owner, 2026-11-16, D1).
 // The rules are those of src/core/main-planet.ts (patterns, section 7).
+import { MAIN_OFF } from '../../core/social-texts.ts';
 import {
   type Main,
   type MainPlanetError,
@@ -90,6 +91,8 @@ const chooseMainPlanet: Handler<'mainPlanet'> = (ctx, u, d) => {
 
 export const serverFeature = {
   actions: { mainPlanet: chooseMainPlanet },
+  // Off, the choice is refused; the chosen main planet stays (#465).
+  switch: { name: 'mainPlanetOn', off: MAIN_OFF },
   // The id of the main planet and the end of its lock beside the home planet (#221).
   state: {
     order: 60,

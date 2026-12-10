@@ -267,6 +267,13 @@ function automationPanel(s: V['s']): string {
 }
 
 /**
+ * Changed on purpose since #118: the list of conspicuous players above the
+ * settings of the tab „Automatisierung“ (#468, stage 1), without a player.
+ */
+const BOT_LIST_PANEL =
+  '<p class="dim">Jede Stunde neu berechnet aus den letzten 24 Stunden. Wer neu auf die Liste kommt, wird auf „Prüfen“ gesetzt, ohne Bremse und ohne Nachricht an den Spieler. Die Schwellen stehen unten unter „Automatisierung“.</p><p data-admin="bot-list-empty">Zurzeit ist niemand auffällig.</p>';
+
+/**
  * Changed on purpose since #118: the tab „Mehrfachkonten“ (owner,
  * 2026-11-30, #540), without a case, a pair or a warning.
  */
@@ -382,7 +389,7 @@ export function admin(v: V): string {
       ${box('Rundenberichte', adminArchiveHTML(shownArchive(v.s)))}
       ${box('Neue Runde', 'Alle Spieler behalten ihr Konto und bekommen einen frischen Planeten. <button class="red" data-act="reset">Neue Runde starten</button>')}
     </section>
-    <section id="admin-panel-automation" role="tabpanel" aria-labelledby="admin-tab-automation"${hide('automation')}>${box('Automatisierung', automationPanel(v.s))}</section>
+    <section id="admin-panel-automation" role="tabpanel" aria-labelledby="admin-tab-automation"${hide('automation')}>${box('Auffällige Spieler', BOT_LIST_PANEL)}${box('Automatisierung', automationPanel(v.s))}</section>
     <section id="admin-panel-accounts" role="tabpanel" aria-labelledby="admin-tab-accounts"${hide('accounts')}>${box('Mehrfachkonten', ACCOUNTS_PANEL)}</section>
     <section id="admin-panel-announce" role="tabpanel" aria-labelledby="admin-tab-announce"${hide('announce')}>${box(
       'Servernachricht',

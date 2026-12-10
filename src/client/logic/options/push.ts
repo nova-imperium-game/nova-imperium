@@ -3,6 +3,7 @@
 import { type PushKind, pushKinds, shownPushOff } from '../push-options.ts';
 import type { OptionsState } from './state.ts';
 import { guildsOn } from '../../../core/guild-chat.ts';
+import { pushOn } from '../../../core/comfort.ts';
 
 /** The part of the page the box shows. */
 export interface PushPart {
@@ -12,8 +13,9 @@ export interface PushPart {
 
 /** The push kinds at the view state, the pending choice first. */
 export const pushPart = ({ s, ui }: OptionsState): PushPart => ({
+  // None while push is off in the round (#465).
   pushKinds: pushKinds(
-    ui.webPush,
+    ui.webPush === true && pushOn(s.round),
     shownPushOff(ui, s.me.pushOff),
     guildsOn(s.round),
   ),

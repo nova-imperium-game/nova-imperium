@@ -510,6 +510,7 @@ interface Parts {
 function view(x: Parts): V {
   const s = {
     cfg: U,
+    round: {},
     me: { id: 'u1', explain: x.explain, levelTable: x.levelTable },
     labs: x.labs,
     galaxy: IDS.map((id, i) => ({ id, name: NAMES[i]!, kind: 'planet' })),

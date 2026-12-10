@@ -138,6 +138,26 @@ describe('the ships and the form', () => {
     expect(fleetPage(view({ ships: { sat: 4 } })).ships).toEqual([]);
   });
 
+  it('offers the Schnellwahl and the „alles“ of the cargo by their switches (#465)', () => {
+    const offered = fleetPage(view()).form;
+    expect(offered.quick).not.toBeNull();
+    expect(offered.fill).toBe(true);
+    const hidden = fleetPage(
+      view({
+        state: {
+          round: {
+            number: 1,
+            ...roundDefaults(),
+            quickTargetsOn: 0,
+            cargoFillOn: 0,
+          } as RoundRules,
+        },
+      }),
+    ).form;
+    expect(hidden.quick).toBeNull();
+    expect(hidden.fill).toBe(false);
+  });
+
   it('starts the target on the shown planet and offers the moon only where one is', () => {
     const page = fleetPage(view({ ships: { lc: 1 } }));
     expect(page.form.target).toMatchObject({
