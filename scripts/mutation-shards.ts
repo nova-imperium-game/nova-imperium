@@ -63,10 +63,11 @@ import type * as TS from 'typescript';
 import { runCli } from './cli.ts';
 
 /**
- * The number of shards of a complete run (owner, 2026-12-10, #902: 24;
- * 12 since 2026-11-20, 6 before).
+ * The number of shards of a complete run (#902, 2026-12-10: 18, under the
+ * 20 concurrent jobs of GitHub Free; 24 for a few hours that day, 12 since
+ * 2026-11-20, 6 before).
  */
-export const SHARDS = 24;
+export const SHARDS = 18;
 /**
  * A shard may weigh up to this times the mean of all shards before the
  * plan moves entries away from it (#141).

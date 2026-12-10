@@ -330,21 +330,21 @@ describe('mutation shards: the split', () => {
     expect(split({ a: 2, b: 1 }, 4)).toEqual([['a'], ['b'], [], []]);
   });
 
-  it('splits into 24 shards by default (owner, 2026-12-10, #902; 12 before, 6 until 2026-11-20)', () => {
-    expect(SHARDS).toBe(24);
-    const letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+  it('splits into 18 shards by default (#902: under the 20 concurrent jobs of GitHub Free; 12 before, 6 until 2026-11-20)', () => {
+    expect(SHARDS).toBe(18);
+    const letters = 'abcdefghijklmnopqrst'.split('');
     const weights = Object.fromEntries(
-      letters.map((name, index) => [name, 26 - index]),
+      letters.map((name, index) => [name, 20 - index]),
     );
     const plan = split(weights);
-    expect(plan).toHaveLength(24);
+    expect(plan).toHaveLength(18);
     // the two lightest files join the two lightest shards, the lighter first
-    expect(plan.slice(0, 22)).toEqual(
-      letters.slice(0, 22).map((name) => [name]),
+    expect(plan.slice(0, 16)).toEqual(
+      letters.slice(0, 16).map((name) => [name]),
     );
-    expect(plan.slice(22)).toEqual([
-      ['w', 'z'],
-      ['x', 'y'],
+    expect(plan.slice(16)).toEqual([
+      ['q', 't'],
+      ['r', 's'],
     ]);
   });
 
@@ -431,12 +431,14 @@ describe('mutation shards: the plan of a run', () => {
     const known = files.slice(0, 24);
     const times = Object.fromEntries(known.map((f, i) => [f, 50 + i * 10]));
     const mean = Object.values(times).reduce((t, w) => t + w, 0) / 24;
+    // 12 shards: the twelve new files fill at least ten of them
     const { plan, whole } = planOf(
       files,
       timed(times),
       undefined,
       length,
       none,
+      12,
     );
     for (const f of files.slice(24)) expect(whole[f]).toBe(mean);
     every(plan, files);
@@ -454,7 +456,7 @@ describe('mutation shards: the plan of a run', () => {
     const times = Object.fromEntries(
       known.map((f, i) => [f, 100 + (i % 5) * 20]),
     );
-    // 12 shards of two files each (24 shards would hold one each)
+    // 12 shards of two files each (18 shards would hold one or two)
     const last = split(times, 12);
     const { plan, settled } = planOf(
       files,

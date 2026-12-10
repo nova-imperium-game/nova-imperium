@@ -133,7 +133,7 @@ export const PART_FILES = 12;
 
 /**
  * The most parts of a partial run: 12, the number of shards until
- * 2026-12-10. [V] (#902) The complete run went to 24 shards for the time of
+ * 2026-12-10. [V] (#902) The complete run went to 18 shards for the time of
  * the night; a pull request keeps its 12 jobs at most.
  */
 export const MAX_PARTS = 12;

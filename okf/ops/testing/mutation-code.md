@@ -35,7 +35,7 @@ description: 'The scripts and jobs of the sharded mutation runs (#131): plan, ga
     the shard of the whole file, a cut file that is whole again goes to the
     shard of its line 1. The others are new and go onto the lightest shard
     (the first of equal ones), heaviest first (equal weights by name);
-    without a state of as many shards as `SHARDS` (24 since 2026-12-10, #902; 12 since 2026-11-20; 6 before)
+    without a state of as many shards as `SHARDS` (18 since 2026-12-10, #902; 12 since 2026-11-20; 6 before)
     every entry is new, which is the greedy split of #131. Then each shard above 1.5 times the mean weight gives
     entries to the lightest shard, as long as one fits there without
     lifting it above that limit: the lightest entry that brings the shard
