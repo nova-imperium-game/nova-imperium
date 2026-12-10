@@ -8,7 +8,12 @@ import { homeSystem, login } from './logic/login.ts';
 import { client } from './logic/state.svelte.ts';
 import type { GameState } from './logic/types.ts';
 import { forgetNews, loadNews } from './news.ts';
-import { hasNoAnswer, keepShell, showOffline, whenReconnected } from './offline.ts';
+import {
+  hasNoAnswer,
+  keepShell,
+  showOffline,
+  whenReconnected,
+} from './offline.ts';
 import { render } from './render.ts';
 import { session } from './session.ts';
 import { apply, refresh } from './sync.ts';

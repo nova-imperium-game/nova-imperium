@@ -95,6 +95,26 @@ describe('no answer', () => {
     expect(offline.hasNoAnswer(new Error('Bitte einloggen.'))).toBe(false);
     expect(offline.hasNoAnswer(undefined)).toBe(false);
   });
+
+  it('is a call out of its time and a proxy before a server that is down (#715)', async () => {
+    const { ApiError, NO_ANSWER } = await import('./logic/transport.ts');
+    expect(offline.hasNoAnswer(new ApiError(NO_ANSWER, null))).toBe(true);
+    for (const status of [502, 503, 504])
+      expect(
+        offline.hasNoAnswer(new ApiError('Bad Gateway', null, status)),
+      ).toBe(true);
+  });
+
+  it('is no refusal, no error of the server itself and no session that is gone', async () => {
+    const { ApiError, AuthError, NO_ANSWER } =
+      await import('./logic/transport.ts');
+    for (const status of [400, 401, 409, 500, 501, 505])
+      expect(offline.hasNoAnswer(new ApiError(NO_ANSWER, null, status))).toBe(
+        false,
+      );
+    expect(offline.hasNoAnswer(new ApiError('Andere Worte', null))).toBe(false);
+    expect(offline.hasNoAnswer(new AuthError('Bitte einloggen.'))).toBe(false);
+  });
 });
 
 describe('the way back', () => {

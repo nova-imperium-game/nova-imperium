@@ -159,8 +159,8 @@ export function nameWorker(
   shell: readonly string[],
 ): void {
   const file = `${folder}/${WORKER}`;
-  if (!existsSync(file)) return;
-  const code = readFileSync(file, 'utf8');
+  const code = readIfThere(file);
+  if (code === null) return;
   if (!code.includes(WORKER_BUILD) || !code.includes(WORKER_SHELL))
     throw new Error(
       `${WORKER}: the lines of the build id and of the shell are gone`,

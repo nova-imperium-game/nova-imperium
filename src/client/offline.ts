@@ -5,6 +5,7 @@
 // seconds, and when the browser says it is online again, and starts again
 // when the server answers.
 import { $ } from './dom.ts';
+import { ApiError, isLostAnswer } from './logic/transport.ts';
 import { raw } from './network.ts';
 import { OFFLINE_TEXT } from './offline.de.ts';
 
@@ -23,13 +24,21 @@ export function whenReconnected(action: () => void): void {
 /** Whether the notice is on the page. */
 export const isOffline = (): boolean => shown;
 
+/** The answers of a proxy before a server that is down or does not answer. */
+const PROXY_DOWN = new Set([502, 503, 504]);
+
 /**
- * Whether an error is the missing answer of the server: the browser's fetch
- * rejects with a TypeError when there is no connection. The refusals of the
- * server are `ApiError`s, a session that is gone an `AuthError`.
+ * Whether an error is the missing answer of the server (#715 [V]): the
+ * browser's fetch failed (a TypeError), the call ran out of its time (D2), or
+ * a proxy answered for a server that is down. A refusal of the server and a
+ * session that is gone (an `AuthError`) are answers; so is a maintenance,
+ * whose banner takes over.
  */
 export const hasNoAnswer = (error: unknown): boolean =>
-  error instanceof TypeError;
+  isLostAnswer(error) ||
+  (error instanceof ApiError &&
+    error.status !== null &&
+    PROXY_DOWN.has(error.status));
 
 /** The next question to the health check, in 15 seconds; one at a time. */
 function askLater(): void {

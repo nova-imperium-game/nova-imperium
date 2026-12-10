@@ -133,7 +133,7 @@ const stopped = (signal: AbortSignal): Promise<never> =>
  * is online. A refusal, an answer of any kind and a failure of the build check
  * are answers.
  */
-const isLostAnswer = (error: unknown): boolean =>
+export const isLostAnswer = (error: unknown): boolean =>
   error instanceof TypeError ||
   (error instanceof ApiError &&
     error.status === null &&
