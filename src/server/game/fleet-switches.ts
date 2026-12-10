@@ -6,6 +6,7 @@
 // their whole cost back. Called after every save of the settings.
 import { missionRules } from '../../core/missions.ts';
 import { missilesOfferedIn } from '../../core/fleet-switches.ts';
+import type { Planet } from '../../core/types.ts';
 import { cancelBuild, cancelOrder } from './actions.ts';
 import { universe } from './context.ts';
 import { recalledAt } from './fleet-actions.ts';
@@ -49,26 +50,27 @@ function returnMissiles(game: Game): void {
 }
 
 /** The orders of the missile entries of one place, cancelled with their cost back. */
-function cancelOrdersOf(game: Game, placeId: string): void {
-  const place = game.planets.get(placeId)!;
+function cancelOrdersOf(game: Game, place: Planet): void {
   const owner = game.players.get(place.owner);
   if (!owner) return;
   if (place.bq && MISSILE_KEYS.has(place.bq.key))
     cancelBuild(game, owner, { planet: place.id });
-  const orders = game.planets.get(place.id)!.sq;
-  for (let index = orders.length - 1; index >= 0; index--)
-    if (MISSILE_KEYS.has(orders[index]!.key))
-      cancelOrder(game, owner, {
-        planet: place.id,
-        // The wire name of the position in the list (cancelOrder).
-        ['pos']: index,
-        key: orders[index]!.key,
-      });
+  const orders = game.planets.get(place.id)?.sq ?? [];
+  const missiles = orders.flatMap((order, index) =>
+    MISSILE_KEYS.has(order.key) ? [{ index, entry: order.key }] : [],
+  );
+  for (const { index, entry } of missiles.reverse())
+    cancelOrder(game, owner, {
+      planet: place.id,
+      // The wire name of the position in the list (cancelOrder).
+      ['pos']: index,
+      key: entry,
+    });
 }
 
 /** The orders of the missile entries are cancelled with their cost back. */
 function cancelMissileOrders(game: Game): void {
-  for (const place of game.planets.all()) cancelOrdersOf(game, place.id);
+  for (const place of game.planets.all()) cancelOrdersOf(game, place);
 }
 
 /** Ends what runs for a fleet or moon feature that is off now (#465). */
