@@ -209,6 +209,8 @@ const lossSection = (): PageSection =>
 const page: PageDef = {
   id: 'rule-survey',
   kind: 'rule',
+  // Hidden while its switch is off in the round (#465).
+  switch: 'surveyOn',
   title: 'Vermessung',
   line: 'Wie du eine freie Position vermisst, was der Bericht je nach Auspex-Wert zeigt und wann Spähschädel verloren gehen.',
   keywords: ['Vermessung', 'vermessen', 'Position', 'Kartographie', 'Bericht'],

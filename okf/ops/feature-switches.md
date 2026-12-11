@@ -148,10 +148,10 @@ was wir bauen, auch einen an und aus Schalter … Sodass man ein klassisches
   the view `news` stands on the core list.
 * **[V]** `cancelOrder` is core: it serves the shipyard and the defense,
   both core.
-* **[U]** The Schnellwahl lists the members of the own guild, and the hold
-  and the union read the guild of a player; guilds are a feature. By the
-  rule above the membership belongs to the core or these uses must go; not
-  changed yet.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The membership of a guild is core: the Schnellwahl, the hold and the
+  union read it. The guild features themselves (page, chat, ranks) stay
+  behind their switch.
 
 # Comfort and interface (#465, group 3) [V]
 
@@ -202,6 +202,35 @@ are core (owner, 2026-12-10):
   switched off, every running demolition is cancelled with its whole cost
   back.
 * `cancelOrder` stays core (above). The view `friends` is on the core list.
-* **[U]** The chat window is a feature that shows two others, the private
-  messages and the guild chat; by the core rule one of them belongs to the
-  core or the window shows only what is on. Today it shows what is on.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The chat window shows only what is on: the private messages and the
+  guild chat each by their own switch; without any of them it is not shown.
+
+# Fleets and moon (#465, group 1) [V]
+
+Live switches of `switchSetting` in `src/core/fleet-switches.ts`, heading
+„Flotten und Mond“, „An“ by default. Moons with the debris and the harvest,
+deploy, the noob protection, the activity and the points are core (owner,
+2026-11-28, 2026-12-10); the highscore keeps „Highscore zeigt: nichts“ as
+its switch (owner, 2026-12-10), listed in `BOUND_BY_SETTING`:
+
+* `expeditionsOn`, `moonbreakOn`, `surveyOn`: the switch of the mission
+  (`MissionRules.switch`), so the mission is refused and not offered; the
+  page of each rule is bound. Switched off, every flight of the mission that
+  is out or staying turns home at once like a recall
+  (`src/server/game/fleet-switches.ts`). A stored survey still counts for a
+  colonization (owner, 2026-12-10).
+* `missilesOn` „Raketen“: `missile` and `tearDownMissiles` are refused; the
+  Raketenkrypta, the Raketen and the Abfangraketen are not offered
+  (`offered`, as the Handelsposten), the launch in the Sternenkarte and
+  „Verschrotten“ are hidden. Switched off, missiles in flight go back into
+  the stock of their planet, and their build and shipyard orders are
+  cancelled with the whole cost back. Stocks and silo levels stay.
+* `jumpGateOn` „Warp-Tor“: `jump` is refused and the box of the fleet view
+  hidden; the gates stay.
+* `endzeitOn` „Endzeit“: the admin action is refused and its box hidden.
+  Gift fleets already out keep flying (they have no origin to return to).
+* The scan of the Auspex-Phalanx has the switch of the interception already.
+* **[E]** (owner, 2026-12-10, decided for him by the coordinator on his
+  word) The fleet recognition is core: no switch, `rule-vision` stands on
+  the core list.

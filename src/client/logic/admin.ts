@@ -6,6 +6,7 @@
 // `data-act`s belong to features/ (admin.ts, round.ts, round-archive.ts) and
 // to the panel of views/admin-panel.ts; the rules of what a field shows are
 // made here, not in the components.
+import { endzeitSwitch } from '../../core/fleet-switches.ts';
 import {
   GIFT_MINUTES,
   GIFT_RESOURCES,
@@ -171,6 +172,8 @@ export interface AdminPage {
   link: string | null;
   /** The note of a used-up Endzeit; null while the button is there. */
   endzeitDone: string | null;
+  /** The box „Endzeit“ is shown while its switch of the round is on (#465). */
+  endzeitOffered: boolean;
   archive: ArchivePage;
   /** The players, by id, for the names in the diagnostics. */
   players: Players;
@@ -235,6 +238,7 @@ export function adminPage(v: V): AdminPage | null {
     ),
     link: v.ui.lastLink || null,
     endzeitDone: a.endzeit.done ? ENDZEIT_NOTE.done : null,
+    endzeitOffered: endzeitSwitch.isOn(v.s.round),
     archive: archivePage(shownArchive(v.s), true),
     players: v.s.players,
     moonCap: v.s.round.moonChanceMax,

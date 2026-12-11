@@ -444,6 +444,8 @@ const settingsSection = (s: LexState): PageSection =>
 const page: PageDef = {
   id: 'rule-expeditions',
   kind: 'rule',
+  // Hidden while its switch is off in the round (#465).
+  switch: 'expeditionsOn',
   title: 'Expeditionen',
   line: 'Wohin eine Expedition fliegt, wie lange sie bleibt und was sie finden, erleben oder verlieren kann.',
   keywords: ['Expedition', 'erkunden', 'Fund', 'Piraten', 'Haltezeit'],

@@ -5,7 +5,11 @@
 // of a rule, `blocks`); every view and Lexicanum page is bound to a switch
 // or stands on a list of src/core/core-features.ts.
 import { describe, expect, it } from 'vitest';
-import { AWAITING_SWITCH, CORE } from '../core/core-features.ts';
+import {
+  AWAITING_SWITCH,
+  BOUND_BY_SETTING,
+  CORE,
+} from '../core/core-features.ts';
 import { PAGES } from '../core/lexicon/pages/index.ts';
 import { MISSION } from '../core/catalog.ts';
 import { missionRules } from '../core/missions.ts';
@@ -123,12 +127,20 @@ describe('every view and Lexicanum page (#579)', () => {
     const views = VIEWS.filter(
       (v) =>
         !v.switch &&
-        ![...CORE.views, ...AWAITING_SWITCH.views].includes(v.key as never),
+        ![
+          ...CORE.views,
+          ...AWAITING_SWITCH.views,
+          ...BOUND_BY_SETTING.views,
+        ].includes(v.key as never),
     ).map((v) => `view ${v.key}: no switch (feature-switches.md)`);
     const pages = PAGES.filter(
       (p) =>
         !p.switch &&
-        ![...CORE.pages, ...AWAITING_SWITCH.pages].includes(p.id as never),
+        ![
+          ...CORE.pages,
+          ...AWAITING_SWITCH.pages,
+          ...BOUND_BY_SETTING.pages,
+        ].includes(p.id as never),
     ).map((p) => `page ${p.id}: no switch (feature-switches.md)`);
     expect([...views, ...pages]).toEqual([]);
   });
@@ -148,11 +160,15 @@ describe('every view and Lexicanum page (#579)', () => {
   it('keeps lists of views and pages that exist, each once', () => {
     const keys = VIEWS.map((v) => v.key);
     const ids = PAGES.map((p) => p.id);
-    for (const list of [CORE, AWAITING_SWITCH]) {
+    for (const list of [CORE, AWAITING_SWITCH, BOUND_BY_SETTING]) {
       for (const key of list.views) expect(keys, key).toContain(key);
       for (const id of list.pages) expect(ids, id).toContain(id);
     }
-    const all = [...listed(CORE), ...listed(AWAITING_SWITCH)];
+    const all = [
+      ...listed(CORE),
+      ...listed(AWAITING_SWITCH),
+      ...listed(BOUND_BY_SETTING),
+    ];
     expect(new Set(all).size).toBe(all.length);
   });
 });

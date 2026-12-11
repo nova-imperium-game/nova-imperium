@@ -7,6 +7,7 @@
 // Spähschädel of a spying. The symbols of a moon and a Trümmerfeld and the
 // button „Bergung“ are data (`GalaxyMark`, the action kind `harvest`) that the
 // component draws (#337).
+import { missilesSwitch } from '../../core/fleet-switches.ts';
 import { canFly } from '../../core/catalog.ts';
 import { shownProtected } from '../../core/galaxy-shown.ts';
 import { highscoreShows, SHOWS } from '../../core/highscore-categories.ts';
@@ -234,7 +235,8 @@ const moonbreakLink = (
  * Orbitalraketen, at a target in their range; it opens the dialog.
  */
 const missileButton = (v: V, pl: GalaxyPlanet): GalaxyAction[] =>
-  canLaunch(v.P, v.R, pl)
+  // None while missiles are off in the round (#465).
+  missilesSwitch.isOn(v.s.round) && canLaunch(v.P, v.R, pl)
     ? [
         {
           kind: 'button',

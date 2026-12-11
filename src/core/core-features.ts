@@ -51,20 +51,28 @@ export const CORE = {
     'guide-fleet',
     'guide-defense',
     'guide-next',
+    // Moons with the debris are core (owner, 2026-12-10, #465).
+    'rule-moons',
+    // The points: the noob protection reads them (core); the page stays
+    // while the highscore shows nothing (#422).
+    'rule-highscore',
+    // The fleet recognition is core (owner, 2026-12-10, #465).
+    'rule-vision',
   ],
 } as const;
 
 /** Features outside the core without a switch yet (260a): the list may only shrink. */
 export const AWAITING_SWITCH = {
+  views: [],
+  pages: [],
+} as const;
+
+/**
+ * Views and pages switched by a setting that is no on/off switch: the
+ * highscore by „Highscore zeigt: nichts“ (`highscoreOffered`; owner,
+ * 2026-12-10, #465: the setting stays its switch).
+ */
+export const BOUND_BY_SETTING = {
   views: ['highscore'],
-  pages: [
-    'rule-moons',
-    'rule-gates',
-    'rule-missiles',
-    'rule-survey',
-    'rule-expeditions',
-    'rule-vision',
-    'rule-highscore',
-    'rule-endzeit',
-  ],
+  pages: [],
 } as const;

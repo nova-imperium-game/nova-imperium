@@ -3,6 +3,7 @@
 // CatalogList shows, one row per catalog entry of a kind, from the tables of
 // the catalog, its components and the texts of each entry (#113, #114). A
 // new entry needs no new code here and no new HTML.
+import { missilesSwitch } from '../../core/fleet-switches.ts';
 import { demolitionOn } from '../../core/social.ts';
 import {
   BUILD,
@@ -544,7 +545,9 @@ function unitRow(
     lines: unitLines(v, key)!,
     req: d.req,
     action: orderAction(v, key, once),
-    ...(tearDownMax(v.P, key) > 0 && { tearDown: tearDownMax(v.P, key) }),
+    // Not while missiles are off in the round (#465).
+    ...(missilesSwitch.isOn(v.s.round) &&
+      tearDownMax(v.P, key) > 0 && { tearDown: tearDownMax(v.P, key) }),
   };
 }
 

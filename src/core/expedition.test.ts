@@ -750,7 +750,11 @@ describe('the settings of the round (owner, 2026-11-19)', () => {
   it('stand together in the registry and are rows of the universe settings with their defaults', () => {
     const first = ROUND_SETTINGS.indexOf(SETTINGS[0]!);
     expect(ROUND_SETTINGS.slice(first, first + 3)).toEqual(SETTINGS);
-    const rows = liveSpecs().filter((s) => s.key.startsWith('roundExpedition'));
+    // The switch of the expeditions stands with the fleet switches (#465).
+    const rows = liveSpecs().filter(
+      (s) =>
+        s.key.startsWith('roundExpedition') && s.key !== 'roundExpeditionsOn',
+    );
     expect(rows.map((s) => [s.key, s.min, s.max, s.def])).toEqual([
       ['roundExpeditionExtraSlots', 0, 10, 0],
       ['roundExpeditionHours', 1, 24, 1],

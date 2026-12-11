@@ -5,6 +5,7 @@
 // missiles leave the planet's defense and fly as a flight of the mission
 // `missile`, which takes no fleet slot and cannot be recalled; they hit at
 // the arrival (src/features/missions/missile/arrive.server.ts).
+import { MISSILES_OFF } from '../../core/fleet-switches-texts.ts';
 import {
   type LaunchError,
   launchError,
@@ -133,4 +134,6 @@ const tearDownMissiles: Handler<'tearDownMissiles'> = (ctx, u, d, event) => {
 
 export const serverFeature = {
   actions: { missile, tearDownMissiles },
+  // Off, no launch and no scrapping; the stocks stay (#465).
+  switch: { name: 'missilesOn', off: MISSILES_OFF },
 } satisfies ServerFeature;

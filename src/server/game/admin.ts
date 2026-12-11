@@ -1,4 +1,5 @@
 // Admin actions on the universe: change the settings live, start a new round.
+import { endFleetFeaturesWhenOff } from './fleet-switches.ts';
 import { cancelDemolitionsWhenOff } from './demolition.ts';
 import type { RoundRules } from '../../core/round.ts';
 import { settle } from '../../core/settle.ts';
@@ -74,6 +75,8 @@ export const saveSettings: Handler<'settings'> = (ctx, u, d) => {
   // The vacation mode or the demolition may have been switched off (#465).
   endVacationsWhenOff(ctx);
   cancelDemolitionsWhenOff(ctx);
+  // A fleet or moon feature may have been switched off (#465).
+  endFleetFeaturesWhenOff(ctx);
   return 'Einstellungen gespeichert.';
 };
 

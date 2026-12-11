@@ -229,17 +229,19 @@
       </p>
       <button data-act="saveSettings">Einstellungen speichern</button>
     </Box>
-    <Box title="Endzeit">
-      {#if page.endzeitDone}
-        <p>{page.endzeitDone}</p>
-      {:else}
-        <p>
-          Jeder Spieler mit Heimatplanet erhält einmal pro Runde die Gabe des
-          Gottkaisers als Verlegung zu seinem Heimatplaneten.
-        </p>
-        <button class="red" data-act="endzeit">Endzeit einläuten</button>
-      {/if}
-    </Box>
+    {#if page.endzeitOffered}
+      <Box title="Endzeit">
+        {#if page.endzeitDone}
+          <p>{page.endzeitDone}</p>
+        {:else}
+          <p>
+            Jeder Spieler mit Heimatplanet erhält einmal pro Runde die Gabe des
+            Gottkaisers als Verlegung zu seinem Heimatplaneten.
+          </p>
+          <button class="red" data-act="endzeit">Endzeit einläuten</button>
+        {/if}
+      </Box>
+    {/if}
     <Box title="Rundenberichte"><RoundArchive page={page.archive} /></Box>
     <Box title="Neue Runde">
       Alle Spieler behalten ihr Konto und bekommen einen frischen Planeten.
