@@ -580,6 +580,9 @@ tasks).
   for speed (owner, 2026-11-22). **[V]** A changed test file counts for
   the mutated source of the same name, as the CI chooses the files
   ([Mutation runs of a pull request](/ops/testing/mutation-partial.md)).
+  **[V]** The run is `pnpm test:mutation:changed` (#899): the configuration
+  and every test of the complete run, the floors of its gate; a run with a
+  narrowed test set (for example only the http tests) is no evidence.
   Reason: on 2026-11-22 the coordinator told the build session to skip the
   local Stryker runs for speed, and the complete CI run of #347 then
   refused `src/client/logic/settings-draft.ts` (92 %): one run of two

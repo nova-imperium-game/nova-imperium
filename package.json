@@ -36,6 +36,7 @@
     "test:watch": "node scripts/gen-features.ts && vitest",
     "test:coverage": "node scripts/gen-features.ts && vitest run --coverage",
     "test:mutation": "node scripts/gen-features.ts && MIGRATION_RUNS=10 stryker run",
+    "test:mutation:changed": "node scripts/mutation-local.ts",
     "test:e2e": "playwright test",
     "test:upgrade-views": "playwright test --config playwright.upgrade.config.ts",
     "check:migrations": "node .github/scripts/migrations-gate.mjs --local",

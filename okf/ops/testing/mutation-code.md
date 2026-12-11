@@ -42,7 +42,8 @@ description: 'The scripts and jobs of the sharded mutation runs (#131): plan, ga
     within the limit alone, else the heaviest that fits, and again; an entry
     without weight never moves. Then neighbouring pieces of a shard become
     one range and a file with all its pieces on one shard is whole again.
-    With `--rebalance` (the nightly run of `mutation.yml`, #902) it
+    With `--rebalance` (the complete run of `mutation.yml` on Sunday and
+    for „Run workflow“, #902) it
     ignores the plan of the state and every entry is new: that run tests
     every mutant again (`--force`) and saves the cache of each shard under
     the new plan, so keeping entries on their shard gains nothing there.
@@ -110,7 +111,8 @@ description: 'The scripts and jobs of the sharded mutation runs (#131): plan, ga
   only when it is `false` (#146) or `reuse` (#167, below) or `partial`
   (#309: then „Mutation tests (changed files)“ must succeed instead, and
   the three jobs stay skipped); any other value fails. `mutation.yml` (nightly and „Run
-  workflow“) runs the same three jobs complete and keeps the merged report as the artifact
+  workflow“) runs the same three jobs, complete on Sunday and for „Run
+  workflow“, incremental from Monday to Saturday (#902), and keeps the merged report as the artifact
   `mutation-report` for 30 days.
 
 * **[V]** Caches: per shard `stryker-shard<N>-<ref>-<sha>` (nightly with

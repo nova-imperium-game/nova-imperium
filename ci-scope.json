@@ -12,6 +12,8 @@
     "src/client/logic/reload-keep.test.ts",
     "src/client/maintenance.test.ts",
     "src/client/mark-colours.test.ts",
+    "src/client/offline.test.ts",
+    "src/client/push-worker.test.ts",
     "src/client/passkeys.test.ts",
     "src/client/sync.test.ts",
     "src/client/views/keyed-lists.test.ts",
@@ -135,6 +137,7 @@
     "src/test/mutation-floorfile.test.ts",
     "src/test/mutation-floors.test.ts",
     "src/test/mutation-gate.test.ts",
+    "src/test/mutation-local.test.ts",
     "src/test/mutation-marks.test.ts",
     "src/test/mutation-nightly.test.ts",
     "src/test/mutation-partial.test.ts",
@@ -212,6 +215,7 @@
   "stryker": {
     "excluded": [
       "src/test/wall-clock.test.ts",
+      "src/client/push-worker.test.ts",
       "src/server/http/action-keys.answers.test.ts",
       "src/server/db/migration-changes.test.ts",
       "src/server/http/keyed-routes.test.ts",
@@ -270,6 +274,7 @@
       "src/test/mutation-floorfile.test.ts",
       "src/test/mutation-floors.test.ts",
       "src/test/mutation-gate.test.ts",
+      "src/test/mutation-local.test.ts",
       "src/test/mutation-marks.test.ts",
       "src/test/mutation-partial.test.ts",
       "src/test/mutation-reuse.test.ts",

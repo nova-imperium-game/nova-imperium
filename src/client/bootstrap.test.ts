@@ -12,12 +12,13 @@ const part = (order: number, name: string): ClientPart => ({
 });
 
 describe('the start parts of the page (#614)', () => {
-  it('start in the order of today: ui, errors, session, maintenance, dispatch, routing, links, clock, energy, dev-bridge, boot', () => {
+  it('start in the order of today: ui, errors, session, maintenance, offline, dispatch, routing, links, clock, energy, dev-bridge, boot', () => {
     expect(PARTS.map((entry) => [entry.order, entry.name])).toEqual([
       [10, 'ui'],
       [20, 'errors'],
       [30, 'session'],
       [40, 'maintenance'],
+      [45, 'offline'],
       [50, 'dispatch'],
       [60, 'routing'],
       [70, 'links'],
