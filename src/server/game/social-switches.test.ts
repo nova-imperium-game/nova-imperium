@@ -2,8 +2,17 @@
 // okf/ops/feature-switches.md): off, the actions are refused, and what runs
 // for the feature ends at once (owner, 2026-12-10).
 import { describe, expect, it } from 'vitest';
-import { addPlanet, addUser, testCtx, type TestCtx } from '../test-helpers.ts';
+import {
+  addPlanet,
+  addUser,
+  queuedPushes,
+  setClock,
+  subscribePush,
+  testCtx,
+  type TestCtx,
+} from '../test-helpers.ts';
 import { demolish } from './demolition.ts';
+import { endVacationsWhenOff } from './vacation.ts';
 import { runAction } from './dispatch.ts';
 import { stateFor } from './state.ts';
 import { lockedUntil } from './position-lock.ts';
@@ -60,6 +69,64 @@ describe('the switches of the social and economy features (#465)', () => {
     expect(
       context.reports.ofPlayer(anna.id).map((report) => report.title),
     ).toContain('Urlaubsmodus beendet');
+  });
+
+  it('end only the running vacations, and push the notice as an announcement', () => {
+    const { context, anna } = world();
+    addUser(context, 'Bert');
+    subscribePush(context, anna.id);
+    subscribePush(context, 'u_Bert');
+    runAction(context, anna.id, { type: 'startVacation' } as never);
+    settings(context, { roundVacationOn: 0 });
+    const titles = (player: string) =>
+      context.reports.ofPlayer(player).map((report) => report.title);
+    expect(titles('u_Bert')).not.toContain('Urlaubsmodus beendet');
+    expect(queuedPushes(context)).toEqual([
+      { user: anna.id, kind: 'messages', topic: 'announcement' },
+    ]);
+  });
+
+  it('move the planets of an ended vacation to now, without its production', () => {
+    const { context, anna } = world();
+    runAction(context, anna.id, { type: 'startVacation' } as never);
+    const before = context.planets.home(anna.id)!;
+    setClock(context, context.now() + 3_600_000);
+    context.admin.saveUniverse({
+      ...context.admin.universe(),
+      roundVacationOn: 0,
+    });
+    endVacationsWhenOff(context);
+    const after = context.planets.home(anna.id)!;
+    expect(after.t).toBe(context.now());
+    expect(after.res).toEqual(before.res);
+  });
+
+  it('keep a running demolition while it stays on', () => {
+    const { context, anna } = world();
+    context.admin.saveUniverse({
+      ...context.admin.universe(),
+      roundDemolitionOn: 1,
+    });
+    demolish(context, anna, { key: 'crystal' });
+    settings(context, { roundDemolitionOn: 1 });
+    expect(context.planets.home(anna.id)!.bq).not.toBeNull();
+  });
+
+  it('cancel the demolition on each planet, and no other building', () => {
+    const { context, anna } = world();
+    context.admin.saveUniverse({
+      ...context.admin.universe(),
+      roundDemolitionOn: 1,
+    });
+    const colony = addPlanet(context, anna.id, { p: 9 });
+    Object.assign(colony.b, { metal: 3 });
+    context.planets.save(colony);
+    runAction(context, anna.id, { type: 'build', key: 'metal' } as never);
+    demolish(context, anna, { key: 'metal', planet: colony.id });
+    settings(context, { roundDemolitionOn: 0 });
+    expect(context.planets.get(colony.id)!.bq).toBeNull();
+    expect(context.planets.get(colony.id)!.b.metal).toBe(3);
+    expect(context.planets.home(anna.id)!.bq).not.toBeNull();
   });
 
   it('cancel a running demolition with its whole cost back when it goes off', () => {

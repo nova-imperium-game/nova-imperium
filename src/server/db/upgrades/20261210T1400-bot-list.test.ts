@@ -27,6 +27,10 @@ function running(): Db {
 describe(`upgrade to migration ${UPGRADE_ID}`, () => {
   it('keeps every row and adds the list empty', () => {
     expect(migrations.map((migration) => migration.id)).toContain(UPGRADE_ID);
+    // It declares no change to the data that exist before it (#653).
+    expect(
+      migrations.find((migration) => migration.id === UPGRADE_ID)?.changes,
+    ).toEqual([]);
     const database = running();
     const earlier = ['users', 'bot_checks'].map((table) =>
       rows(database, table),
