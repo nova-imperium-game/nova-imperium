@@ -147,9 +147,14 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   the others keep the stable plan, start from the cache of each shard and
   run `drop-static` first, as the incremental job of `ci.yml`. Only a
   complete report is saved as the weights without a state (#131); the
-  weights of the state take every run's times. Expected [U]: Monday to
-  Saturday about the 90 minutes of the incremental release run, Sunday
-  about 3 h. The cost: a mutant runs again only when its file or a test
+  weights of the state take every run's times. Measured [M]: the complete
+  runs with 18 shards took 4 h 27 (48599425183) and 4 h 44 (48782780232),
+  98 to 283 minutes a shard, mean 173, about 52 h of job time (not the
+  3 h estimated above); the first incremental night (48846272030, Friday
+  2026-12-11) took 1 h 42: 17 shards 5 to 47 minutes, shard 13 101
+  minutes, nearly all of it 147 static mutants that `drop-static` runs
+  again each night. So the incremental night is within 1 h 50 by 8
+  minutes, set by the static mutants that are not killed. The cost: a mutant runs again only when its file or a test
   that covers it changed (and every static one not killed, every one
   without coverage); a change only in a file that is neither mutated nor a
   test is seen on Sunday at the latest. The other options were Stryker
