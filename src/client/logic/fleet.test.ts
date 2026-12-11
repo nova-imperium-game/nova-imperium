@@ -6,7 +6,9 @@ import { planet, roundDefaults, U } from '../../test/fixtures.ts';
 import type { RoundRules } from '../../core/round.ts';
 import type { Levels } from '../../core/types.ts';
 import type { Ui, V } from '../views/common.ts';
+import { PREY_NOTE } from '../../core/intercept-texts.ts';
 import { CARGO_FIELDS, fleetPage, SPEEDS } from './fleet.ts';
+import { coords } from './format.ts';
 import { fleetForm } from './fleet-form.svelte.ts';
 import type { ClientFleet, GalaxyPlanet, GameState } from './types.ts';
 
@@ -284,22 +286,49 @@ describe('the box of the Warp-Tor', () => {
     expect(fleetPage(view()).jump).toBeNull();
   });
 
+  /** On a moon with a gate, the other own moon's gate ready, the own one cooling. */
+  const gateView = () =>
+    view({
+      galaxy: [place('moon', 5, 'u1'), place('moon', 8, 'u1')],
+      on: { id: 'm1_2_5', kind: 'moon', b: { jumpgate: 1 } },
+      state: {
+        gates: [
+          { id: 'm1_2_5', level: 1, ready: 3000 },
+          { id: 'm1_2_8', level: 1, ready: 0 },
+        ],
+      },
+    });
+
+  it('is not there while the jump is off in the round (#465)', () => {
+    const shown = gateView();
+    Object.assign(shown.s.round, { jumpGateOn: 0 });
+    expect(fleetPage(shown).jump).toBeNull();
+  });
+
   it('lists the other own moons with a gate and counts a cooling gate down', () => {
-    const galaxy = [place('moon', 5, 'u1'), place('moon', 8, 'u1')];
-    const page = fleetPage(
-      view({
-        galaxy,
-        on: { id: 'm1_2_5', kind: 'moon', b: { jumpgate: 1 } },
-        state: {
-          gates: [
-            { id: 'm1_2_5', level: 1, ready: 3000 },
-            { id: 'm1_2_8', level: 1, ready: 0 },
-          ],
-        },
-      }),
-    );
+    const page = fleetPage(gateView());
     expect(page.jump?.targets.map((t) => t.value)).toEqual(['m1_2_8']);
     expect(page.jump?.canJump).toBe(false);
     expect(page.jump?.cooling).toMatchObject({ end: 3000 });
+  });
+});
+
+describe('the note of the prey (#444)', () => {
+  const chosen = (mission: string) => {
+    const shown = view();
+    shown.ui['fm'] = mission;
+    Object.assign(shown.ui, { prey: { id: 'f9', to: { g: 1, s: 7, p: 7 } } });
+    return fleetPage(shown).form.prey;
+  };
+
+  it('names the prey while the mission is the interception', () => {
+    expect(chosen('intercept')).toBe(PREY_NOTE(coords({ g: 1, s: 7, p: 7 })));
+  });
+
+  it('is not there for another mission or without a prey', () => {
+    expect(chosen('attack')).toBeNull();
+    const bare = view();
+    bare.ui['fm'] = 'intercept';
+    expect(fleetPage(bare).form.prey).toBeNull();
   });
 });

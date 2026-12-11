@@ -538,6 +538,18 @@ describe('an interception that turns home on the way', () => {
     expect(reports(context, 'u_Anna')).toHaveLength(1);
   });
 
+  it('turns home when the admin raises the needed Auspex-Lehre in the settings', () => {
+    const { context } = world();
+    addUser(context, 'Ada', { admin: true });
+    launch(context);
+    const fleet = fleetOf(context);
+    runAction(context, 'u_Ada', {
+      type: 'settings',
+      settings: { ...context.admin.universe(), roundInterceptLevel: 10 },
+    } as never);
+    expect(context.fleets.get(fleet.id)!.state).toBe('back');
+  });
+
   it('keeps the fuel of the unused hours: it is not refunded', () => {
     const { context } = world();
     launch(context);
