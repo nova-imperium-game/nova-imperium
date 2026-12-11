@@ -54,9 +54,13 @@ test.describe('admin', () => {
     await page
       .getByRole('button', { name: 'Ereignisse zu diesem Spieler' })
       .click();
-    await expect(
-      page.getByRole('row', { name: /game \/ build/ }),
-    ).toContainText(pilot);
+    // The tab shows the events it loaded before (every player's) until the
+    // filtered list arrives; with another spec's build before this one (the
+    // shuffled night run, seed 4212, #483) that is two rows. Waiting for one
+    // build row of the pilot also checks that the filter keeps only theirs.
+    const builds = page.getByRole('row', { name: /game \/ build/ });
+    await expect(builds).toHaveCount(1);
+    await expect(builds).toContainText(pilot);
     await page.getByLabel('Spieler', { exact: true }).selectOption('');
     await page.getByLabel('Aktion', { exact: true }).fill('player');
     await page.getByRole('button', { name: 'Anzeigen', exact: true }).click();
