@@ -41,10 +41,15 @@ was wir bauen, auch einen an und aus Schalter … Sodass man ein klassisches
   * the feature is not offered: its views, menu entries and Lexicanum
     pages are hidden, as #404 does for the marketplace;
   * the server refuses its actions.
-* **[V]** What happens to running state when the admin switches a feature
-  off during a round is decided per feature and stated in its issue.
-  Examples: running holds turn home (#440, 240a); the Börse cancels open
-  orders and lets closed contracts run to their end (#386, 251).
+* **[E]** What happens to running state when the admin switches a feature
+  off during a round (owner, 2026-12-10, decision card in the project
+  thread; replaces „decided per feature“): everything running ends at once
+  with a full refund. Research, builds and orders of the feature are
+  cancelled and their cost is returned in full; fleets of its missions turn
+  home. This holds for every feature of #465 and for the Auspex-Sondierung.
+  Earlier cases: running holds turn home (#440, 240a); the
+  Börse cancels open orders and lets closed contracts run to their end
+  (#386, 251; closed contracts stay the exception of the Börse).
 * **[V]** Every issue of a feature names its switch, the label of the
   switch, its mark „klassisch“ or „neu“, and what switching it off during
   a round does.
