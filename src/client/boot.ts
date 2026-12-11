@@ -8,6 +8,12 @@ import { homeSystem, login } from './logic/login.ts';
 import { client } from './logic/state.svelte.ts';
 import type { GameState } from './logic/types.ts';
 import { forgetNews, loadNews } from './news.ts';
+import {
+  hasNoAnswer,
+  keepShell,
+  showOffline,
+  whenReconnected,
+} from './offline.ts';
 import { render } from './render.ts';
 import { session } from './session.ts';
 import { apply, refresh } from './sync.ts';
@@ -119,10 +125,16 @@ function askForState(): Promise<{ state: GameState } | { error: unknown }> {
   );
 }
 
-/** Takes the state of a session that is there, or shows what a visitor starts with: the invitation, the pending sign-in or the login. */
+/**
+ * Takes the state of a session that is there; shows the notice of a page
+ * without a connection when the server did not answer (#482 D4: no answer is
+ * no session that is gone, the login would be wrong); or shows what a visitor
+ * starts with: the invitation, the pending sign-in or the login.
+ */
 async function showStart(
   found: { state: GameState } | { error: unknown },
 ): Promise<void> {
+  if ('error' in found && hasNoAnswer(found.error)) return showOffline();
   const invite = inviteToken();
   let signedIn = false;
   try {
@@ -195,6 +207,14 @@ export const clientPart: readonly ClientPart[] = [
     order: 40,
     name: 'maintenance',
     start: () => whenBack(resumeAfterMaintenance),
+  },
+  {
+    order: 45,
+    name: 'offline',
+    start: () => {
+      whenReconnected(resumeAfterMaintenance);
+      keepShell();
+    },
   },
   {
     order: 60,

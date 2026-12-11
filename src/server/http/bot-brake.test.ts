@@ -171,6 +171,7 @@ describe('the brake of the game actions (#468, decisions 5 and 6)', () => {
           botStrongGap: '5',
           botBrakeMessage: '0',
           accountDetect: '0',
+          ...LIST_START,
         },
       });
     for (let i = 0; i < 3; i++)
@@ -253,6 +254,24 @@ describe('the brake of the game actions (#468, decisions 5 and 6)', () => {
   });
 });
 
+/** The thresholds of the list „auffällige Spieler“ at their starting values (#468, stage 1). */
+const LIST_START = {
+  botListMinActions: 50,
+  botListOutsideShare: 50,
+  botListLimitHits: 3,
+  botListSpread: 1,
+  botListHours: 20,
+};
+
+/** The thresholds as the test below saves them. */
+const LIST_SAVED = {
+  botListMinActions: 60,
+  botListOutsideShare: 70,
+  botListLimitHits: 4,
+  botListSpread: 2,
+  botListHours: 22,
+};
+
 describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
   const values = {
     botLightPerMinute: '40',
@@ -261,6 +280,11 @@ describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
     botStrongGap: '10',
     botBrakeMessage: '1',
     accountDetect: '1',
+    botListMinActions: '60',
+    botListOutsideShare: '70',
+    botListLimitHits: '4',
+    botListSpread: '2',
+    botListHours: '22',
   };
 
   it('start at the proposed values and reach only the admin', async () => {
@@ -273,6 +297,7 @@ describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
       botStrongGap: 5,
       botBrakeMessage: 0,
       accountDetect: 0,
+      ...LIST_START,
     });
   });
 
@@ -302,6 +327,7 @@ describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
         botStrongGap: 5,
         botBrakeMessage: 0,
         accountDetect: 0,
+        ...LIST_START,
       },
       after: {
         botLightPerMinute: 40,
@@ -310,6 +336,7 @@ describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
         botStrongGap: 10,
         botBrakeMessage: 1,
         accountDetect: 1,
+        ...LIST_SAVED,
       },
     });
     expect(shown(s.ctx, 'u_Boss')!.values).toEqual({
@@ -319,6 +346,7 @@ describe('the settings of the tab „Automatisierung“ (#468, B1)', () => {
       botStrongGap: 10,
       botBrakeMessage: 1,
       accountDetect: 1,
+      ...LIST_SAVED,
     });
   });
 

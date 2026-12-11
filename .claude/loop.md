@@ -157,7 +157,9 @@ prettier, `checkLog` and `check:migrations`, and, for a change a player sees in
 the browser, a new E2E test once to show that it fails without the change; the
 full E2E suite and the complete mutation gate run in the CI. Before every push
 to a pull request, also the complete unit suite and Stryker on every changed
-file of the `mutate` globs, with no exception for speed (owner, 2026-11-22).
+file of the `mutate` globs, with no exception for speed (owner, 2026-11-22):
+`pnpm test:mutation:changed`, with every test of the complete run and its
+floors, never a narrowed test set (#899).
 They push and report at once instead of waiting for a free machine; a red CI
 goes back to its thread.
 
@@ -226,7 +228,7 @@ entry as a new file `okf/log/<date>-<short-name>.md` with the UTC time in
 `okf/ops/website.md`). Run the cheap local checks above before the push after
 which you mark it ready, and after a merge of `main` with a conflict in code;
 before every push the complete unit suite and Stryker on the changed mutated
-files; the full E2E suite relies on its CI. Open it as a draft, mark it ready
+files (`pnpm test:mutation:changed`, #899); the full E2E suite relies on its CI. Open it as a draft, mark it ready
 when CI is green, subscribe to it. Write `Closes #<issue>` in the description.
 A collecting branch asks CodeRabbit at its first push: `@coderabbitai review`
 on the draft (owner, 2026-11-22).

@@ -15,6 +15,9 @@ import { STALE_BUILD, STALE_TEXT, sentBuild, staleBuild } from './build.ts';
 import { contracts as activity } from './contracts/activity.ts';
 import { route } from './route.ts';
 import { type Ctx, GameError } from '../game/context.ts';
+import { pushOn } from '../../core/comfort.ts';
+import { PUSH_OFF } from '../../core/comfort-texts.ts';
+import { roundRules } from '../game/round.ts';
 import { answerOf } from '../game/actions.ts';
 import { ACTIONS, ADMIN_ACTIONS, runAction } from '../game/dispatch.ts';
 import { recordActionActivity, recordActivity } from '../game/activity.ts';
@@ -415,6 +418,9 @@ function pushRoutes(d: AppDeps, actions: ActionLimit): Record<string, Handler> {
       throw new GameError(
         'Browser-Benachrichtigungen sind auf diesem Server deaktiviert. Die Serverkonfiguration benötigt NOVA_WEB_PUSH=1 und eine HTTPS-Adresse.',
       );
+    // The switch of the round (#465): no new device while push is off; a
+    // device can still leave (unsubscribe).
+    if (!pushOn(roundRules(d.ctx))) throw new GameError(PUSH_OFF);
     return u;
   };
   return {

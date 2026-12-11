@@ -1,0 +1,10 @@
+{
+  "kind": "added",
+  "path": "*.round.abandonOn",
+  "reason": "The switch „Soziales und Wirtschaft“ of #465 is a new live setting of the round, „An“ (1) by default (261a).",
+  "source": [
+    "okf/ops/feature-switches.md",
+    "src/core/social.ts: roundSettings",
+    "owner, 2026-11-27, 261a; owner, 2026-12-10; issue #465"
+  ]
+}

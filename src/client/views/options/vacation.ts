@@ -11,5 +11,6 @@ export const optionBoxes = [
     section: 'round',
     component: VacationBox,
     data: vacationPart,
+    shown: (page) => page.vacationOffered,
   }),
 ];

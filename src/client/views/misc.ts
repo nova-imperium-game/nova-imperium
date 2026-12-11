@@ -6,6 +6,7 @@ import { pushKindsHTML, shownPushOff } from '../logic/push-options.ts';
 import type { GameState } from '../logic/types.ts';
 import { box, type Ui } from './common.ts';
 import { guildsOn } from '../../core/guild-chat.ts';
+import { pushOn } from '../../core/comfort.ts';
 
 // The phone-overflow spec of the E2E suite reads the names of the tabs here.
 export { ADMIN_TABS } from '../logic/admin.ts';
@@ -18,7 +19,7 @@ const passwordMinimum = (ui: Ui): string =>
 /** The push kinds (#192); only on a server that sends Web Push. */
 const pushKindsBox = (s: Pick<GameState, 'me' | 'round'>, ui: Ui): string => {
   const kinds = pushKindsHTML(
-    ui.webPush,
+    ui.webPush === true && pushOn(s.round),
     shownPushOff(ui, s.me.pushOff),
     guildsOn(s.round),
   );

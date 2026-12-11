@@ -120,6 +120,50 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   to the other jobs of a pull request: where the account allows fewer
   concurrent jobs the rest waits in the queue. [U]
 
+* **[E]** 24 shards and a nightly split anew (owner, 2026-12-10, #902):
+  the complete run took 5 h 10 to 5 h 28 against the 6 h limit of a job.
+  Measured (job logs of runs 48246698604 and 48331742824): 12 shards of
+  113 to 309 minutes, mean 221, about 44 h of job time; static mutants are
+  14 to 27 % of the mutants and 83 to 96 % of the time (Stryker's
+  estimate); the weights foretell a shard badly: shard 4 with the same 42
+  entries took 261 and 150 minutes, a weight of 12.1 million ms 309 and
+  one of 12.0 million 117 minutes. So a better plan alone does not help
+  much; more shards do. The nightly plan runs with `--rebalance`. The
+  aim of 1 h 50 of #483 is not met this way (the owner's choice of the
+  three options).
+* **[V]** 18 shards, not 24 (2026-12-10, #902): the organisation is on
+  GitHub Free (owner, 2026-12-10), which allows 20 concurrent jobs [U, not
+  checked against the docs]; 24 shards would leave at least 4 waiting until
+  others end, and the night run shares the limit with pull requests.
+  `SHARDS = 18` (the complete run of `mutation.yml` and of `ci.yml`). The
+  floor of a complete run is about 44 h of job time ÷ 20 jobs = 2 h 12 even
+  with a perfect split; with the measured spread (about 1.3 times the mean)
+  about 3 h with 18 shards [U]. Only less job time reaches 1 h 50; the
+  owner decides how (#902, #483).
+* **[E]** The night runs incremental from Monday to Saturday and complete on
+  Sunday (owner, 2026-12-10, #902; the aim of 1 h 50 of #483 stays):
+  `mutation.yml` has two schedules, `23 2 * * 1-6` and `23 2 * * 0`; the
+  Sunday one and „Run workflow“ run complete (`--force`, `--rebalance`),
+  the others keep the stable plan, start from the cache of each shard and
+  run `drop-static` first, as the incremental job of `ci.yml`. Only a
+  complete report is saved as the weights without a state (#131); the
+  weights of the state take every run's times. Expected [U]: Monday to
+  Saturday about the 90 minutes of the incremental release run, Sunday
+  about 3 h. The cost: a mutant runs again only when its file or a test
+  that covers it changed (and every static one not killed, every one
+  without coverage); a change only in a file that is neither mutated nor a
+  test is seen on Sunday at the latest. The other options were Stryker
+  concurrency 4 (D2), no static mutants at night (a weaker gate) and 3 h
+  every night.
+* **[V]** The nightly split anew is consistent with the stable shards of
+  #141: their reason is the cache of each shard for the incremental runs;
+  the nightly run tests every mutant (`--force`) and saves every shard's
+  cache under its new plan, so the next incremental run starts from caches
+  that match the plan. The incremental runs keep the stable plan.
+* **[V]** The partial run of a pull request keeps at most 12 parts
+  (`MAX_PARTS` in `scripts/mutation-partial.ts`, was `SHARDS`): #902 is
+  about the night, not about the jobs of a pull request.
+
 * **[V]** Why the split was unbalanced (job logs of run 44619270864): the
   plan job restored the state of `main`, whose plan lacked 125 of the 387 files, and
   planned six shards of 13.7 to 14.1 million ms each. Shard 1 held 26 files,

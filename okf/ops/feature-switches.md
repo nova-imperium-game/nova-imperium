@@ -124,3 +124,84 @@ was wir bauen, auch einen an und aus Schalter … Sodass man ein klassisches
     something; a block names an action or view that exists, or the frame;
     every switch is of `switchSetting`; every view and page is bound or
     listed, and the lists name existing views and pages once.
+
+# Core and features (#465)
+
+* **[E]** (owner, 2026-12-10) Something that several features use belongs
+  to the core, not to a feature: „etwas gehört immer zum kern, wenns von
+  mehreren features verwendet wird“.
+* **[E]** (owner, 2026-12-10) A part may move from a feature to the core
+  and back when the number of its users changes, but a feature never uses
+  a part of another feature: „ein feature darf niemals etwas von einem
+  anderen nachnutzen“. What two features share moves to the core first.
+* **[E]** (owner, 2026-12-10, decision card) Moons with the debris fields,
+  friends and the play time are core and get no switch. The features that
+  use them (Mondbruch, the scan of the Auspex-Phalanx, the Warp-Tor, …)
+  keep their own switches.
+* **[E]** (owner, 2026-12-10, decision card) A survey stored before the
+  survey was switched off still counts for a colonization (its 30 days run
+  as before); only new surveys are refused.
+* **[E]** (owner, 2026-12-10, decision card) The round events, the round
+  archive, the rewind and the round report are core: no switch, the events
+  are always written.
+* **[E]** (owner, 2026-11-28, confirmed 2026-12-10) The news get no switch:
+  the view `news` stands on the core list.
+* **[V]** `cancelOrder` is core: it serves the shipyard and the defense,
+  both core.
+* **[U]** The Schnellwahl lists the members of the own guild, and the hold
+  and the union read the guild of a player; guilds are a feature. By the
+  rule above the membership belongs to the core or these uses must go; not
+  changed yet.
+
+# Comfort and interface (#465, group 3) [V]
+
+Live switches of `switchSetting` in `src/core/comfort.ts`, heading
+„Komfort und Oberfläche“, „An“ by default:
+
+* `lexicanumOn` „Lexicanum“: the view, every „?“ of a list entry and the
+  link „Dieses Universum“ of the options; the pages need no switch of their
+  own, they are inside the view.
+* `pushOn` „Browser-Benachrichtigungen“: the boxes of the options are
+  hidden, `pushOptions`, `GET /api/push/key` and `POST /api/push/subscribe`
+  are refused (unsubscribe stays), `queuePush` queues nothing, and the
+  delivery drops every queued push (what runs ends at once, #919).
+* `overviewCardsOn` „Karten der Übersicht“: the cards „Läuft“, „Achtung“
+  and „Bereit“ of the phone.
+* `menuHintsOn` „Hinweise im Menü“: every mark of the menu, the unread
+  messages and the news included.
+* `cargoFillOn` „Ladung automatisch füllen“: the buttons „alles“ are hidden
+  and `send` ignores the intent `cargoAll`; the typed amounts load.
+* `quickTargetsOn` „Schnellwahl der Ziele“: the state `quick` is empty, the
+  row „Schnellwahl“ is hidden and `send` records no target; the stored
+  targets stay.
+* `requirementsOn` „Voraussetzungen anzeigen“: the list „Benötigt:“ of a
+  list entry.
+
+The per-player options (explanation texts, level overview, push kinds) stay
+options of each player under these switches (owner, 2026-11-28).
+
+# Social and economy (#465, group 2) [V]
+
+Live switches of `switchSetting` in `src/core/social.ts`, heading „Soziales
+und Wirtschaft“, „An“ by default; friends, the play time and the activity
+are core (owner, 2026-12-10):
+
+* `privateMessagesOn` „Private Nachrichten“: every action of the private
+  messages is refused; the tabs „Posteingang“ and „Gesendet“, their count in
+  the mark of „Nachrichten“ and the tab „Persönlich“ of the chat window are
+  hidden (no tab, no window). Messages, blocks and options stay.
+* `vacationOn` „Urlaubsmodus“: start and end are refused, the box and the
+  page `rule-vacation` are hidden; switched off, every running vacation ends
+  at once with a notice (owner, 2026-12-10, running state).
+* `mainPlanetOn` „Hauptplanet wechseln“: `mainPlanet` is refused and the box
+  hidden; the chosen main planet stays.
+* `abandonOn` „Kolonie aufgeben“: `abandon` is refused and the button
+  hidden; no position lock holds and the Sternenkarte shows none; the stored
+  locks are back when it is on again.
+* `demolitionOn` „Abriss“: `demolish` is refused and „Zurückbauen“ hidden;
+  switched off, every running demolition is cancelled with its whole cost
+  back.
+* `cancelOrder` stays core (above). The view `friends` is on the core list.
+* **[U]** The chat window is a feature that shows two others, the private
+  messages and the guild chat; by the core rule one of them belongs to the
+  core or the window shows only what is on. Today it shows what is on.

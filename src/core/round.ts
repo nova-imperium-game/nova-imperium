@@ -156,11 +156,11 @@ export type PresetId = (typeof PRESETS)[number]['id'];
 
 /**
  * A part of an action or of a view that a switch blocks while it is off
- * (#579): `in` names the action (`action:send`), the view (`view:fleet`) or
+ * (#579): `where` names the action (`action:send`), the view (`view:fleet`) or
  * the frame of the game (`frame`); `part` says what of it, in English.
  */
 interface SwitchBlock {
-  in: `action:${string}` | `view:${string}` | 'frame';
+  where: `action:${string}` | `view:${string}` | 'frame';
   part: string;
 }
 

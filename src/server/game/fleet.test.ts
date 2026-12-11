@@ -881,6 +881,17 @@ describe('the „alles“ buttons at the launch (#407)', () => {
     expect(p.res.m).toBe(0);
   });
 
+  it('ignores the „alles“ of the form while its switch is off (#465)', () => {
+    const made = setup();
+    const { admin, fleets } = made.ctx;
+    admin.saveUniverse({ ...admin.universe(), roundCargoFillOn: 0 });
+    const typed = { m: 100, c: 0, d: 0 };
+    expect(
+      send(made.ctx, made.a, transport({ cargo: typed, cargoAll: 'even' })),
+    ).toContain('unterwegs');
+    expect(fleets.all()[0]!.cargo).toEqual(typed);
+  });
+
   it('loads the „alles“ of a field by the rule, after the typed fields, and does not refuse a smaller stock', () => {
     const { ctx, a } = setup();
     const room = capacity({ lf: 10, sc: 2 });

@@ -91,5 +91,7 @@ export const clientViews = [
     address: [ARTICLE_PARAM],
     mount: mountLexicanum,
     menu: { order: 160, label: 'Lexicanum' },
+    // Its switch of the round (#465): off, no menu entry and no address.
+    switch: 'lexicanumOn',
   },
 ] satisfies readonly ClientView[];

@@ -81,7 +81,8 @@ export function gapsOf(times: readonly number[]): Gaps | null {
   };
 }
 
-const playing = (t: number, intervals: readonly Interval[]): boolean =>
+/** Whether the moment `t` lies in an interval of active play time. */
+export const playing = (t: number, intervals: readonly Interval[]): boolean =>
   intervals.some((i) => i.start <= t && t <= i.end);
 
 /**

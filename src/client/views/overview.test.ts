@@ -11,6 +11,7 @@ import Overview from './Overview.svelte';
 const view = (name = 'Heimat', fleets: ClientFleet[] = []): V => ({
   s: {
     cfg: U,
+    round: {},
     me: { id: 'u1', readAt: 0 },
     // The cards of the phone (#189) read the messages.
     reports: [],
@@ -35,6 +36,18 @@ describe('Overview', () => {
   it('shows nothing before the first render', () => {
     // Svelte's hydration markers are comments; nothing else is rendered.
     expect(html(null)).toMatch(/^(?:<!--[^>]*-->)*$/);
+  });
+
+  it('shows the cards of the phone by their switch (#465)', () => {
+    const shown = view();
+    expect(html(shown)).toContain('aria-label="Läuft, Achtung und Bereit"');
+    const hidden = {
+      ...shown,
+      s: { ...shown.s, round: { overviewCardsOn: 0 } },
+    } as V;
+    expect(html(hidden)).not.toContain(
+      'aria-label="Läuft, Achtung und Bereit"',
+    );
   });
 
   it('shows the planets against the limit of the round (#237)', () => {

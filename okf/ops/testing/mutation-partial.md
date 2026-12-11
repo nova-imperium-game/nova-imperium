@@ -17,6 +17,20 @@ description: 'A pull request mutates only what it changes: when the jobs start, 
   either; a push to `hotfix/**` keeps its complete run unless proven. The
   rest of this page records the rules before #627.
 
+* **[V]** The complete run of a release pull request (head `release/*`)
+  opens or updates one issue „Mutation run of the release pull request #<n>
+  failed“ at once when its plan, a shard or the gate fails, with the labels
+  `bug` and `blocks-ci` so `pnpm loop:queue` takes it first (#900, job
+  `release-mutation-issue` in `ci.yml`).
+
+* **[V]** The local run before a push is `pnpm test:mutation:changed`
+  (`scripts/mutation-local.ts`, #899): the files of the partial plan, the
+  Stryker configuration and test set of the complete run (only `mutate`
+  differs, no incremental file) and the gate `mutation-gate.ts --partial`
+  with the floors of the complete run. It takes no test filter; a score from
+  a narrowed test set (#887 measured with the http tests only) is no
+  evidence.
+
 * **[E]** A pull request that adds a file under the `mutate` globs of
   `stryker.config.json` adds its mutation score too (owner, 2026-12-07,
   #845, after eight files reached `main` below their floor in 26.12.2): the

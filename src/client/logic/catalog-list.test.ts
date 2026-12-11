@@ -54,6 +54,7 @@ function view(o: Setup = {}): V {
   const P = planet({ res: { m: 500, c: 500, d: 0 }, ...o.P });
   const s = {
     cfg: U,
+    round: {},
     me: { id: 'u1', explain: o.explain ?? 'icon', levelTable: o.levelTable },
     labs: o.labs ?? [],
     galaxy: o.galaxy ?? [],
@@ -128,6 +129,15 @@ describe('every row', () => {
       row(view({ ...lab, explain: 'always' }), 'research', 'energy').explanation
         ?.key,
     ).toBe('energy');
+  });
+
+  it('has no „?“ while the Lexicanum is hidden (#465)', () => {
+    const shown = view();
+    const hidden = {
+      ...shown,
+      s: { ...shown.s, round: { ...shown.s.round, lexicanumOn: 0 } },
+    };
+    expect(row(hidden, 'building', 'metal').explanation).toBeNull();
   });
 
   it('shows the ▤ of the level overview on buildings and research only (#187)', () => {
@@ -316,6 +326,9 @@ describe('buildings', () => {
     const idle = view({ P: { b: { metal: 2 } } });
     expect(row(idle, 'building', 'metal').demolish).toBe(true);
     expect(row(idle, 'building', 'crystal').demolish).toBe(false);
+    // None while the demolition is off in the round (#465).
+    Object.assign(idle.s.round, { demolitionOn: 0 });
+    expect(row(idle, 'building', 'metal').demolish).toBe(false);
   });
 
   it('names what a building waits for', () => {

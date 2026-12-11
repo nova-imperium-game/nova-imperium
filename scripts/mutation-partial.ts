@@ -35,7 +35,7 @@
 //        prints the plan of the parts for the files of the JSON list in
 //        MUTATION_FILES, a JSON list of lists of files: one part for each
 //        PART_WEIGHT of the weights of reports/mutation-state.json (the last
-//        complete run, restored read only) begun, at most SHARDS; without
+//        complete run, restored read only) begun, at most MAX_PARTS; without
 //        that state one for each PART_FILES files, weighed by their lines;
 //        whole files, no part empty
 //   node scripts/mutation-partial.ts config <n>
@@ -73,7 +73,6 @@ import {
   merge,
   type Report,
   shardConfig,
-  SHARDS,
   split,
   stateOf,
   type StrykerConfig,
@@ -128,9 +127,16 @@ export function partialSet(
  * The size of the parts of the partial run (#370, 190a; #483, D1). Measured
  * on 2026-11-19 (#309): one job of 11 files took 9 minutes, one of 33 files
  * more than 60. Without the weights of a complete run a part holds about
- * PART_FILES files, at most SHARDS parts.
+ * PART_FILES files, at most MAX_PARTS parts.
  */
 export const PART_FILES = 12;
+
+/**
+ * The most parts of a partial run: 12, the number of shards until
+ * 2026-12-10. [V] (#902) The complete run went to 18 shards for the time of
+ * the night; a pull request keeps its 12 jobs at most.
+ */
+export const MAX_PARTS = 12;
 
 /**
  * The target weight of a part (owner, 2026-11-28, #483, D1; [V]: a part aims
@@ -144,17 +150,17 @@ export const PART_WEIGHT = 20 * 60 * 1000;
 
 /** The number of parts for a set of <count> files, without weights. */
 export const partCount = (count: number): number =>
-  Math.min(SHARDS, Math.max(1, Math.ceil(count / PART_FILES)));
+  Math.min(MAX_PARTS, Math.max(1, Math.ceil(count / PART_FILES)));
 
 /**
  * The number of parts for weights that add up to <total>: one for each
- * <target> begun, at most one for each of the <files> and at most SHARDS.
+ * <target> begun, at most one for each of the <files> and at most MAX_PARTS.
  */
 export const partCountByWeight = (
   total: number,
   files: number,
   target = PART_WEIGHT,
-): number => Math.min(SHARDS, files, Math.max(1, Math.ceil(total / target)));
+): number => Math.min(MAX_PARTS, files, Math.max(1, Math.ceil(total / target)));
 
 /**
  * The plan of the parts of <files>: weighed as the shards are (the test time
@@ -304,7 +310,7 @@ export interface Deps {
   plan: string | undefined;
 }
 
-const real: Omit<Deps, 'files' | 'plan'> = {
+export const real: Omit<Deps, 'files' | 'plan'> = {
   git: runGit,
   exists: existsSync,
   read: (file) => readFileSync(file, 'utf8'),

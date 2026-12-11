@@ -12,6 +12,7 @@
   import FleetText from './FleetText.svelte';
   import MoonPicture from './MoonPicture.svelte';
   import OverviewCards from './OverviewCards.svelte';
+  import { overviewCardsOn } from '../../core/comfort.ts';
   import PlanetPicture from './PlanetPicture.svelte';
 
   const v = $derived(client.shown);
@@ -20,7 +21,7 @@
 
 {#if v && page}
   <h2>{page.title}</h2>
-  <OverviewCards {v} />
+  {#if overviewCardsOn(v.s.round)}<OverviewCards {v} />{/if}
   <div class="box">
     <div class="hd">Flottenbewegungen</div>
     <div class="bd"><FleetMoves fleets={page.fleets} /></div>

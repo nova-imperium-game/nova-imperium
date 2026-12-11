@@ -35,7 +35,7 @@ const nightSwitch = switchSetting({
   def: 0,
   blocks: [
     {
-      in: 'action:send',
+      where: 'action:send',
       part: 'the refusal of a hostile order that arrives in the night',
     },
   ],

@@ -1,7 +1,7 @@
 ---
 type: feature
 title: Check for automated play
-description: „Automatisierung prüfen“ per player in the admin's player record, since #468 a stage control „Aus“ / „Prüfen“ / „Prüfen“ with a light or a strong brake, with raw facts from the server since the switch-on (actions, actions without active play time, hits of the action limit, the gaps between actions), at most 30 days; the brake values and the switch „Nachricht bei Bremse“ in the admin tab „Automatisierung“; the rule „Fair spielen“ in the Lexicanum (issues #181, #468).
+description: „Automatisierung prüfen“ per player in the admin's player record, since #468 a stage control „Aus“ / „Prüfen“ / „Prüfen“ with a light or a strong brake, and an hourly list „auffällige Spieler“ that sets „Prüfen“, with raw facts from the server since the switch-on (actions, actions without active play time, hits of the action limit, the gaps between actions), at most 30 days; the brake values and the switch „Nachricht bei Bremse“ in the admin tab „Automatisierung“; the rule „Fair spielen“ in the Lexicanum (issues #181, #468).
 ---
 
 # Check for automated play
@@ -173,8 +173,78 @@ description: „Automatisierung prüfen“ per player in the admin's player reco
   nach Automatisierung aussehen. Zwischen deinen Aktionen muss nun eine
   kurze Pause liegen. Die Spielleitung prüft das.“
 
+## The list „auffällige Spieler“ (#468, stage 1)
+
+* **[E]** (owner, 2026-12-10, „Geklärt“ on #468) Stage 1 in this release:
+  the list in the admin panel, computed for every player from data the
+  server keeps; every threshold an admin setting; a player on the list is
+  set to „Prüfen“ automatically, without a brake; no automatic warning or
+  suspension. The open [V] of the issue are taken as proposed.
+* **[E]** (owner, 2026-12-10, thread of #468) The automatic „Prüfen“ sends
+  **no** report to the player: the report of D5 comes only when the admin
+  switches the check on by hand. The message on landing on the list is the
+  switch „Nachricht bei Auffälligkeit“ of stage 2.
+* **[V]** The window is the last 24 hours, for all four signals (the issue
+  names it for „around the clock“). The signals (`src/core/bot-list.ts`):
+  * the share of the game actions outside active play time, in whole
+    percent;
+  * the hits of the action limit (the audit notes at most one an hour);
+  * the width of the middle half of the gaps between the actions
+    (nearest-rank quartiles to a tenth of a second, as the hints of #181);
+  * the hours of the 24 with at least one action.
+  The refusals of the brake count as nothing, as in the hints.
+* **[V]** Thresholds, settings of the tab „Automatisierung“ (`LIST_SETTINGS`,
+  with the brakes in `BOT_SETTINGS`, server-wide, kept across rounds),
+  starting values for the owner to check after the release:
+  * „Liste: Mindestzahl Aktionen“ 50 (2 to 10,000): the share and the
+    rhythm count only from so many actions in the window, so a player with
+    a handful of actions is no case;
+  * „Liste: Anteil ohne aktive Spielzeit (%)“ 50 (1 to 100);
+  * „Liste: Treffer der Aktionsgrenze“ 3 (1 to 24);
+  * „Liste: Breite der mittleren Hälfte der Abstände (s)“ 1 (0 to 60), on
+    the list at or below it;
+  * „Liste: aktive Stunden von 24“ 20 (1 to 24).
+  A signal is on at its threshold (≥, the width ≤).
+* **[V]** The hourly sweep (`src/server/game/bot-list.ts`, job `botList`)
+  computes the list and keeps it in `bot_list` (migration
+  `20261210T1400-bot-list`): the player, `since` (the landing) and the
+  lines of the signals that reached their thresholds, with the thresholds
+  of that computation. A landing (not on the list before) sets „Prüfen“
+  when the check is „Aus“, keeps any other stage and its period, and is
+  audited as `system` / `botList` with `{ signals, before, stage }`.
+  While the player stays, only the lines change; „Aus“ set by the admin
+  holds until the player leaves and lands anew (comment of 2026-11-28,
+  decision 2: once each landing). A player with no signal left leaves the
+  list; the stage the list set stays until the admin changes it (issue).
+* **[V]** Every account is computed, an admin's too (the issue: every
+  player). The list is admin tooling (core: „account and admin“), so it has
+  no switch per round (`okf/ops/feature-switches.md`).
+* **[V]** The admin sees the list in the tab „Automatisierung“ above the
+  settings, in its own box „Auffällige Spieler“: a player per entry,
+  „<Name>: auf der Liste seit <Datum, Uhrzeit>; Stufe „<Stufe>““, and a line
+  per signal, e.g. „3 Treffer der Aktionsgrenze (ab 3)“. The texts are in
+  `src/core/bot-list-texts.ts`. The list reaches only the admin
+  (`botList` in the state, null for everyone else).
+* **[V]** Data protection: the list reads only the audit log and the play
+  time, as the hints do; a row of `bot_list` goes with the account
+  (`ON DELETE CASCADE`) and stays over „Neue Runde“, like `bot_checks`.
+
+## Abuse potential
+
+* Checked alone and in combination (2026-12-10, #468 stage 1). The list
+  changes nothing in the game: no brake, no message, no suspension, so a
+  player cannot use it for an advantage over others. A player cannot put
+  another player on the list: every signal counts only the player's own
+  actions, hits and play time. A player cannot see the list or its
+  thresholds (`botList` is null for every account but the admin; tested).
+* A bot can stay below the thresholds once it knows them (a pause in the
+  day, jitter in its rhythm). This is a known limit of thresholds, not a
+  gap of the rules: the thresholds are secret settings of the admin, the
+  owner checks them after the release, and stage 2 brings the deeper
+  analyses. No new rule.
+
 ## Not built
 
-* #468 S2 to S4: the list „auffällige Spieler“ with its thresholds and the
-  automatic „Prüfen“, the message on landing on the list, the deeper
-  analyses and the browser signals.
+* #468 stage 2 (a later release): the message on landing on the list with
+  its switch „Nachricht bei Auffälligkeit“, the deeper analyses and the
+  browser signals. The brake of S1 is built already (above).
