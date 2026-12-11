@@ -2,7 +2,6 @@
 // the market of the shown planet. The preview is a component since #337
 // (its test is in src/client/views/market.test.ts).
 import { describe, expect, it } from 'vitest';
-import { CLOSED } from '../../core/market-text.ts';
 import { DEFAULT_UNIVERSE } from '../../core/universe.ts';
 import { planet, roundDefaults } from '../../test/fixtures.ts';
 import type { V } from '../views/common.ts';
@@ -29,15 +28,8 @@ function view(
 }
 
 describe('the page of the marketplace', () => {
-  it('is the closed notice in a round with the market off, and while no prices came', () => {
-    expect(marketPage(view({ marketOn: 0 }))).toEqual({
-      kind: 'notice',
-      text: CLOSED,
-    });
-    expect(marketPage(view({}, undefined, false))).toEqual({
-      kind: 'notice',
-      text: CLOSED,
-    });
+  it('is nothing while no prices came, and has no closed notice (#375, O47; owner, 2026-12-10)', () => {
+    expect(marketPage(view({}, undefined, false))).toEqual({ kind: 'none' });
   });
 
   it('says where a missing Handelsposten is built', () => {
