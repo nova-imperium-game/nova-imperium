@@ -1,5 +1,15 @@
 # Neuigkeiten
 
+## Version 26.12.5 – 12.12.2026
+
+### Neu
+
+- Fair spielen: Die Spielleitung sieht eine stündlich berechnete Liste von Spielern, deren Aktionen nach Automatisierung aussehen; die Schwellen legt der Admin fest. Wer auf die Liste kommt, wird geprüft, aber nicht gebremst, verwarnt oder gesperrt.
+- Ohne Verbindung öffnet sich die Seite trotzdem und zeigt „Keine Verbindung zum Server“ statt der Anmeldung. Sobald der Server wieder antwortet, geht das Spiel von selbst weiter.
+- Der Admin kann pro Runde Expeditionen, den Mondbruch, die Vermessung, Raketen, das Warp-Tor und die Endzeit ein- und ausschalten. Ausgeschaltet kehren laufende Flotten des Auftrags sofort um; Raketen im Flug und Raketenaufträge werden voll erstattet.
+- Der Admin kann pro Runde Lexicanum, Browser-Benachrichtigungen, die Karten der Übersicht, die Hinweise im Menü, das automatische Füllen der Ladung, die Schnellwahl der Ziele und die Anzeige „Benötigt:“ ein- und ausschalten.
+- Der Admin kann pro Runde private Nachrichten, den Urlaubsmodus, den Wechsel des Hauptplaneten, das Aufgeben von Kolonien und den Abriss ein- und ausschalten. Ausgeschaltet endet ein laufender Urlaub sofort, ein laufender Abriss wird mit voller Erstattung abgebrochen.
+
 ## Version 26.12.4 – 09.12.2026
 
 ### Behoben
