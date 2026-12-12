@@ -512,6 +512,7 @@ describe('CI Gate', () => {
     FRAGMENTS: 'success',
     SOURCES: 'success',
     CHECK: 'success',
+    CHECK_TZ: 'success',
     E2E: 'success',
     MUTATION_PLAN: 'success',
     MUTATION_SHARDS: 'success',
@@ -531,6 +532,7 @@ describe('CI Gate', () => {
   };
   const skipped = {
     CHECK: 'skipped',
+    CHECK_TZ: 'skipped',
     E2E: 'skipped',
     MUTATION_PLAN: 'skipped',
     MUTATION_SHARDS: 'skipped',
@@ -611,6 +613,23 @@ describe('CI Gate', () => {
     }
     // A job of the complete set that fails fails the gate.
     expect(evaluate({ ...full, CHECK: 'failure' }).code).toBe(1);
+  });
+
+  it('requires the unit tests in another time zone next to check (#552, #483)', () => {
+    for (const result of ['failure', 'skipped', 'cancelled', '']) {
+      const { code: exit, out: output } = evaluate({ CHECK_TZ: result });
+      expect(exit).toBe(1);
+      expect(output).toContain('Unit tests in another time zone must succeed');
+    }
+    // the job: next to check, under the same condition, in the gate
+    const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
+    const section = workflow.slice(workflow.indexOf('\n  check-tz:\n'));
+    const head = section.slice(0, section.indexOf('    steps:'));
+    expect(head).toContain('    needs: changes\n');
+    expect(head).toContain(
+      "    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.proof-check == ''\n",
+    );
+    expect(workflow).toContain('        check-tz,\n');
   });
 
   it('refuses an expensive job in a release pull request (#387)', () => {
@@ -768,6 +787,7 @@ describe('CI Gate', () => {
     }
     for (const [job, name] of [
       ['CHECK', 'Lint, types, unit tests and build'],
+      ['CHECK_TZ', 'Unit tests in another time zone'],
       ['E2E', 'E2E tests'],
       ['COMPOSE', 'Docker image and Compose stack'],
     ] as const) {

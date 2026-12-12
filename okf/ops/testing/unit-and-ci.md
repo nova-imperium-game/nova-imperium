@@ -133,7 +133,21 @@ description: 'The rules of muffelblog this project follows, which pushes run the
   the tests inside a file: some files rely on their own order (a second test
   that uses what the first wrote).
 * **[V]** The second unit run in another time zone (#552) runs the same
-  selection.
+  selection. Since 2026-12-12 (#483) in a job of its own, „Unit tests in
+  another time zone“ (`check-tz`), next to „Lint, types, unit tests with
+  coverage, build“ under the same condition; the CI Gate requires both, a
+  push proves both with the proof of check. Measured on 17 pull requests
+  with code (2026-12-09 to 12-11): median 6.5 minutes, 4.5 to 8.5 without
+  waiting; the second run cost 1.3 to 2.75 minutes of the critical path
+  after the first. Two runs at once in one job fail (they share the
+  generated files of `gen-features.ts`: 61 failures, measured).
+* **[V]** The nightly mutation run starts at most 14 shards at a time
+  (`max-parallel`, #483): GitHub Free runs 20 jobs at once and starts the
+  night schedules 12 to 16 hours late, in the day; with 18 shards at once
+  two pull requests waited 13 and 36 minutes. [U] The incremental night
+  keeps its time (its heavy shard starts at once, the rest take minutes);
+  a complete Sunday run waits longer, which is no part of the 6 h limit of
+  a job.
 * **[V]** Where the time goes (measured, #610, 2026-12-01): the E2E parts
   (8 to 10 minutes each), then lint, types, tests and build (3 to 4 minutes),
   and the waiting for a runner. The selection takes the parts away from the
