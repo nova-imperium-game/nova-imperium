@@ -110,6 +110,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # GitHub Free runs 20 jobs at a time, and GitHub starts this schedule
+      # many hours late, in the day: 18 shards at once left pull requests
+      # waiting up to 30 minutes (#483, 2026-12-12). 14 leave room for one.
+      max-parallel: 14
       matrix:
         shard: ${{ fromJSON(needs.mutation-plan.outputs.shards) }}
     steps:

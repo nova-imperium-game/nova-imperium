@@ -553,29 +553,6 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
           retention-days: 14
-      # The unit suite once more in a time zone far from UTC and at the end of
-      # a year (owner, 2026-12-01, #552): src/test/fixed-clock.ts fixes the
-      # date of every test to NOVA_TEST_NOW, so a test that reads the real
-      # clock or the time zone fails here and not on the first day of a
-      # month (#539). In Berlin it is already 1 January then.
-      - run: pnpm test
-        if: needs.changes.outputs.scope != 'selected'
-        env:
-          TZ: Pacific/Kiritimati
-          NOVA_TEST_NOW: '2026-12-31T23:59:00Z'
-      - name: The same tests in the other time zone
-        if: needs.changes.outputs.scope == 'selected'
-        env:
-          TESTS: ${{ steps.scope.outputs.tests }}
-          TZ: Pacific/Kiritimati
-          NOVA_TEST_NOW: '2026-12-31T23:59:00Z'
-        run: |
-          if [ "$TESTS" = ALL ]; then
-            pnpm test
-          else
-            mapfile -t files <<< "$TESTS"
-            pnpm exec vitest run "${files[@]}"
-          fi
       - run: pnpm build
       # The dev control bridge is no part of a production build (#891): no
       # file of the build holds a marker of it, and a dev build (made once
@@ -601,6 +578,67 @@ jobs:
   # to). Together the parts are the suite; the job „E2E tests (browser)“
   # below needs all of them, so the CI Gate and the proofs of a push (#342)
   # see one job as before.
+  # The unit suite once more in a time zone far from UTC and at the end of
+  # a year (owner, 2026-12-01, #552): src/test/fixed-clock.ts fixes the
+  # date of every test to NOVA_TEST_NOW, so a test that reads the real
+  # clock or the time zone fails here and not on the first day of a
+  # month (#539). In Berlin it is already 1 January then. A job of its own
+  # next to "check" since #483 (2026-12-12): after the first run of the
+  # same job it was up to 2 min 45 of the critical path of a pull request;
+  # two runs in one job share generated files and fail (measured). The same
+  # tests as before: the scope of check, computed the same way.
+  check-tz:
+    name: Unit tests in another time zone
+    needs: changes
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.proof-check == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Two commits: HEAD^1, the base of the scope of a push.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The generated files the tests import (in check, `pnpm lint` makes them).
+      - run: node scripts/gen-features.ts
+      - name: The unit tests of this change
+        id: scope
+        if: needs.changes.outputs.scope == 'selected'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          tests=$(node scripts/ci-scope.ts unit "$BASE") || tests=ALL
+          if [ -z "$tests" ]; then tests=ALL; fi
+          {
+            echo "tests<<EOF"
+            echo "$tests"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          echo "$tests" | head -n 400
+      - run: pnpm test
+        if: needs.changes.outputs.scope != 'selected'
+        env:
+          TZ: Pacific/Kiritimati
+          NOVA_TEST_NOW: '2026-12-31T23:59:00Z'
+      - name: The same tests in the other time zone
+        if: needs.changes.outputs.scope == 'selected'
+        env:
+          TESTS: ${{ steps.scope.outputs.tests }}
+          TZ: Pacific/Kiritimati
+          NOVA_TEST_NOW: '2026-12-31T23:59:00Z'
+        run: |
+          if [ "$TESTS" = ALL ]; then
+            pnpm test
+          else
+            mapfile -t files <<< "$TESTS"
+            pnpm exec vitest run "${files[@]}"
+          fi
+
   e2e-part:
     name: E2E tests (part ${{ matrix.part }})
     needs: changes
@@ -1617,6 +1655,7 @@ jobs:
         fragments,
         sources,
         check,
+        check-tz,
         e2e,
         mutation-plan,
         mutation-shard,
@@ -1659,6 +1698,7 @@ jobs:
           SOURCES: ${{ needs.sources.result }}
           CODEQL: ${{ needs.codeql.result }}
           CHECK: ${{ needs.check.result }}
+          CHECK_TZ: ${{ needs.check-tz.result }}
           E2E: ${{ needs.e2e.result }}
           MUTATION_PLAN: ${{ needs.mutation-plan.result }}
           MUTATION_SHARDS: ${{ needs.mutation-shard.result }}
@@ -1764,6 +1804,8 @@ jobs:
           case "$CODE" in
             true)
               require_success_or_proof "Lint, types, unit tests and build" "$CHECK" "$PROOF_CHECK"
+              # Proven with check: the pull request merged only with both green.
+              require_success_or_proof "Unit tests in another time zone" "$CHECK_TZ" "$PROOF_CHECK"
               require_success_or_proof "E2E tests" "$E2E" "$PROOF_E2E"
               ;;
             false) echo "Documentation-only change." ;;
