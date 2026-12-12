@@ -49,6 +49,9 @@ English; the game interface is German; the changelog fragment is German.
 - Pull request: from `main`, branch `claude/…`, draft first, `Closes #<issue>`,
   names model, effort and whether the issue is `pilot-fog`; mark ready when CI
   is green; subscribe to its events and drive it yourself.
+- Waiting (O44, owner, 2026-12-12): whenever you wait on a merge, a run or
+  a rebase, arm a follow-up check-in (`send_later`) before you end the turn;
+  after a merge, start the next package of your task at once.
 - Reports are short: what was done, open points, evidence (commits, tests,
   CI), about 1,000 to 2,000 tokens, no full logs.
 - Merging (owner, 2026-12-04): when the CI Gate is green and every finding is
