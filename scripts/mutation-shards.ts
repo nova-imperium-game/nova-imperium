@@ -26,6 +26,12 @@
 //   node scripts/mutation-shards.ts numbers
 //        prints the shard numbers of the plan in MUTATION_PLAN as a JSON
 //        list, 1 to the number of shards: the matrix of the shard jobs
+//   node scripts/mutation-shards.ts order
+//        prints the same numbers, the heaviest planned shard first (the
+//        file the plan wrote, reports/mutation-order.json), for a matrix
+//        that starts only some shards at a time (max-parallel of
+//        mutation.yml, #483): the long shard does not wait for a free slot;
+//        it fails unless they are exactly the numbers of MUTATION_PLAN
 //   node scripts/mutation-shards.ts weights <state> <report>
 //        takes the test time of every mutant the merged report ran into the
 //        weights of the state; a mutant without a time (a result Stryker
@@ -78,6 +84,7 @@ const REPORT = 'reports/mutation/mutation.json';
 const STATE = 'reports/mutation-state.json';
 const SHARD_CONFIG = 'reports/stryker-shard.config.json';
 const INCREMENTAL = 'reports/stryker-incremental.json';
+const ORDER = 'reports/mutation-order.json';
 
 /** The fields of a mutant the plan and the merge read. */
 export interface Mutant {
@@ -917,6 +924,7 @@ function plan(rebalance: boolean): number {
   if (rebalance)
     console.error('Rebalanced: every entry split anew, the last plan ignored');
   writeJson(STATE, { plan: shards, weights: slim(report) } satisfies State);
+  writeJson(ORDER, heaviestFirst(settled.load));
   console.error(
     `${files.length} files, ${shards.length} shards, weighed by ${source(state, report)}:`,
   );
@@ -939,6 +947,30 @@ function plan(rebalance: boolean): number {
   );
   console.log(JSON.stringify(shards));
   return 0;
+}
+
+/**
+ * The shard numbers (1-based) by their planned weight, the heaviest first;
+ * equal weights by number (#483).
+ */
+export function heaviestFirst(load: readonly number[]): number[] {
+  return load
+    .map((weight, index) => ({ weight, shard: index + 1 }))
+    .sort(
+      (left, right) => right.weight - left.weight || left.shard - right.shard,
+    )
+    .map((entry) => entry.shard);
+}
+
+/** Whether <order> holds each number of a plan of <shards> shards exactly once. */
+export function isOrderOf(order: unknown, shards: number): order is number[] {
+  return (
+    Array.isArray(order) &&
+    order.length === shards &&
+    [...order]
+      .sort((left, right) => left - right)
+      .every((shard, index) => shard === index + 1)
+  );
 }
 
 /** The numbers of the shards of a plan, 1 to its length (the matrix of the jobs). */
@@ -1026,6 +1058,17 @@ function mergeReports(out: string | undefined, inputs: string[]): number {
   return 0;
 }
 
+/** Prints the order the plan wrote, if it fits the plan in MUTATION_PLAN. */
+function printOrder(): number {
+  const order = readJson<unknown>(ORDER);
+  if (!isOrderOf(order, readPlan().length)) {
+    console.error(`${ORDER} is no order of the shards of MUTATION_PLAN.`);
+    return 1;
+  }
+  console.log(JSON.stringify(order));
+  return 0;
+}
+
 function main(): number {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'plan' && (args.length === 0 || args[0] === '--rebalance'))
@@ -1037,12 +1080,13 @@ function main(): number {
     console.log(JSON.stringify(shardNumbers(readPlan())));
     return 0;
   }
+  if (command === 'order') return printOrder();
   if (command === 'drop-static') {
     console.log(dropStatic());
     return 0;
   }
   console.error(
-    'Usage: mutation-shards.ts plan [--rebalance] | numbers | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
+    'Usage: mutation-shards.ts plan [--rebalance] | numbers | order | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
   );
   return 1;
 }

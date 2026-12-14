@@ -17,6 +17,8 @@ import {
   cuts,
   dropStatic,
   entryOf,
+  heaviestFirst,
+  isOrderOf,
   join,
   merge,
   type Mutant,
@@ -38,6 +40,17 @@ import {
 
 const stryker = JSON.parse(readFileSync('stryker.config.json', 'utf8'));
 const lines = (file: string) => readFileSync(file, 'utf8').split('\n').length;
+/** Runs the script in <folder> with MUTATION_PLAN set to <planText>. */
+const shardsCli = (folder: string, args: string[], planText = '') =>
+  spawnSync(
+    'node',
+    [joinPath(process.cwd(), 'scripts/mutation-shards.ts'), ...args],
+    {
+      cwd: folder,
+      encoding: 'utf8',
+      env: { ...process.env, MUTATION_PLAN: planText },
+    },
+  );
 const mutants = (n: number) => Array.from({ length: n }, () => ({}));
 const sum = (files: string[], w: Record<string, number>) =>
   files.reduce((total, f) => total + w[f]!, 0);
@@ -593,11 +606,8 @@ describe('mutation shards: the number of shards', () => {
   const workflow = (name: string): string =>
     readFileSync(`.github/workflows/${name}`, 'utf8');
   const plan = [['a.ts'], ['b.ts'], ['c.ts']];
-  const numbers = (env: string) =>
-    spawnSync('node', ['scripts/mutation-shards.ts', 'numbers'], {
-      encoding: 'utf8',
-      env: { ...process.env, MUTATION_PLAN: env },
-    });
+  const numbers = (planText: string) =>
+    shardsCli(process.cwd(), ['numbers'], planText);
 
   it('lists the numbers of the shards of a plan', () => {
     expect(shardNumbers(plan)).toEqual([1, 2, 3]);
@@ -625,10 +635,14 @@ describe('mutation shards: the number of shards', () => {
         'shard: ${{ fromJSON(needs.mutation-plan.outputs.shards',
       );
       expect(text).toContain('      shards: ${{ steps.plan.outputs.shards }}');
-      expect(text).toContain(
-        'shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts numbers)',
-      );
     }
+    expect(workflow('ci.yml')).toContain(
+      'shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts numbers)',
+    );
+    // the night starts 8 shards at a time: the heaviest first (#483)
+    expect(workflow('mutation.yml')).toContain(
+      'shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts order)',
+    );
     // the plan job of the CI may be skipped: its empty output keeps the matrix valid
     expect(workflow('ci.yml')).toContain(
       "fromJSON(needs.mutation-plan.outputs.shards || '[1]')",
@@ -636,10 +650,61 @@ describe('mutation shards: the number of shards', () => {
   });
 });
 
+describe('mutation shards: the order of the shard jobs (#483)', () => {
+  const workflow = readFileSync('.github/workflows/mutation.yml', 'utf8');
+  const folder = mkdtempSync(joinPath(tmpdir(), 'nova-order-'));
+  afterAll(() => rmSync(folder, { recursive: true, force: true }));
+  mkdirSync(joinPath(folder, 'reports'));
+  const plan = JSON.stringify([['a.ts'], ['b.ts'], ['c.ts']]);
+  const order = (written: unknown, planText = plan) => {
+    writeFileSync(
+      joinPath(folder, 'reports/mutation-order.json'),
+      JSON.stringify(written),
+    );
+    return shardsCli(folder, ['order'], planText);
+  };
+
+  it('puts the heaviest shard first, equal weights by number', () => {
+    expect(heaviestFirst([5, 9, 1, 9])).toEqual([2, 4, 1, 3]);
+    expect(heaviestFirst([2, 2, 2])).toEqual([1, 2, 3]);
+    expect(heaviestFirst([])).toEqual([]);
+  });
+
+  it('accepts only each number of the plan once', () => {
+    expect(isOrderOf([3, 1, 2], 3)).toBe(true);
+    expect(isOrderOf([10, 9, 8, 7, 6, 5, 4, 3, 2, 1], 10)).toBe(true);
+    expect(isOrderOf([1, 2], 3)).toBe(false);
+    expect(isOrderOf([1, 2, 2], 3)).toBe(false);
+    expect(isOrderOf([0, 1, 2], 3)).toBe(false);
+    expect(isOrderOf([1, 2, 3, 4], 3)).toBe(false);
+    expect(isOrderOf('[1,2,3]', 3)).toBe(false);
+    expect(isOrderOf([], 0)).toBe(true);
+  });
+
+  it('prints the written order for the matrix', () => {
+    const result = order([2, 3, 1]);
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual([2, 3, 1]);
+  });
+
+  it('fails on an order of another plan', () => {
+    expect(order([1, 2]).status).toBe(1);
+    expect(order([1, 2, 3], JSON.stringify([['a.ts']])).status).toBe(1);
+    expect(order({ shard: 1 }).status).toBe(1);
+  });
+
+  it('runs one night at a time, 8 shards at a time (owner, 2026-12-14)', () => {
+    expect(workflow).toContain(
+      'concurrency:\n  group: mutation-runs\n  cancel-in-progress: false\n',
+    );
+    expect(workflow).toContain('      max-parallel: 8\n');
+    expect(workflow.match(/max-parallel:/g)).toHaveLength(1);
+  });
+});
+
 describe('mutation shards: the plan on the command line (#902)', () => {
   const folder = mkdtempSync(joinPath(tmpdir(), 'nova-plan-'));
   afterAll(() => rmSync(folder, { recursive: true, force: true }));
-  const script = joinPath(process.cwd(), 'scripts/mutation-shards.ts');
   const files = [...Array(2 * SHARDS).keys()].map(
     (index) => `src/f${String(index).padStart(2, '0')}.ts`,
   );
@@ -675,16 +740,25 @@ describe('mutation shards: the plan on the command line (#902)', () => {
         },
       }),
     );
-    return spawnSync('node', [script, 'plan', ...args], {
-      cwd: folder,
-      encoding: 'utf8',
-    });
+    return shardsCli(folder, ['plan', ...args]);
   };
 
   it('keeps the last plan without --rebalance', () => {
     const result = plan();
     expect(result.status).toBe(0);
     expect(JSON.parse(result.stdout)).toEqual(last);
+  });
+
+  it('writes the order of the shard jobs: the heaviest first, the lightest last', () => {
+    expect(plan().status).toBe(0);
+    const written: unknown = JSON.parse(
+      readFileSync(joinPath(folder, 'reports/mutation-order.json'), 'utf8'),
+    );
+    expect(written).toEqual([
+      1,
+      ...[...Array(SHARDS - 2).keys()].map((index) => index + 3),
+      2,
+    ]);
   });
 
   it('splits every entry anew with --rebalance: two on every shard', () => {

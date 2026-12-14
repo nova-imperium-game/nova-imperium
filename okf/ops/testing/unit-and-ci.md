@@ -141,13 +141,22 @@ description: 'The rules of muffelblog this project follows, which pushes run the
   waiting; the second run cost 1.3 to 2.75 minutes of the critical path
   after the first. Two runs at once in one job fail (they share the
   generated files of `gen-features.ts`: 61 failures, measured).
-* **[V]** The nightly mutation run starts at most 14 shards at a time
-  (`max-parallel`, #483): GitHub Free runs 20 jobs at once and starts the
-  night schedules 12 to 16 hours late, in the day; with 18 shards at once
-  two pull requests waited 13 and 36 minutes. [U] The incremental night
-  keeps its time (its heavy shard starts at once, the rest take minutes);
-  a complete Sunday run waits longer, which is no part of the 6 h limit of
-  a job.
+* **[V]** The nightly mutation run started at most 14 shards at a time
+  (`max-parallel`, #483, 2026-12-12): GitHub Free runs 20 jobs at once and
+  starts the night schedules 12 to 16 hours late, in the day; with 18
+  shards at once two pull requests waited 13 and 36 minutes.
+* **[E]** One mutation run at a time, at most 8 shards at a time (owner,
+  2026-12-14, #483): after the change to 14, pull requests took 36 to 95
+  minutes while two runs (the weekday night and a run by hand, 28 jobs)
+  ran at once. `mutation.yml` has the concurrency group `mutation-runs`
+  (a second run waits; GitHub keeps only the newest waiting one) and
+  `max-parallel: 8`, which leaves 12 jobs for pull requests. The plan
+  writes `reports/mutation-order.json`, the shard numbers by planned
+  weight, the heaviest first; `mutation-shards.ts order` prints it as the
+  matrix, so the heaviest shard starts at once. Expected [U]: weekdays
+  about 1 h 40, Sunday (about 52 h of job time) about 8 to 9 h. The
+  release pull request's complete run in `ci.yml` is not in the group and
+  keeps 18 shards at once.
 * **[V]** Where the time goes (measured, #610, 2026-12-01): the E2E parts
   (8 to 10 minutes each), then lint, types, tests and build (3 to 4 minutes),
   and the waiting for a runner. The selection takes the parts away from the
