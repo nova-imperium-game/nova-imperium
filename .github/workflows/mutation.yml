@@ -30,6 +30,13 @@ on:
 permissions:
   contents: read
 
+# One mutation run at a time (owner, 2026-12-14, #483): a second waits until
+# the first ends. GitHub keeps one waiting run per group, the newest; an
+# older waiting one is cancelled.
+concurrency:
+  group: mutation-runs
+  cancel-in-progress: false
+
 jobs:
   mutation-plan:
     name: Mutation plan
@@ -92,7 +99,8 @@ jobs:
             plan=$(node scripts/mutation-shards.ts plan)
           fi
           echo "plan=$plan" >> "$GITHUB_OUTPUT"
-          shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts numbers)
+          # The heaviest shard first: only 8 run at a time (below).
+          shards=$(MUTATION_PLAN="$plan" node scripts/mutation-shards.ts order)
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
           echo "full=$FULL" >> "$GITHUB_OUTPUT"
       # The new plan and the weights it used, for the gate job.
@@ -112,8 +120,11 @@ jobs:
       fail-fast: false
       # GitHub Free runs 20 jobs at a time, and GitHub starts this schedule
       # many hours late, in the day: 18 shards at once left pull requests
-      # waiting up to 30 minutes (#483, 2026-12-12). 14 leave room for one.
-      max-parallel: 14
+      # waiting up to 30 minutes, two runs at once (28 jobs) up to 95
+      # (#483). At most 8 shards at a time and one run at a time (owner,
+      # 2026-12-14) leave 12 jobs for pull requests; the matrix lists the
+      # heaviest shard first, so it starts at once.
+      max-parallel: 8
       matrix:
         shard: ${{ fromJSON(needs.mutation-plan.outputs.shards) }}
     steps:
