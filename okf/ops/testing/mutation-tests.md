@@ -251,6 +251,38 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   the entries `bc`, `dstar`, `bs`, `colony` of the features, 440 to 510 s each
   with 10 or 11 static mutants.
 
+* **[E]** The order of the test files in a mutation run (owner, 2026-12-15,
+  #483): `scripts/mutation-test-order.ts` is the `sequence.sequencer` of
+  `vitest.stryker.config.ts`. For each run it puts first the test files that
+  killed a static mutant of the run's mutated file (Stryker's `related`) in
+  the last report of the shard (`MUTATION_TEST_ORDER_REPORT`, the incremental
+  file, set by `mutation.yml` and the sharded job of `ci.yml`), most kills
+  first, then every other file from the smallest to the largest; without the
+  report only by size. Which tests run and the gate do not change: Stryker
+  stops a mutant at its first failing test (bail 1), so the order only
+  decides how long a killed mutant takes, and a surviving mutant still runs
+  every related test. Why (measured 2026-12-14): Vitest's own order runs the
+  longest and largest files first. The complete run 49132660479 spent 2488 of
+  2907 shard-minutes of its mutation phase (86 %) on static mutants (they run
+  last); a static mutant runs the test files that import its file (vitest
+  `related`, on by default: median 121 of 748 test files, over 400 for 111
+  files, the core and the feature entries through the registries), and a
+  killed one paid for all slow files before its killer (`colony/entry.ts`:
+  about 950 tests and 113 s for each). Locally (`auth.ts` and
+  `colony/entry.ts`, concurrency 4) the static mutants took 1556 s in
+  Vitest's order, 361 s by size and 230 s with the killers first, with the
+  same status for every mutant. [U] The saving of a whole run is not
+  measured: two files, and the hints came from the same code. Stryker's
+  incremental mode keeps an old result unless the mutated file or a covering
+  test changed; a static mutant has no covering test, so `drop-static` stays.
+  The incremental run of 2026-12-14 (49350262174) on the same commit as the
+  complete run of 2026-12-13 ran 979 mutants again in 471 job-minutes with the
+  same result (one timeout became killed). Not done (owner's question, the
+  builder's assessment): a random part of the static mutants each night makes
+  the floors depend on the draw and gives no complete run as release proof;
+  skipping a static mutant whose import closure did not change is possible
+  but open.
+
 * **[V]** The expected time of a complete run (the builder, an estimate): the
   fixed cost of a shard is about 7 minutes (install, dry run); with 12 shards
   the job time of the collecting branch is about 861 + 6 × 7 = 903 minutes,

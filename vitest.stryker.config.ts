@@ -1,6 +1,7 @@
 import { configDefaults, defineConfig, mergeConfig } from 'vitest/config';
 import { readFileSync } from 'node:fs';
 import base from './vitest.base.ts';
+import MutationTestOrder from './scripts/mutation-test-order.ts';
 
 // The configuration Stryker runs the tests with (stryker.config.json,
 // `vitest.configFile`): the normal one, without the tests that compare the
@@ -8,7 +9,10 @@ import base from './vitest.base.ts';
 // reads the instrumented copy in its sandbox and fails in the initial dry run
 // (nightly run 47005464888). The list is `stryker.excluded` in ci-scope.json;
 // the normal suite (`pnpm test`, the CI) runs every one of them. It runs as one
-// project: the two projects of #483 are for the normal suite only.
+// project: the two projects of #483 are for the normal suite only. The test
+// files run in the order of scripts/mutation-test-order.ts: the last killers
+// of a static mutant's file first, then the smallest files; the order changes
+// how long a killed mutant takes, not which mutants are killed.
 const { stryker } = JSON.parse(readFileSync('ci-scope.json', 'utf8')) as {
   stryker: { excluded: string[] };
 };
@@ -19,6 +23,7 @@ export default mergeConfig(
     test: {
       include: ['src/**/*.test.ts'],
       exclude: [...configDefaults.exclude, ...stryker.excluded],
+      sequence: { sequencer: MutationTestOrder },
     },
   }),
 );

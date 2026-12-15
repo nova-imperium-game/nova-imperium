@@ -116,6 +116,11 @@ jobs:
     name: Mutation tests (complete, shard ${{ matrix.shard }} of ${{ strategy.job-total }})
     needs: mutation-plan
     runs-on: ubuntu-latest
+    # The test files that killed a static mutant of a file in the cached
+    # report of the shard run first for that file's mutants
+    # (scripts/mutation-test-order.ts); without the file only by size.
+    env:
+      MUTATION_TEST_ORDER_REPORT: ${{ github.workspace }}/reports/stryker-incremental.json
     strategy:
       fail-fast: false
       # GitHub Free runs 20 jobs at a time, and GitHub starts this schedule
