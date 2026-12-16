@@ -358,7 +358,7 @@ describe('mutation shards: properties of the stable plan', () => {
 });
 
 describe('mutation shards: the weights after a run', () => {
-  it('keeps place, kind and time of each mutant only', () => {
+  it('keeps place, kind, time and status of each mutant only', () => {
     const report: Report = {
       schemaVersion: '1.0',
       files: {
@@ -376,7 +376,11 @@ describe('mutation shards: the weights after a run', () => {
       },
     };
     expect(slim(report)).toStrictEqual({
-      files: { 'a.ts': { mutants: [at(1, { duration: 12, static: true })] } },
+      files: {
+        'a.ts': {
+          mutants: [at(1, { duration: 12, static: true, status: 'Killed' })],
+        },
+      },
     });
     expect(slim(undefined)).toEqual({ files: {} });
   });
@@ -405,12 +409,18 @@ describe('mutation shards: the weights after a run', () => {
     expect(reweigh(old, run)).toEqual({
       files: {
         'a.ts': {
-          mutants: [at(1, { duration: 99 }), at(2, { duration: 20 }), at(3)],
+          mutants: [
+            at(1, { duration: 99, status: 'Killed' }),
+            at(2, { duration: 20, status: 'Killed' }),
+            at(3, { status: 'NoCoverage' }),
+          ],
         },
         'new.ts': { mutants: [at(1, { duration: 4 })] },
       },
     });
-    expect(reweigh(undefined, run).files['a.ts']!.mutants[1]).toEqual(at(2));
+    expect(reweigh(undefined, run).files['a.ts']!.mutants[1]).toEqual(
+      at(2, { status: 'Killed' }),
+    );
   });
 
   it('finds the old time of a mutant whose lines moved by its kind, in order', () => {
