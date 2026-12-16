@@ -26,12 +26,15 @@
 //   node scripts/mutation-shards.ts numbers
 //        prints the shard numbers of the plan in MUTATION_PLAN as a JSON
 //        list, 1 to the number of shards: the matrix of the shard jobs
-//   node scripts/mutation-shards.ts order
-//        prints the same numbers, the heaviest planned shard first (the
-//        file the plan wrote, reports/mutation-order.json), for a matrix
+//   node scripts/mutation-shards.ts order [--incremental]
+//        prints the same numbers, the most costly shard first, for a matrix
 //        that starts only some shards at a time (max-parallel of
-//        mutation.yml, #483): the long shard does not wait for a free slot;
-//        it fails unless they are exactly the numbers of MUTATION_PLAN
+//        mutation.yml, #483), so the long shard does not wait for a free
+//        slot: the cost of a shard is the time of its mutants in the weights
+//        the plan wrote (reports/mutation-state.json); with --incremental
+//        only of the mutants an incremental run tests again (drop-static:
+//        static ones not killed, those without coverage). A mutant without
+//        a status (weights older than #483) counts with its whole time.
 //   node scripts/mutation-shards.ts weights <state> <report>
 //        takes the test time of every mutant the merged report ran into the
 //        weights of the state; a mutant without a time (a result Stryker
@@ -84,7 +87,6 @@ const REPORT = 'reports/mutation/mutation.json';
 const STATE = 'reports/mutation-state.json';
 const SHARD_CONFIG = 'reports/stryker-shard.config.json';
 const INCREMENTAL = 'reports/stryker-incremental.json';
-const ORDER = 'reports/mutation-order.json';
 
 /** The fields of a mutant the plan and the merge read. */
 export interface Mutant {
@@ -487,12 +489,13 @@ function slimmed(m: Mutant): Mutant {
     'replacement',
     'static',
     'duration',
+    'status',
   ] as const)
     if (m[field] !== undefined) Object.assign(kept, { [field]: m[field] });
   return kept;
 }
 
-/** The weights of a report: per file its mutants with place, kind and time only. */
+/** The weights of a report: per file its mutants with place, kind, time and status only. */
 export function slim(report: Report | undefined): Report {
   const files: Report['files'] = {};
   for (const [file, f] of Object.entries(report?.files ?? {}))
@@ -924,7 +927,6 @@ function plan(rebalance: boolean): number {
   if (rebalance)
     console.error('Rebalanced: every entry split anew, the last plan ignored');
   writeJson(STATE, { plan: shards, weights: slim(report) } satisfies State);
-  writeJson(ORDER, heaviestFirst(settled.load));
   console.error(
     `${files.length} files, ${shards.length} shards, weighed by ${source(state, report)}:`,
   );
@@ -962,15 +964,37 @@ export function heaviestFirst(load: readonly number[]): number[] {
     .map((entry) => entry.shard);
 }
 
-/** Whether <order> holds each number of a plan of <shards> shards exactly once. */
-export function isOrderOf(order: unknown, shards: number): order is number[] {
+/** Whether an incremental run tests the mutant again (withoutStatic drops its result). */
+export function runsAgain(mutant: Mutant): boolean {
   return (
-    Array.isArray(order) &&
-    order.length === shards &&
-    [...order]
-      .sort((left, right) => left - right)
-      .every((shard, index) => shard === index + 1)
+    mutant.status === 'NoCoverage' ||
+    (mutant.static === true && mutant.status !== 'Killed')
   );
+}
+
+/**
+ * The cost of each shard of a plan: the time of the mutants in its files
+ * and ranges in the weights; with <incremental> only of those an
+ * incremental run tests again, a mutant without a status with its whole
+ * time (#483). A file the weights do not know costs 0.
+ */
+export function shardCosts(
+  plan: readonly (readonly string[])[],
+  weights: Report,
+  incremental: boolean,
+): number[] {
+  const cost = costs(weights);
+  return plan.map((entries) => {
+    let total = 0;
+    for (const [file, ranges] of rangesOf(entries))
+      for (const mutant of weights.files[file]?.mutants ?? [])
+        if (
+          inside(mutant, ranges) &&
+          (!incremental || mutant.status === undefined || runsAgain(mutant))
+        )
+          total += cost.mutant(mutant);
+    return total;
+  });
 }
 
 /** The numbers of the shards of a plan, 1 to its length (the matrix of the jobs). */
@@ -1058,14 +1082,19 @@ function mergeReports(out: string | undefined, inputs: string[]): number {
   return 0;
 }
 
-/** Prints the order the plan wrote, if it fits the plan in MUTATION_PLAN. */
-function printOrder(): number {
-  const order = readJson<unknown>(ORDER);
-  if (!isOrderOf(order, readPlan().length)) {
-    console.error(`${ORDER} is no order of the shards of MUTATION_PLAN.`);
+/** Prints the shard numbers of MUTATION_PLAN, the most costly first. */
+function printOrder(args: readonly string[]): number {
+  if (args.length > 1 || (args.length === 1 && args[0] !== '--incremental')) {
+    console.error('Usage: mutation-shards.ts order [--incremental]');
     return 1;
   }
-  console.log(JSON.stringify(order));
+  const state = lastState();
+  if (!state) {
+    console.error(`${STATE} is no plan state: run plan first.`);
+    return 1;
+  }
+  const load = shardCosts(readPlan(), state.weights, args.length === 1);
+  console.log(JSON.stringify(heaviestFirst(load)));
   return 0;
 }
 
@@ -1080,13 +1109,13 @@ function main(): number {
     console.log(JSON.stringify(shardNumbers(readPlan())));
     return 0;
   }
-  if (command === 'order') return printOrder();
+  if (command === 'order') return printOrder(args);
   if (command === 'drop-static') {
     console.log(dropStatic());
     return 0;
   }
   console.error(
-    'Usage: mutation-shards.ts plan [--rebalance] | numbers | order | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
+    'Usage: mutation-shards.ts plan [--rebalance] | numbers | order [--incremental] | config <n> | merge <out> <report>... | weights <state> <report> | drop-static',
   );
   return 1;
 }

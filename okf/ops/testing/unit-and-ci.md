@@ -150,11 +150,19 @@ description: 'The rules of muffelblog this project follows, which pushes run the
   minutes while two runs (the weekday night and a run by hand, 28 jobs)
   ran at once. `mutation.yml` has the concurrency group `mutation-runs`
   (a second run waits; GitHub keeps only the newest waiting one) and
-  `max-parallel: 8`, which leaves 12 jobs for pull requests. The plan
-  writes `reports/mutation-order.json`, the shard numbers by planned
-  weight, the heaviest first; `mutation-shards.ts order` prints it as the
-  matrix, so the heaviest shard starts at once. Expected [U]: weekdays
-  about 1 h 40, Sunday (about 52 h of job time) about 8 to 9 h. The
+  `max-parallel: 8`, which leaves 12 jobs for pull requests.
+  `mutation-shards.ts order` lists the shards for the matrix, the most
+  costly first, so the long shard starts at once: the cost is the time of
+  a shard's mutants in the weights the plan wrote; an incremental night
+  (`order --incremental`) counts only what `drop-static` runs again
+  (static mutants not killed, mutants without coverage), so the weights
+  keep each mutant's status. Measured [M]: the first weekday night
+  (49655810615, 2026-12-15), still ordered by the complete weights, took
+  2 h 08; shards 13 (87 mutants run again, 65 min) and 10 (76, 60 min)
+  started 24 and 50 minutes after the first shard; the count run again follows
+  the time of a shard (13, 10, 4 the longest). Sunday, measured: a complete
+  run by hand (49529327203, 2026-12-15) was cancelled after 7 h 23 with 6
+  of 18 shards open, so it takes more than 9 h. The
   release pull request's complete run in `ci.yml` is not in the group and
   keeps 18 shards at once.
 * **[V]** Where the time goes (measured, #610, 2026-12-01): the E2E parts
