@@ -160,6 +160,18 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   test is seen on Sunday at the latest. The other options were Stryker
   concurrency 4 (D2), no static mutants at night (a weaker gate) and 3 h
   every night.
+* **[E]** The night runs Stryker with 4 test runners, not the 2 of
+  `stryker.config.json` (owner, 2026-12-16, #483): with one run at a time
+  and 8 shards at a time a complete run took more than 9 h (hand run
+  49529327203 cancelled after 7 h 23 with 6 of 18 shards open). Measured
+  [M] locally (Node 26, 4 cores, 16 GB, `--force`) on app.ts, bc/entry.ts,
+  economy.ts and fleet-actions.ts (1098 mutants): 102 minutes with 2, 53
+  with 4 (mutation phase 95 → 47, dry run about 6.5 each), every status
+  the same (96.72 %), at most 2.4 GB in use. On auth.ts and
+  colony/entry.ts (182 mutants) 23.9 → 17.5 minutes. Expected [U]: a
+  complete Sunday about 4 h. Not measured: the memory of a shard of 3 h
+  (#304) and the CPU of the GitHub runner. The pull request runs of
+  `ci.yml` keep 2.
 * **[V]** The nightly split anew is consistent with the stable shards of
   #141: their reason is the cache of each shard for the incremental runs;
   the nightly run tests every mutant (`--force`) and saves every shard's

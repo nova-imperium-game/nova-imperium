@@ -153,16 +153,21 @@ jobs:
           MUTATION_PLAN: ${{ needs.mutation-plan.outputs.plan }}
           SHARD: ${{ matrix.shard }}
         run: node scripts/mutation-shards.ts config "$SHARD"
+      # 4 test runners instead of the 2 of stryker.config.json (owner,
+      # 2026-12-16, #483): measured on app.ts, bc/entry.ts, economy.ts and
+      # fleet-actions.ts (1098 mutants, 4 cores), the mutation phase took 47
+      # instead of 95 minutes, every status the same, at most 2.4 GB of 16.
+      # Only the night: the runs of pull requests keep 2.
       - name: Complete run
         if: needs.mutation-plan.outputs.full == 'true'
-        run: pnpm test:mutation reports/stryker-shard.config.json --force
+        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4 --force
       # As the incremental job of ci.yml (#201, #371, #777).
       - name: Static mutants run again
         if: needs.mutation-plan.outputs.full != 'true'
         run: node scripts/mutation-shards.ts drop-static
       - name: Incremental run
         if: needs.mutation-plan.outputs.full != 'true'
-        run: pnpm test:mutation reports/stryker-shard.config.json
+        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-shard-${{ matrix.shard }}
