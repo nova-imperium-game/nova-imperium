@@ -1205,7 +1205,7 @@ describe('mutation shards: the incremental run in the workflows (#201)', () => {
     expect(step('Complete run')).toEqual([
       '      - name: Complete run',
       "        if: needs.mutation-plan.outputs.full == 'true'",
-      '        run: pnpm test:mutation reports/stryker-shard.config.json --force',
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4 --force',
     ]);
     // as the incremental job of ci.yml: the static results right before
     expect(step('Static mutants run again')).toEqual([
@@ -1216,7 +1216,7 @@ describe('mutation shards: the incremental run in the workflows (#201)', () => {
     expect(step('Incremental run')).toEqual([
       '      - name: Incremental run',
       "        if: needs.mutation-plan.outputs.full != 'true'",
-      '        run: pnpm test:mutation reports/stryker-shard.config.json',
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4',
     ]);
     expect(nightly.indexOf('      - name: Static mutants run again')).toBe(
       nightly.indexOf('      - name: Incremental run') - 3,
@@ -1264,7 +1264,19 @@ describe('mutation shards: the incremental run in the workflows (#201)', () => {
     expect(runs.filter((line) => !line.endsWith(' --force'))).toEqual([
       '        run: pnpm test:mutation reports/stryker-shard.config.json',
       '      - run: pnpm test:mutation reports/stryker-partial.config.json',
-      '        run: pnpm test:mutation reports/stryker-shard.config.json',
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4',
     ]);
+  });
+
+  it('runs 4 test runners at night only (owner, 2026-12-16, #483)', () => {
+    const concurrency = (name: string) =>
+      workflow(name).filter((line) => line.includes('--concurrency'));
+    expect(concurrency('mutation.yml')).toEqual([
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4 --force',
+      '        run: pnpm test:mutation reports/stryker-shard.config.json --concurrency 4',
+    ]);
+    // pull requests and the release pull request keep the configuration's 2
+    expect(concurrency('ci.yml')).toEqual([]);
+    expect(stryker.concurrency).toBe(2);
   });
 });
