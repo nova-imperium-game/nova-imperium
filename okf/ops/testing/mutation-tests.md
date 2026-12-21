@@ -168,9 +168,15 @@ description: 'Stryker mutation tests, the score that blocks, static mutants, the
   economy.ts and fleet-actions.ts (1098 mutants): 102 minutes with 2, 53
   with 4 (mutation phase 95 → 47, dry run about 6.5 each), every status
   the same (96.72 %), at most 2.4 GB in use. On auth.ts and
-  colony/entry.ts (182 mutants) 23.9 → 17.5 minutes. Expected [U]: a
-  complete Sunday about 4 h. Not measured: the memory of a shard of 3 h
-  (#304) and the CPU of the GitHub runner. The pull request runs of
+  colony/entry.ts (182 mutants) 23.9 → 17.5 minutes. Measured in CI [M]:
+  the first complete Sunday with 4 (50601650981, 2026-12-20) took 7 h 56,
+  not the 4 h expected: 2284 minutes of shard time against 3018 on
+  2026-12-13 with 2 (24 % less, not half), no runner lost, gate green. The
+  planned weights of the 18 shards were equal (12.43 million each), but the
+  shards took 66 to 254 minutes; the longest (shard 3, 84 entries) started
+  last, at +3 h 42. The incremental nights after #949 took 53, 51 and 87
+  minutes (2026-12-18, 19, 21; the first, 12-17, 2 h 30 with weights
+  still without a status). The pull request runs of
   `ci.yml` keep 2.
 * **[V]** The nightly split anew is consistent with the stable shards of
   #141: their reason is the cache of each shard for the incremental runs;
