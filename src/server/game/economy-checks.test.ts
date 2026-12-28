@@ -46,6 +46,7 @@ const BUILD_MESSAGES: Record<
 > = {
   off: 'Der Marktplatz ist in dieser Runde geschlossen.',
   locked: LOCKED,
+  moonbaseFirst: 'Baue zuerst die Mondzitadelle.',
   full: 'Keine freien Felder.',
   busy: 'Es wird bereits gebaut.',
   yardBusy: 'Die Schiffsschmiede arbeitet gerade.',

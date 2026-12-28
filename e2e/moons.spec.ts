@@ -11,6 +11,7 @@ import {
   expectShownPlace,
   logout,
   nav,
+  openAllRows,
   register,
   seed,
   uniqueName,
@@ -45,6 +46,12 @@ async function violations(page: Page): Promise<string[]> {
   return results.violations.map((v) => `${v.id}: ${v.help}`);
 }
 
+/** The row of a building in the list „Gebäude“, by its name. */
+const building = (page: Page, title: RegExp): Locator =>
+  page
+    .locator('.item')
+    .filter({ has: page.locator('.nm', { hasText: title }) });
+
 /** Switches to the own moon in the planet list. */
 async function chooseMoon(page: Page, name: string): Promise<void> {
   const selector = page.getByLabel('Aktiver Planet');
@@ -57,7 +64,7 @@ test.describe('moons (#53)', () => {
   test('the admin puts a moon at a planet in the player record; every player sees it and opens its actions', async ({
     page,
   }) => {
-    const w = watch(page);
+    const { problems } = watch(page);
     const pilot = uniqueName('MondPilot');
     const boss = uniqueName('MondAdmin');
     await register(page, pilot);
@@ -130,13 +137,13 @@ test.describe('moons (#53)', () => {
     await expect(
       page.getByLabel('Zielart').locator('option[value=moon]'),
     ).toBeEnabled();
-    expect(w.problems).toEqual([]);
+    expect(problems).toEqual([]);
   });
 
   test('a moon is its own entry „<Name> (Mond)“ with 1 field, 3 more per Mondzitadelle, its buildings only and no base income', async ({
     page,
   }) => {
-    const w = watch(page);
+    const { problems } = watch(page);
     const name = uniqueName('Mondherr');
     await register(page, name);
     seed({
@@ -190,9 +197,11 @@ test.describe('moons (#53)', () => {
       /^Warp-Tor/,
     ]);
     // By its name: the Auspex-Phalanx names the Mondzitadelle as its requirement.
-    const citadel = page
-      .locator('.item')
-      .filter({ has: page.locator('.nm', { hasText: /^Mondzitadelle/ }) });
+    const citadel = building(page, /^Mondzitadelle/);
+    // The only field is kept for it (owner, 2026-12-28).
+    const robots = building(page, /^Servitorenschmiede/);
+    await expect(robots).toContainText('Baue zuerst die Mondzitadelle');
+    await expect(robots.getByRole('button', { name: 'Bauen' })).toHaveCount(0);
     await expect(citadel).toContainText('20.000');
     await expect(citadel).toContainText('40.000');
     await citadel.getByRole('button', { name: 'Bauen' }).click();
@@ -210,13 +219,56 @@ test.describe('moons (#53)', () => {
     await expect(page.locator('tr', { hasText: 'Grundeinkommen' })).toHaveText(
       /^Grundeinkommen\s*0\s*0\s*0\s*0\s*$/,
     );
-    expect(w.problems).toEqual([]);
+    expect(problems).toEqual([]);
+  });
+
+  test('a moon whose only field another building took tears it down and builds the Mondzitadelle', async ({
+    page,
+  }) => {
+    const { problems } = watch(page);
+    const name = uniqueName('Festgebaut');
+    await register(page, name);
+    const stock = { m: 1e6, c: 1e6, d: 1e6 };
+    /** The buildings of the moon with these levels and a free queue. */
+    const buildingsWith = async (levels: Record<string, number>) => {
+      seed({ name, moon: { name: 'Luna', b: levels, bq: null, res: stock } });
+      await page.reload();
+      await chooseMoon(page, 'Luna');
+      await nav(page, 'buildings');
+    };
+    await buildingsWith({ robot: 1 });
+    await openAllRows(page);
+    await expect(page.locator('#fields')).toHaveText('Felder: 1 / 1');
+    const citadel = building(page, /^Mondzitadelle/);
+    await expect(citadel).toContainText('Keine freien Felder.');
+    const robots = building(page, /^Servitorenschmiede/);
+    await robots.getByRole('button', { name: 'Zurückbauen' }).click();
+    const dialog = page.locator('#modal');
+    await expect(dialog).toContainText(
+      'Servitorenschmiede: Rückbau auf Stufe 0',
+    );
+    await dialog.getByRole('button', { name: 'Zurückbauen' }).click();
+    await expect(robots).toContainText('Rückbau auf Stufe 0');
+
+    // The demolition is done: the field is free, for the Mondzitadelle only.
+    await buildingsWith({});
+    await expect(page.locator('#fields')).toHaveText('Felder: 0 / 1');
+    await expect(robots).toContainText('Baue zuerst die Mondzitadelle');
+    await citadel.getByRole('button', { name: 'Bauen' }).click();
+    await expect(citadel).toContainText('Ausbau auf Stufe 1');
+    // The Mondzitadelle itself is never torn down.
+    await buildingsWith({ moonbase: 1 });
+    await expect(page.locator('#fields')).toHaveText('Felder: 1 / 4');
+    await expect(page.getByRole('button', { name: 'Zurückbauen' })).toHaveCount(
+      0,
+    );
+    expect(problems).toEqual([]);
   });
 
   test('a Verlegung flies from the planet to its own moon and lands there', async ({
     page,
   }) => {
-    const w = watch(page);
+    const { problems } = watch(page);
     const name = uniqueName('MondFlug');
     await register(page, name);
     seed({ name, moon: {}, ships: { sc: 2 }, res: { m: 0, c: 0, d: 10000 } });
@@ -246,13 +298,13 @@ test.describe('moons (#53)', () => {
         .locator('tr')
         .filter({ has: page.locator('input.fs'), hasText: 'Frachtläufer' }),
     ).toContainText('2');
-    expect(w.problems).toEqual([]);
+    expect(problems).toEqual([]);
   });
 
   test('a battle at a planet with a big Trümmerfeld reports the moon chance', async ({
     page,
   }) => {
-    const w = watch(page);
+    const { problems } = watch(page);
     const a = uniqueName('MondSturm');
     const b = uniqueName('MondZiel');
     await register(page, b);
@@ -284,13 +336,13 @@ test.describe('moons (#53)', () => {
       'Es entstand ein Trümmerfeld mit 0 Adamant und 300 Psikristall.',
     );
     await expect(battle).toContainText('Mondchance: 1 %');
-    expect(w.problems).toEqual([]);
+    expect(problems).toEqual([]);
   });
 
   test('the moon on the Sternenkarte opens its actions on a phone @phone', async ({
     page,
   }) => {
-    const w = watch(page);
+    const { problems } = watch(page);
     const a = uniqueName('MondHandy');
     const b = uniqueName('MondNachbar');
     await register(page, b);
@@ -316,6 +368,6 @@ test.describe('moons (#53)', () => {
     ).toBeLessThanOrEqual(page.viewportSize()!.width);
     await mark.tap();
     await expect(moonRow(page)).toHaveCount(0);
-    expect(w.problems).toEqual([]);
+    expect(problems).toEqual([]);
   });
 });

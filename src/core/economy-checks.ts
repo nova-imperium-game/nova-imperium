@@ -18,7 +18,7 @@ import {
 } from './catalog.ts';
 import { colonyRules, researchRefused } from './colony-limit.ts';
 import { afford, lvlCost, maxAfford, reqMissing } from './economy.ts';
-import { fieldsFull } from './fields.ts';
+import { fieldsFull, keptForMoonbase } from './fields.ts';
 import { hasLab, labUpgrading, waitsForLab } from './lab.ts';
 import { energyShort } from './research.ts';
 import type { Planet, ResearchState, Universe } from './types.ts';
@@ -38,7 +38,8 @@ export const holding = <T extends string>(
 /**
  * Why the next level of a building cannot start on a place: it cannot stand
  * there (#53), the round does not offer it (the Handelsposten while the
- * marketplace is off, #442), its requirements are missing, no field is free (#51), the
+ * marketplace is off, #442), its requirements are missing, the only field of
+ * a moon is kept for the Mondzitadelle, no field is free (#51), the
  * build queue runs, it waits for the orders of the shipyard (#48) or for
  * the running research, the energy production is short (#51), or the
  * place cannot pay it.
@@ -47,6 +48,7 @@ export type BuildError =
   | 'place'
   | 'off'
   | 'locked'
+  | 'moonbaseFirst'
   | 'full'
   | 'busy'
   | 'yardBusy'
@@ -72,6 +74,7 @@ export function buildErrors(
     place: !buildable(key, p.kind),
     off: !entryOffered(key, u),
     locked: reqMissing(def, p, r).length > 0,
+    moonbaseFirst: keptForMoonbase(p, key),
     full: fieldsFull(p, u),
     busy: !!p.bq,
     yardBusy: waitsForYard(p, key),

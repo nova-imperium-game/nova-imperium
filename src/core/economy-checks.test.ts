@@ -63,6 +63,21 @@ describe('buildErrors', () => {
     expect(buildErrors(last, idle, 'crystal', U)).toEqual([]);
   });
 
+  it('keeps the only field of a moon for the Mondzitadelle', () => {
+    const moon = (levels: Planet['b']) => here({ kind: 'moon', b: levels });
+    for (const building of ['robot', 'smetal', 'scrystal', 'sdeut'])
+      expect(buildErrors(moon({}), idle, building, U), building).toEqual([
+        'moonbaseFirst',
+      ]);
+    expect(buildErrors(moon({ moonbase: 0 }), idle, 'robot', U)).toEqual([
+      'moonbaseFirst',
+    ]);
+    expect(buildErrors(moon({}), idle, 'moonbase', U)).toEqual([]);
+    expect(buildErrors(moon({ moonbase: 1 }), idle, 'robot', U)).toEqual([]);
+    // A planet has no such rule.
+    expect(buildErrors(here(), idle, 'robot', U)).toEqual([]);
+  });
+
   it('waits for the build queue, the shipyard (#48) and the lab', () => {
     expect(
       buildErrors(here({ bq: queue('metal') }), idle, 'crystal', U),
@@ -113,6 +128,7 @@ describe('buildErrors', () => {
     expect(buildErrors(moon, idle, 'nanite', U)).toEqual<BuildError[]>([
       'place',
       'locked',
+      'moonbaseFirst',
       'full',
       'busy',
       'yardBusy',
@@ -120,6 +136,7 @@ describe('buildErrors', () => {
     ]);
     expect(buildErrors(moon, researching(), 'lab', U)).toEqual<BuildError[]>([
       'place',
+      'moonbaseFirst',
       'full',
       'busy',
       'labBusy',
@@ -180,8 +197,8 @@ describe('researchErrors', () => {
   });
 
   it('refuses a level whose energy production is short (#49)', () => {
-    const big = lab({ b: { lab: 12, solar: 58 } });
-    expect(researchErrors(big, idle, 'graviton', U)).toEqual(['noEnergy']);
+    const large = lab({ b: { lab: 12, solar: 58 } });
+    expect(researchErrors(large, idle, 'graviton', U)).toEqual(['noEnergy']);
     const sunny = lab({ b: { lab: 12, solar: 59 } });
     expect(researchErrors(sunny, idle, 'graviton', U)).toEqual([]);
   });
@@ -335,6 +352,7 @@ describe('the order of the codes', () => {
   const BUILD_ORDER: readonly BuildError[] = [
     'place',
     'locked',
+    'moonbaseFirst',
     'full',
     'busy',
     'yardBusy',

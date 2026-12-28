@@ -11,7 +11,7 @@
 import { BUILD, SILO } from './catalog.ts';
 import { afford, buildTime, lvlCost } from './economy.ts';
 import { holding } from './economy-checks.ts';
-import { maxFields, usedFields } from './fields.ts';
+import { addsFields, maxFields, usedFields } from './fields.ts';
 import { waitsForLab } from './lab.ts';
 import type { RoundGroup, RoundSetting, SettingExplain } from './round.ts';
 import type { Cost, Planet, Queue, ResearchState, Universe } from './types.ts';
@@ -125,8 +125,8 @@ export const timeOf = (u: Universe): number =>
   u[roundSettings[1].key] as number;
 
 /**
- * Why a level cannot be torn down: on a moon (out of scope of #202, the
- * Mondzitadelle never), no level stands, a level without it would leave the
+ * Why a level cannot be torn down: the Mondzitadelle never (owner,
+ * 2026-11-13; every other building of a moon can be since 2026-12-28), no level stands, a level without it would leave the
  * planet with more used fields than it has (the Weltenschmiede, D5), the
  * build queue runs, the building is in use (the shipyard builds, the lab
  * researches, D5), the places left in the Raketenkrypta would be fewer
@@ -199,7 +199,7 @@ export function demolitionErrors(
     refundOf(u),
   );
   return holding<DemolitionError>({
-    place: p.kind === 'moon',
+    place: p.kind === 'moon' && addsFields(key),
     none: level < 1,
     fields: level > 0 && overflows(p, key, u),
     busy: !!p.bq,
