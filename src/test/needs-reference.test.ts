@@ -2,7 +2,9 @@
 // asks the checks of the economy (#214, F18, owner 2026-11-16): a property
 // test on generated places compares today's `needState` with the reference
 // below, `needState` of src/core/requirements.ts as it was before, copied
-// unchanged but for the names and the `export` keywords.
+// unchanged but for the names and the `export` keywords. One change on
+// purpose (owner, 2026-12-28): the only field of a moon is kept for the
+// Mondzitadelle.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, buildable, RES } from '../core/catalog.ts';
@@ -51,6 +53,18 @@ function busyReason(n: Need, p: Planet, r: ResearchState): string | undefined {
   return undefined;
 }
 
+/** The generated moons may hold a Weltenschmiede, which adds fields too. */
+function fieldReason(building: string, shown: Places) {
+  const { here } = shown;
+  const kept =
+    here.kind === 'moon' &&
+    building !== 'moonbase' &&
+    !here.b.moonbase &&
+    !here.b.terraformer;
+  if (kept) return 'Baue zuerst die Mondzitadelle';
+  return fieldsFull(here, shown.cfg) ? 'Keine freien Felder' : undefined;
+}
+
 function refNeedState(n: Need, pl: Places): NeedState {
   const p = pl.here;
   const def = defOf(n.kind, n.key)!;
@@ -65,8 +79,8 @@ function refNeedState(n: Need, pl: Places): NeedState {
   const missing = reqMissing(def, p, pl.research);
   if (missing.length)
     return { ...base, reason: `braucht ${missing.join(', ')}` };
-  if (n.kind === 'b' && fieldsFull(p, pl.cfg))
-    return { ...base, reason: 'Keine freien Felder' };
+  const noField = n.kind === 'b' ? fieldReason(n.key, pl) : undefined;
+  if (noField) return { ...base, reason: noField };
   const short = energyShort(def, level, p, pl.cfg, pl.research.research) > 0;
   if (!afford(p, cost) || short)
     return {
@@ -173,6 +187,7 @@ describe('the list of requirements against the code before (F18)', () => {
       'nur auf einem Mond baubar',
       'auf einem Mond nicht baubar',
       'braucht',
+      'Baue zuerst die Mondzitadelle',
       'Keine freien Felder',
       'zu wenig',
       'Es wird bereits geforscht',

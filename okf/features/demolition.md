@@ -7,8 +7,9 @@ description: Tearing down one building level at a time for a refund factor from 
 # Demolition of buildings
 
 Issue #202, part of the Classic features (#222). The owner's answers of
-2026-11-16 to D1 to D7. Moons are out of scope of the issue, and the
-Mondzitadelle cannot be torn down ([Moons](/features/moons.md)).
+2026-11-16 to D1 to D7. Moons were out of scope of the issue; since
+2026-12-28 a moon tears down too, all but the Mondzitadelle
+([Moons](/features/moons.md)).
 
 # Decisions
 
@@ -89,13 +90,16 @@ Mondzitadelle cannot be torn down ([Moons](/features/moons.md)).
   refusals for a building in use: „Die Raketenkrypta lagert zu viele
   Raketen.“ The button „Zurückbauen“ stays visible and the confirmation
   shows the text instead of its button, as for the shipyard that builds.
-* **[V]** Not on a moon (out of scope of #202) and not without a level: the
-  interface never offers it, and the server refuses such a request with
-  „Ungültig.“, as every request the interface never sends. The rule is the
-  kind of the place, not a list of keys, so it holds for every building of a
-  moon: the Mondbasis, the Auspex-Phalanx and the Warp-Tor
-  ([Moons](/features/moons.md), #230) are refused alike, and the tests go
-  over every building that stands on a moon.
+* **[E]** On a moon too (owner, 2026-12-28; before, no building of a moon
+  could be torn down): a moon whose only field another building had taken
+  could never build its Mondzitadelle, so its owner must be able to tear
+  that building down. **[V]** It holds for every building of a moon but the
+  Mondzitadelle (`addsFields` in `src/core/fields.ts`), also when the
+  Mondzitadelle stands: Mondzitadelle 1 with its 4 fields all used is the
+  same dead end.
+* **[V]** Not the Mondzitadelle and not without a level: the interface never
+  offers it, and the server refuses such a request with „Ungültig.“, as
+  every request the interface never sends.
 * **[V]** The check is `demolitionErrors` in `src/core/demolition.ts`
   (codes `place`, `none`, `fields`, `busy`, `yardBusy`, `labBusy`, `siloBusy`, `cost`,
   in this order; patterns, section 7); the server
@@ -106,7 +110,7 @@ Mondzitadelle cannot be torn down ([Moons](/features/moons.md)).
   (`src/client/logic/demolition.ts`, kept equal by
   `src/test/demolition-texts.test.ts`). The audit entry is that of
   building (planet, key, the new level, the due time).
-* **[E]** (owner, 2026-11-18) The row of a building with a level on a planet shows a small
+* **[E]** (owner, 2026-11-18) The row of a building with a level shows a small
   button „Zurückbauen“ below its action while the build queue is free. It
   opens a confirmation: „<Name>: Rückbau auf Stufe N“, the owner's
   sentence, „Rückbau-Dauer: <Dauer>“ and the buttons „Zurückbauen“ and
@@ -151,7 +155,7 @@ Mondzitadelle cannot be torn down ([Moons](/features/moons.md)).
 # Tests
 
 * Unit: `src/core/demolition.test.ts` (settings, moves, time, order,
-  every refusal, no demolition on any moon, the Warp-Tor included, the end
+  every refusal, on a moon all but the Mondzitadelle, the end
   in `settle`), `src/core/round.test.ts` (the registry),
   `src/core/universe.test.ts`,
   `src/core/endzeit.test.ts` (the gift and a demolition),
@@ -164,9 +168,25 @@ Mondzitadelle cannot be torn down ([Moons](/features/moons.md)).
   „Rückbau“ as its second marked change, and the generated states of
   `src/test/catalog-list-reference.test.ts` hold demolitions.
 * Server: `src/server/game/demolition.test.ts` (the action, D1 to D7, the
-  refusals, a building of a moon, the Warp-Tor too, the cancel, the points,
+  refusals, the buildings of a moon, a blocked moon freed, the cancel, the points,
   the settings in „Neue Runde“ and the universe settings),
   `src/server/game/round.test.ts` (the live rows).
 * Upgrade: `src/server/db/upgrades/20261117T0921-demolition.test.ts`.
 * E2E: `e2e/demolition.spec.ts`, desktop and phone, with axe on the
   confirmation (`e2e/seed.ts` ends a running order with `finishBuild`).
+
+## Abuse potential
+
+Checked for the demolition on moons (2026-12-28):
+
+* Resources: the refund, its time and its price are those of a planet; at
+  the most (+100 %) a level gives back what it cost, so a round trip of
+  building and tearing down gains nothing. The refund lands on the moon,
+  where it can be raided.
+* Warp-Tor: the cooldown is stored at the moon, not at the building, and
+  counts on while the Warp-Tor is torn down and built again. A round trip
+  shortens nothing.
+* Mondbruch: tearing down before an attack saves only the refund, takes the
+  build queue and its time, and is possible on a planet too.
+* The field kept for the Mondzitadelle is checked on the server, so a request
+  the interface does not offer blocks no moon either.

@@ -10,7 +10,6 @@ okf/features/changelog.md
 okf/features/colonization.md
 okf/features/debris.md
 okf/features/defense-ion-plasma-domes.md
-okf/features/demolition.md
 okf/features/deploy.md
 okf/features/endzeit.md
 okf/features/error-log.md

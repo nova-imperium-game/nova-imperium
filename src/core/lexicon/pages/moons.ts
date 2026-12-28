@@ -119,7 +119,7 @@ const fieldsSection = (): PageSection =>
     'fields',
     'Felder und Gebäude',
     say(
-      'Ein Mond hat {start} Feld, gleich wie groß er ist, und die Zusatzfelder des Universums gelten für ihn nicht. Mehr Felder bringt die [[moonbase|Mondzitadelle]]: Jede Stufe schafft {gain} Felder, von denen sie selbst eines belegt. Auf einem Mond lassen sich nur diese Gebäude errichten: {buildings}.',
+      'Ein Mond hat {start} Feld, gleich wie groß er ist, und die Zusatzfelder des Universums gelten für ihn nicht. Mehr Felder bringt die [[moonbase|Mondzitadelle]]: Jede Stufe schafft {gain} Felder, von denen sie selbst eines belegt. Sie ist deshalb immer das erste Gebäude eines Mondes. Auf einem Mond lassen sich nur diese Gebäude errichten: {buildings}.',
       {
         start: number(MOON_FIELDS),
         gain: number(BUILD.moonbase?.fields ?? 0),

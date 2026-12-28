@@ -31,7 +31,7 @@ export const DEMOLITION_NOTE: Readonly<Record<DemolitionError, string>> = {
   cost: 'Der Zehnte reicht nicht aus.',
 };
 
-/** The codes that hide the button: a moon, no level, a running order (the row shows it). */
+/** The codes that hide the button: the Mondzitadelle, no level, a running order (the row shows it). */
 const HIDDEN: ReadonlySet<DemolitionError> = new Set(['place', 'none', 'busy']);
 
 /** Whether a building row offers „Zurückbauen“; a refusal is named in the confirmation. */

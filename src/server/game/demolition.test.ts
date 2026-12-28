@@ -160,20 +160,47 @@ describe('a demolition (#202)', () => {
     ).toThrow('Ungültig.');
   });
 
-  it('never tears down a building of a moon, the Warp-Tor included (#53, #230)', () => {
-    const { ctx, u, p } = setup({ b: { metal: 1 } });
-    const moon = addMoon(ctx, p(), 1, ctx.now());
-    const b = { moonbase: 2, phalanx: 1, jumpgate: 3 };
-    ctx.planets.save({ ...moon, b, res: rich });
-    for (const key of Object.keys(b))
-      expect(() => demolish(ctx, u, { key, planet: moon.id }), key).toThrow(
-        'Ungültig.',
-      );
+  /** Anna's moon with these levels, rich, and what its actions do. */
+  function moonWith(levels: Record<string, number>) {
+    const game = setup({ b: { metal: 1 } });
+    const { id } = addMoon(game.ctx, game.p(), 1, game.ctx.now());
+    const stock = { m: 1e6, c: 1e6, d: 1e6 };
+    const place = () => game.ctx.planets.get(id)!;
+    game.ctx.planets.save({ ...place(), b: levels, res: stock });
+    const order = (building: string) => ({ key: building, planet: id });
+    return {
+      place,
+      stock,
+      raise: (building: string) => A.build(game.ctx, game.u, order(building)),
+      tear: (building: string) => demolish(game.ctx, game.u, order(building)),
+      finish: () => {
+        game.ctx.clock.t = place().bq!.end;
+      },
+    };
+  }
+
+  it('tears down every building of a moon but the Mondzitadelle (owner, 2026-12-28)', () => {
+    const levels = { moonbase: 2, robot: 1, phalanx: 1, jumpgate: 3 };
+    const kept = moonWith(levels);
+    expect(() => kept.tear('moonbase')).toThrow('Ungültig.');
     // Nothing changed: the levels stand, no order runs, nothing was paid.
-    const after = ctx.planets.get(moon.id)!;
-    expect(after.b).toEqual(b);
-    expect(after.bq).toBeNull();
-    expect(after.res).toEqual(rich);
+    expect(kept.place().b).toEqual(levels);
+    expect(kept.place().bq).toBeNull();
+    expect(kept.place().res).toEqual(kept.stock);
+    for (const building of ['robot', 'phalanx', 'jumpgate'])
+      expect(moonWith(levels).tear(building), building).toBeNull();
+  });
+
+  it('frees a moon whose only field another building took: demolition, then the Mondzitadelle', () => {
+    const moon = moonWith({ robot: 1 });
+    expect(() => moon.raise('moonbase')).toThrow('Keine freien Felder.');
+    moon.tear('robot');
+    moon.finish();
+    // The free field goes to nothing else.
+    expect(() => moon.raise('robot')).toThrow('Baue zuerst die Mondzitadelle.');
+    expect(moon.raise('moonbase')).toBeNull();
+    moon.finish();
+    expect(moon.raise('robot')).toBeNull();
   });
 
   it('refuses the Raketenkrypta below the places of its missiles, the queue counted, and removes nothing (#54, 2026-11-21)', () => {

@@ -69,7 +69,7 @@ e2e/marketplace.spec.ts 15
 e2e/missiles.spec.ts 37
 e2e/moon-chance.spec.ts 15
 e2e/moonbreak.spec.ts 15
-e2e/moons.spec.ts 30
+e2e/moons.spec.ts 28
 e2e/nanite-factory.spec.ts 13
 e2e/navigation.spec.ts 1
 e2e/new-round.spec.ts 7
@@ -1081,7 +1081,7 @@ src/server/game/colony-default.test.ts 21
 src/server/game/colony-limit.test.ts 63
 src/server/game/colony-limit.ts 8
 src/server/game/context.ts 21
-src/server/game/demolition.test.ts 109
+src/server/game/demolition.test.ts 104
 src/server/game/demolition.ts 10
 src/server/game/determinism.test.ts 44
 src/server/game/diagnostics.ts 14

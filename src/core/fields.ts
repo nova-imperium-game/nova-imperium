@@ -85,6 +85,25 @@ export function maxFields(
   return fieldsOf(p.diameter) + u.extraFields + added;
 }
 
+/** Whether the levels of a building add fields (Mondzitadelle, Weltenschmiede). */
+export const addsFields = (building: string): boolean =>
+  (BUILD[building]?.fields ?? 0) > 0;
+
+/**
+ * Whether the only field of a moon is kept for its Mondzitadelle: any other
+ * first building would take it, and no field would ever follow (owner,
+ * 2026-12-28).
+ */
+export const keptForMoonbase = (
+  place: Pick<Planet, 'b' | 'kind'>,
+  building: string,
+): boolean =>
+  place.kind === 'moon' &&
+  !addsFields(building) &&
+  !Object.entries(place.b).some(
+    ([built, level]) => level > 0 && addsFields(built),
+  );
+
 /** Whether no field is free for another building level. */
 export function fieldsFull(
   p: FieldPlace,

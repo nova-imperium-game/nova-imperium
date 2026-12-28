@@ -310,7 +310,7 @@ describe('why a level cannot be torn down (D5)', () => {
     expect(codes({ b: { metal: 3 } }, 'metal')).toEqual([]);
   });
 
-  it('not on a moon, nor without a level', () => {
+  it('not the Mondzitadelle, nor without a level', () => {
     expect(codes({ kind: 'moon', b: { moonbase: 1 } }, 'moonbase')).toEqual([
       'place',
     ]);
@@ -318,7 +318,7 @@ describe('why a level cannot be torn down (D5)', () => {
     expect(codes({ b: { metal: 0 } }, 'metal')).toEqual(['none']);
   });
 
-  it('not on any moon: every building that stands on a moon, the Warp-Tor too, is refused as „place“', () => {
+  it('on a moon every building but the Mondzitadelle, also on a full moon (owner, 2026-12-28)', () => {
     const onMoon = Object.keys(PLACEMENT).filter((key) =>
       buildable(key, 'moon'),
     );
@@ -326,9 +326,10 @@ describe('why a level cannot be torn down (D5)', () => {
       expect.arrayContaining(['moonbase', 'phalanx', 'jumpgate']),
     );
     for (const key of onMoon)
-      expect(codes({ kind: 'moon', b: { [key]: 2 } }, key), key).toEqual([
-        'place',
-      ]);
+      for (const levels of [{ [key]: 1 }, { moonbase: 1, [key]: 3 }])
+        expect(codes({ kind: 'moon', b: levels }, key), key).toEqual(
+          key === 'moonbase' ? ['place'] : [],
+        );
   });
 
   it('not while the build queue runs', () => {
@@ -413,15 +414,15 @@ describe('why a level cannot be torn down (D5)', () => {
 
   it('with a negative factor not without the resources, as for building', () => {
     // −100 % of level 2 of the shipyard: 800 / 400 / 200.
-    const u = at(-100);
+    const priced = at(-100);
     const enough = { m: 800, c: 400, d: 200 };
-    expect(codes({ b: { yard: 2 }, res: enough }, 'yard', u)).toEqual([]);
+    expect(codes({ b: { yard: 2 }, res: enough }, 'yard', priced)).toEqual([]);
     for (const res of [
       { ...enough, m: 799 },
       { ...enough, c: 399 },
       { ...enough, d: 199 },
     ])
-      expect(codes({ b: { yard: 2 }, res }, 'yard', u)).toEqual(['cost']);
+      expect(codes({ b: { yard: 2 }, res }, 'yard', priced)).toEqual(['cost']);
     // A positive factor costs nothing.
     expect(
       codes({ b: { yard: 2 }, res: { m: 0, c: 0, d: 0 } }, 'yard', at(100)),
@@ -446,11 +447,15 @@ describe('why a level cannot be torn down (D5)', () => {
     expect(
       codes(
         { kind: 'moon', b: {}, bq, res: { m: 0, c: 0, d: 0 } },
-        'lab',
+        'moonbase',
         at(-100),
-        { rq },
       ),
-    ).toEqual(['place', 'none', 'busy', 'labBusy']);
+    ).toEqual(['place', 'none', 'busy']);
+    expect(codes({ bq }, 'lab', at(-100), { rq })).toEqual([
+      'none',
+      'busy',
+      'labBusy',
+    ]);
     expect(
       codes(
         {

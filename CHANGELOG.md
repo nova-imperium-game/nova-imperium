@@ -1,5 +1,11 @@
 # Neuigkeiten
 
+## Version 26.12.6 – 28.12.2026
+
+### Behoben
+
+- Monde: Das erste Gebäude ist jetzt immer die Mondzitadelle, damit kein Mond mehr ohne freie Felder festsitzt. Alle anderen Gebäude auf einem Mond lassen sich zurückbauen.
+
 ## Version 26.12.5 – 12.12.2026
 
 ### Neu
