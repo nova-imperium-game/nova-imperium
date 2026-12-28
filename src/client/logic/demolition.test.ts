@@ -47,13 +47,13 @@ describe('the button „Zurückbauen“ (#202)', () => {
         'moonbase',
       ),
     ).toBe(false);
-    // The Warp-Tor (#230) stands on a moon, so it is never offered either.
+    // Every other building of a moon is offered (owner, 2026-12-28).
     expect(
       canOfferDemolition(
         view({ kind: 'moon', b: { jumpgate: 1 } }),
         'jumpgate',
       ),
-    ).toBe(false);
+    ).toBe(true);
     const bq = { key: 'crystal', lvl: 1, start: 0, end: 9, cost: NONE };
     expect(canOfferDemolition(view({ b: { metal: 1 }, bq }), 'metal')).toBe(
       false,

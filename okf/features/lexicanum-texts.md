@@ -589,7 +589,7 @@ code and here in the same pull request.
 * **[V]** Table: „Durchmesser eines neuen Mondes“
 * **[V]** Table: „Mondchance | kleinster Mond in km | größter Mond in km“
 * **[V]** Heading: „Felder und Gebäude“
-* **[V]** Text: „Ein Mond hat 1 Feld, gleich wie groß er ist, und die Zusatzfelder des Universums gelten für ihn nicht. Mehr Felder bringt die Mondzitadelle: Jede Stufe schafft 3 Felder, von denen sie selbst eines belegt. Auf einem Mond lassen sich nur diese Gebäude errichten: Servitorenschmiede, Orbitale Schiffsschmiede, Adamant-Gewölbe, Psikristall-Reliquiar, Promethium-Zisterne, Mondzitadelle, Auspex-Phalanx, Warp-Tor.“
+* **[V]** Text: „Ein Mond hat 1 Feld, gleich wie groß er ist, und die Zusatzfelder des Universums gelten für ihn nicht. Mehr Felder bringt die Mondzitadelle: Jede Stufe schafft 3 Felder, von denen sie selbst eines belegt. Sie ist deshalb immer das erste Gebäude eines Mondes. Auf einem Mond lassen sich nur diese Gebäude errichten: Servitorenschmiede, Orbitale Schiffsschmiede, Adamant-Gewölbe, Psikristall-Reliquiar, Promethium-Zisterne, Mondzitadelle, Auspex-Phalanx, Warp-Tor.“
 * **[V]** Formula: „Felder des Mondes = 1 + 3 · Stufe der Mondzitadelle“
 * **[V]** Heading: „Auspex-Phalanx“
 * **[V]** Text: „Die Auspex-Phalanx steht nur auf einem Mond. Ihre Reichweite wächst im Quadrat der Stufe, gezählt in Systemen der eigenen Galaxie. Ein Scan kostet 5.000 Promethium und zeigt alle Flüge von und zu einem fremden Planeten in Reichweite: Schiffe, Herkunft, Ziel und Ankunft, aber keine Ladung. Ein Mond lässt sich nicht scannen, und der gescannte Spieler erfährt nichts davon.“
@@ -639,7 +639,7 @@ code and here in the same pull request.
 * **[V]** Text: „Ein Gebäude lässt sich um eine Stufe zurückbauen, jeweils eine Stufe je Auftrag. Der Rückbau läuft in der Bauschleife des Planeten und nimmt einen Teil der Bauzeit der Stufe in Anspruch. Ist der Erstattungsfaktor der Runde positiv, bekommst du diesen Anteil der Kosten der Stufe zurück, sobald der Rückbau fertig ist. Ist er negativ, kostet der Rückbau diesen Anteil schon beim Start, und du musst ihn bezahlen können. In dieser Runde beträgt der Faktor 50 % und der Rückbau 50 % der Bauzeit. Der Admin legt beides für die Runde fest.“
 * **[V]** Formula: „Erstattung bei positivem Faktor = ⌊Kosten der Stufe · Faktor ÷ 100⌋, nach dem Rückbau“
 * **[V]** Formula: „Kosten bei negativem Faktor = ⌊Kosten der Stufe · |Faktor| ÷ 100⌋, beim Start“
-* **[V]** Text: „Der Faktor reicht von -100 % bis 100 %. Zurückbauen geht nicht auf einem Mond, nicht ohne Stufe und nicht, solange die Bauschleife des Planeten läuft. Auch nicht, solange das Gebäude gebraucht wird, also nicht, wenn die Schiffsschmiede Aufträge hat oder das Scholarium forscht, und nicht, wenn danach mehr Felder belegt wären, als der Planet hat, wie bei der Weltenschmiede. Die Raketenkrypta lässt sich nicht zurückbauen, wenn ihre Plätze danach für die Raketen nicht mehr reichen, die Raketen in der Schiffsschmiede mitgezählt; dann baust du erst Raketen ab. Die Punkte der Highscore sinken um die Kosten der zurückgebauten Stufe.“
+* **[V]** Text: „Der Faktor reicht von -100 % bis 100 %. Auf einem Mond lässt sich alles zurückbauen außer der Mondzitadelle. Zurückbauen geht nicht ohne Stufe und nicht, solange die Bauschleife des Planeten läuft. Auch nicht, solange das Gebäude gebraucht wird, also nicht, wenn die Schiffsschmiede Aufträge hat oder das Scholarium forscht, und nicht, wenn danach mehr Felder belegt wären, als der Planet hat, wie bei der Weltenschmiede. Die Raketenkrypta lässt sich nicht zurückbauen, wenn ihre Plätze danach für die Raketen nicht mehr reichen, die Raketen in der Schiffsschmiede mitgezählt; dann baust du erst Raketen ab. Die Punkte der Highscore sinken um die Kosten der zurückgebauten Stufe.“
 * **[V]** Keywords: Planet, Felder, Platz, Temperatur, abreißen
 
 ### Kolonien und Planetengrenze (`rule-colonies`)
@@ -1176,7 +1176,7 @@ is reported in the options.
 * **[V]** Text: „Dir fehlt noch eine Stufe, um Kogitator-Doktrin zu bekommen: Scholarium steht auf Stufe 0 und müsste Stufe 1 haben.“
 * **[V]** Text: „Ohne Förderstätten kommt auf diesem Planeten nur die Grundmenge herein, 100 Adamant und 50 Psikristall je Stunde. Die Adamant-Tiefbohrung und der Psikristall-Steinbruch fördern mehr (Produktion, Energie und Lager).“
 * **[V]** Stand: „Dein Stand: Planeten: 1 · Flotten unterwegs: 0 · Punkte: 0“
-* **[V]** Text: „Auf diesem Mond sind alle Felder belegt (Felder: 1). Die Mondzitadelle schafft weitere Felder (Monde).“
+* **[V]** Text: „Auf diesem Mond sind alle Felder belegt (Felder: 1). Baue eine Gebäudestufe zurück, dann ist wieder Platz für die Mondzitadelle, die weitere Felder schafft (Monde).“ While the demolition is off in the round, the text stays the one before 2026-12-28, without the tearing down.
 * **[V]** Text: „Dir fehlt noch eine Stufe, um Orbitale Schiffsschmiede zu bekommen: Servitorenschmiede steht auf Stufe 1 und müsste Stufe 2 haben.“
 * **[V]** Text: „Dir fehlt noch eine Stufe, um Auspex-Phalanx zu bekommen: Mondzitadelle steht auf Stufe 0 und müsste Stufe 1 haben.“
 * **[V]** Keywords: Ziele, nächste, Ratschlag, Hinweis, Empfehlung

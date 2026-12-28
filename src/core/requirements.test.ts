@@ -100,8 +100,8 @@ describe('unmet requirements', () => {
   });
 
   it('keep the first „via“ of an indirect requirement', () => {
-    const h = home();
-    const list = unmetRequirements(UNIT.hf!.req, places(h, R()));
+    const base = home();
+    const list = unmetRequirements(UNIT.hf!.req, places(base, R()));
     expect(list.find((n) => n.key === 'lab')).toMatchObject({
       level: 2,
       via: 'Adamant-Panzerung',
@@ -328,7 +328,13 @@ describe('need state', () => {
       reason: 'auf einem Mond nicht baubar',
       cost: [200, 400, 200],
     });
-    expect(needState(need('robot', 'b'), places(moon, R())).ready).toBe(true);
+    // The only field of a moon is for the Mondzitadelle (owner, 2026-12-28).
+    expect(needState(need('robot', 'b'), places(moon, R()))).toMatchObject({
+      ready: false,
+      reason: 'Baue zuerst die Mondzitadelle',
+    });
+    const built = { ...moon, b: { moonbase: 1 } };
+    expect(needState(need('robot', 'b'), places(built, R())).ready).toBe(true);
     const planet = colony({ b: {}, res: rich });
     expect(needState(need('moonbase', 'b'), places(planet, R()))).toEqual({
       ready: false,

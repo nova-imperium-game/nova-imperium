@@ -16,7 +16,9 @@
   // so it is not drawn here). And one of #189, the phone layer: the switch
   // between the four lists, the filter, the phase of every row, the fold
   // button, the time line marked and the short label of a level button; the
-  // CSS shows them on a phone only. Do not change it otherwise.
+  // CSS shows them on a phone only. And one of the owner (2026-12-28): the
+  // only field of a moon is kept for the Mondzitadelle, and every other
+  // building of a moon offers „Zurückbauen“. Do not change it otherwise.
   import type { Readable } from 'svelte/store';
   import { BUILD, buildable, SILO } from '../../core/catalog.ts';
   import { siloUse } from '../../core/yard.ts';
@@ -76,6 +78,13 @@
         return status !== 'running' && status !== 'missing';
       }).length,
   );
+
+  /** The only field of a moon is for the Mondzitadelle (2026-12-28). */
+  const kept = (v: V, key: string): boolean =>
+    v.P.kind === 'moon' &&
+    !BUILD[key]?.fields &&
+    !v.P.b.moonbase &&
+    !v.P.b.terraformer;
 
   /** The energy production a level needs (Weltenschmiede, #51), if any. */
   function energyCost(v: V, key: string, level: number) {
@@ -220,6 +229,8 @@
           <button class="small red" data-act="cancelBuild">Abbrechen</button>
         {:else if status === 'missing'}
           <span class="req">Das Wissen ist noch verschlossen</span>
+        {:else if kept($viewState, key)}
+          <span class="req">Baue zuerst die Mondzitadelle</span>
         {:else if status === 'queueBusy'}
           <span class="dim">Bauschleife belegt</span>
         {:else if status === 'yardBusy'}
@@ -246,8 +257,9 @@
             </button>
           {/if}
         {/if}
-        <!-- #202: „Zurückbauen“ on a planet, with a level and a free queue. -->
-        {#if P.kind === 'planet' && level > 0 && !P.bq}
+        <!-- #202: „Zurückbauen“ on a planet, with a level and a free queue;
+             on a moon (2026-12-28) all but the Mondzitadelle. -->
+        {#if (P.kind === 'planet' || !def.fields) && level > 0 && !P.bq}
           <br /><button class="small" data-act="demolish" data-k={key}>
             Zurückbauen
           </button>

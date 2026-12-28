@@ -92,6 +92,16 @@ model of places (#119, O11) and fields (#51, [Planet fields](/features/fields.md
   the third, #230, below). The texts and the abbreviation of the Warp-Tor
   are [E] since 2026-11-17 (below).
 
+* **[E]** The Mondzitadelle is the first building of every moon, and a moon
+  that is already blocked can tear its building down (owner, 2026-12-28):
+  before, any other building could take the only field, and the moon was a
+  dead end for good. **[V]** While no Mondzitadelle stands, `buildErrors`
+  refuses every other building with the code `moonbaseFirst`
+  (`keptForMoonbase` in `src/core/fields.ts`), „Baue zuerst die
+  Mondzitadelle.“; tearing down is in
+  [Demolition](/features/demolition.md). With the demolition switched off in
+  the round a blocked moon stays blocked.
+
 ## Decided for the first pull request (moons and Mondzitadelle)
 
 The owner's answers to the open questions of the first build (owner,
@@ -431,7 +441,8 @@ the [E] of the Warp-Tor above (owner, 2026-11-13, confirmed 2026-11-16 in
     mode without a change here. The jump goes between own moons only, so
     the protection of a target (`vacationProtects`) does not apply.
   * #202 demolition (`claude/demolition`): no demolition on a moon, so the
-    Warp-Tor cannot be torn down.
+    Warp-Tor could not be torn down; since 2026-12-28 it can be, and the
+    ready time of the moon stays.
 * **[E]** Cooldown (owner, 2026-11-17, #230): the minutes of the cooldown
   table are divided by the universe speed, so a faster universe cools
   faster. The server stores the ready time, and the countdown of the view

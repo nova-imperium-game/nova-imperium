@@ -12,6 +12,7 @@ import {
   researchErrors,
 } from './economy-checks.ts';
 import { lvlCost, reqMissing } from './economy.ts';
+import { MOONBASE_FIRST } from './moonbase-texts.ts';
 import { CLOSED } from './market-text.ts';
 import { text } from './text.ts';
 import type {
@@ -160,6 +161,12 @@ function refusedHere(
   return build && errors.includes('off') ? CLOSED : null;
 }
 
+/** Why no field is there for a building level (#51): kept for the Mondzitadelle, or none free. */
+function fieldReason(errors: readonly string[]): string | null {
+  if (errors.includes('moonbaseFirst')) return MOONBASE_FIRST;
+  return errors.includes('full') ? 'Keine freien Felder' : null;
+}
+
 /**
  * Whether the next level can start now and why not, in the order of the
  * list (#64): the place, the requirements, the fields, the price and the
@@ -189,9 +196,8 @@ export function needState(n: Need, pl: Places): NeedState {
       ...base,
       reason: `braucht ${reqMissing(def, p, pl.research).join(', ')}`,
     };
-  // Every building level takes a field (#51).
-  if (errors.includes('full'))
-    return { ...base, reason: 'Keine freien Felder' };
+  const noField = fieldReason(errors);
+  if (noField) return { ...base, reason: noField };
   const short = errors.includes('noEnergy');
   if (errors.includes('cost') || short)
     return {

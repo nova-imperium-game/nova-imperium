@@ -11,6 +11,7 @@ import { BASE_INCOME } from '../components/produces.ts';
 import { colonyRules, limitReached, planetLimit } from '../colony-limit.ts';
 import { caps, production } from '../economy.ts';
 import { fieldsFull, maxFields } from '../fields.ts';
+import { demolitionOn } from '../social.ts';
 import { fleetSlots } from '../flight.ts';
 import { unmetRequirements } from '../requirements.ts';
 import type { Requirements } from '../types.ts';
@@ -67,13 +68,16 @@ function store(s: Known): Hint[] {
 /** Every field is used: no building level can be added. */
 function fields(s: Known): Hint[] {
   const { planet } = s.own;
+  const moonText = demolitionOn(s.round)
+    ? 'Auf diesem Mond sind alle Felder belegt (Felder: {fields}). Baue eine Gebäudestufe zurück, dann ist wieder Platz für die [[moonbase|Mondzitadelle]], die weitere Felder schafft ([[rule-moons]]).'
+    : 'Auf diesem Mond sind alle Felder belegt (Felder: {fields}). Die [[moonbase|Mondzitadelle]] schafft weitere Felder ([[rule-moons]]).';
   if (!fieldsFull(planet, s.u)) return [];
   return [
     {
       id: planet.kind === 'moon' ? 'fields-moon' : 'fields',
       text:
         planet.kind === 'moon'
-          ? 'Auf diesem Mond sind alle Felder belegt (Felder: {fields}). Die [[moonbase|Mondzitadelle]] schafft weitere Felder ([[rule-moons]]).'
+          ? moonText
           : 'Auf diesem Planeten sind alle Felder belegt (Felder: {fields}), und keine weitere Gebäudestufe lässt sich bauen. Die [[terraformer|Weltenschmiede]] schafft Felder, oder gründe eine Kolonie ([[faq-colony]]).',
       values: { fields: number(maxFields(planet, s.u) ?? 0) },
     },

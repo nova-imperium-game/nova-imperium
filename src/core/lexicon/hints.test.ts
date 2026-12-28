@@ -86,6 +86,13 @@ describe('the hints of the own state', () => {
     const moon = planet({ kind: 'moon', diameter: 1000, b: { robot: 1 } });
     expect(ids(state(moon))).toContain('fields-moon');
     expect(ids(state(moon))).not.toContain('fields');
+    // The way out (owner, 2026-12-28), unless the round has no demolition.
+    const said = (shown: LexState) =>
+      words(hintsOf(shown).find((hint) => hint.id === 'fields-moon')!);
+    const blocked = state(moon);
+    expect(said(blocked)).toContain('Baue eine Gebäudestufe zurück');
+    const round = { ...blocked.round, demolitionOn: 0 };
+    expect(said({ ...blocked, round })).toContain('schafft weitere Felder');
     // A planet without a field limit is never full.
     expect(
       ids(state(planet({ unlimited: true, b: { metal: 500 } }))),

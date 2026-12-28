@@ -20,6 +20,7 @@ import {
   type ResearchError,
   researchErrors,
 } from '../../core/economy-checks.ts';
+import { MOONBASE_FIRST } from '../../core/moonbase-texts.ts';
 import { cancelOrder as takeOutOrder } from '../../core/cancel-order.ts';
 import { type ExplainMode, storedMode } from '../../core/explain.ts';
 import { isLevelMode, type LevelMode } from '../../core/level-overview.ts';
@@ -160,6 +161,7 @@ export const BUILD_ERROR: Readonly<
   // The Handelsposten while the marketplace is off (#442, the text of the marketplace).
   off: CLOSED,
   locked: LOCKED,
+  moonbaseFirst: `${MOONBASE_FIRST}.`,
   // Every building level takes a field (#51).
   full: 'Keine freien Felder.',
   ...BUILD_BUSY_REFUSAL,

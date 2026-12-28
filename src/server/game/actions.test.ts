@@ -1055,9 +1055,13 @@ describe('moons and the Mondzitadelle (#53)', () => {
   it('has 1 field plus 3 per Mondzitadelle level, without the extra fields', () => {
     const { ctx, u, m } = withMoon();
     ctx.admin.saveUniverse({ ...ctx.admin.universe(), extraFields: 50 });
-    // The one field takes the first Mondzitadelle level.
-    expect(A.build(ctx, u, { key: 'robot', planet: m().id })).toBeNull();
-    ctx.clock.t = m().bq!.end;
+    // The one field is for the first Mondzitadelle level (owner, 2026-12-28).
+    expect(() => A.build(ctx, u, { key: 'robot', planet: m().id })).toThrow(
+      'Baue zuerst die Mondzitadelle.',
+    );
+    expect(m().bq).toBeNull();
+    // A moon from before that rule: another building took the field.
+    ctx.planets.save({ ...m(), b: { robot: 1 } });
     expect(() => A.build(ctx, u, { key: 'moonbase', planet: m().id })).toThrow(
       'Keine freien Felder.',
     );
@@ -1072,7 +1076,7 @@ describe('moons and the Mondzitadelle (#53)', () => {
   });
 
   it('checks the place before the queue and the requirements', () => {
-    const { ctx, u, m } = withMoon();
+    const { ctx, u, m } = withMoon({ moonbase: 1 });
     ctx.planets.save({
       ...m(),
       bq: { key: 'robot', lvl: 1, start: 0, end: 9e15, cost: [0, 0, 0] },

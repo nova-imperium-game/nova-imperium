@@ -26,6 +26,7 @@ import {
 } from '../../core/economy.ts';
 import { isDemolition } from '../../core/demolition.ts';
 import { type OrderError, orderErrors } from '../../core/economy-checks.ts';
+import { MOONBASE_FIRST } from '../../core/moonbase-texts.ts';
 import { activeDrive, shipSpeed } from '../../core/flight.ts';
 import { researchNote } from '../../core/colony-limit.ts';
 import { hasLab } from '../../core/lab.ts';
@@ -289,6 +290,7 @@ export const BUILD_WAITS: Partial<Record<BuildState, Note>> = {
   busy: note('dim', BUILD_BUSY_NOTE.busy),
   yardBusy: note('dim', BUILD_BUSY_NOTE.yardBusy),
   labBusy: note('dim', BUILD_BUSY_NOTE.labBusy),
+  moonbaseFirst: note('req', MOONBASE_FIRST),
   full: note('req', 'Keine freien Felder.'),
 };
 
