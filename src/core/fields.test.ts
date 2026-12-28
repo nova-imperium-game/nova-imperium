@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { planet, seeded, sequence, U } from '../test/fixtures.ts';
+import { BUILD } from './catalog.ts';
 import {
+  addsFields,
   colonyDiameter,
   fieldRange,
   fieldsFull,
@@ -182,5 +184,14 @@ describe('used and maximal fields (#51)', () => {
     expect(fieldsFull({ ...p, b: { metal: 100, terraformer: 1 } }, U)).toBe(
       false,
     );
+  });
+});
+
+describe('which buildings add fields', () => {
+  it('are the Mondzitadelle and the Weltenschmiede, no other and no unknown one', () => {
+    const adding = Object.keys(BUILD).filter(addsFields);
+    expect(adding).toEqual(['terraformer', 'moonbase']);
+    // A place may hold a building the catalog does not know (any more).
+    expect(addsFields('unknown')).toBe(false);
   });
 });
