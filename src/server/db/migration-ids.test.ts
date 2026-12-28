@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import path from 'node:path';
 import Database from 'better-sqlite3';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   describeSchema,
@@ -318,10 +318,10 @@ describe('a database from before #213', () => {
   // It runs every migration up to 20 on generated data: seconds, and above
   // the default limit of five under the coverage of a mutation run (CI of
   // #306), so its own limit.
-  it('of version 20 with data keeps everything and records the 20 IDs', () => {
+  it('of version 20 with data keeps everything and records the 20 IDs', async () => {
     const through20 = throughNumber(20);
     const after20 = placeOf(20) + 1;
-    for (const plan of fc.sample(plansBefore(after20), {
+    for (const plan of await fc.sample(plansBefore(after20), {
       numRuns: 5,
       seed: 213,
     })) {

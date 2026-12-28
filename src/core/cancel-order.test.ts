@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DEF, SHIPS, UNIT } from './catalog.ts';
 import { cancelOrder } from './cancel-order.ts';
@@ -112,8 +112,8 @@ describe('cancelling an order of the shipyard (#258)', () => {
     expect(empty.sqT).toBeNull();
   });
 
-  it('gives back exactly what the order paid, for any unit and count', () => {
-    fc.assert(
+  it('gives back exactly what the order paid, for any unit and count', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...Object.keys(UNIT)),
         fc.integer({ min: 1, max: 5000 }),

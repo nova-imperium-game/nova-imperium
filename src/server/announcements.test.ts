@@ -1,6 +1,6 @@
 // The name of a deleted account in the admin's server messages (#590).
 import { describe, expect, it } from 'vitest';
-import fastCheck from 'fast-check';
+import * as fastCheck from 'fast-check';
 import {
   ANNOUNCEMENT_TITLE,
   ANNOUNCEMENT_TOPIC,
@@ -84,8 +84,8 @@ describe('withoutName (#590)', () => {
     expect(withoutName('a-a-a', 'a-a')).toBe(`${DELETED_PLAYER}-a`);
   });
 
-  it('leaves a text without the name alone, and an empty name changes nothing', () => {
-    fastCheck.assert(
+  it('leaves a text without the name alone, and an empty name changes nothing', async () => {
+    await fastCheck.assert(
       fastCheck.property(fastCheck.string(), (text) => {
         expect(withoutName(text, '')).toBe(text);
         const without = text.replaceAll(/q/gi, '');

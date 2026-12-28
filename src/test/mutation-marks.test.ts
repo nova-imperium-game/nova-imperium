@@ -233,9 +233,9 @@ describe('the command', () => {
 });
 
 describe('a directive of a comment line in linear time (#367)', () => {
-  it('is read as the expression with `.*?` before `\\s*$` read it', () => {
+  it('is read as the expression with `.*?` before `\\s*$` read it', async () => {
     const OLD = /^[\s*]*Stryker\s+((?:disable|restore)\b.*?)\s*$/i;
-    sameOn(
+    await sameOn(
       [
         'Stryker',
         'stryker',

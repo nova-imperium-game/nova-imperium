@@ -8,7 +8,7 @@
 // does not show (normalize() of markup.ts); hand-built cases reach the rare
 // branches and the shapes older versions stored, and a marks test shows that
 // the cases reach every branch.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { PlanetActivity } from '../core/activity.ts';
 import { BUILD, DEF, RES, SHIPS, UNIT } from '../core/catalog.ts';
@@ -785,11 +785,17 @@ const RUNS = 100;
  * by every test that needs it.
  */
 let sample: Record<'battle' | 'spy' | 'survey', Report[]> | undefined;
-function SAMPLE(): Record<'battle' | 'spy' | 'survey', Report[]> {
+async function SAMPLE(): Promise<
+  Record<'battle' | 'spy' | 'survey', Report[]>
+> {
   if (!sample) {
-    const draw = (arb: fc.Arbitrary<Report>): Report[] =>
+    const draw = (arb: fc.Arbitrary<Report>): Promise<Report[]> =>
       fc.sample(arb, { seed: 330, numRuns: RUNS });
-    sample = { battle: draw(battle), spy: draw(spy), survey: draw(survey) };
+    sample = {
+      battle: await draw(battle),
+      spy: await draw(spy),
+      survey: await draw(survey),
+    };
   }
   return sample;
 }
@@ -804,9 +810,10 @@ const same = (r: Report, label: string): void => {
 describe('The bodies of the reports against the HTML before #330', () => {
   it.each(['battle', 'spy', 'survey'] as const)(
     'renders the generated %s reports as before',
-    (kind) => {
-      expect(SAMPLE()[kind]).toHaveLength(RUNS);
-      SAMPLE()[kind].forEach((r, i) => same(r, `${kind} ${i}`));
+    async (kind) => {
+      const sampled = await SAMPLE();
+      expect(sampled[kind]).toHaveLength(RUNS);
+      sampled[kind].forEach((r, i) => same(r, `${kind} ${i}`));
     },
   );
 
@@ -814,10 +821,11 @@ describe('The bodies of the reports against the HTML before #330', () => {
     for (const [label, r] of HAND_BUILT) same(r, label);
   });
 
-  it('reaches every branch', () => {
+  it('reaches every branch', async () => {
+    const sampled = await SAMPLE();
     const seen = new Set<string>();
     const all = [
-      ...Object.values(SAMPLE()).flat(),
+      ...Object.values(sampled).flat(),
       ...HAND_BUILT.map(([, r]) => r),
     ];
     for (const r of all) {

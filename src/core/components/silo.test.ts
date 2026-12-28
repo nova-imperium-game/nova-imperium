@@ -1,7 +1,7 @@
 // Contract of the components `silo` and `missile` (okf/architecture/
 // patterns.md, section 12; #54): it runs for every entry that has one, so a
 // new silo or missile is checked without new test code.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ENTRIES } from '../../features/index.gen.ts';
 import {
@@ -45,8 +45,8 @@ describe('silo and missile: contract for every entry that has one', () => {
 
   it.each(MISSILES)(
     '%s: fits a whole number of pieces, never more than the free places allow',
-    (_, m) => {
-      fc.assert(
+    async (_, m) => {
+      await fc.assert(
         fc.property(fc.integer({ min: -50, max: 1000 }), (free) => {
           const n = fits(m, free);
           expect(Number.isInteger(n)).toBe(true);

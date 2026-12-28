@@ -630,9 +630,9 @@ describe('security hotfix: apply', () => {
 });
 
 describe('the key of a YAML line in linear time (#367)', () => {
-  it('is read as the expression with `[^:]*?` before `\\s*:` read it', () => {
+  it('is read as the expression with `[^:]*?` before `\\s*:` read it', async () => {
     const OLD = /^\s+(?:'([^']+)'|"([^"]+)"|([^\s'"#][^:]*?))\s*:/;
-    sameOn([' ', '\t', 'a', ':', "'", '"', '#', 'b c'], (line) => {
+    await sameOn([' ', '\t', 'a', ':', "'", '"', '#', 'b c'], (line) => {
       expect(yamlKey(line)).toBe(
         OLD.exec(line)
           ?.slice(1)

@@ -1,6 +1,6 @@
 // Contract of the component `consumes` (okf/architecture/patterns.md, section
 // 12; #114): it runs for every entry that has it.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { U } from '../../test/fixtures.ts';
 import { ENTRIES } from '../../features/index.gen.ts';
@@ -32,8 +32,8 @@ describe('consumes: contract for every entry that has it', () => {
 
   it.each(CONSUMERS)(
     '%s: every use is finite and never below 0, levels 0 to 60',
-    (_, consumes) => {
-      fc.assert(
+    async (_, consumes) => {
+      await fc.assert(
         fc.property(rateCtx(fc.integer({ min: 0, max: 60 })), (ctx) => {
           for (const r of RATES) {
             const rate = consumes[r]?.(ctx) ?? 0;
@@ -52,8 +52,8 @@ describe('consumes: contract for every entry that has it', () => {
     expect(stocks.length).toBeLessThanOrEqual(1);
   });
 
-  it.each(CONSUMERS)('%s: uses nothing at level 0', (_, consumes) => {
-    fc.assert(
+  it.each(CONSUMERS)('%s: uses nothing at level 0', async (_, consumes) => {
+    await fc.assert(
       fc.property(rateCtx(fc.constant(0)), (ctx) => {
         for (const r of RATES) expect(consumes[r]?.(ctx) ?? 0).toBe(0);
       }),

@@ -23,7 +23,7 @@
 // Where the old template put white space for its indentation (inside a
 // fieldset of the dialog and around a conditional field), the text of the
 // container is compared trimmed: it is no text a person sees.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   GIFT_MINUTES,
@@ -542,8 +542,8 @@ const HAND_BUILT: [string, () => V][] = [
 ];
 
 describe('Admin against the view before #118, bundle 7', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(adminState, ({ v, archived }) => {
         readArchive(archived ? 'list' : 'loading');
         expect(normalize(pageView(v))).toBe(normalize(admin(v)));
@@ -552,8 +552,8 @@ describe('Admin against the view before #118, bundle 7', () => {
     );
   });
 
-  it('keeps the text of every line, cell and button as before', () => {
-    fc.assert(
+  it('keeps the text of every line, cell and button as before', async () => {
+    await fc.assert(
       fc.property(adminState, ({ v, archived }) => {
         readArchive(archived ? 'error' : 'loading');
         expect(texts(pageView(v))).toEqual(texts(admin(v)));
@@ -650,11 +650,14 @@ const fresh = fc.constantFrom<Record<string, number>>(
 );
 
 const defaults = (): RoundRules =>
-  ({ number: 1, ...roundDefaults() }) as RoundRules;
+  ({
+    number: 1,
+    ...roundDefaults(),
+  }) as RoundRules;
 
 describe('the dialog „Neue Runde“ against the HTML before #118, bundle 7', () => {
-  it('renders the dialog as before', () => {
-    fc.assert(
+  it('renders the dialog as before', async () => {
+    await fc.assert(
       fc.property(rounds, fresh, (round, news) => {
         expect(normalize(dialogView(round, ROUND_SETTINGS, news))).toBe(
           normalize(roundDialog(round, ROUND_SETTINGS, news)),
@@ -664,8 +667,8 @@ describe('the dialog „Neue Runde“ against the HTML before #118, bundle 7', (
     );
   });
 
-  it('keeps the text of every line, cell and button as before', () => {
-    fc.assert(
+  it('keeps the text of every line, cell and button as before', async () => {
+    await fc.assert(
       fc.property(rounds, fresh, (round, news) => {
         expect(dialogTexts(dialogView(round, ROUND_SETTINGS, news))).toEqual(
           dialogTexts(roundDialog(round, ROUND_SETTINGS, news)),
@@ -808,8 +811,8 @@ describe('the dialog „Neue Runde“ against the HTML before #118, bundle 7', (
 });
 
 describe('the dialog „Endzeit einläuten“ against the HTML before #118, bundle 7', () => {
-  it('renders the dialog as before', () => {
-    fc.assert(
+  it('renders the dialog as before', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -5, max: 10_000 }), (minutes) => {
         expect(normalize(endzeitDialogView(minutes))).toBe(
           normalize(endzeitDialog(minutes)),

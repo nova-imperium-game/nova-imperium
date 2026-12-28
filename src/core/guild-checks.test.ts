@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   applyError,
@@ -335,8 +335,8 @@ describe('properties', () => {
   const place = fc.oneof(fc.nat(30), fc.constant(Infinity));
   const rights = fc.subarray(ALL);
 
-  it('never lets a member act on a rank at or above its own', () => {
-    fc.assert(
+  it('never lets a member act on a rank at or above its own', async () => {
+    await fc.assert(
       fc.property(place, rights, fc.nat(3), (at, own, i) => {
         const a = actor(at, own, at === 0);
         const rank = RANKS[i]!;
@@ -350,8 +350,8 @@ describe('properties', () => {
     );
   });
 
-  it('never assigns a rank holding a right the actor lacks', () => {
-    fc.assert(
+  it('never assigns a rank holding a right the actor lacks', async () => {
+    await fc.assert(
       fc.property(place, rights, fc.nat(3), place, (at, own, i, member) => {
         const rank = RANKS[i]!;
         const ok =

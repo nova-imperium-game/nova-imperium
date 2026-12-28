@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { GuildRight } from '../../core/guild-ranks.ts';
 import { deleteAccount } from '../delete-account.ts';
@@ -233,10 +233,10 @@ const CHAT_SLICE = 3;
 const CHAT_SLICES = Array.from({ length: CHAT_RUNS / CHAT_SLICE }, (_, i) => i);
 let lengths: number[] | undefined;
 /** The lengths of the property (seed 169, 12 runs), generated once. */
-function LENGTHS(): number[] {
+async function LENGTHS(): Promise<number[]> {
   if (!lengths) {
     const out: number[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 560 }), (n) => {
         out.push(n);
       }),
@@ -319,20 +319,22 @@ describe('messages (#169)', () => {
   // Up to 12 runs of 560 real actions: the 12 lengths of the seed 169 are
   // generated once and taken in slices of three, one test each, so that no
   // test needs more than a few hundred actions.
-  it('takes the lengths of the property from one sample', () => {
-    expect(LENGTHS()).toHaveLength(CHAT_RUNS);
+  it('takes the lengths of the property from one sample', async () => {
+    const sampled = await LENGTHS();
+    expect(sampled).toHaveLength(CHAT_RUNS);
     expect(
       CHAT_SLICES.flatMap((i) =>
-        LENGTHS().slice(i * CHAT_SLICE, (i + 1) * CHAT_SLICE),
+        sampled.slice(i * CHAT_SLICE, (i + 1) * CHAT_SLICE),
       ),
-    ).toEqual(LENGTHS());
+    ).toEqual(sampled);
   });
 
   it.each(CHAT_SLICES)(
     'never keeps more than 500 messages and always the newest (property), slice %i',
-    (slice) => {
+    async (slice) => {
+      const sampled = await LENGTHS();
       const caseDb = caseDatabase();
-      for (const n of LENGTHS().slice(
+      for (const n of sampled.slice(
         slice * CHAT_SLICE,
         (slice + 1) * CHAT_SLICE,
       )) {

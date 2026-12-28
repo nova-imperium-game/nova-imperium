@@ -1,6 +1,6 @@
 // The daily reward of #220: the minutes of the day of the round, the median
 // of all players' hourly production and the reward from both.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   counted,
@@ -46,8 +46,8 @@ describe('the day of the round', () => {
     expect(roundDay(START, 1_000_000)).toBe(1);
   });
 
-  it('rises by one with every day of the reward (property)', () => {
-    fc.assert(
+  it('rises by one with every day of the reward (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 4e12 }),
         fc.integer({ min: 0, max: DAY - 1 }),
@@ -110,7 +110,7 @@ describe('the minutes of the day of the round', () => {
     expect(rewardMinutes(365)).toBe(90);
   });
 
-  it('rises from 30 to 90, steep at first and then flatter (property)', () => {
+  it('rises from 30 to 90, steep at first and then flatter (property)', async () => {
     const all = Array.from({ length: 40 }, (_, i) => rewardMinutes(i + 1));
     for (const [i, m] of all.entries()) {
       expect(Number.isInteger(m)).toBe(true);
@@ -118,7 +118,7 @@ describe('the minutes of the day of the round', () => {
       expect(m).toBeLessThanOrEqual(90);
     }
     expect(all[1]! - all[0]!).toBeGreaterThan(all[29]! - all[28]!);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 30, max: 1e6 }), (d) => {
         expect(rewardMinutes(d)).toBe(90);
       }),
@@ -142,8 +142,8 @@ describe('the median', () => {
     expect(values).toEqual([3, 1, 2]);
   });
 
-  it('lies between the values and halves them (property)', () => {
-    fc.assert(
+  it('lies between the values and halves them (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: -1e6, max: 1e6 }), { minLength: 1 }),
         (values) => {
@@ -200,14 +200,14 @@ describe('the production of the players', () => {
     ).toEqual([2.5, 55, 4]);
   });
 
-  it('keeps the sum of all production (property)', () => {
+  it('keeps the sum of all production (property)', async () => {
     const planet = fc.record({
       owner: fc.constantFrom('a', 'b', 'c', 'd'),
       m: fc.integer({ min: 0, max: 1e6 }),
       c: fc.integer({ min: 0, max: 1e6 }),
       d: fc.integer({ min: -1e5, max: 1e6 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(planet), (planets) => {
         const players = playerOutputs(planets);
         expect(players).toHaveLength(new Set(planets.map((p) => p.owner)).size);
@@ -237,9 +237,9 @@ describe('the daily reward', () => {
     expect(dailyReward([0.5, 60, -0.1], 1)).toEqual([0, 30, 0]);
   });
 
-  it('grows with the day and the production and has no cap (property)', () => {
+  it('grows with the day and the production and has no cap (property)', async () => {
     const rate = fc.integer({ min: 0, max: 1e7 });
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.tuple(rate, rate, rate),
         fc.integer({ min: 1, max: 60 }),

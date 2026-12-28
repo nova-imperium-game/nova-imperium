@@ -21,7 +21,7 @@
 // activity in the report too. An Auspex-Erkundung without ships is refused
 // with the text of the Sternenkarte since F12 of #214 (owner, 2026-11-21),
 // written here on its own as well.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { battle } from '../../core/battle.ts';
 import { type Debris, debrisOf, isEmpty } from '../../core/debris.ts';
@@ -1257,12 +1257,12 @@ describe(
   'missions as strategies (#116) against the code before',
   { timeout: 60_000 },
   () => {
-    it('arrive and come home bit for bit, with the same random draws', () => {
+    it('arrive and come home bit for bit, with the same random draws', async () => {
       let fields = 0;
       let rolled = 0;
       let formed = 0;
       let written = 0;
-      fc.assert(
+      await fc.assert(
         fc.property(worlds, flights, (w, x) => {
           // N is today's code; arrive and comeHome are the reference above.
           const { peaks, ...today } = fly(w, x, N.arrive, N.comeHome);
@@ -1288,8 +1288,8 @@ describe(
       expect(written).toBeGreaterThan(0);
     });
 
-    it('send with the same answers, messages and changes', () => {
-      fc.assert(
+    it('send with the same answers, messages and changes', async () => {
+      await fc.assert(
         fc.property(worlds, orders, (w, o) => {
           expect(order(w, o, sendNow)).toEqual(order(w, o, send));
         }),
@@ -1297,16 +1297,16 @@ describe(
       );
     });
 
-    it('meets every target, message and outcome in the generated cases', () => {
+    it('meets every target, message and outcome in the generated cases', async () => {
       const answers = new Set<unknown>();
       const titles = new Set<string>();
-      fc.assert(
+      await fc.assert(
         fc.property(worlds, orders, (w, o) => {
           answers.add(order(w, o, sendNow).answer);
         }),
         { seed: 116, numRuns: 400 },
       );
-      fc.assert(
+      await fc.assert(
         fc.property(worlds, flights, (w, x) => {
           const { ctx } = world(w);
           const toC = TARGETS[x.target];

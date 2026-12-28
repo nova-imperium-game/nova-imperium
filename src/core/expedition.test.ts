@@ -2,7 +2,7 @@
 // holding time, the position, the caps of the rank-1 player, finds of
 // resources, the attackers, the change of the return time and the draw of
 // the event, with exact values and the edges of every threshold.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { roundDefaults, seeded, U } from '../test/fixtures.ts';
 import {
@@ -441,8 +441,8 @@ describe('the attackers (owiki „Kämpfe gegen andere Flotten“)', () => {
     });
   });
 
-  it('never gives more than the share of the fleet plus the extra ships (property)', () => {
-    fc.assert(
+  it('never gives more than the share of the fleet plus the extra ships (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 1e6 }),
         fc.integer({ min: 0, max: 5000 }),

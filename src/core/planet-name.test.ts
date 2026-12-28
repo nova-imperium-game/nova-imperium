@@ -1,6 +1,6 @@
 // The name of a planet or moon (#214, #581): one rule and one text for the
 // server and the browser; a longer name is refused, not cut.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { MAX_PLANET_NAME, planetNameError } from './planet-name.ts';
 import { PLANET_NAME_ERROR } from './planet-name-texts.ts';
@@ -26,8 +26,8 @@ describe('the name of a planet or moon (#581)', () => {
     expect(planetNameError('\u{1F468}\u200d'.repeat(10000))).toBe('long');
   });
 
-  it('takes every name of 1 to 20 characters, refuses every longer one', () => {
-    fc.assert(
+  it('takes every name of 1 to 20 characters, refuses every longer one', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 1, maxLength: MAX_PLANET_NAME }),
         (name) => {
@@ -35,7 +35,7 @@ describe('the name of a planet or moon (#581)', () => {
         },
       ),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.string({ minLength: MAX_PLANET_NAME + 1 }), (name) => {
         expect(planetNameError(name)).toBe('long');
       }),

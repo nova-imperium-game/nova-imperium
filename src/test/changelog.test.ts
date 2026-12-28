@@ -170,14 +170,17 @@ describe('fragment check', () => {
 });
 
 describe('the text of a fragment in linear time (#367)', () => {
-  it('joins the lines as the expression before did', () => {
+  it('joins the lines as the expression before did', async () => {
     const OLD = /\s*\n\s*/g;
-    sameOn(['a', ' ', '\t', '\n', '\r', '\r\n', '\u00a0', '\u2028'], (body) => {
-      const text = body.replace(/\r\n/g, '\n').trim().replace(OLD, ' ');
-      const read = () => parseFragment('a.md', `---\nart: neu\n---\n${body}`);
-      if (text) expect(read().text).toBe(text);
-      else expect(read).toThrow('a.md: the text is empty');
-    });
+    await sameOn(
+      ['a', ' ', '\t', '\n', '\r', '\r\n', '\u00a0', '\u2028'],
+      (body) => {
+        const text = body.replace(/\r\n/g, '\n').trim().replace(OLD, ' ');
+        const read = () => parseFragment('a.md', `---\nart: neu\n---\n${body}`);
+        if (text) expect(read().text).toBe(text);
+        else expect(read).toThrow('a.md: the text is empty');
+      },
+    );
   });
 
   it('reads a long run of white space without a line break fast (before: about 3 s)', () => {

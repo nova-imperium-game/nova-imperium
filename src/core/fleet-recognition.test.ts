@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -67,9 +67,9 @@ describe('the recognition of a foreign fleet (#228)', () => {
     });
   });
 
-  it('gives each field exactly from its threshold on (property)', () => {
+  it('gives each field exactly from its threshold on (property)', async () => {
     const level = fc.integer({ min: 0, max: 100 });
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.dictionary(
           fc.constantFrom('lf', 'hf', 'sc', 'lc', 'probe'),

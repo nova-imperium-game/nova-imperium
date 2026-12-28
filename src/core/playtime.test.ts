@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DAY_MS } from './activity.ts';
 import { GAME_DAY_SHIFT } from './game-day.ts';
@@ -345,7 +345,7 @@ describe('the estimate', () => {
     expect(activeMs(intervals, 0, DAY_MS)).toBe(120_000);
   });
 
-  it('never credits more than the real time, however the reports arrive', () => {
+  it('never credits more than the real time, however the reports arrive', async () => {
     const gen = fc.array(
       fc.record({
         at: fc.integer({ min: 0, max: 600_000 }),
@@ -355,7 +355,7 @@ describe('the estimate', () => {
       }),
       { maxLength: 40 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(gen, (list) => {
         const sorted = [...list].sort((a, b) => a.at - b.at);
         const reports = sorted.flatMap((e) => {
@@ -539,7 +539,7 @@ describe('the limit of rows per page (#232, owner, 2026-11-19)', () => {
     });
   });
 
-  it('keeps the credit bounded by the real time under any flood and any mix of states', () => {
+  it('keeps the credit bounded by the real time under any flood and any mix of states', async () => {
     const gen = fc.array(
       fc.record({
         at: fc.integer({ min: 0, max: 120_000 }),
@@ -548,7 +548,7 @@ describe('the limit of rows per page (#232, owner, 2026-11-19)', () => {
       }),
       { maxLength: 80 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(gen, (list) => {
         const sorted = [...list].sort((a, b) => a.at - b.at);
         const reports = sorted.flatMap((e, seq) => {

@@ -1,7 +1,7 @@
 // Vermessung (#190): only Spähschädel with Auspex-Kartographie, to a free
 // position; the report shows what the score reaches, the probes may be lost,
 // and the values of the position stay for the colony founded there.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { fieldsOf } from '../../../core/fields.ts';
 import type { Coords, Fleet, Levels } from '../../../core/types.ts';
@@ -318,8 +318,8 @@ describe('survey', () => {
     expect({ ...second, id: '', time: 0 }).toEqual({ ...one, id: '', time: 0 });
   });
 
-  it('founds the colony with the surveyed values and forgets them', () => {
-    fc.assert(
+  it('founds the colony with the surveyed values and forgets them', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 15 }),
         fc.integer({ min: 0, max: 10000 }),

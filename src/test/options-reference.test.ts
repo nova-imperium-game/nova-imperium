@@ -12,7 +12,7 @@
 // does not show (normalize() of markup.ts); hand-built cases reach the rare
 // marks, and a test checks the ids, `data-act`s and classes that features/,
 // main.ts and style.css read.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import { HOLD_OPTION_TITLE } from '../core/hold-texts.ts';
 import { EXPLAIN_MODES } from '../core/explain.ts';
@@ -473,8 +473,8 @@ const HAND_BUILT: [string, () => V][] = [
 ];
 
 describe('Optionen against the view before #118, bundle 5, second part', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         forgetArchive();
         expect(normalize(optionsView(v))).toBe(normalize(help(v)));

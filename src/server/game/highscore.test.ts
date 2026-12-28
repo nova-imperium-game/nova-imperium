@@ -3,7 +3,7 @@
 // missiles), each by number („Anzahl“) and by the resources spent / 1,000
 // („Rohstoffe“); Gesamt stays all resources / 1,000. They replace the four
 // categories of #78 (160a).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { Fleet } from '../../core/types.ts';
 import { addPlanet, addUser, testCtx } from '../test-helpers.ts';
@@ -169,8 +169,8 @@ describe('the categories of the highscore (#422)', () => {
     expect(c.u_Bert).toEqual({ economy: v(0, 0), military: v(3, 12) });
   });
 
-  it('leave the total and so the noob protection as they are: Gesamt is all resources / 1,000', () => {
-    fc.assert(
+  it('leave the total and so the noob protection as they are: Gesamt is all resources / 1,000', async () => {
+    await fc.assert(
       fc.property(
         fc.nat(5),
         fc.nat(4),

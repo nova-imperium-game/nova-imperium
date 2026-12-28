@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   databaseAt,
@@ -162,8 +162,8 @@ describe('upgrade to migration 15', () => {
     db.close();
   });
 
-  it('keeps all data of any valid database of version 14', () => {
-    fc.assert(
+  it('keeps all data of any valid database of version 14', async () => {
+    await fc.assert(
       fc.property(plansBefore(placeOf(15)), (plan) => {
         const { before, after } = upgrade(placeOf(15), plan);
         const rows = (s: ReturnType<typeof snapshot>, t: string): Rows =>

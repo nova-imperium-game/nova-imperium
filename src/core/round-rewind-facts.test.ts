@@ -1,7 +1,7 @@
 // The reader of the Runden-Rewind (#235, owner 2026-11-21): the values of the
 // cards 2, 3, 4, 5 and 7 derived from ordered round events, and the rule that a
 // round without complete version 2 events has none of the cards that need them.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { SHIPS, UNIT } from './catalog.ts';
 import { ENDZEIT_EVENT, EVENT_KIND } from './round-events.ts';
@@ -331,9 +331,9 @@ describe('card 3: investmentOf and focusOf', () => {
     ).toBeNull();
   });
 
-  it('property: the focus is a category with the strictly largest amount and its percent is a share of the whole', () => {
+  it('property: the focus is a category with the strictly largest amount and its percent is a share of the whole', async () => {
     const amount = fc.integer({ min: 0, max: 1_000_000 });
-    fc.assert(
+    await fc.assert(
       fc.property(
         amount,
         amount,
@@ -479,10 +479,10 @@ describe('card 4: largestLoss', () => {
       ).toBeGreaterThanOrEqual(1);
   });
 
-  it('property: the result is the largest of the single losses and never exceeds the fleet sent', () => {
+  it('property: the result is the largest of the single losses and never exceeds the fleet sent', async () => {
     const count = fc.integer({ min: 0, max: 50 });
     const battle = fc.record({ n: count, left: count, att: fc.boolean() });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(battle, { maxLength: 8 }), (list) => {
         const events = list.map((b, i) => {
           const after = Math.min(b.n, b.left);
@@ -837,9 +837,9 @@ describe('card 5: recoveryOf', () => {
     ).toBeNull();
   });
 
-  it('property: a recovery is after the loss, at least one day later, and the ships it needs were built', () => {
+  it('property: a recovery is after the loss, at least one day later, and the ships it needs were built', async () => {
     const count = fc.integer({ min: 1, max: 20 });
-    fc.assert(
+    await fc.assert(
       fc.property(count, count, count, (start, lostN, later) => {
         const gone = Math.min(start, lostN);
         const events = base([
@@ -910,9 +910,9 @@ describe('constructionValue', () => {
     );
   });
 
-  it('property: the value of a mixed set is the sum of its parts', () => {
+  it('property: the value of a mixed set is the sum of its parts', async () => {
     const n = fc.integer({ min: 0, max: 99 });
-    fc.assert(
+    await fc.assert(
       fc.property(n, n, (a, b) => {
         return (
           constructionValue({ lf: a, rl: b }) ===

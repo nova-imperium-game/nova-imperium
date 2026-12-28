@@ -7,7 +7,7 @@
 // settleReactors() and the private helpers it calls, copied unchanged but
 // for the names of the copies, the push argument of #192 (`orderPush`,
 // the same kind as today's code) and the order of the checks of #214.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, RES } from '../../core/catalog.ts';
 import {
@@ -270,8 +270,8 @@ describe(
   'starting a research settles the planets of before (#115)',
   { timeout: 120_000 },
   () => {
-    it('with the same answer and every table bit for bit', () => {
-      fc.assert(
+    it('with the same answer and every table bit for bit', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           expect(start(c, A.research)).toEqual(start(c, research));
         }),
@@ -279,10 +279,10 @@ describe(
       );
     });
 
-    it('starts research and settles planets in the generated cases', () => {
+    it('starts research and settles planets in the generated cases', async () => {
       let started = 0;
       let settled = 0;
-      fc.assert(
+      await fc.assert(
         fc.property(cases, (c) => {
           const { answer, db } = start(c, research);
           if (answer === null) started++;

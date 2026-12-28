@@ -1,6 +1,6 @@
 // The Sondenschiff that stands at its position (#747, okf/features/auspex-probe-ship.md):
 // what it has left at a time, what it takes home, and the flights of its range.
-import fastCheck from 'fast-check';
+import * as fastCheck from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { HOUR_MS } from './holding.ts';
 import { phalanxRange, scanFlights } from './phalanx.ts';
@@ -92,8 +92,8 @@ describe('the run of the ship', () => {
     expect(stationAt(1, 6)).toMatchObject({ probes: 44, tank: 88_000 });
   });
 
-  it('never gives more than was loaded or less than nothing, and uses up monotonically', () => {
-    fastCheck.assert(
+  it('never gives more than was loaded or less than nothing, and uses up monotonically', async () => {
+    await fastCheck.assert(
       fastCheck.property(
         fastCheck.nat(19).map((offset) => offset + 1),
         fastCheck.nat(600),

@@ -1,6 +1,6 @@
 // The Fusionskraftwerk (#47): energy with Energietechnik, deuterium use with
 // the universe speed, its share, and the throttling at an empty stock (D1).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { planet, U } from '../test/fixtures.ts';
 import {
@@ -333,8 +333,8 @@ const PROPERTY_TIMEOUT = 60_000;
 describe('settling with a Fusionskraftwerk (#47)', () => {
   it(
     'gives the same stock in one step or in many',
-    () => {
-      fc.assert(
+    async () => {
+      await fc.assert(
         fc.property(reactorCase, (c) => {
           const { p, r } = build(c);
           const once = settle(p, c.until, U, r);

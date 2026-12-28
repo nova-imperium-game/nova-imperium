@@ -3,7 +3,7 @@
 // random stream (owner, 2026-11-13). The reference below is battle.ts as it
 // was on main before the combat components, copied unchanged; it reads the
 // tables UNIT and SHIPS, which catalog.test.ts holds equal to version 1.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../test/fixtures.ts';
 import * as N from './battle.ts';
@@ -183,8 +183,8 @@ const ordered = (side: Side): Side => ({
 });
 
 describe('battle from the components equals battle before (#114)', () => {
-  it('builds every side bit for bit as before', () => {
-    fc.assert(
+  it('builds every side bit for bit as before', async () => {
+    await fc.assert(
       fc.property(sideOf(3), (side) => {
         // The reference takes the units in the order of the object; the
         // battle now in the order of the game (#556, 4).
@@ -207,8 +207,8 @@ describe('battle from the components equals battle before (#114)', () => {
       }
   });
 
-  it('gives the same result with the same random stream, draw for draw', () => {
-    fc.assert(
+  it('gives the same result with the same random stream, draw for draw', async () => {
+    await fc.assert(
       fc.property(
         sideOf(8),
         sideOf(8),

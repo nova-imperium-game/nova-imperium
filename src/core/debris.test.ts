@@ -1,7 +1,7 @@
 // Trümmerfelder (#45, owner, 2026-11-13): 30 % of the Adamant and
 // Psikristall of every destroyed ship of both sides, Sonnenreliquiare
 // included; no Promethium, no defense.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DEF, FIGHTERS, fights, SHIPS } from './catalog.ts';
 import { DEBRIS_SHARE, debrisOf, isEmpty } from './debris.ts';
@@ -62,7 +62,7 @@ describe('debris of a battle', () => {
     ).toEqual({ m: 0.3 * 20000, c: 0.3 * 7000 });
   });
 
-  it('is the share of the cost of every lost ship on generated battles', () => {
+  it('is the share of the cost of every lost ship on generated battles', async () => {
     // The units of a battle: missiles do not fight (#54).
     const keys = Object.keys(FIGHTERS);
     expect(keys.sort()).toEqual(
@@ -84,7 +84,7 @@ describe('debris of a battle', () => {
           Object.entries(units).map(([k, [a, b]]) => [k, Math.min(a, b)]),
         ),
       }));
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(side, { maxLength: 3 }), (sides) => {
         let m = 0;
         let c = 0;

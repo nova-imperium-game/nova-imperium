@@ -299,9 +299,9 @@ describe('configuration', () => {
 describe('the slashes at the end of the public address in linear time (#367)', () => {
   const PATH = 'https://game.example.org/p';
 
-  it('are removed as the expression without the start of a run removed them', () => {
+  it('are removed as the expression without the start of a run removed them', async () => {
     const OLD = /\/+$/;
-    sameOn(['/', 'a', '//'], (rest) => {
+    await sameOn(['/', 'a', '//'], (rest) => {
       expect(errors({ ...off, NOVA_PUBLIC_URL: `${PATH}${rest}` })).toEqual([
         `NOVA_PUBLIC_URL: an http(s) address without a path, got "${`${PATH}${rest}`.replace(OLD, '')}".`,
       ]);

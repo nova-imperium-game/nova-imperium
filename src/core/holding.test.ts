@@ -1,7 +1,7 @@
 // The rules of holding (#55, owner, 2026-11-16): the holding times, the
 // limits per planet, who counts as an ally under the admin's setting, and
 // when a fleet's next event is due.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -224,8 +224,8 @@ describe('the next event of a fleet', () => {
     expect(holdEnd({ arr: 100 })).toBe(100);
     expect(dueAt({ arr: 100, ret: 500, state: 'hold' })).toBe(100);
   });
-  it('is never before the arrival', () => {
-    fc.assert(
+  it('is never before the arrival', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e12 }),
         fc.constantFrom(...HOLD_HOURS),
@@ -249,8 +249,8 @@ describe('the return of a fleet that turns home (#55, owner, 2026-11-19)', () =>
     // The same time the end of holding gives a fleet that was sent home on schedule.
     expect(homeAt(f, 999)).toBe(holdEnd(f) + (f.arr - f.dep));
   });
-  it('is never earlier than a flight back after the arrival and never later than the planned return', () => {
-    fc.assert(
+  it('is never earlier than a flight back after the arrival and never later than the planned return', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e9 }),
         fc.integer({ min: 1, max: 1e6 }),

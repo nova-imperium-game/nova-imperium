@@ -1,7 +1,7 @@
 // The Warp-Tor in the fleet view (#230): the box only on a moon with a
 // Warp-Tor, the other own moons with one as „Zielmond“, and „Springen“ only
 // while both gates are ready, as the server checks it.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { GateView } from '../../core/jump-gate.ts';
 import { jumpPanel, viewDue } from './jump-gate.ts';
@@ -167,8 +167,8 @@ describe('the box „Warp-Tor“', () => {
     });
   });
 
-  it('offers „Springen“ exactly when both gates of some target are ready (property)', () => {
-    fc.assert(
+  it('offers „Springen“ exactly when both gates of some target are ready (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 100 }), {
           minLength: 3,

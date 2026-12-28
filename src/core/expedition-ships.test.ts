@@ -1,7 +1,7 @@
 // The expedition points of a fleet and the find of ships (#93, owiki
 // „Expeditionspunkte“, „Auffindbare Schiffe“ and „Größe von Flottenfunden“),
 // with exact values and the edges of every threshold.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../test/fixtures.ts';
 import { SHIPS } from './catalog.ts';
@@ -184,8 +184,8 @@ describe('a find of ships (owiki „Flottenfund“)', () => {
     for (const n of Object.values(seen)) expect(n).toBeGreaterThan(runs / 6);
   });
 
-  it('never finds more structure points than the find allows, nor a ship it cannot find (property)', () => {
-    fc.assert(
+  it('never finds more structure points than the find allows, nor a ship it cannot find (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 1e6 }),
         fc.constantFrom<Size>('normal', 'large', 'huge'),

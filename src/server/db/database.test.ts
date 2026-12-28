@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   databaseAt,
   describeSchema,
@@ -289,8 +289,8 @@ describe('upgrade of real data with backup and restore', () => {
 
   it.each(MIGRATIONS.slice(1).map((_, i) => i + 1))(
     'from schema version %i',
-    (from) => {
-      for (const plan of fc.sample(plansBefore(from + 1), {
+    async (from) => {
+      for (const plan of await fc.sample(plansBefore(from + 1), {
         numRuns: 3,
         seed: from,
       })) {

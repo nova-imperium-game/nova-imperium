@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import { planet, U } from '../test/fixtures.ts';
@@ -211,8 +211,8 @@ describe('what a demolition moves (D2, D7)', () => {
     });
   });
 
-  it('never moves more than the cost, nor less than nothing', () => {
-    fc.assert(
+  it('never moves more than the cost, nor less than nothing', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -100, max: 100 }),
         fc.tuple(fc.nat(1e9), fc.nat(1e9), fc.nat(1e9)),

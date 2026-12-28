@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   MAX_PM_TEXT,
@@ -51,8 +51,8 @@ describe('the rate limit', () => {
     expect(pmTooSoon(5000, 3000)).toBe(false);
   });
 
-  it('is a property of the gap', () => {
-    fc.assert(
+  it('is a property of the gap', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e9 }),
         fc.integer({ min: 0, max: 10_000 }),
@@ -91,8 +91,8 @@ describe('who may write to whom', () => {
     );
   });
 
-  it('is a property of the four facts', () => {
-    fc.assert(
+  it('is a property of the four facts', async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(),
         fc.boolean(),
@@ -148,8 +148,8 @@ describe('the cap of a conversation', () => {
     expect(pmExcess(520)).toBe(20);
   });
 
-  it('is a property: what stays is min(count, 500)', () => {
-    fc.assert(
+  it('is a property: what stays is min(count, 500)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 5000 }), (n) => {
         expect(n - pmExcess(n)).toBe(Math.min(n, PM_HISTORY));
       }),
@@ -158,8 +158,8 @@ describe('the cap of a conversation', () => {
 });
 
 describe('the pair of a conversation', () => {
-  it('is the same for both directions', () => {
-    fc.assert(
+  it('is the same for both directions', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (a, b) => {
         expect(pmPair(a, b)).toEqual(pmPair(b, a));
         const [low, high] = pmPair(a, b);

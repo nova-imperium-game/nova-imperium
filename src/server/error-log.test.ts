@@ -527,10 +527,10 @@ describe('retention and account deletion', () => {
 });
 
 describe('the fields that hint at secrets in linear time (#367)', () => {
-  it('are found as the expression with a hint between two open runs found them', () => {
+  it('are found as the expression with a hint between two open runs found them', async () => {
     const OLD =
       /(?<![\w-])([\w-]*(?:passwor[dt]|passwd|pw|kennwort|token|secret|session|cookie|salt|hash|code|challenge|auth|e-?mail)[\w-]*)(["']?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;&}"')\]]+)/gi;
-    sameOn(
+    await sameOn(
       [
         'pw',
         'PW',

@@ -1,6 +1,6 @@
 // The rules of the main planet (#221, owner, 2026-11-16): who can be the
 // main planet, the lock after every switch (D3 to D5) and its boundaries.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -85,8 +85,8 @@ describe('the lock after a switch', () => {
     expect(mainLocked(null, NOW)).toBe(false);
   });
 
-  it('never holds without a switch, at any time', () => {
-    fc.assert(
+  it('never holds without a switch, at any time', async () => {
+    await fc.assert(
       fc.property(fc.integer(), (now) => mainLocked(null, now) === false),
     );
     expect(mainLocked(null, -1)).toBe(false);
@@ -106,8 +106,8 @@ describe('the lock after a switch', () => {
     expect(mainLocked(end, end + 1)).toBe(false);
   });
 
-  it('holds exactly for the days set, whatever the switch time', () => {
-    fc.assert(
+  it('holds exactly for the days set, whatever the switch time', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 4e12 }),
         fc.integer({ min: MAIN_LOCK_DAYS.min, max: MAIN_LOCK_DAYS.max }),

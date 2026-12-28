@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { planet, U } from '../test/fixtures.ts';
 import { accrue, readsResearch, satEnergy, STOCK_USERS } from './economy.ts';
@@ -197,8 +197,8 @@ describe('settle in the vacation mode (#223, Q2)', () => {
     expect(p.res).toEqual({ m: 600, c: 550, d: 0 });
   });
 
-  it('keeps the stock of the start at any later time (property)', () => {
-    fc.assert(
+  it('keeps the stock of the start at any later time (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 * H }),
         fc.integer({ min: 0, max: 1000 * H }),

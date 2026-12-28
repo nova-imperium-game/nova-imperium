@@ -6,7 +6,7 @@
 // of every row of its level tables), on generated stocks of the planet; the
 // rest of the markup is tested in the unit tests of the views. A frozen copy
 // is never edited to make a test pass.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { BUILD, RES } from '../core/catalog.ts';
@@ -37,8 +37,8 @@ const res = fc.record({
 const KEYS = [...Object.keys(BUILD), ...Object.keys(RES)];
 
 describe('LevelTable', () => {
-  it('shows the cost of every row as costHTML did, in the Lexicanum and in the level overview', () => {
-    fc.assert(
+  it('shows the cost of every row as costHTML did, in the Lexicanum and in the level overview', async () => {
+    await fc.assert(
       fc.property(
         res,
         fc.constantFrom(...KEYS),
@@ -78,10 +78,10 @@ describe('LexicanumArticle', () => {
     ),
   ];
 
-  it('shows the cost of a unit and of the level rows as costHTML did, for every article', () => {
+  it('shows the cost of a unit and of the level rows as costHTML did, for every article', async () => {
     let withUnitCost = 0;
     let withTable = 0;
-    fc.assert(
+    await fc.assert(
       fc.property(res, fc.boolean(), (r, panel) => {
         const v = levelView({ res: r }, {}, [], {});
         Object.assign(v.s, {

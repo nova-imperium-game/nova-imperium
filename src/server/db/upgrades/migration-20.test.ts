@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   databaseAt,
@@ -316,8 +316,8 @@ describe('upgrade to migration 20', () => {
     db.close();
   });
 
-  it('keeps all data of any valid database of version 19 and adds only the chat rights of the ranks below the Leitung', () => {
-    fc.assert(
+  it('keeps all data of any valid database of version 19 and adds only the chat rights of the ranks below the Leitung', async () => {
+    await fc.assert(
       fc.property(plansBefore(placeOf(20)), (plan) => {
         const { before, after, foreignKeys, integrity } = upgrade(
           placeOf(20),

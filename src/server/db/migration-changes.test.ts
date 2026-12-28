@@ -4,7 +4,7 @@
 // The migrations from before the rule are frozen and stand in
 // migration-changes.txt, a list that only shrinks.
 import { readFileSync } from 'node:fs';
-import fastCheck from 'fast-check';
+import * as fastCheck from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DECLARED, FILE } from '../../../scripts/migration-changes.ts';
 import { parseCounts } from '../../../scripts/ratchet.ts';
@@ -43,9 +43,9 @@ describe('the declared changes of the migrations (#653)', () => {
       it(
         `${migration.id} changes nothing that it does not declare`,
         { timeout: TIMEOUT },
-        () => {
+        async () => {
           const place = index + 1;
-          fastCheck.assert(
+          await fastCheck.assert(
             fastCheck.property(plansBefore(place, MIGRATIONS), (plan) => {
               const result = upgradeWith(place, plan, MIGRATIONS, dumpOf);
               expect(

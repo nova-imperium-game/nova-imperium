@@ -4,7 +4,7 @@
 // that SQLite rejects (UNIQUE, NOCASE, partial indexes, other CHECKs) are
 // skipped, so every generated database is one the server could have written.
 import Database, { type Statement } from 'better-sqlite3';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import ts from 'typescript';
 import { migrate, type Db } from '../server/db/database.ts';
 import { MIGRATIONS, type Migration } from '../server/db/schema.ts';

@@ -1,5 +1,5 @@
 // The events of the guild chat register themselves (#426 part 6).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import {
   assembleEvents,
@@ -117,8 +117,8 @@ function before(
 }
 
 describe('the lines of the chat events against the code before #426', () => {
-  it('are the same, byte for byte, for every kind, a kind it does not know too', () => {
-    fc.assert(
+  it('are the same, byte for byte, for every kind, a kind it does not know too', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...CHAT_EVENTS, 'gone', ''),
         fc.option(fc.string(), { nil: null }),

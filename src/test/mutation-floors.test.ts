@@ -486,10 +486,10 @@ describe('mutation-floors.ts', () => {
 describe('a line of the score table in linear time (#367)', () => {
   const TABLE = ' % (killed 1, timeout 0, survived 2, no coverage 0, errors 0)';
 
-  it('is read as the expression without the start of a word read it', () => {
+  it('is read as the expression without the start of a word read it', async () => {
     const OLD =
       /(\S+): (\d+(?:\.\d+)?) % \(killed \d+, timeout \d+, survived \d+, no coverage \d+, errors \d+\)\s*$/;
-    sameOn(
+    await sameOn(
       ['a.ts', 'x', ':', ' ', ': ', '5', '.5', TABLE, '\r', '\t'],
       (line) => {
         expect(SCORE_LINE.exec(line)?.slice()).toEqual(OLD.exec(line)?.slice());

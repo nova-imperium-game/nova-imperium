@@ -3,7 +3,7 @@
 // Fusionskraftwerk and Solarsatelliten, which the equivalence tests of
 // version 1 do not cover (owner, 2026-11-13). The reference below is prod()
 // as it was on main before #114, copied unchanged.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { U } from '../test/fixtures.ts';
 import { prod } from './economy.ts';
@@ -97,8 +97,8 @@ const universe = fc
 const research = fc.oneof(fc.constant(undefined), levels(['energy', 'laser']));
 
 describe('prod() from the components', () => {
-  it('is bit-identical to prod() before #114', () => {
-    fc.assert(
+  it('is bit-identical to prod() before #114', async () => {
+    await fc.assert(
       fc.property(planet, universe, research, (p, u, r) => {
         const now = prod(p, u, r);
         const before = reference(p, u, r);
@@ -109,7 +109,7 @@ describe('prod() from the components', () => {
     );
   });
 
-  it('is bit-identical on planets with every producer built', () => {
+  it('is bit-identical on planets with every producer built', async () => {
     const full = fc.record({
       b: fc.record({
         metal: level,
@@ -122,7 +122,7 @@ describe('prod() from the components', () => {
       pct: fc.constant({}),
       temp: fc.integer({ min: -60, max: 180 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(full, universe, levels(['energy']), (p, u, r) => {
         const now = prod(p, u, r);
         const before = reference(p, u, r);

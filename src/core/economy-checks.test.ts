@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { planet, U } from '../test/fixtures.ts';
 import { BUILD, RES, UNIT } from './catalog.ts';
@@ -383,8 +383,8 @@ describe('the order of the codes', () => {
     diameter: fc.integer({ min: 1000, max: 15000 }),
   });
 
-  it('lists each code once, in its order, on generated places', () => {
-    fc.assert(
+  it('lists each code once, in its order, on generated places', async () => {
+    await fc.assert(
       fc.property(
         states,
         fc.constantFrom(...Object.keys(BUILD)),
@@ -438,8 +438,8 @@ describe('the level a check starts from', () => {
     expect(researchErrors(lean, r, 'energy', U, 0)).toEqual([]);
   });
 
-  it('costs the level after the one given', () => {
-    fc.assert(
+  it('costs the level after the one given', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 12 }), (have) => {
         const p = planet({ res: just(lvlCost(BUILD.metal!, have + 1)) });
         expect(buildErrors(p, idle, 'metal', U, have)).toEqual([]);

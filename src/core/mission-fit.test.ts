@@ -1,7 +1,7 @@
 // The missions that fit a target (#253; owner, 2026-11-16 and 2026-11-17):
 // hidden, not disabled; a Trümmerfeld adds the Bergung; the start planet as
 // the target offers none; the browser asks the same check as the server.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { canOffer, type FitTarget, missionsFor } from './mission-fit.ts';
 import {
@@ -200,10 +200,10 @@ describe('the list and the server', () => {
     holding: () => [],
   });
 
-  it('never hides a mission the server would accept: whatever the server`s check lets pass is offered', () => {
+  it('never hides a mission the server would accept: whatever the server`s check lets pass is offered', async () => {
     const owners = fc.constantFrom('anna', 'bert');
     const places = fc.constantFrom('p1_1_5', 'm1_1_5', 'p1_2_6', 'm1_2_6');
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.option(fc.record({ id: places, owner: owners }), { nil: null }),
         fc.boolean(),

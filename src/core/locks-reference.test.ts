@@ -4,7 +4,7 @@
 // the current ones for every key of the catalog, a few names that are no key
 // and inherited names, on generated planets, queues and research. The cases
 // that matter are also built by hand, so the sample cannot lose them.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, DEF, RES, SHIPS } from './catalog.ts';
 import { hasLab, labUpgrading, waitsForLab } from './lab.ts';
@@ -118,8 +118,8 @@ describe('the locks against the rules before #183', () => {
     expect(YARD_HOME).toBe('yard');
   });
 
-  it('answers every rule as before, for every key, on generated planets', () => {
-    fc.assert(
+  it('answers every rule as before, for every key, on generated planets', async () => {
+    await fc.assert(
       fc.property(planet, research, fc.constantFrom(...KEYS), (p, r, key) => {
         expect(asked(current, p, r, key)).toEqual(asked(old, p, r, key));
       }),

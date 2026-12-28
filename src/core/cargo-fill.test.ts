@@ -1,5 +1,5 @@
 // The cargo buttons as one rule for the browser and the server (#240, #407).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   askOne,
@@ -25,13 +25,13 @@ describe('the even fill (#240)', () => {
     expect(Object.keys(fillEvenly(r(30, 10, 20), 60))).toEqual(['m', 'c', 'd']);
   });
 
-  it('never loads more than the room or a stock', () => {
+  it('never loads more than the room or a stock', async () => {
     const stock = fc.record({
       m: fc.nat(1e7),
       c: fc.nat(1e7),
       d: fc.nat(1e7),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(stock, fc.nat(1e7), (s, room) => {
         const out = fillEvenly(s, room);
         expect(out.m + out.c + out.d).toBe(Math.min(room, s.m + s.c + s.d));
@@ -126,7 +126,7 @@ describe('the intent of the buttons (#407)', () => {
     expect(resolveCargo(stock, 9000, second, ['m'])).toEqual(second);
   });
 
-  it('is the same however often it is computed, and keeps the fields outside the intent', () => {
+  it('is the same however often it is computed, and keeps the fields outside the intent', async () => {
     const res = fc.record({
       m: fc.nat(30_000),
       c: fc.nat(30_000),
@@ -137,7 +137,7 @@ describe('the intent of the buttons (#407)', () => {
       fc.constant('even' as const),
       fc.constantFrom<CargoIntent>(['m'], ['c'], ['d']),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(res, fc.nat(40_000), res, intent, (stock, room, typed, i) => {
         const once = resolveCargo(stock, room, typed, i);
         expect(resolveCargo(stock, room, once, i)).toEqual(once);

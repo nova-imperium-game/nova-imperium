@@ -1,7 +1,7 @@
 // The rules of the Warp-Tor that the owner decided (#53, #230, 2026-11-13):
 // the cooldown table by the level of the starting gate, which gate is
 // ready, and why a jump cannot start.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { SHIPS, canFly } from './catalog.ts';
 import {
@@ -67,8 +67,8 @@ describe('the cooldown of the Warp-Tor', () => {
     expect(gateCooldownMs(2, { speed: 7 })).toBe(454_286);
   });
 
-  it('is shorter in a faster universe, never below the exact quotient (property)', () => {
-    fc.assert(
+  it('is shorter in a faster universe, never below the exact quotient (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }),
         fc.integer({ min: 1, max: 99 }),
@@ -87,8 +87,8 @@ describe('the cooldown of the Warp-Tor', () => {
     );
   });
 
-  it('never grows with the level and is between 10 and 60 minutes (property)', () => {
-    fc.assert(
+  it('never grows with the level and is between 10 and 60 minutes (property)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: 1000 }), (level) => {
         const m = gateCooldown(level);
         expect(Number.isInteger(m)).toBe(true);
@@ -189,8 +189,8 @@ describe('a jump', () => {
     expect(targetError(gate(), target(), NOW)).toBeNull();
   });
 
-  it('is refused whenever one of the two gates cools down (property)', () => {
-    fc.assert(
+  it('is refused whenever one of the two gates cools down (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 3_600_000 }),
         fc.integer({ min: 0, max: 3_600_000 }),
@@ -213,7 +213,10 @@ describe('a jump', () => {
 
 describe('moving the ships', () => {
   const place = (id: string, ships: Planet['ships']) =>
-    ({ id, ships }) as Planet;
+    ({
+      id,
+      ships,
+    }) as Planet;
 
   it('takes them from the start and adds them at the target', () => {
     const from = place('m1_2_3', { lc: 5, bs: 2, sat: 4 });
@@ -223,8 +226,8 @@ describe('moving the ships', () => {
     expect(to.ships).toEqual({ lc: 4, bs: 2 });
   });
 
-  it('keeps the number of ships (property)', () => {
-    fc.assert(
+  it('keeps the number of ships (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.dictionary(
           fc.constantFrom('lc', 'sc', 'bs', 'dstar'),
@@ -234,7 +237,7 @@ describe('moving the ships', () => {
           fc.constantFrom('lc', 'sc', 'bs'),
           fc.integer({ min: 0, max: 1e6 }),
         ),
-        (have, there) => {
+        (have: Record<string, number>, there: Record<string, number>) => {
           const from = place('m1_2_3', { ...have });
           const to = place('m2_5_9', { ...there });
           const ships = Object.fromEntries(

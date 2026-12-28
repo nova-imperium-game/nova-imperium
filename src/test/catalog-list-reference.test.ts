@@ -10,7 +10,7 @@
 // the order of the attributes, the escaping of >, " and ' (an escaped < and
 // & stay escaped, so a name shown as text never equals markup), the <tbody>
 // that a table gets anyway, and white space next to a block or a line break.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { readable } from 'svelte/store';
 import { describe, expect, it } from 'vitest';
@@ -569,10 +569,10 @@ const state = fc
 const SAMPLE_RUNS = 300;
 const COMPARED_RUNS = 150;
 let sample: V[] | undefined;
-function SAMPLE(): V[] {
+async function SAMPLE(): Promise<V[]> {
   if (!sample) {
     const states: V[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(state, (v) => {
         states.push(v);
       }),
@@ -819,28 +819,28 @@ describe('CatalogList against the views before #118', () => {
     );
   });
 
-  it('takes the states of the comparison from the sample of the marks', () => {
+  it('takes the states of the comparison from the sample of the marks', async () => {
+    const sampled = await SAMPLE();
     // The 150 runs of the seed 118 are the first 150 of its 300 runs.
     const first: V[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(state, (v) => {
         first.push(v);
       }),
       { seed: 118, numRuns: COMPARED_RUNS },
     );
-    expect(SAMPLE()).toHaveLength(SAMPLE_RUNS);
+    expect(sampled).toHaveLength(SAMPLE_RUNS);
     expect(first).toHaveLength(COMPARED_RUNS);
-    expect(SAMPLE().slice(0, COMPARED_RUNS)).toEqual(first);
+    expect(sampled.slice(0, COMPARED_RUNS)).toEqual(first);
   });
 
-  it.each(KINDS)('renders the %s list as before', (kind) => {
-    SAMPLE()
-      .slice(0, COMPARED_RUNS)
-      .forEach((v, i) => {
-        expect(normalize(renderNew(v, kind)), `run ${i}`).toBe(
-          normalize(OLD[kind](v)),
-        );
-      });
+  it.each(KINDS)('renders the %s list as before', async (kind) => {
+    const sampled = await SAMPLE();
+    sampled.slice(0, COMPARED_RUNS).forEach((v, i) => {
+      expect(normalize(renderNew(v, kind)), `run ${i}`).toBe(
+        normalize(OLD[kind](v)),
+      );
+    });
   });
 
   it('lists the Handelsposten and the Raketenkrypta, each with its own marks, as before (#171, #54)', () => {
@@ -883,12 +883,13 @@ describe('CatalogList against the views before #118', () => {
     );
   });
 
-  it('reaches every action and notice', () => {
+  it('reaches every action and notice', async () => {
+    const sampled = await SAMPLE();
     // The sample (seed 118) and the hand-built cases together.
     const seen = new Set<string>();
     for (const [, v] of HAND_BUILT)
       for (const kind of KINDS) collect(renderNew(v, kind), seen);
-    for (const v of SAMPLE())
+    for (const v of sampled)
       for (const kind of KINDS) collect(renderNew(v, kind), seen);
     expect([...seen].sort()).toEqual([...MARKS].sort());
   });

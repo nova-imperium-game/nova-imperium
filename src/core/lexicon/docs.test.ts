@@ -350,9 +350,9 @@ describe('the texts of a written page as they read', () => {
 });
 
 describe('the first sentence in linear time (#367)', () => {
-  it('is the one the unanchored expression found', () => {
+  it('is the one the unanchored expression found', async () => {
     const OLD = /.*?[.!?](?=\s)/s;
-    sameOn(['a', '.', '!', '?', ' ', '\n', '5'], (text) => {
+    await sameOn(['a', '.', '!', '?', ' ', '\n', '5'], (text) => {
       expect(firstSentence(text)).toBe(OLD.exec(text)?.[0] ?? text);
     });
   });

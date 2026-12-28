@@ -9,7 +9,7 @@
 // the longest name (20 characters), a player the state does not know, a moon
 // before the planet, guilds off. The hooks the handlers and the phone layout
 // read (features/social.ts, style.css) are pinned below.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { coords, esc } from '../client/logic/format.ts';
 import {
@@ -261,8 +261,8 @@ const HAND_BUILT: [string, V][] = [
 ];
 
 describe('Freunde against the view before #118, bundle 7', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(normalize(friendsView(v))).toBe(normalize(friends(v)));
       }),
@@ -275,8 +275,8 @@ describe('Freunde against the view before #118, bundle 7', () => {
       expect(normalize(friendsView(v)), name).toBe(normalize(friends(v)));
   });
 
-  it('keeps the text of every element as before', () => {
-    fc.assert(
+  it('keeps the text of every element as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(textContents(friendsView(v))).toEqual(textContents(friends(v)));
       }),
