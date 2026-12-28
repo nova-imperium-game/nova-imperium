@@ -5,7 +5,7 @@
 // unchanged but for the names and the `export` keywords. One change on
 // purpose (owner, 2026-12-28): the only field of a moon is kept for the
 // Mondzitadelle.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, buildable, RES } from '../core/catalog.ts';
 import {
@@ -153,9 +153,9 @@ function placesOf(w: typeof places extends fc.Arbitrary<infer T> ? T : never): {
 }
 
 describe('the list of requirements against the code before (F18)', () => {
-  it('names the same reason, the same wait and the same cost', () => {
+  it('names the same reason, the same wait and the same cost', async () => {
     const reasons = new Set<string>();
-    fc.assert(
+    await fc.assert(
       fc.property(
         places,
         need,

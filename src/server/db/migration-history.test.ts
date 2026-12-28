@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   idViolation,
@@ -111,8 +111,8 @@ describe('order of the migrations', () => {
   const asMigrations = (list: string[]): Migration[] =>
     list.map((id) => ({ id, sql: `-- ${id}` }));
 
-  it('accepts every set of valid IDs in sorted order (property)', () => {
-    fc.assert(
+  it('accepts every set of valid IDs in sorted order (property)', async () => {
+    await fc.assert(
       fc.property(ids, (list) => {
         expect(orderViolation(asMigrations(list.toSorted()))).toBeNull();
       }),
@@ -120,8 +120,8 @@ describe('order of the migrations', () => {
     );
   });
 
-  it('refuses every other order of the same IDs (property)', () => {
-    fc.assert(
+  it('refuses every other order of the same IDs (property)', async () => {
+    await fc.assert(
       fc.property(ids, fc.nat(), fc.nat(), (list, i, j) => {
         const sorted = list.toSorted();
         const [x, y] = [i % sorted.length, j % sorted.length];

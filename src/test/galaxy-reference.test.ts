@@ -5,7 +5,7 @@
 // no longer uses. On generated states (fixed fast-check seed 118) both
 // render the same markup, up to what a browser does not show (normalize()
 // of markup.ts, the same as for the lists, the overview and the frame).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { MISSION } from '../core/missions.ts';
@@ -424,10 +424,10 @@ const SLICE = 100;
  * needs it. The comparison takes it in slices of the one array.
  */
 let sample: V[] | undefined;
-function SAMPLE(): V[] {
+async function SAMPLE(): Promise<V[]> {
   if (!sample) {
     const states: V[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(state, (v) => {
         states.push(v);
       }),
@@ -440,26 +440,27 @@ function SAMPLE(): V[] {
 const SLICES = Array.from({ length: RUNS / SLICE }, (_, i) => i);
 
 describe('Galaxy against the view before #118, bundle 2', () => {
-  it('compares the whole sample, in slices of it', () => {
-    expect(SAMPLE()).toHaveLength(SLICES.length * SLICE);
+  it('compares the whole sample, in slices of it', async () => {
+    const sampled = await SAMPLE();
+    expect(sampled).toHaveLength(SLICES.length * SLICE);
     expect(
-      SLICES.flatMap((i) => SAMPLE().slice(i * SLICE, (i + 1) * SLICE)),
-    ).toEqual(SAMPLE());
+      SLICES.flatMap((i) => sampled.slice(i * SLICE, (i + 1) * SLICE)),
+    ).toEqual(sampled);
   });
 
-  it.each(SLICES)('renders the Sternenkarte as before, slice %i', (i) => {
-    SAMPLE()
-      .slice(i * SLICE, (i + 1) * SLICE)
-      .forEach((v, j) => {
-        expect(normalize(renderNew(v)), `run ${i * SLICE + j}`).toBe(
-          normalize(galaxy(v)),
-        );
-      });
+  it.each(SLICES)('renders the Sternenkarte as before, slice %i', async (i) => {
+    const sampled = await SAMPLE();
+    sampled.slice(i * SLICE, (i + 1) * SLICE).forEach((v, j) => {
+      expect(normalize(renderNew(v)), `run ${i * SLICE + j}`).toBe(
+        normalize(galaxy(v)),
+      );
+    });
   });
 
-  it('reaches every branch', () => {
+  it('reaches every branch', async () => {
+    const sampled = await SAMPLE();
     const seen = new Set<string>();
-    for (const v of SAMPLE()) {
+    for (const v of sampled) {
       const html = normalize(renderNew(v));
       for (const mark of MARKS) if (html.includes(mark)) seen.add(mark);
     }

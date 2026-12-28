@@ -11,7 +11,7 @@
 // member in vacation, every kind of event of the chat (#169). The hooks the
 // handlers read (features/guilds.ts, features/social.ts, main.ts) are pinned
 // below.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { chatEventText, MAX_CHAT_TEXT } from '../core/guild-chat.ts';
 import {
@@ -860,8 +860,8 @@ const HAND_BUILT: [string, V][] = [
 ];
 
 describe('the guild pages against the view before #118, bundle 6', () => {
-  it('renders the pages as before', () => {
-    fc.assert(
+  it('renders the pages as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(normalize(guildsView(v))).toBe(normalize(guilds(v)));
       }),
@@ -882,8 +882,8 @@ describe('the guild pages against the view before #118, bundle 6', () => {
   const texts = (html: string): string[] =>
     textContents(html).map((t) => (t.startsWith('td:') ? t.trim() : t));
 
-  it('keeps the text of every line, cell and button as before', () => {
-    fc.assert(
+  it('keeps the text of every line, cell and button as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(texts(guildsView(v))).toEqual(texts(guilds(v)));
       }),
@@ -974,8 +974,8 @@ const RANKS = {
 } as unknown as GuildRanks;
 
 describe('the dialogs against the HTML before #118, bundle 6', () => {
-  it('renders the hand-over as before', () => {
-    fc.assert(
+  it('renders the hand-over as before', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('u_a', 'u<b>_"x"'),
         fc.constantFrom(...NAMES, ''),
@@ -991,8 +991,8 @@ describe('the dialogs against the HTML before #118, bundle 6', () => {
     );
   });
 
-  it('renders the dissolution as before', () => {
-    fc.assert(
+  it('renders the dissolution as before', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...TAGS, ''), (tag) => {
         const g = { ...THE_WIDEST, tag } as unknown as Guild;
         expect(normalize(dissolveDialogView(g))).toBe(
@@ -1003,8 +1003,8 @@ describe('the dialogs against the HTML before #118, bundle 6', () => {
     );
   });
 
-  it('renders the admin’s chat as before', () => {
-    fc.assert(
+  it('renders the admin’s chat as before', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           tag: fc.constantFrom(...TAGS),

@@ -326,9 +326,9 @@ describe('a session without „angemeldet bleiben“ (#619)', () => {
 });
 
 describe('the address of an invitation in linear time (#367)', () => {
-  it('is checked as the expression with two open runs checked it', () => {
+  it('is checked as the expression with two open runs checked it', async () => {
     const OLD = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
-    sameOn(['a', '.', '@', ' ', ',', 'b'], (email) => {
+    await sameOn(['a', '.', '@', ' ', ',', 'b'], (email) => {
       expect(auth.EMAIL.test(email)).toBe(OLD.test(email));
     });
   });

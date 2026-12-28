@@ -1,7 +1,7 @@
 // The rolls of the Mondbruch (#95; owner, 2026-11-13, owiki.de „Mond“):
 // min(100, (100 − √d) · √n) % for the moon, √d / 2 % for the Weltenbrecher,
 // two independent draws, the moon first.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../test/fixtures.ts';
 import { breakChance, lossChance, moonbreak } from './moonbreak.ts';
@@ -34,8 +34,8 @@ describe('the chances of the Mondbruch', () => {
     expect(breakChance(0, 0)).toBe(0);
   });
 
-  it('grows with the Weltenbrecher and falls with the diameter (property)', () => {
-    fc.assert(
+  it('grows with the Weltenbrecher and falls with the diameter (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 3605, max: 8944 }),
         fc.integer({ min: 1, max: 1000 }),
@@ -101,8 +101,8 @@ describe('the rolls of the Mondbruch', () => {
     expect(both / runs).toBeCloseTo(0.3675 * 0.3162, 1);
   });
 
-  it('takes exactly two draws (property)', () => {
-    fc.assert(
+  it('takes exactly two draws (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 3605, max: 8944 }),
         fc.integer({ min: 1, max: 50 }),

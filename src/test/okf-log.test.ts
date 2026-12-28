@@ -414,13 +414,16 @@ describe('the text of an entry in linear time (#367)', () => {
       `---\ntype: log-entry\ndate: 2026-11-14\nkind: Code\n---\n${body}`,
     );
 
-  it('joins the lines as the expression before did', () => {
+  it('joins the lines as the expression before did', async () => {
     const OLD = /\s*\n\s*/g;
-    sameOn(['a', ' ', '\t', '\n', '\r', '\r\n', '\u00a0', '\u2028'], (body) => {
-      const text = body.replace(/\r\n/g, '\n').trim().replace(OLD, ' ');
-      if (text) expect(read(body).text).toBe(text);
-      else expect(() => read(body)).toThrow('the text is empty');
-    });
+    await sameOn(
+      ['a', ' ', '\t', '\n', '\r', '\r\n', '\u00a0', '\u2028'],
+      (body) => {
+        const text = body.replace(/\r\n/g, '\n').trim().replace(OLD, ' ');
+        if (text) expect(read(body).text).toBe(text);
+        else expect(() => read(body)).toThrow('the text is empty');
+      },
+    );
   });
 
   it('reads a long run of white space without a line break fast (before: about 3 s)', () => {

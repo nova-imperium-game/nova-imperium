@@ -7,7 +7,7 @@
 // markup, up to what a browser does not show (normalize() of markup.ts, the
 // same as for the lists, the overview, the frame and the Sternenkarte);
 // hand-built cases reach the branches the sample reaches rarely.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { canFly, RES, SHIPS } from '../core/catalog.ts';
 import {
@@ -549,8 +549,8 @@ const HAND_BUILT: [string, V][] = [
 ];
 
 describe('Fleet against the view before #118, bundle 3', () => {
-  it('renders the fleet view as before', () => {
-    fc.assert(
+  it('renders the fleet view as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(normalize(fleetView(v))).toBe(normalize(fleet(v)));
       }),
@@ -574,13 +574,13 @@ describe('Fleet against the view before #118, bundle 3', () => {
     expect(rare.filter((mark) => html.includes(mark))).toEqual(rare);
   });
 
-  it('reaches every branch', () => {
+  it('reaches every branch', async () => {
     const seen = new Set<string>();
     const collect = (v: V): void => {
       const html = normalize(fleetView(v));
       for (const mark of MARKS) if (html.includes(mark)) seen.add(mark);
     };
-    fc.assert(fc.property(state, collect), SAMPLE);
+    await fc.assert(fc.property(state, collect), SAMPLE);
     for (const [, v] of HAND_BUILT) collect(v);
     expect([...seen].sort()).toEqual([...MARKS].sort());
   });

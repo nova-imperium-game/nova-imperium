@@ -1,7 +1,7 @@
 // The rules of the public activity markers (#229, owner, 2026-11-16 and
 // 2026-11-17): which events set activity where, the classic thresholds and
 // their boundaries, the per-round values of the admin.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -292,8 +292,8 @@ describe('the activity of a planet', () => {
     expect(planetActivity(NOW - 20 * MINUTE_MS, NOW, short)).toBeNull();
   });
 
-  it('never shows minutes inside the recent time or beyond the limit (property)', () => {
-    fc.assert(
+  it('never shows minutes inside the recent time or beyond the limit (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 3 * DAY_MS }),
         fc.integer({ min: 1, max: 60 }),

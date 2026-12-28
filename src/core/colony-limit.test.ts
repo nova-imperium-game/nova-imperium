@@ -2,7 +2,7 @@
 // the four settings of the round, the limit from the research level, the
 // reservation of a Landnahme on its way, the words and the research „Kolonial-
 // verwaltung“. The entries are selected by their group, not by a position.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_UNIVERSE, universeErrors } from './universe.ts';
 import {
@@ -268,8 +268,8 @@ describe('the limit of planets', () => {
       ).toBeNull();
   });
 
-  it('never rises when the level rises, never falls below the base, never exceeds 20 (generated)', () => {
-    fc.assert(
+  it('never rises when the level rises, never falls below the base, never exceeds 20 (generated)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }),
         fc.boolean(),

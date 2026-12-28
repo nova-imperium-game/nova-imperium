@@ -4,7 +4,7 @@
 // title of src/client/views/index.ts. On generated news (fixed fast-check
 // seed 118) both render the same markup, up to what a browser does not show
 // (normalize() of markup.ts); hand-built cases cover the empty states.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { esc } from '../client/logic/format.ts';
@@ -96,8 +96,8 @@ const HAND_BUILT: [string, NewsData | null][] = [
 ];
 
 describe('News against the view before #118, bundle 4', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(news, (data) => {
         expect(normalize(newView(data))).toBe(normalize(oldView(data)));
       }),

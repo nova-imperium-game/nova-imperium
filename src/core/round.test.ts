@@ -3,7 +3,7 @@
 // run over the settings of the registry, whatever they are (#310): a feature
 // pins its own entries in its own test, and the rules for all entries are in
 // `round-registry.test.ts`.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { roundDefaults } from '../test/fixtures.ts';
 import {
@@ -187,7 +187,7 @@ describe('the check of a new round', () => {
     }
   });
 
-  it('refuses exactly what is not valid for the setting (property)', () => {
+  it('refuses exactly what is not valid for the setting (property)', async () => {
     const value = fc.oneof(
       fc.boolean(),
       fc.integer(),
@@ -195,7 +195,7 @@ describe('the check of a new round', () => {
       fc.anything(),
     );
     const research = settings.find((s) => s.name === 'colonyResearch')!;
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom(...settings), value, (s, v) => {
         // A value not sent keeps the current one; a member of a group is read as null.
         const kept = v === undefined && !s.group;

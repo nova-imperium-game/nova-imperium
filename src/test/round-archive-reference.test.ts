@@ -8,7 +8,7 @@
 // and button (textContents(), which sees a space that normalize() cannot);
 // hand-built cases reach the rare marks (a provisional report, a report with
 // play time, a refusal, a round without participants, …).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import type {
   HistoryEntry,
@@ -370,8 +370,8 @@ const HAND_BUILT: [string, ArchiveState][] = [
 ];
 
 describe('the round archive against the HTML before #118, bundle 7', () => {
-  it('renders the box as before', () => {
-    fc.assert(
+  it('renders the box as before', async () => {
+    await fc.assert(
       fc.property(state, ({ a, admin }) => {
         expect(normalize(archiveView(a, admin))).toBe(normalize(old(a, admin)));
       }),
@@ -379,8 +379,8 @@ describe('the round archive against the HTML before #118, bundle 7', () => {
     );
   });
 
-  it('keeps the text of every line, cell and button as before', () => {
-    fc.assert(
+  it('keeps the text of every line, cell and button as before', async () => {
+    await fc.assert(
       fc.property(state, ({ a, admin }) => {
         expect(textContents(archiveView(a, admin))).toEqual(
           textContents(old(a, admin)),

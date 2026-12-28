@@ -9,7 +9,7 @@
 // hand-built cases reach the states without the state of the page and without
 // the daily reward, and a test checks the marks features/achievements.ts and
 // the phone layout of style.css select.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ACHIEVEMENTS,
@@ -299,10 +299,10 @@ type Sample = { view: V; open: boolean; folded: boolean };
  * array in slices, one test each.
  */
 let sample: Sample[] | undefined;
-function SAMPLE(): Sample[] {
+async function SAMPLE(): Promise<Sample[]> {
   if (!sample) {
     const states: Sample[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(state, (x) => {
         states.push(x);
       }),
@@ -315,15 +315,17 @@ function SAMPLE(): Sample[] {
 const SLICES = Array.from({ length: RUNS / SLICE }, (_, i) => i);
 
 describe('Achievements against the view before #118, bundle 5', () => {
-  it('compares the whole sample, in slices of it', () => {
-    expect(SAMPLE()).toHaveLength(SLICES.length * SLICE);
+  it('compares the whole sample, in slices of it', async () => {
+    const sampled = await SAMPLE();
+    expect(sampled).toHaveLength(SLICES.length * SLICE);
     expect(
-      SLICES.flatMap((i) => SAMPLE().slice(i * SLICE, (i + 1) * SLICE)),
-    ).toEqual(SAMPLE());
+      SLICES.flatMap((i) => sampled.slice(i * SLICE, (i + 1) * SLICE)),
+    ).toEqual(sampled);
   });
 
-  it.each(SLICES)('renders the page as before, slice %i', (i) => {
-    SAMPLE()
+  it.each(SLICES)('renders the page as before, slice %i', async (i) => {
+    const sampled = await SAMPLE();
+    sampled
       .slice(i * SLICE, (i + 1) * SLICE)
       .forEach(({ view, open, folded }, j) => {
         compare(view, { open, claimed: folded }, `run ${i * SLICE + j}`);

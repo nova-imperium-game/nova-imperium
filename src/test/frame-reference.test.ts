@@ -10,7 +10,7 @@
 // more than one own place, renderPlanetHeader() names the shown place only
 // in the list „Aktiver Planet“, which comes first; marked below. Do not
 // change the frozen HTML otherwise.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { ACHIEVEMENTS } from '../core/achievements.ts';
@@ -412,8 +412,8 @@ const MARKS = [
 const SAMPLE = { seed: 118, numRuns: 300 };
 
 describe('the frame against the HTML before #118, bundle 1', () => {
-  it('renders the header line as before', () => {
-    fc.assert(
+  it('renders the header line as before', async () => {
+    await fc.assert(
       fc.property(frame, (f) => {
         expect(normalize(renderNew(f).header)).toBe(
           normalize(renderPlanetHeader(f)),
@@ -423,8 +423,8 @@ describe('the frame against the HTML before #118, bundle 1', () => {
     );
   });
 
-  it('renders the menu, the tab bar and the list of „Mehr“ as before', () => {
-    fc.assert(
+  it('renders the menu, the tab bar and the list of „Mehr“ as before', async () => {
+    await fc.assert(
       fc.property(frame, (f) => {
         const now = renderNew(f);
         const old = renderMenu(f);
@@ -436,8 +436,8 @@ describe('the frame against the HTML before #118, bundle 1', () => {
     );
   });
 
-  it('renders the resource bar as before', () => {
-    fc.assert(
+  it('renders the resource bar as before', async () => {
+    await fc.assert(
       fc.property(frame, (f) => {
         expect(normalize(renderNew(f).bar)).toBe(normalize(updateBar(f)));
       }),
@@ -445,9 +445,9 @@ describe('the frame against the HTML before #118, bundle 1', () => {
     );
   });
 
-  it('reaches every branch', () => {
+  it('reaches every branch', async () => {
     const seen = new Set<string>();
-    fc.assert(
+    await fc.assert(
       fc.property(frame, (f) => {
         const html = Object.values(renderNew(f)).map(normalize).join('');
         for (const mark of MARKS) if (html.includes(mark)) seen.add(mark);

@@ -1,7 +1,7 @@
 // Contract of the component `mobile` (okf/architecture/patterns.md, section
 // 12; #114): it runs for every entry that has it, so a new ship is checked
 // without new test code.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ENTRIES } from '../../features/index.gen.ts';
 import {
@@ -64,8 +64,8 @@ describe('mobile: contract for every entry that has it', () => {
 
   it.each(MOBILES)(
     '%s: the speed is finite and at least the base speed of the drive it flies with',
-    (_, m) => {
-      fc.assert(
+    async (_, m) => {
+      await fc.assert(
         fc.property(levels, (research) => {
           const s = speed(m, research);
           expect(Number.isFinite(s)).toBe(true);

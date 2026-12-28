@@ -2,7 +2,7 @@
 // Trümmerfeld; the cargo of all ships counts; both resources evenly until
 // the smaller one is used up, then the rest of the other; the first fleet to
 // arrive takes the debris; a fleet that finds no field flies back empty.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { sendError } from '../../../core/missions.ts';
 import type { Fleet, Levels } from '../../../core/types.ts';
@@ -126,13 +126,13 @@ describe('harvest: what the holds take', () => {
     expect(harvest({ m: 1800, c: 600 }, -50)).toEqual({ m: 0, c: 0 });
   });
 
-  it('never takes more than the field or the holds, and fills them evenly', () => {
+  it('never takes more than the field or the holds, and fills them evenly', async () => {
     // Whole amounts and hundredths, like the 30 % shares of a field.
     const amount = fc.oneof(
       fc.integer({ min: 0, max: 1e7 }),
       fc.integer({ min: 0, max: 1e9 }).map((x) => x / 100),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(amount, amount, amount, (m, c, free) => {
         const t = harvest({ m, c }, free);
         expect(t.m).toBeGreaterThanOrEqual(0);

@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ACHIEVEMENTS, type Achievement } from './achievements.ts';
 import {
@@ -33,8 +33,8 @@ describe('reached', () => {
     expect(reached({ ...item, target: 0 }, {})).toBe(true);
   });
 
-  it('is the progress of its metric against its target', () => {
-    fc.assert(
+  it('is the progress of its metric against its target', async () => {
+    await fc.assert(
       fc.property(fc.nat(1000), fc.nat(1000), (target, value) => {
         expect(reached({ ...item, target }, { 'buildings:metal': value })).toBe(
           value >= target,
@@ -63,8 +63,8 @@ describe('achievementStatus', () => {
     expect(achievementStatus(item, {}, new Set(['other']))).toBe('open');
   });
 
-  it('is claimed exactly for a claimed id, else as reached says', () => {
-    fc.assert(
+  it('is claimed exactly for a claimed id, else as reached says', async () => {
+    await fc.assert(
       fc.property(fc.nat(10), fc.boolean(), (value, taken) => {
         const progress = { 'buildings:metal': value };
         const claimed = taken ? new Set([item.id]) : none;
@@ -82,7 +82,7 @@ describe('achievementOf', () => {
     for (const a of ACHIEVEMENTS) expect(achievementOf(a.id)).toBe(a);
   });
 
-  it('finds nothing for any other value', () => {
+  it('finds nothing for any other value', async () => {
     const first = ACHIEVEMENTS[0]!.id;
     for (const id of [
       undefined,
@@ -94,7 +94,7 @@ describe('achievementOf', () => {
       5,
     ])
       expect(achievementOf(id)).toBeUndefined();
-    fc.assert(
+    await fc.assert(
       fc.property(fc.string(), (id) => {
         fc.pre(!ACHIEVEMENTS.some((a) => a.id === id));
         expect(achievementOf(id)).toBeUndefined();
@@ -127,8 +127,8 @@ describe('claimError', () => {
     expect(claimError(item, true, at)).toBeNull();
   });
 
-  it('names the first failed check of any inputs', () => {
-    fc.assert(
+  it('names the first failed check of any inputs', async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(),
         fc.boolean(),

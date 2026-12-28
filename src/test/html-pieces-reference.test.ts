@@ -5,7 +5,7 @@
 // markup up to what a browser does not show (normalize() of markup.ts); a
 // name with `<`, `&` and quotes must stay text, so an escaped name never equals
 // the same name as markup. A frozen copy is never edited to make a test pass.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { BUILD, DEF, RES, SHIPS } from '../core/catalog.ts';
@@ -52,8 +52,8 @@ describe('Cost', () => {
     { nil: undefined },
   );
 
-  it('equals costHTML on generated costs, stocks, counts and energy', () => {
-    fc.assert(
+  it('equals costHTML on generated costs, stocks, counts and energy', async () => {
+    await fc.assert(
       fc.property(
         cost,
         res,
@@ -97,8 +97,8 @@ describe('Cost', () => {
 });
 
 describe('PlanetPicture', () => {
-  it('equals planetHTML on generated places, still or not', () => {
-    fc.assert(
+  it('equals planetHTML on generated places, still or not', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 9 }),
         fc.integer({ min: 1, max: 499 }),
@@ -127,8 +127,8 @@ describe('MoonPicture', () => {
     '',
   ];
 
-  it('equals moonPicture on generated names and sizes', () => {
-    fc.assert(
+  it('equals moonPicture on generated names and sizes', async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(fc.constantFrom(...NAMES), fc.string()),
         fc.constantFrom(20, 28, 120),
@@ -248,10 +248,10 @@ describe('Requirements', () => {
     'zu wenig ',
   ];
 
-  it('equals requirementsHTML on generated states of every entry with requirements', () => {
+  it('equals requirementsHTML on generated states of every entry with requirements', async () => {
     const seen = new Set<string>();
     let empty = 0;
-    fc.assert(
+    await fc.assert(
       fc.property(state, (x) => {
         const v = view(x);
         const before = requirementsHTML(v, x.entry.req);

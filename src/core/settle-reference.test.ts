@@ -4,7 +4,7 @@
 // and accrue part of src/core/economy.ts as they were on main before #115,
 // copied unchanged but for the names of the copies; they read prod(),
 // caps() and isShip(), which #115 does not change.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { U } from '../test/fixtures.ts';
 import { BUILD, isShip, PRODUCERS, RES, SHIPS, UNIT } from './catalog.ts';
@@ -365,10 +365,10 @@ const TIMEOUT = 120_000;
 
 let sample: Case[] | undefined;
 /** The generated cases (seed 115), generated once. */
-function CASES(): Case[] {
+async function CASES(): Promise<Case[]> {
   if (!sample) {
     const out: Case[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(cases, (c) => {
         out.push(c);
       }),
@@ -387,47 +387,52 @@ describe(
     // The three comparisons of one generated case are three tests over the
     // same cases (seed 115, 300 runs, generated once), the one in steps in
     // two slices of the array: each stays far below the limit of a test.
-    it('takes the cases of the three comparisons from one sample', () => {
-      expect(CASES()).toHaveLength(RUNS);
+    it('takes the cases of the three comparisons from one sample', async () => {
+      const sampled = await CASES();
+      expect(sampled).toHaveLength(RUNS);
       expect(
         STEP_SLICES.flatMap((i) =>
-          CASES().slice(
+          sampled.slice(
             (i * RUNS) / STEP_SLICES.length,
             ((i + 1) * RUNS) / STEP_SLICES.length,
           ),
         ),
-      ).toEqual(CASES());
+      ).toEqual(sampled);
     });
 
-    it('settles in one step bit for bit, with the research', () => {
-      CASES().forEach((c, i) => {
+    it('settles in one step bit for bit, with the research', async () => {
+      const sampled = await CASES();
+      sampled.forEach((c, i) => {
         expect(S.settle(c.p, c.until, c.u, c.r), `case ${i}`).toStrictEqual(
           settle(c.p, c.until, c.u, c.r),
         );
       });
     });
 
-    it('settles in one step bit for bit, without the research', () => {
-      CASES().forEach((c, i) => {
+    it('settles in one step bit for bit, without the research', async () => {
+      const sampled = await CASES();
+      sampled.forEach((c, i) => {
         expect(S.settle(c.p, c.until, c.u), `case ${i}`).toStrictEqual(
           settle(c.p, c.until, c.u),
         );
       });
     });
 
-    it.each(STEP_SLICES)('settles in steps bit for bit, slice %i', (i) => {
-      const size = RUNS / STEP_SLICES.length;
-      CASES()
-        .slice(i * size, (i + 1) * size)
-        .forEach((c, j) => {
+    it.each(STEP_SLICES)(
+      'settles in steps bit for bit, slice %i',
+      async (i) => {
+        const sampled = await CASES();
+        const size = RUNS / STEP_SLICES.length;
+        sampled.slice(i * size, (i + 1) * size).forEach((c, j) => {
           expect(steps(c, S.settle), `case ${i * size + j}`).toStrictEqual(
             steps(c, settle),
           );
         });
-    });
+      },
+    );
 
-    it('accrues and produces bit for bit, with the throttled share of before', () => {
-      fc.assert(
+    it('accrues and produces bit for bit, with the throttled share of before', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           const research = c.r.research;
           const now = clone(c.p);
@@ -446,8 +451,8 @@ describe(
       );
     });
 
-    it('names the planets settleReactors() settled', () => {
-      fc.assert(
+    it('names the planets settleReactors() settled', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           for (const key of RESEARCH)
             expect(S.feelsResearch(c.p, c.u, c.r.research, key), key).toBe(
@@ -458,9 +463,9 @@ describe(
       );
     });
 
-    it('meets every event in the generated cases', () => {
+    it('meets every event in the generated cases', async () => {
       const met = new Set<string>();
-      fc.assert(
+      await fc.assert(
         fc.property(cases, (c) => {
           for (const e of eventsOf(c)) met.add(e);
         }),
@@ -486,11 +491,11 @@ describe(
   'settling with generic events (#115): split, stock and storage limit',
   { timeout: TIMEOUT },
   () => {
-    it('gives the same planet in one step or in steps, the stocks within the tolerance of #47', () => {
+    it('gives the same planet in one step or in steps, the stocks within the tolerance of #47', async () => {
       // Not bit for bit: version 1 adds the production of two segments
       // with two roundings too. A shipyard without a start time starts when
       // it is settled, so the property needs one that has started.
-      fc.assert(
+      await fc.assert(
         fc.property(cases, (c) => {
           fc.pre(c.p.sqT !== null || c.p.sq.length === 0);
           const once = S.settle(c.p, c.until, c.u, c.r);
@@ -504,8 +509,8 @@ describe(
       );
     });
 
-    it('never takes a stock below 0 nor lets it grow above its storage limit', () => {
-      fc.assert(
+    it('never takes a stock below 0 nor lets it grow above its storage limit', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           for (const p of steps(c, S.settle)) {
             const cp = caps(p, c.u);

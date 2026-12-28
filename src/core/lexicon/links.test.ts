@@ -58,7 +58,7 @@ describe('the links of a text, read in linear time (#367)', () => {
     return out;
   };
 
-  it('finds the links the expression found', () => {
+  it('finds the links the expression found', async () => {
     for (const text of [
       '[[a|b|c]]',
       '[[a|]]',
@@ -75,7 +75,7 @@ describe('the links of a text, read in linear time (#367)', () => {
       ']][[a]',
     ])
       expect(segments(text, title)).toEqual(before(text));
-    sameOn(['[', ']', '|', 'a', 'probe', '[[', ']]'], (text) => {
+    await sameOn(['[', ']', '|', 'a', 'probe', '[[', ']]'], (text) => {
       expect(segments(text, title)).toEqual(before(text));
       expect(linkTargets(text)).toEqual(
         [...text.matchAll(OLD)].map((m) => m[1]),

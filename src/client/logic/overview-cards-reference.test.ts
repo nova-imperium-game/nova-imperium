@@ -4,7 +4,7 @@
 // them with the registry on generated view states, line for line. It also
 // checks that every key a source gives is of a kind it declares, so the
 // check of the kinds at the start covers the keys drawn (#448 review).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ACHIEVEMENTS } from '../../core/achievements.ts';
 import { production } from '../../core/economy.ts';
@@ -204,8 +204,8 @@ const viewArb = fc
   });
 
 describe('the overview lines as before the registry (#426 part 4, #448)', () => {
-  it('gives „Achtung“ and „Bereit“ line for line as the old code', () => {
-    fc.assert(
+  it('gives „Achtung“ and „Bereit“ line for line as the old code', async () => {
+    await fc.assert(
       fc.property(viewArb, (v) => {
         expect(attentionItems(v)).toStrictEqual(oldAttention(v));
         expect(readyItems(v)).toStrictEqual(oldReady(v));
@@ -214,11 +214,11 @@ describe('the overview lines as before the registry (#426 part 4, #448)', () => 
     );
   });
 
-  it('gives only keys of the kinds each source declares', () => {
+  it('gives only keys of the kinds each source declares', async () => {
     const sources = OVERVIEW_LINES.flatMap(
       ([, list]) => list as readonly OverviewLines[],
     );
-    fc.assert(
+    await fc.assert(
       fc.property(viewArb, (v) => {
         for (const source of sources)
           for (const { key } of source.lines(v))
@@ -228,9 +228,9 @@ describe('the overview lines as before the registry (#426 part 4, #448)', () => 
     );
   });
 
-  it('meets every line of both cards in the generated states', () => {
+  it('meets every line of both cards in the generated states', async () => {
     const seen = new Set<string>();
-    fc.assert(
+    await fc.assert(
       fc.property(viewArb, (v) => {
         for (const { key } of [...oldAttention(v), ...oldReady(v)])
           seen.add(key.split(':')[0]!);

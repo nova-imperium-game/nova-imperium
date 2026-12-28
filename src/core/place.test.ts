@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { parsePlaceId, placeId } from './place.ts';
 import type { Place } from './types.ts';
@@ -24,7 +24,7 @@ describe('places', () => {
     expect(placeId({ kind: 'planet', g: 1, s: 1, p: 5 })).toBe('p1_1_5');
   });
 
-  it('give one place per id, and the id back from its place', () => {
+  it('give one place per id, and the id back from its place', async () => {
     expect(parsePlaceId('p2_33_7')).toEqual({
       kind: 'planet',
       g: 2,
@@ -38,7 +38,7 @@ describe('places', () => {
       s: 20,
       p: 30,
     });
-    fc.assert(
+    await fc.assert(
       fc.property(place, (x) => {
         expect(parsePlaceId(placeId(x))).toEqual(x);
       }),
@@ -75,8 +75,8 @@ describe('places', () => {
       expect(parsePlaceId(id), JSON.stringify(id)).toBeNull();
   });
 
-  it('give an id back unchanged, or null, for any string', () => {
-    fc.assert(
+  it('give an id back unchanged, or null, for any string', async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.string(),

@@ -1,6 +1,6 @@
 // The categories of the highscore (#422): Gesamt, Wirtschaft and Militär,
 // one ranking each (D3 of #78), the notes by the mode of the round (168a).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   HIGHSCORE_CATEGORIES,
@@ -97,9 +97,9 @@ describe('the ranking of a category', () => {
     ]);
   });
 
-  it('is a descending order of every player, whatever the values', () => {
+  it('is a descending order of every player, whatever the values', async () => {
     const scores = fc.record({ economy: fc.nat(), military: fc.nat() });
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.dictionary(
           fc.string(),
@@ -142,6 +142,7 @@ const view = (
       galaxy,
       round: modes,
     } as unknown as GameState,
+
     ui: { highscore } as Ui,
   }) as V;
 

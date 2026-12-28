@@ -5,7 +5,7 @@
 // browser computes no production formula. Also the generic displays of the
 // shipyard (energy of one piece) and of the buildings (use per hour at the
 // next level).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { planet, U } from '../test/fixtures.ts';
 import { PRODUCERS } from './catalog.ts';
@@ -91,8 +91,8 @@ const research = fc.record(
 );
 
 describe('producerRows() (#114)', () => {
-  it('adds up to prod() of the planet as it runs', () => {
-    fc.assert(
+  it('adds up to prod() of the planet as it runs', async () => {
+    await fc.assert(
       fc.property(planets, universes, research, (p, u, r) => {
         const { f, base, rows } = producerRows(p, u, r);
         const pr = prod(asRuns(p, u, r), u, r);
@@ -121,8 +121,8 @@ describe('producerRows() (#114)', () => {
     expect(producerRows(planet(), u).base).toEqual({ m: 60, c: 30, d: 0 });
   });
 
-  it('has one row per producer with its level or number and share', () => {
-    fc.assert(
+  it('has one row per producer with its level or number and share', async () => {
+    await fc.assert(
       fc.property(planets, universes, research, (p, u, r) => {
         const runs = asRuns(p, u, r);
         const { rows } = producerRows(p, u, r);

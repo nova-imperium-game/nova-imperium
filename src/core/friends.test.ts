@@ -1,7 +1,7 @@
 // The rules of the buddy list (#227, okf/features/buddy-list.md): the
 // relation of two players, the refusals of every friendship action in their
 // order, and online or offline (owner, 2026-11-16, D1).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   FRIEND_ACTIONS,
@@ -101,8 +101,8 @@ describe('the refusals of the friendship actions', () => {
       expect(friendError('remove', 'a', 'b', relation)).toBe('noFriend');
   });
 
-  it('is deterministic: the same facts give the same answer', () => {
-    fc.assert(
+  it('is deterministic: the same facts give the same answer', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...FRIEND_ACTIONS),
         fc.constantFrom('a', 'b', null),

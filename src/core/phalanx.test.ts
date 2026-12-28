@@ -1,7 +1,7 @@
 // The rules of the Auspex-Phalanx that the owner decided (#53, 2026-11-13):
 // the range by level, the price of a scan, what can be scanned and what a
 // scan shows of the flights of a planet.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   SCAN_COST,
@@ -50,8 +50,8 @@ describe('the range of the Auspex-Phalanx', () => {
     expect(phalanxRange(0)).toBe(-1);
   });
 
-  it('grows with every level (property)', () => {
-    fc.assert(
+  it('grows with every level (property)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 1000 }), (level) => {
         expect(phalanxRange(level)).toBe(level * level - 1);
         expect(phalanxRange(level + 1)).toBeGreaterThan(phalanxRange(level));
@@ -108,13 +108,13 @@ describe('the range over galaxies and systems (owner, 2026-11-15)', () => {
     expect(inPhalanxRange(at(1, 10), at(1, 10), 0)).toBe(false);
   });
 
-  it('is symmetric and holds exactly within level² − 1 (property)', () => {
+  it('is symmetric and holds exactly within level² − 1 (property)', async () => {
     const c = fc.record({
       g: fc.integer({ min: 1, max: 9 }),
       s: fc.integer({ min: 1, max: 499 }),
       p: fc.integer({ min: 1, max: 15 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(c, c, fc.integer({ min: 0, max: 30 }), (a, b, level) => {
         const inRange = inPhalanxRange(a, b, level);
         expect(inPhalanxRange(b, a, level)).toBe(inRange);
@@ -186,8 +186,8 @@ describe('whether a scan can start', () => {
     expect(scanError(poor, planetAt(9, 'u_Bert'))).toBe('outOfRange');
   });
 
-  it('starts exactly when the moon has a phalanx, the target is a foreign planet in range and the price is there (property)', () => {
-    fc.assert(
+  it('starts exactly when the moon has a phalanx, the target is a foreign planet in range and the price is there (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('planet' as const, 'moon' as const),
         fc.integer({ min: 0, max: 4 }),
@@ -334,9 +334,9 @@ describe('what a scan shows', () => {
     expect(list.map((x) => x.arr)).toEqual([3000, 5000, 7000]);
   });
 
-  it('shows exactly the flights that start or end at the planet (property)', () => {
+  it('shows exactly the flights that start or end at the planet (property)', async () => {
     const place = fc.constantFrom(AT, 'p1_9_3', 'm1_5_7', 'd1_5_7', 'p3_1_1');
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({

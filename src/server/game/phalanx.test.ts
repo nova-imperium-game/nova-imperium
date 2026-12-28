@@ -3,7 +3,7 @@
 // range of the own galaxy, 5,000 Promethium charged in the transaction, every
 // refusal free, the flights by arrival without cargo, owner or mission, and
 // nothing told to the scanned player.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { Fleet } from '../../core/types.ts';
 import type { AuditEntry } from '../audit.ts';
@@ -261,8 +261,8 @@ describe('the scan of the Auspex-Phalanx', () => {
     expect(promethium(ctx)).toBe(4999);
   });
 
-  it('reaches level² − 1 systems in the own galaxy (property)', () => {
-    fc.assert(
+  it('reaches level² − 1 systems in the own galaxy (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 4 }),
         fc.integer({ min: 1, max: 30 }),

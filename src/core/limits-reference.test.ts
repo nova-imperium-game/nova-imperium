@@ -5,7 +5,7 @@
 // energyShort() of research.ts as they were on main before the limits group,
 // copied unchanged; they read the tables DEF, UNIT, BUILD and RES, which
 // catalog.test.ts holds equal to before.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { U } from '../test/fixtures.ts';
 import * as C from './catalog.ts';
@@ -117,8 +117,8 @@ const universe = fc
   .map((speed) => ({ ...U, speed }));
 
 describe('limits from the components equal limits before (#114)', () => {
-  it('leaves every key the room and the largest order of before', () => {
-    fc.assert(
+  it('leaves every key the room and the largest order of before', async () => {
+    await fc.assert(
       fc.property(yardPlanet, (p) => {
         for (const k of [...KEYS, ...INHERITED]) {
           expect(Y.unitRoom(p, k), k).toBe(unitRoom(p, k));
@@ -149,8 +149,8 @@ describe('limits from the components equal limits before (#114)', () => {
     }
   });
 
-  it('gives every entry the energy shortage of before', () => {
-    fc.assert(
+  it('gives every entry the energy shortage of before', async () => {
+    await fc.assert(
       fc.property(
         energyPlanet,
         universe,

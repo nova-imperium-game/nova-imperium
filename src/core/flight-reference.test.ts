@@ -4,7 +4,7 @@
 // and canFly() of catalog.ts as they were on main before the flight
 // component, copied unchanged; they read the table SHIPS, which
 // catalog.test.ts holds equal to version 1.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import * as C from './catalog.ts';
 import { DRIVE_BONUS, type DriveKey, SHIPS, isShip } from './catalog.ts';
@@ -87,8 +87,8 @@ const fleet = fc.dictionary(
 ) as fc.Arbitrary<Levels>;
 
 describe('flight from the component mobile equals flight before (#114)', () => {
-  it('has the drive and the speed of before for every key', () => {
-    fc.assert(
+  it('has the drive and the speed of before for every key', async () => {
+    await fc.assert(
       fc.property(research, (r) => {
         for (const k of KEYS) {
           expect(N.activeDrive(k, r), k).toStrictEqual(activeDrive(k, r));
@@ -103,8 +103,8 @@ describe('flight from the component mobile equals flight before (#114)', () => {
     for (const k of INHERITED) expect(C.canFly(k), k).toBe(false);
   });
 
-  it('gives the fleet speed, fuel and cargo of before', () => {
-    fc.assert(
+  it('gives the fleet speed, fuel and cargo of before', async () => {
+    await fc.assert(
       fc.property(
         fleet,
         research,

@@ -1,7 +1,7 @@
 // Contract of the component `limit` (okf/architecture/patterns.md, section
 // 12; #114): it runs for every entry that has it, so a new limited unit is
 // checked without new test code.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ENTRIES } from '../../features/index.gen.ts';
 import { type Limit, room } from './limit.ts';
@@ -27,9 +27,9 @@ describe('limit: contract for every entry that has it', () => {
 
   it.each(LIMITS)(
     '%s: leaves a whole room between 0 and the limit, all of it on an empty planet',
-    (_, l) => {
+    async (_, l) => {
       expect(room(l, 0, 0)).toBe(l.perPlanet);
-      fc.assert(
+      await fc.assert(
         fc.property(pieces, pieces, (have, queued) => {
           const r = room(l, have, queued);
           expect(Number.isInteger(r)).toBe(true);

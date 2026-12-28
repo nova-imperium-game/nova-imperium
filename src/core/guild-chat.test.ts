@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -48,8 +48,8 @@ describe('limits', () => {
     expect(chatTextError('😀'.repeat(1001))).toBe('length');
   });
 
-  it('refuses exactly the texts longer than the limit (property)', () => {
-    fc.assert(
+  it('refuses exactly the texts longer than the limit (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ unit: 'grapheme', minLength: 1, maxLength: 1100 }),
         (text) => {
@@ -134,8 +134,8 @@ describe('deleting a message (#169 D2, the order of #163)', () => {
     expect(canDeleteChat(actor, true, 2)).toBe(true);
   });
 
-  it('lets the Leitung delete every message but needs the right for it (property)', () => {
-    fc.assert(
+  it('lets the Leitung delete every message but needs the right for it (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.subarray([...GUILD_RIGHTS]),
         fc.nat(30),
@@ -241,8 +241,8 @@ describe('the red mark on „Gilden“ (#169; owner, 2026-11-15)', () => {
     ).toBe(true);
   });
 
-  it('is the same as „some message of another is newer“ (property)', () => {
-    fc.assert(
+  it('is the same as „some message of another is newer“ (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.record({ id: fc.nat(50), own: fc.boolean() })),
         fc.nat(60),
@@ -256,7 +256,7 @@ describe('the red mark on „Gilden“ (#169; owner, 2026-11-15)', () => {
     );
   });
 
-  it('counts the entries of the mark: of another, newer than the visit (#496)', () => {
+  it('counts the entries of the mark: of another, newer than the visit (#496)', async () => {
     expect(chatUnreadCount([], 0)).toBe(0);
     expect(
       chatUnreadCount(
@@ -269,7 +269,7 @@ describe('the red mark on „Gilden“ (#169; owner, 2026-11-15)', () => {
         1,
       ),
     ).toBe(2);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(fc.record({ id: fc.nat(50), own: fc.boolean() })),
         fc.nat(60),
@@ -320,13 +320,13 @@ describe('the guild switch of a round (#191, #283; live since #579)', () => {
       expect(refused(value)).toBe(1);
   });
 
-  it('is refused exactly when it is not 1 or 0 (property)', () => {
+  it('is refused exactly when it is not 1 or 0 (property)', async () => {
     const value = fc.oneof(
       fc.constantFrom(0, 1),
       fc.constant(undefined),
       fc.anything(),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(value, (v) => {
         expect(refused(v)).toBe(v === undefined || v === 0 || v === 1 ? 0 : 1);
       }),

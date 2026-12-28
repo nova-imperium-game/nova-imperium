@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   changesExisting,
@@ -38,13 +38,13 @@ const upgradeTests = (n: number): string[] => {
 };
 
 /** The property: the upgrade succeeds and leaves a consistent database. */
-function consistentUpgrade(
+async function consistentUpgrade(
   n: number,
   migrations: readonly Migration[],
   numRuns = RUNS,
   shrink = true,
-): void {
-  fc.assert(
+): Promise<void> {
+  await fc.assert(
     fc.property(plansBefore(n, migrations), (plan) => {
       const result = checkUpgrade(n, plan, migrations);
       expect(result.integrity).toBe('ok');
@@ -56,8 +56,12 @@ function consistentUpgrade(
 }
 
 /** Whether migration n changes existing tables or data on generated data. */
-function isChanging(n: number, migrations: readonly Migration[]): boolean {
-  return fc.sample(plansBefore(n, migrations), CLASSIFY).some((plan: Plan) => {
+async function isChanging(
+  n: number,
+  migrations: readonly Migration[],
+): Promise<boolean> {
+  const plans = await fc.sample(plansBefore(n, migrations), CLASSIFY);
+  return plans.some((plan: Plan) => {
     const { before, after } = upgrade(n, plan, migrations);
     return changesExisting(before, after);
   });
@@ -70,8 +74,8 @@ describe.each(MIGRATIONS.map((_, i) => i + 1))('migration %i', (n) => {
     () => consistentUpgrade(n, MIGRATIONS),
   );
 
-  it('has its own upgrade test when it changes existing tables or data', () => {
-    if (isChanging(n, MIGRATIONS))
+  it('has its own upgrade test when it changes existing tables or data', async () => {
+    if (await isChanging(n, MIGRATIONS))
       expect(
         upgradeTests(n).some((f) => existsSync(f)),
         `Migration ${n} changes existing tables or data; add ${upgradeTests(n)[0]}.`,
@@ -89,38 +93,47 @@ describe('self-test of the migration checks', { timeout: TIMEOUT }, () => {
   ];
 
   /** The error behind the property failure, or null when it held. */
-  const failure = (migrations: readonly Migration[]): string | null => {
+  const failure = async (
+    migrations: readonly Migration[],
+  ): Promise<string | null> => {
     try {
-      consistentUpgrade(next, migrations, 50, false);
+      await consistentUpgrade(next, migrations, 50, false);
       return null;
     } catch (error) {
       return String((error as Error).cause);
     }
   };
 
-  it('finds a migration that fails on existing data', () => {
+  it('finds a migration that fails on existing data', async () => {
     const bad = withExtra('CREATE UNIQUE INDEX probes_once ON users(probes);');
-    expect(failure(bad)).toMatch(/UNIQUE constraint failed: users\.probes/);
+    expect(await failure(bad)).toMatch(
+      /UNIQUE constraint failed: users\.probes/,
+    );
   });
 
-  it('finds a migration that fails on a foreign key of existing data', () => {
+  it('finds a migration that fails on a foreign key of existing data', async () => {
     const bad = withExtra('DELETE FROM users;');
-    expect(failure(bad)).toMatch(/FOREIGN KEY constraint failed/);
+    expect(await failure(bad)).toMatch(/FOREIGN KEY constraint failed/);
   });
 
-  it('accepts a harmless migration', () => {
+  it('accepts a harmless migration', async () => {
     expect(
-      failure(withExtra('CREATE TABLE extra (a INTEGER) STRICT;')),
+      await failure(withExtra('CREATE TABLE extra (a INTEGER) STRICT;')),
     ).toBeNull();
   });
 
-  it('classifies changes of data and schema, but not new tables', () => {
-    expect(isChanging(next, withExtra('DELETE FROM reports;'))).toBe(true);
+  it('classifies changes of data and schema, but not new tables', async () => {
+    expect(await isChanging(next, withExtra('DELETE FROM reports;'))).toBe(
+      true,
+    );
     expect(
-      isChanging(next, withExtra('ALTER TABLE users ADD COLUMN x TEXT;')),
+      await isChanging(next, withExtra('ALTER TABLE users ADD COLUMN x TEXT;')),
     ).toBe(true);
     expect(
-      isChanging(next, withExtra('CREATE TABLE extra (a INTEGER) STRICT;')),
+      await isChanging(
+        next,
+        withExtra('CREATE TABLE extra (a INTEGER) STRICT;'),
+      ),
     ).toBe(false);
   });
 });

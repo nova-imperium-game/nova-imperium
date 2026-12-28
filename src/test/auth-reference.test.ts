@@ -8,7 +8,7 @@
 // markup.ts), and the same text in every line, cell and button
 // (textContents(), which sees a space that normalize() cannot); a test checks
 // the ids, `data-act`s and form ids that main.ts reads.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { esc } from '../client/logic/format.ts';
 import type { Ui } from '../client/views/common.ts';
@@ -154,8 +154,8 @@ const HAND_BUILT: [string, Ui][] = [
 ];
 
 describe('the login against the view before #118, bundle 7', () => {
-  it('renders every state of the login as before', () => {
-    fc.assert(
+  it('renders every state of the login as before', async () => {
+    await fc.assert(
       fc.property(state, (ui) => {
         expect(normalize(authView(ui))).toBe(normalize(auth(ui)));
         expect(textContents(authView(ui))).toEqual(textContents(auth(ui)));

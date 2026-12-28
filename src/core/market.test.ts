@@ -2,7 +2,7 @@
 // values, the settings of the round as the registry holds them, and the
 // property that no chain of exchanges gains resources (the acceptance
 // criterion of the issue).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import { planet, roundDefaults } from '../test/fixtures.ts';
@@ -1064,8 +1064,8 @@ function play(ratios: Record<Pair, number>, s: Setup) {
 }
 
 describe('no sequence of exchanges yields more than it started with (#171, acceptance)', () => {
-  it('holds for ratios derived from values: the value of the stock never rises', () => {
-    fc.assert(
+  it('holds for ratios derived from values: the value of the stock never rises', async () => {
+    await fc.assert(
       fc.property(values, slacks, setup, (v, slack, s) => {
         const ratios = ratiosFromValues(v, slack);
         expect(gainingTrips(ratios)).toEqual([]);
@@ -1081,8 +1081,8 @@ describe('no sequence of exchanges yields more than it started with (#171, accep
     );
   });
 
-  it('holds for any ratios the panel does not warn about: the start resource ends at most as it began', () => {
-    fc.assert(
+  it('holds for any ratios the panel does not warn about: the start resource ends at most as it began', async () => {
+    await fc.assert(
       fc.property(anyRatios, setup, (ratios, s) => {
         fc.pre(gainingTrips(ratios).length === 0);
         const { stock } = play(ratios, s);
@@ -1092,8 +1092,8 @@ describe('no sequence of exchanges yields more than it started with (#171, accep
     );
   });
 
-  it('is a gain only where the ratios gain: an exchange back and forth never returns more at fee 0 without it', () => {
-    fc.assert(
+  it('is a gain only where the ratios gain: an exchange back and forth never returns more at fee 0 without it', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 100_000 }),
         fc.integer({ min: 1, max: 100_000 }),
@@ -1109,8 +1109,8 @@ describe('no sequence of exchanges yields more than it started with (#171, accep
     );
   });
 
-  it('rounds down exactly: the result times the divisor never exceeds the exact product', () => {
-    fc.assert(
+  it('rounds down exactly: the result times the divisor never exceeds the exact product', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1_000_000_000 }),
         fc.integer({ min: 1, max: 100_000 }),
@@ -1132,8 +1132,8 @@ describe('no sequence of exchanges yields more than it started with (#171, accep
     );
   });
 
-  it('keeps every quote inside the checks: whole, within the stock, the room and the limit', () => {
-    fc.assert(
+  it('keeps every quote inside the checks: whole, within the stock, the room and the limit', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 5_000_000 }),
         fc.integer({ min: 0, max: 5_000_000 }),
@@ -1170,8 +1170,8 @@ describe('no sequence of exchanges yields more than it started with (#171, accep
 });
 
 describe('the price the player saw (#406, O31)', () => {
-  it('[U] checked first: a lower price gives less for the same amount, at every ratio and fee', () => {
-    fc.assert(
+  it('[U] checked first: a lower price gives less for the same amount, at every ratio and fee', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 1_000_000 }),
         fc.integer({ min: 1, max: PRICE_UNIT - 1 }),

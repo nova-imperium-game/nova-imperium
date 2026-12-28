@@ -7,7 +7,7 @@
 // fast-check seed 118) both render the same markup, up to what a browser
 // does not show (normalize() of markup.ts); hand-built cases reach the rare
 // branches.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { dt, esc } from '../client/logic/format.ts';
 import { newestFirst } from '../client/logic/game.ts';
@@ -133,8 +133,8 @@ const HAND_BUILT: [string, V][] = [
 ];
 
 describe('Messages against the view before #118, bundle 4', () => {
-  it('renders the list as before', () => {
-    fc.assert(
+  it('renders the list as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(normalize(messagesView(v))).toBe(normalize(messages(v)));
       }),

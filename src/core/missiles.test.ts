@@ -2,7 +2,7 @@
 // checks of a launch and the impact, with the examples of owiki
 // („Interplanetarrakete“: one missile destroys 60 Raketenwerfer or 3
 // Gaußkanonen at equal research).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { DEF } from './catalog.ts';
 import {
@@ -291,12 +291,12 @@ describe('missiles: the impact', () => {
     expect(strike(4, moon, null, NONE).destroyed).toEqual({});
   });
 
-  it('destroys no more than there is and no more than the damage covers, on generated cases', () => {
+  it('destroys no more than there is and no more than the damage covers, on generated cases', async () => {
     const counts = fc.dictionary(
       fc.constantFrom(...TARGETS, 'abm', 'ipm', 'nope'),
       fc.integer({ min: 0, max: 500 }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 40 }),
         counts,

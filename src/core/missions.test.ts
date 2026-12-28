@@ -2,7 +2,7 @@
 // rules every mission in the generated index has, their names (#131, moved
 // from texts.ts into the mission folders), and the generic check of the
 // target kind. A new mission is checked here without new test code.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { MISSION_TEXTS, MISSIONS } from '../features/index.gen.ts';
 import { SHIPS } from './catalog.ts';
@@ -280,8 +280,8 @@ describe('the rules of every mission (contract)', () => {
 
   it.each(RULES)(
     '%s: canSend gives a known code or nothing on generated fleets',
-    (m, rules) => {
-      fc.assert(
+    async (m, rules) => {
+      await fc.assert(
         fc.property(
           fleets,
           planets,

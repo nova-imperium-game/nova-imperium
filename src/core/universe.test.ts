@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -141,9 +141,9 @@ describe('universe settings', () => {
       codes({ ...DEFAULT_UNIVERSE, galaxies: 0 }, { g: 2, s: 1, p: 1 }),
     ).toEqual([['galaxies', 'range']]);
   });
-  it('refuse exactly the values outside the range (property)', () => {
+  it('refuse exactly the values outside the range (property)', async () => {
     const none = { g: 0, s: 0, p: 0 };
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.constantFrom(...UNIVERSE_SPECS),
         fc.oneof(fc.integer({ min: -20, max: 10_000_100 }), fc.double()),

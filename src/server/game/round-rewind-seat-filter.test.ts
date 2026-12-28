@@ -5,7 +5,7 @@
 // the `prod` of another seat's event, a battle that names the seat as target or
 // reports to it, a union the seat sent a fleet into, the ring-in of the Endzeit
 // and a round with events of version 1.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ENDZEIT_EVENT, EVENT_KIND } from '../../core/round-events.ts';
 import {
@@ -156,9 +156,9 @@ const asEvents = (
   })) as RewindEvent[];
 
 describe('eventsForSeat', () => {
-  it('property: the cards of a seat are the same with the filtered events as with all of them', () => {
+  it('property: the cards of a seat are the same with the filtered events as with all of them', async () => {
     const ctx = testCtx();
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(stamped, { maxLength: 40 }), (list) => {
         ctx.db.exec('DELETE FROM round_events');
         for (const { e, at, version } of list)

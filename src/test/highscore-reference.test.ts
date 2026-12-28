@@ -8,7 +8,7 @@
 // the rare marks. The markup stays the one the phone layout of style.css
 // (`.scores td.n`, `.scores .home`, …) reads, which the test of the classes
 // below pins.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { coords, esc, fmt } from '../client/logic/format.ts';
 import { mainPlanetOf } from '../client/logic/friends.ts';
@@ -214,8 +214,8 @@ const systemOf = (galaxy: number, system: number) => ({
 });
 
 describe('Highscore against the view before #118, bundle 5', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(state, (v) => {
         expect(normalize(highscoreView(v))).toBe(normalize(highscore(v)));
       }),

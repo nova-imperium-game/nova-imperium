@@ -5,7 +5,7 @@
 // On generated states (fixed fast-check seed 118) both render the same
 // markup, up to what a browser does not show (normalize() of markup.ts, the
 // same as for the lists).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { BUILD, DEF, RES, SHIPS } from '../core/catalog.ts';
@@ -332,10 +332,10 @@ const state = fc
 const SAMPLE_RUNS = 300;
 const SLICE = 100;
 let sample: V[] | undefined;
-function SAMPLE(): V[] {
+async function SAMPLE(): Promise<V[]> {
   if (!sample) {
     const states: V[] = [];
-    fc.assert(
+    await fc.assert(
       fc.property(state, (v) => {
         states.push(v);
       }),
@@ -431,25 +431,26 @@ const HAND_BUILT: readonly (readonly [string, V])[] = [
 ];
 
 describe('Overview against the view before #118', () => {
-  it('compares the whole sample, in slices of it', () => {
-    expect(SAMPLE()).toHaveLength(SLICES.length * SLICE);
+  it('compares the whole sample, in slices of it', async () => {
+    const sampled = await SAMPLE();
+    expect(sampled).toHaveLength(SLICES.length * SLICE);
     expect(
-      SLICES.flatMap((i) => SAMPLE().slice(i * SLICE, (i + 1) * SLICE)),
-    ).toEqual(SAMPLE());
+      SLICES.flatMap((i) => sampled.slice(i * SLICE, (i + 1) * SLICE)),
+    ).toEqual(sampled);
   });
 
-  it.each(SLICES)('renders the overview as before, slice %i', (i) => {
-    SAMPLE()
-      .slice(i * SLICE, (i + 1) * SLICE)
-      .forEach((v, j) => {
-        expect(normalize(renderNew(v)), `run ${i * SLICE + j}`).toBe(
-          normalize(withCards(overview(v), v)),
-        );
-      });
+  it.each(SLICES)('renders the overview as before, slice %i', async (i) => {
+    const sampled = await SAMPLE();
+    sampled.slice(i * SLICE, (i + 1) * SLICE).forEach((v, j) => {
+      expect(normalize(renderNew(v)), `run ${i * SLICE + j}`).toBe(
+        normalize(withCards(overview(v), v)),
+      );
+    });
   });
 
-  it('keeps the list of fleets of the fleet view', () => {
-    SAMPLE().forEach((v, i) => {
+  it('keeps the list of fleets of the fleet view', async () => {
+    const sampled = await SAMPLE();
+    sampled.forEach((v, i) => {
       // The title counts the expeditions once the research is there (#93,
       // tested in src/client/views/fleet.test.ts): without it, as before.
       const old = {
@@ -483,11 +484,12 @@ describe('Overview against the view before #118', () => {
     );
   });
 
-  it('reaches every branch', () => {
+  it('reaches every branch', async () => {
+    const sampled = await SAMPLE();
     // The sample (seed 118) and the hand-built cases together.
     const seen = new Set<string>();
     for (const [, v] of HAND_BUILT) collect(normalize(renderNew(v)), seen);
-    for (const v of SAMPLE()) collect(normalize(renderNew(v)), seen);
+    for (const v of sampled) collect(normalize(renderNew(v)), seen);
     expect([...seen].sort()).toEqual([...MARKS].sort());
   });
 });

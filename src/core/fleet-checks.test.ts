@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { canFly } from './catalog.ts';
 import {
@@ -47,8 +47,8 @@ describe('startError', () => {
     expect(startError('attack', { lf: 1 }, 1, 2)).toBeNull();
   });
 
-  it('refuses a full set of slots and takes one below it', () => {
-    fc.assert(
+  it('refuses a full set of slots and takes one below it', async () => {
+    await fc.assert(
       fc.property(fc.nat(50), fc.nat(50), (used, slots) => {
         expect(startError('attack', { lf: 1 }, used, slots)).toBe(
           used >= slots ? 'slots' : null,
@@ -57,9 +57,9 @@ describe('startError', () => {
     );
   });
 
-  it('answers stationary exactly for a ship that cannot fly', () => {
+  it('answers stationary exactly for a ship that cannot fly', async () => {
     const keys = fc.constantFrom('lf', 'sc', 'probe', 'sat', 'metal', 'nope');
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.dictionary(keys, fc.integer({ min: 1, max: 9 })),
         (ships) => {
@@ -100,11 +100,11 @@ describe('the words of the stay (#93, #558)', () => {
 });
 
 describe('stayError', () => {
-  it('refuses more hours than allowed, not as many', () => {
+  it('refuses more hours than allowed, not as many', async () => {
     expect(stayError(4, 4)).toBeNull();
     expect(stayError(5, 4)).toBe('stay');
     expect(stayError(1, 4)).toBeNull();
-    fc.assert(
+    await fc.assert(
       fc.property(fc.nat(100), fc.nat(100), (chosen, most) => {
         expect(stayError(chosen, most)).toBe(chosen > most ? 'stay' : null);
       }),
@@ -129,12 +129,12 @@ describe('cargoError', () => {
     expect(cargoError(ships, { m: room + 1, c: 0, d: 0 }, 0, 99)).toBe('hold');
   });
 
-  it('needs the fuel and the Promethium loaded, exactly', () => {
+  it('needs the fuel and the Promethium loaded, exactly', async () => {
     expect(cargoError(ships, { m: 0, c: 0, d: 3 }, 10, 7)).toBeNull();
     expect(cargoError(ships, { m: 0, c: 0, d: 3 }, 9, 7)).toBe('fuel');
     expect(cargoError(ships, { m: 5, c: 5, d: 0 }, 7, 7)).toBeNull();
     expect(cargoError(ships, { m: 0, c: 0, d: 0 }, 6, 7)).toBe('fuel');
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.nat(room),
         fc.nat(1000),
@@ -196,8 +196,8 @@ describe('recallError', () => {
     expect(recallError(fleet(), 'u_a', T)).toBeNull();
   });
 
-  it('takes an own fleet of the form exactly while it can be called back', () => {
-    fc.assert(
+  it('takes an own fleet of the form exactly while it can be called back', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...FLEET_MISSIONS),
         fc.integer({ min: -500, max: 500 }),

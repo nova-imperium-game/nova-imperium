@@ -8,7 +8,7 @@
 // the same text in every line, cell and button (textContents()); hand-built
 // cases reach the rare marks. Svelte writes a valueless attribute as an empty
 // one (`data-errors-list=""`), which a browser reads the same.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type {
   ErrorRow,
@@ -160,8 +160,8 @@ const shown: fc.Arbitrary<Shown> = fc.record(
 ) as unknown as fc.Arbitrary<Shown>;
 
 describe('the diagnostics against the HTML before #118, after bundle 7', () => {
-  it('renders every tab as before', () => {
-    fc.assert(
+  it('renders every tab as before', async () => {
+    await fc.assert(
       fc.property(shown, (x) => {
         expect(settled(diagnosticsView(players, x))).toBe(
           normalize(diagnosticsPanel(players, x)),
@@ -171,8 +171,8 @@ describe('the diagnostics against the HTML before #118, after bundle 7', () => {
     );
   });
 
-  it('keeps the text of every line, cell and button as before', () => {
-    fc.assert(
+  it('keeps the text of every line, cell and button as before', async () => {
+    await fc.assert(
       fc.property(shown, (x) => {
         expect(texts(diagnosticsView(players, x))).toEqual(
           texts(diagnosticsPanel(players, x)),
@@ -382,8 +382,8 @@ describe('the errors against the HTML before #118, after bundle 7', () => {
     { requiredKeys: [] },
   );
 
-  it('renders the panel as before', () => {
-    fc.assert(
+  it('renders the panel as before', async () => {
+    await fc.assert(
       fc.property(loaded, ({ data, notice }) => {
         expect(settled(errorsView(now, data as never, notice))).toBe(
           normalize(errorsPanel(now, data as never, notice)),
@@ -445,8 +445,8 @@ describe('the list of the invitations against the HTML before #118, after bundle
     expires: time,
   }) satisfies fc.Arbitrary<Invitation>;
 
-  it('renders the list as before', () => {
-    fc.assert(
+  it('renders the list as before', async () => {
+    await fc.assert(
       fc.property(fc.array(invitation, { maxLength: 4 }), (list) => {
         const old = `<div id="admin-invitations">${invitationList(list)}</div>`;
         expect(normalize(invitationsView({ list }))).toBe(normalize(old));

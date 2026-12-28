@@ -3,7 +3,7 @@
 // lightest, only a shard above tolerance gives entries away; every run
 // takes the times of the mutants it ran, the others keep their old time.
 import { describe, expect, it } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   join,
   type Mutant,
@@ -230,8 +230,8 @@ const input = fc
   });
 
 describe('mutation shards: properties of the stable plan', () => {
-  it('splits anew within the heaviest entry above the mean (the nightly --rebalance, #902)', () => {
-    fc.assert(
+  it('splits anew within the heaviest entry above the mean (the nightly --rebalance, #902)', async () => {
+    await fc.assert(
       fc.property(input, ({ w: weights, shards, tolerance }) => {
         // heaviest first onto the lightest shard: the last entry the
         // heaviest shard took found it at or below the mean
@@ -252,8 +252,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('assigns every entry exactly once, each shard sorted', () => {
-    fc.assert(
+  it('assigns every entry exactly once, each shard sorted', async () => {
+    await fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
         const { plan, load } = settle(w, previous, shards, tolerance);
         expect(plan).toHaveLength(shards);
@@ -264,8 +264,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('gives the same plan for the same input, in any order of the weights', () => {
-    fc.assert(
+  it('gives the same plan for the same input, in any order of the weights', async () => {
+    await fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
         const reversed = Object.fromEntries(Object.entries(w).reverse());
         const shuffled = previous.map((units) => [...units].reverse());
@@ -276,8 +276,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('moves no entry while every shard is within tolerance', () => {
-    fc.assert(
+  it('moves no entry while every shard is within tolerance', async () => {
+    await fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
         const known = Object.fromEntries(
           previous.flat().map((u) => [u, w[u]!]),
@@ -292,8 +292,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('moves entries only off shards above tolerance, onto shards that stay within', () => {
-    fc.assert(
+  it('moves entries only off shards above tolerance, onto shards that stay within', async () => {
+    await fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
         const known = Object.fromEntries(
           previous.flat().map((u) => [u, w[u]!]),
@@ -316,8 +316,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('brings every shard within tolerance unless no entry of it fits elsewhere', () => {
-    fc.assert(
+  it('brings every shard within tolerance unless no entry of it fits elsewhere', async () => {
+    await fc.assert(
       fc.property(input, ({ w, previous, shards, tolerance }) => {
         const settled = settle(w, previous, shards, tolerance);
         const limit = (total(w) / shards) * tolerance;
@@ -331,8 +331,8 @@ describe('mutation shards: properties of the stable plan', () => {
     );
   });
 
-  it('puts a new entry onto the lightest shard', () => {
-    fc.assert(
+  it('puts a new entry onto the lightest shard', async () => {
+    await fc.assert(
       fc.property(
         input,
         fc.integer({ min: 0, max: 100 }),
@@ -501,14 +501,14 @@ describe('mutation shards: the weights after a run', () => {
     ]);
   });
 
-  it('keeps a time for each mutant the run took over (property)', () => {
+  it('keeps a time for each mutant the run took over (property)', async () => {
     const mutant = fc.record({
       line: fc.integer({ min: 1, max: 30 }),
       ran: fc.boolean(),
       now: fc.integer({ min: 0, max: 1000 }),
       before: fc.integer({ min: 0, max: 1000 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.uniqueArray(mutant, { selector: (m) => m.line }), (ms) => {
         const old: Report = {
           files: {

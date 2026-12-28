@@ -3,7 +3,7 @@
 // (#214, okf/architecture/action-checks.md): a property test on generated
 // planets, research and queues. The messages are those of before #214,
 // written out here; F10 is the browser's (owner, 2026-11-15, O18 (c)).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, RES, UNIT } from '../../core/catalog.ts';
 import {
@@ -149,8 +149,8 @@ describe(
   'the economy actions answer as their checks (#214)',
   { timeout: 60_000 },
   () => {
-    it('build', () => {
-      fc.assert(
+    it('build', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           const { ctx, u, p } = world(c);
           const r = A.researchOf(ctx, u);
@@ -171,8 +171,8 @@ describe(
       );
     });
 
-    it('research', () => {
-      fc.assert(
+    it('research', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           const { ctx, u, p } = world(c);
           const r = A.researchOf(ctx, u);
@@ -191,8 +191,8 @@ describe(
       );
     });
 
-    it('order', () => {
-      fc.assert(
+    it('order', async () => {
+      await fc.assert(
         fc.property(cases, (c) => {
           const { ctx, u, p } = world(c);
           const at = p();

@@ -2,7 +2,7 @@
 // (#367): the new form behaves like the old one on every text made of the
 // pieces that matter, and a hostile text that took the old form seconds now
 // takes next to nothing.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect } from 'vitest';
 
 /**
@@ -35,12 +35,12 @@ const textOf = (pieces: readonly string[], max = 12) =>
     .map((parts) => parts.join(''));
 
 /** Checks <same> on many texts joined from <pieces>. */
-export function sameOn(
+export async function sameOn(
   pieces: readonly string[],
   same: (text: string) => void,
   max = 12,
-): void {
-  fc.assert(
+): Promise<void> {
+  await fc.assert(
     fc.property(textOf(pieces, max), (text) => {
       same(text);
     }),

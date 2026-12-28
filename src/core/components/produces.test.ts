@@ -1,7 +1,7 @@
 // Contract of the component `produces` (okf/architecture/patterns.md, section
 // 12; #114): it runs for every entry that has it, so a new producer is
 // checked without new test code.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { U } from '../../test/fixtures.ts';
 import { ENTRIES } from '../../features/index.gen.ts';
@@ -44,8 +44,8 @@ describe('produces: contract for every entry that has it', () => {
 
   it.each(PRODUCERS)(
     '%s: every rate is finite and never below 0, levels 0 to 60',
-    (_, produces) => {
-      fc.assert(
+    async (_, produces) => {
+      await fc.assert(
         fc.property(mineCtx(fc.integer({ min: 0, max: 60 })), (ctx) => {
           for (const r of RATES) {
             const rate = produces[r]?.(ctx) ?? 0;
@@ -59,8 +59,8 @@ describe('produces: contract for every entry that has it', () => {
 
   it.each(PRODUCERS)(
     '%s: nothing at level 0; the base income is the core’s',
-    (_, produces) => {
-      fc.assert(
+    async (_, produces) => {
+      await fc.assert(
         fc.property(mineCtx(fc.constant(0)), (ctx) => {
           for (const r of RATES) expect(produces[r]?.(ctx) ?? 0).toBe(0);
         }),

@@ -1,6 +1,6 @@
 // The achievement list itself (names, targets, rewards): its texts and
 // numbers are game content, so they are checked exactly.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import { roundDefaults } from '../test/fixtures.ts';
@@ -195,14 +195,14 @@ describe('the reward options of a round (#214, #283; live since #579)', () => {
       expect(refused({ rewards: data }), JSON.stringify(data)).toEqual(wrong);
   });
 
-  it('are refused exactly when one is not 1 or 0 (property)', () => {
+  it('are refused exactly when one is not 1 or 0 (property)', async () => {
     const ok = (v: unknown) => v === 0 || v === 1;
     const value = fc.oneof(
       fc.constantFrom(0, 1),
       fc.constant(undefined),
       fc.anything(),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(value, value, (achievements, daily) => {
         const wrong = refused({ rewards: { achievements, daily } });
         expect(wrong.includes('achievements')).toBe(!ok(achievements));

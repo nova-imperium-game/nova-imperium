@@ -1,7 +1,7 @@
 // The rules of giving up a colony (#224, owner, 2026-11-16): the lock of the
 // position (D2) and its boundaries, the main planet (D3) and every running
 // reference to the planet or its moon (D1).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -123,8 +123,8 @@ describe('the lock of a given-up position', () => {
     expect(positionLocked(null, -1)).toBe(false);
   });
 
-  it('holds exactly before its end, for every length (property)', () => {
-    fc.assert(
+  it('holds exactly before its end, for every length (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 2 ** 42 }),
         fc.integer({ min: 1, max: 720 }),

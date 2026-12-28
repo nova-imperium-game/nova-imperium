@@ -1,6 +1,6 @@
 // Surveying a free position (#190): the score and its tiers, the loss, the
 // values of a new planet and what each tier of the report shows.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { seeded } from '../test/fixtures.ts';
 import { colonyDiameter, fieldRange, fieldsOf } from './fields.ts';
@@ -89,7 +89,7 @@ describe('the loss of a survey (D2)', () => {
     ]);
   });
 
-  it('computes the formula exactly and never above 60 %', () => {
+  it('computes the formula exactly and never above 60 %', async () => {
     expect(maxLoss(2, 1, 1000)).toBeCloseTo(0.1 + 0.06 / 1.4, 12);
     expect(maxLoss(4, 2, 5)).toBeCloseTo(
       0.1 + (0.06 * Math.pow(0.005, 0.8)) / 1.8,
@@ -97,7 +97,7 @@ describe('the loss of a survey (D2)', () => {
     );
     expect(maxLoss(100, 1, 0)).toBe(MAX_LOSS);
     expect(maxLoss(1, 0, 5)).toBe(MAX_LOSS);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 1000 }),
         fc.integer({ min: 1, max: 30 }),
@@ -133,14 +133,14 @@ describe('the loss of a survey (D2)', () => {
 });
 
 describe('the values of a free position (D1)', () => {
-  it('rolls the temperature as a colony did: 130 − (p − 1) · 10 ± 10', () => {
+  it('rolls the temperature as a colony did: 130 − (p − 1) · 10 ± 10', async () => {
     expect(positionTemp(1)).toBe(130);
     expect(positionTemp(9)).toBe(50);
     expect(positionTemp(15)).toBe(-10);
     expect(rollTemp(9, () => 0)).toBe(40);
     expect(rollTemp(9, () => 0.5)).toBe(50);
     expect(rollTemp(9, () => 0.999)).toBe(60);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }),
         fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }),
@@ -189,8 +189,8 @@ describe('the words of the rough report (D5, owner, 2026-11-17)', () => {
     ]);
   });
 
-  it('keeps the bands in order, a fifth inner and outer, for every size (property)', () => {
-    fc.assert(
+  it('keeps the bands in order, a fifth inner and outer, for every size (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 12, max: 20 }),
         fc.integer({ min: 1, max: 19 }),
@@ -299,8 +299,8 @@ describe('what a survey report shows', () => {
     expect(CENTRED).toEqual({ fields: 0.5, temp: 0.5 });
   });
 
-  it('keeps the true value inside a window of its width for every shift (property)', () => {
-    fc.assert(
+  it('keeps the true value inside a window of its width for every shift (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 15 }),
         fc.integer({ min: 0, max: 1000 }),
@@ -400,8 +400,8 @@ describe('what a survey report shows', () => {
     expect(x.planetType).toBe('trocken');
   });
 
-  it('shows ranges that hold the values of every possible planet', () => {
-    fc.assert(
+  it('shows ranges that hold the values of every possible planet', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 15 }),
         fc.integer({ min: 1, max: 499 }),

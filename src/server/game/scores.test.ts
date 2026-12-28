@@ -3,7 +3,7 @@
 // the exact points of a check, a fresh pass for a new round, and the one
 // pass equal to the total before #405 at the same moment, with Wirtschaft
 // and Militär by the rule of #422.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 import { BUILD, RES, SHIPS, UNIT, canFly } from '../../core/catalog.ts';
 import { addPlanet, addUser, testCtx, type TestCtx } from '../test-helpers.ts';
@@ -242,8 +242,8 @@ describe('the one pass (#405)', () => {
       maxKeys: 4,
     });
 
-  it('gives the total of the pass before it, and Wirtschaft and Militär by the rule of #422, at the same moment', () => {
-    fc.assert(
+  it('gives the total of the pass before it, and Wirtschaft and Militär by the rule of #422, at the same moment', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({

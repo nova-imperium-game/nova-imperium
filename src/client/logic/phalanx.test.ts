@@ -1,7 +1,7 @@
 // The Auspex-Phalanx on the Sternenkarte (#53, owner, 2026-11-15): when the
 // scan is offered, what the answer of the server must hold, and the rows of
 // the panel.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { text } from '../../core/text.ts';
 import type { Planet } from '../../core/types.ts';
@@ -60,8 +60,8 @@ describe('the scan on the Sternenkarte', () => {
     expect(canScan(moon(), row({ g: 2, s: 5 }))).toBe(false);
   });
 
-  it('is offered exactly in level² − 1 systems of the own galaxy (property)', () => {
-    fc.assert(
+  it('is offered exactly in level² − 1 systems of the own galaxy (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 5 }),
         fc.integer({ min: 1, max: 2 }),

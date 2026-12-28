@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   databaseAt,
@@ -174,8 +174,8 @@ describe('upgrade to migration 19', () => {
     db.close();
   });
 
-  it('keeps all data of any valid database of version 18', () => {
-    fc.assert(
+  it('keeps all data of any valid database of version 18', async () => {
+    await fc.assert(
       fc.property(plansBefore(placeOf(19)), (plan) => {
         const { before, after, foreignKeys } = upgrade(placeOf(19), plan);
         expect(foreignKeys).toEqual([]);

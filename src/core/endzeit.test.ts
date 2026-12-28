@@ -1,5 +1,5 @@
 // „Endzeit“ (#161): what the gift holds and the levels it raises (D1, D2).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { BUILD, MOBILE, RES, SHIPS, UNIT, buildable } from './catalog.ts';
 import {
@@ -172,9 +172,9 @@ describe('the buildings the gift raises at its target', () => {
     expect(standing({}, 'planet')).toEqual({});
   });
 
-  it('keeps exactly the levels that may stand there (property)', () => {
+  it('keeps exactly the levels that may stand there (property)', async () => {
     const keys = [...Object.keys(BUILD), 'ghost'];
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.dictionary(
           fc.constantFrom(...keys),
@@ -220,8 +220,8 @@ describe('the check of the „Endzeit“ (#214, F15)', () => {
       expect(endzeitError(false, minutes)).toBe('minutes');
   });
 
-  it('is GIFT_MINUTES exactly, for every number (property)', () => {
-    fc.assert(
+  it('is GIFT_MINUTES exactly, for every number (property)', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: -10, max: 5000 }), (minutes) => {
         const ok =
           Number.isInteger(minutes) &&
@@ -231,7 +231,7 @@ describe('the check of the „Endzeit“ (#214, F15)', () => {
         expect(endzeitError(true, minutes)).toBe('done');
       }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: -10, max: 5000 }), (minutes) => {
         const ok = minutes >= 1 && minutes <= 4320;
         expect(endzeitError(false, String(minutes))).toBe(

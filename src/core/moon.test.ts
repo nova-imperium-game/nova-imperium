@@ -1,6 +1,6 @@
 // Moons (#53, okf/features/moons.md): the chance from the whole Trümmerfeld,
 // its roll, the diameter by the owiki.de formula and the shown name.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import { roundDefaults } from '../test/fixtures.ts';
@@ -47,9 +47,9 @@ describe('moon chance', () => {
     expect(moonChance({ m: 9e9, c: 9e9 })).toBe(20);
   });
 
-  it('is a whole number from 0 to 20 for any field', () => {
+  it('is a whole number from 0 to 20 for any field', async () => {
     const amount = fc.double({ min: 0, max: 1e9, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(amount, amount, (m, c) => {
         const x = moonChance({ m, c });
         expect(Number.isInteger(x)).toBe(true);
@@ -82,9 +82,9 @@ describe('moon chance by the round (#433, 207b, 208a, 212a)', () => {
     expect(chanceOf({ m: 0, c: 2e6 }, rules(100, 1000000))).toBe(2);
   });
 
-  it('is a whole number from 0 to the cap for any field and any rules', () => {
+  it('is a whole number from 0 to the cap for any field and any rules', async () => {
     const amount = fc.double({ min: 0, max: 1e9, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(
         amount,
         amount,
@@ -193,8 +193,8 @@ describe('moon diameter', () => {
     expect(moonDiameter(19, () => 0)).toBe(Math.floor(Math.sqrt(67) * 1000));
   });
 
-  it('lies between 3,605 and 8,944 km for every chance of 1 to 100', () => {
-    fc.assert(
+  it('lies between 3,605 and 8,944 km for every chance of 1 to 100', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 100 }),
         fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }),
@@ -208,8 +208,8 @@ describe('moon diameter', () => {
     );
   });
 
-  it('lies between 3,605 and 8,944 km for every chance of 1 to 20', () => {
-    fc.assert(
+  it('lies between 3,605 and 8,944 km for every chance of 1 to 20', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }),
         fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }),

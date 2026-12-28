@@ -11,7 +11,7 @@
 // the handlers read (features/market.ts, main.ts) are pinned below. Changed
 // on purpose since: the closed notice is gone, without prices only the heading
 // shows (#375, O47; owner, 2026-12-10).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import { tradeNote } from '../core/market-text.ts';
 import {
@@ -235,8 +235,8 @@ const HAND_BUILT: [string, Shape][] = [
 ];
 
 describe('Marktplatz against the view before #118, bundle 7', () => {
-  it('renders the page as before', () => {
-    fc.assert(
+  it('renders the page as before', async () => {
+    await fc.assert(
       fc.property(shape, (x) => {
         const [component, frozen] = both(caseOf(x));
         expect(normalize(component)).toBe(normalize(frozen));
@@ -252,8 +252,8 @@ describe('Marktplatz against the view before #118, bundle 7', () => {
     }
   });
 
-  it('keeps the text of every element as before', () => {
-    fc.assert(
+  it('keeps the text of every element as before', async () => {
+    await fc.assert(
       fc.property(shape, (x) => {
         const [component, frozen] = both(caseOf(x));
         expect(textContents(component)).toEqual(textContents(frozen));

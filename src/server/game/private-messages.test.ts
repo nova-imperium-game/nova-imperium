@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   PM_HISTORY,
@@ -184,8 +184,8 @@ describe('sending', () => {
     expect(s.texts('Anna', 'Cora')).toEqual(['bleibt']);
   });
 
-  it('keeps at most 500 whatever the order of the senders (property)', () => {
-    fc.assert(
+  it('keeps at most 500 whatever the order of the senders (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.boolean(), { minLength: 1, maxLength: 40 }),
         (who) => {
@@ -243,7 +243,7 @@ describe('paging (Q27, coordinator, 2026-11-21)', () => {
       data: { older: { id: number; text: string }[]; more: boolean };
     };
 
-  it('carries only the newest message per conversation in the state (Q32), with the unread count of all', () => {
+  it('carries only the newest message per conversation in the state (Q32), with the unread count of all', async () => {
     const s = setup();
     fill(s, 130);
     s.say('Anna', 'Cora', 'andere Unterhaltung');
@@ -272,7 +272,7 @@ describe('paging (Q27, coordinator, 2026-11-21)', () => {
       true,
     ]);
     // Whatever the number, the state carries one message and says whether more exist.
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 120 }), (n) => {
         const t = setup();
         fill(t, n);

@@ -1,21 +1,24 @@
 // The speed of a fleet that joins an attack union (#466, 7b): it starts now
 // and arrives exactly at the union's arrival X, between 10 % and 100 %, or
 // the send is refused, too early with the earliest start, too late.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { flightMs } from './flight.ts';
 import type { Universe } from './types.ts';
 import { FASTEST, plannedStart, SLOWEST, unionFlight } from './union.ts';
 
-const world = (speed: number) => ({ speed }) as Universe;
+const world = (speed: number) =>
+  ({
+    speed,
+  }) as Universe;
 
 /** The flight time at a speed in tenths, before the rounding of `flightMs`. */
 const exactMs = (dist: number, speed: number, pct: number, u: Universe) =>
   (((35000 / pct) * Math.sqrt((dist * 10) / speed) + 10) / u.speed) * 1000;
 
 describe('the speed of a fleet that joins a union (#466)', () => {
-  it('arrives at X within the speeds, or is refused by the bounds', () => {
-    fc.assert(
+  it('arrives at X within the speeds, or is refused by the bounds', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 5, max: 100_000 }),
         fc.integer({ min: 1, max: 1_000_000 }),
@@ -94,8 +97,8 @@ describe('the speed of a fleet that joins a union (#466)', () => {
 });
 
 describe('the planned start of a leader’s fleet that cannot reach X at once (#478)', () => {
-  it('is X minus the flight at the chosen step, so the fleet arrives at X, and lies after now when even 10 % is too early', () => {
-    fc.assert(
+  it('is X minus the flight at the chosen step, so the fleet arrives at X, and lies after now when even 10 % is too early', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 5, max: 100_000 }),
         fc.integer({ min: 1, max: 1_000_000 }),

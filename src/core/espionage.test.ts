@@ -1,6 +1,6 @@
 // Counter-espionage by the classic rules (#175): the chance of owiki
 // „Spionagebericht“ in percent (owner, 2026-11-17), drawn up to its maximum.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   MAX_CHANCE,
@@ -55,9 +55,9 @@ describe('counter-espionage (#175)', () => {
     expect(at(1, 0, 1, 0)).toBe(100);
   });
 
-  it('grows with probes, ships and the target tech, falls with the spy tech', () => {
+  it('grows with probes, ships and the target tech, falls with the spy tech', async () => {
     const n = fc.integer({ min: 1, max: 60 });
-    fc.assert(
+    await fc.assert(
       fc.property(n, n, n, n, (probes, ships, target, spy) => {
         const base = at(probes, ships, target, spy);
         expect(base).toBeGreaterThan(0);

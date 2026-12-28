@@ -4,7 +4,7 @@
 // the limits, the window of a join (closed at the arrival, the cut-off), and the
 // split of the loot by free space. The speed of a joining fleet is tested in
 // union-flight.test.ts.
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   ROUND_SETTINGS,
@@ -301,8 +301,8 @@ describe('the split of the loot by free cargo space (Q1)', () => {
     ]);
     expect(splitLoot({ m: 9, c: 9, d: 9 }, [])).toEqual([]);
   });
-  it('hands out all of the loot and no fleet more than it carries, when the loot fits the space', () => {
-    fc.assert(
+  it('hands out all of the loot and no fleet more than it carries, when the loot fits the space', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 1e6 }), {
           minLength: 1,

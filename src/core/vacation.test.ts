@@ -3,7 +3,7 @@
 // (Q1), the end after the minimum duration, the protection of every place
 // of the player (D2, Q2), the actions refused during it and the pause of
 // the production (Q2).
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { withoutExplain } from '../test/explain.ts';
 import {
@@ -177,8 +177,8 @@ describe('the end', () => {
     expect(vacationExitError(null, 24, NOW)).toBe('inactive');
   });
 
-  it('holds exactly before the end of the minimum duration (property)', () => {
-    fc.assert(
+  it('holds exactly before the end of the minimum duration (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 2e12 }),
         fc.integer({ min: VACATION_HOURS.min, max: VACATION_HOURS.max }),
@@ -300,8 +300,8 @@ describe('the pause of the production', () => {
     expect(producesUntil(40, 50, 30)).toBe(40);
   });
 
-  it('stays between the last state and the end (property)', () => {
-    fc.assert(
+  it('stays between the last state and the end (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e12 }),
         fc.integer({ min: 0, max: 1e12 }),
