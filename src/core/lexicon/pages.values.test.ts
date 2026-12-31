@@ -22,6 +22,7 @@ import { unionFlight } from '../union.ts';
 import { CENTRED, surveyFindings, surveyTier, TIERS } from '../survey.ts';
 import { GUILD_RIGHTS } from '../guild-ranks.ts';
 import { lvlCost } from '../economy.ts';
+import { SCAN_PRICE } from '../phalanx.ts';
 import { pageParts } from './docs.ts';
 import { PAGES } from './pages/index.ts';
 import { defaultState } from './state.ts';
@@ -328,7 +329,7 @@ describe('the rule pages of the missions say the values of the rules', () => {
   });
 });
 
-describe('Warp-Tor und Auspex-Phalanx say what the rules do', () => {
+describe('Sprung durch das Warp-Tor says what the rules do', () => {
   const gate = (id: string, level: number, over: Partial<Gate> = {}): Gate => ({
     id,
     kind: 'moon',
@@ -377,14 +378,45 @@ describe('Warp-Tor und Auspex-Phalanx say what the rules do', () => {
     expect(jumpError(from, to, { sat: 1 }, 100)).toBe('stationary');
     expect(jumpError(from, to, ships, 100)).toBeNull();
   });
+});
 
-  it('the scan costs the Promethium of the rules and the range is the same formula as on the page Monde', () => {
-    expect(words('rule-gates')).toContain(
-      'Ein Scan kostet 5.000 Promethium auf dem Mond',
-    );
-    expect(words('rule-gates')).toContain(
-      'Reichweite in Systemen = Stufe² − 1',
-    );
+describe('Phalanx-Scan says what the rules do', () => {
+  it('the cost is a table of one row, drawn from the price the server charges', () => {
+    const cost = page('rule-scan').sections(defaultState())[0]!;
+    expect(cost.title).toBe('Kosten');
+    expect(cost.blocks[0]).toMatchObject({
+      caption: 'Kosten eines Scans',
+      head: ['Stufe', 'Kosten'],
+      rows: [
+        { cells: ['jede', { text: '5.000 Promethium', cost: SCAN_PRICE }] },
+      ],
+    });
+  });
+
+  it('it and the page of the Warp-Tor lead to the moons', () => {
+    expect(page('rule-scan').seeAlso).toEqual([
+      'phalanx',
+      'moonbase',
+      'rule-moons',
+      'rule-spy',
+    ]);
+    expect(page('rule-gates').seeAlso).toEqual([
+      'jumpgate',
+      'moonbase',
+      'rule-moons',
+      'rule-allies',
+    ]);
+  });
+
+  it('the range is level² − 1 systems', () => {
+    expect(rowsOf('rule-scan', 'Reichweite der Auspex-Phalanx')).toEqual([
+      ['1', '0'],
+      ['2', '3'],
+      ['3', '8'],
+      ['5', '24'],
+      ['8', '63'],
+      ['10', '99'],
+    ]);
   });
 });
 

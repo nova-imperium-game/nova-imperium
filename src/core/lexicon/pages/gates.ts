@@ -1,12 +1,10 @@
-// The rule page „Warp-Tor und Auspex-Phalanx“ (#288, #53, #230): the jump
-// through the Warp-Tor with its cooldown, and the scan of the Auspex-Phalanx
-// with its range and price. The numbers come from `src/core/jump-gate.ts` and
-// `phalanx.ts`; the words are a draft of Claude for the owner to check ([V],
-// #288). The table of the range by level is on the page „Monde“.
+// The rule page „Warp-Tor“ (#288, #53, #230): the jump through the Warp-Tor
+// with its cooldown. The numbers come from `src/core/jump-gate.ts`; the words
+// are a draft of Claude for the owner to check ([V], #288). The scan of the
+// Auspex-Phalanx has its own page (scan.ts).
 import { gateCooldown, gateCooldownMs } from '../../jump-gate.ts';
 import { gateFormula } from '../parts.ts';
-import { phalanxRange, SCAN_COST } from '../../phalanx.ts';
-import { duration, formulas, number, say, section, table } from '../say.ts';
+import { duration, formulas, say, section, table } from '../say.ts';
 import type { LexState, PageDef, PageSection } from '../types.ts';
 
 const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20];
@@ -38,35 +36,16 @@ const cooldownSection = (s: LexState): PageSection =>
     ),
   );
 
-const scanSection = (): PageSection =>
-  section(
-    'scan',
-    'Der Scan der Auspex-Phalanx',
-    say(
-      'Die [[phalanx|Auspex-Phalanx]] steht nur auf einem Mond. Von dort scannst du einen fremden Planeten in Reichweite: Sie zeigt alle Flüge von und zu diesem Planeten, von jedem Spieler, nach Ankunft geordnet, mit Schiffen, Herkunft, Ziel und Ankunft, aber ohne Ladung, Besitzer, Auftrag und Treibstoff. Eine Flotte, die dort Wache hält, zeigt sich als haltend, mit dem Ende ihrer Haltezeit. Flüge des Mondes dieses Planeten gehören nicht dazu. Ein Scan kostet {cost} Promethium auf dem Mond, auch wenn gerade nichts fliegt. Der gescannte Spieler bekommt keinen Bericht und erfährt nichts davon.',
-      { cost: number(SCAN_COST.d) },
-    ),
-    say(
-      'Die Reichweite zählt in Systemen, nur in der Galaxie des Mondes und ohne Umlauf um ihr Ende; die Tabelle dazu steht unter [[rule-moons]]. Nicht scannen lassen sich Monde, eigene Planeten und freie Positionen. Auch diese Ablehnungen und ein Ziel außer Reichweite kosten nichts.',
-    ),
-    formulas({
-      text: 'Reichweite in Systemen = Stufe² − 1',
-      fn: (level) => level! * level! - 1,
-      rule: phalanxRange,
-      samples: [[0], [1], [2], [5], [10]],
-    }),
-  );
-
 const page: PageDef = {
   id: 'rule-gates',
   kind: 'rule',
   // Hidden while its switch is off in the round (#465).
   switch: 'jumpGateOn',
-  title: 'Warp-Tor und Auspex-Phalanx',
-  line: 'Wie Schiffe zwischen eigenen Monden springen, wie lange die Tore danach abkühlen und was ein Scan der Auspex-Phalanx zeigt.',
-  keywords: ['Warp', 'springen', 'Scan', 'Wartezeit', 'Phalanx'],
-  seeAlso: ['jumpgate', 'phalanx', 'moonbase', 'rule-moons', 'rule-allies'],
-  sections: (s) => [jumpSection(), cooldownSection(s), scanSection()],
+  title: 'Sprung durch das Warp-Tor',
+  line: 'Wie Schiffe zwischen eigenen Monden springen und wie lange die Tore danach abkühlen.',
+  keywords: ['Warp', 'springen', 'Wartezeit'],
+  seeAlso: ['jumpgate', 'moonbase', 'rule-moons', 'rule-allies'],
+  sections: (s) => [jumpSection(), cooldownSection(s)],
 };
 
 // Its place on the start page of the Lexicanum (#426).

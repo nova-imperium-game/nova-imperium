@@ -286,14 +286,19 @@ their own.
   backs it: that the fuel of the unused holding hours is not refunded after a
   recall; and the arrival of the alliance depot, which is not built.
 
-* **[V]** „Warp-Tor und Auspex-Phalanx“ (`rule-gates`, #53, #230): the jump
-  (what moves, where, the order of the checks), the waiting time by the level of
-  the starting gate divided by the universe speed (`gateCooldown`,
+* **[V]** „Sprung durch das Warp-Tor“ (`rule-gates`, #53, #230): the jump
+  (what moves, where, the order of the checks) and the waiting time by the level
+  of the starting gate divided by the universe speed (`gateCooldown`,
   `gateCooldownMs`; the table up to level 20; its formula is `gateFormula` of
-  `parts.ts`, shared with the article of the Warp-Tor) and the scan of the
-  Auspex-Phalanx (what it shows, its price, what it refuses); the range table
-  stays on „Monde“. The classic name of the phalanx is not used, the page is
-  titled with the game's own term. No constant moved.
+  `parts.ts`, shared with the article of the Warp-Tor). No constant moved.
+* **[E]** „Phalanx-Scan“ (`rule-scan`) is a page of its own, found by the
+  search, with the cost in the table players know from the levels, here with one
+  row (owner, 2026-12-31). Before, the price stood only in running text of the
+  article and of the page of the Warp-Tor, which is hidden while the Warp-Tor is
+  off. **[V]** The row says „jede“ under „Stufe“, because the price is the same
+  on every level; the cost is `SCAN_PRICE`, drawn with the resource icons (a
+  table cell may hold a cost). The range table moved here from „Monde“, which
+  links to the page. The page is core like the moons.
 
 * **[V]** „Planetengrenze und Kolonialverwaltung“ are already the page „Kolonien
   und Planetengrenze“ (`rule-colonies`): base limit, the research and its

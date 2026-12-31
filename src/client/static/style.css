@@ -1977,6 +1977,9 @@ table.lx-t {
 .lx-t .cost {
   flex-wrap: nowrap;
 }
+.lx-t .n .cost {
+  justify-content: flex-end;
+}
 .lx-me-tag {
   color: var(--gold-hi);
 }

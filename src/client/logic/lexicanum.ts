@@ -67,6 +67,8 @@ export const AZ = 'a-z';
 interface ViewCell {
   text: string;
   link?: string;
+  /** A cost, drawn as in the level table instead of the text. */
+  cost?: Cost;
   num?: boolean;
 }
 
@@ -193,7 +195,7 @@ const textParts = (text: string, open: Open): Segment[] =>
 function cell(c: Cell, open: Open): ViewCell {
   if (typeof c === 'number') return { text: fmt(c), num: true };
   if (typeof c === 'string') return { text: c };
-  return open(c.link) ? c : { text: c.text };
+  return 'link' in c && !open(c.link) ? { text: c.text } : c;
 }
 
 /** A block of the data as the components draw it; a link to an article the player does not see is left out (#404). */

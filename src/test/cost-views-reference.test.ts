@@ -63,7 +63,7 @@ describe('LevelTable', () => {
 });
 
 describe('LexicanumArticle', () => {
-  /** What the article shows of costHTML: the unit cost, then the rows of its level tables. */
+  /** What the article shows of costHTML: the unit cost, then the rows of its level tables and the cost cells of the others. */
   const expected = (
     view: NonNullable<ReturnType<typeof articleView>>,
     P: ReturnType<typeof levelView>['P'],
@@ -73,7 +73,13 @@ describe('LexicanumArticle', () => {
       s.blocks.flatMap((b) =>
         b.t === 'levels'
           ? b.table.rows.map((row) => normalize(costHTML(row.cost, P)))
-          : [],
+          : b.t === 'table'
+            ? b.rows.flatMap((line) =>
+                line.cells.flatMap(({ cost }) =>
+                  cost ? [normalize(costHTML(cost, P))] : [],
+                ),
+              )
+            : [],
       ),
     ),
   ];
