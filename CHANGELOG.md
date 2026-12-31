@@ -1,5 +1,11 @@
 # Neuigkeiten
 
+## Version 26.12.9 – 31.12.2026
+
+### Neu
+
+- Lexicanum: Die neue Seite „Phalanx-Scan“ zeigt, was ein Scan kostet, was er zeigt und wie weit er reicht, auch bevor du eine Auspex-Phalanx hast. Die Suche findet sie unter „Scan“.
+
 ## Version 26.12.6 – 28.12.2026
 
 ### Behoben
