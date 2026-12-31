@@ -78,7 +78,7 @@
     "knip": "6.58.0",
     "prettier": "^3.9.10",
     "prettier-plugin-svelte": "4.2.0",
-    "smtp-server": "3.23.1",
+    "smtp-server": "3.23.5",
     "svelte": "5.63.0",
     "svelte-check": "4.7.8",
     "typescript": "^6.0.3",
