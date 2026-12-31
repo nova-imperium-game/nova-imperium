@@ -6,6 +6,7 @@ import { capOf } from '../../core/components/storage.ts';
 import { lvlCost, prod } from '../../core/economy.ts';
 import { ARTICLES } from '../../core/lexicon/articles.ts';
 import { MISSION } from '../../core/missions.ts';
+import { SCAN_PRICE } from '../../core/phalanx.ts';
 import { text } from '../../core/text.ts';
 import type { Levels, Planet, Universe } from '../../core/types.ts';
 import { planet, roundDefaults, U } from '../../test/fixtures.ts';
@@ -750,6 +751,24 @@ describe('the guides and the personal hints of #289', () => {
     expect(links.map((x) => 'link' in x && x.link)).toEqual(
       expect.arrayContaining(['guide-fleet', 'guide-colony', 'guide-next']),
     );
+  });
+
+  it('finds the page of the Phalanx-Scan first, also while the Warp-Tor is off, with its cost as in the level table', () => {
+    for (const query of ['scan', 'phalanx scan', 'scan kosten'])
+      expect(flatHits(searchHits(query))[0]!.id, query).toBe('rule-scan');
+    const without = view();
+    Object.assign(without.s.round, { jumpGateOn: 0 });
+    expect(opens(without)('rule-gates')).toBe(false);
+    expect(opens(without)('rule-scan')).toBe(true);
+    const table = of(blocks(art('rule-scan', without), 'cost'), 'table')[0]!;
+    expect(table.rows).toEqual([
+      {
+        cells: [
+          { text: 'jede' },
+          { text: '5.000 Promethium', cost: SCAN_PRICE },
+        ],
+      },
+    ]);
   });
 
   it('lists the missions of the fleet form with their targets, and no missile', () => {

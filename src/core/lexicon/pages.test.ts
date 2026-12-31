@@ -26,7 +26,7 @@ const CASES = PAGES.flatMap((p) =>
 );
 
 const cellLinks = (c: Cell): string[] =>
-  typeof c === 'object' ? [c.link] : [];
+  typeof c === 'object' && 'link' in c ? [c.link] : [];
 
 /** The articles a block links to. */
 function targetsOf(b: Block): string[] {

@@ -1,13 +1,12 @@
 // The rule page „Monde“ (#288): the moon chance after a battle, the diameter
 // of a new moon, its fields, the Auspex-Phalanx and the Mondbruch. The
-// numbers come from `src/core/moon.ts`, `fields.ts`, `phalanx.ts` and
+// numbers come from `src/core/moon.ts`, `fields.ts` and
 // `moonbreak.ts`; the words are a draft of Claude for the owner to check
 // ([V], #288).
 import { BUILD, buildable } from '../../catalog.ts';
 import { MOON_FIELDS, maxFields } from '../../fields.ts';
 import { DIAMETER_CHANCE, moonChance, moonDiameter } from '../../moon.ts';
 import { breakChance, lossChance } from '../../moonbreak.ts';
-import { phalanxRange, SCAN_COST } from '../../phalanx.ts';
 import {
   formulas,
   nameOf,
@@ -28,7 +27,6 @@ const moonBuildings = (): string =>
 
 const FIELDS = [50000, 100000, 500000, 1000000, 2000000, 5000000];
 const CHANCES = [1, 5, 10, DIAMETER_CHANCE];
-const LEVELS = [1, 2, 3, 5, 8, 10];
 const DIAMETERS = [3000, 5000, 8000];
 const BREAKERS = [1, 4, 16];
 
@@ -143,19 +141,7 @@ const phalanxSection = (): PageSection =>
     'phalanx',
     'Auspex-Phalanx',
     say(
-      'Die [[phalanx|Auspex-Phalanx]] steht nur auf einem Mond. Ihre Reichweite wächst im Quadrat der Stufe, gezählt in Systemen der eigenen Galaxie. Ein Scan kostet {cost} Promethium und zeigt alle Flüge von und zu einem fremden Planeten in Reichweite: Schiffe, Herkunft, Ziel und Ankunft, aber keine Ladung. Ein Mond lässt sich nicht scannen, und der gescannte Spieler erfährt nichts davon.',
-      { cost: number(SCAN_COST.d) },
-    ),
-    formulas({
-      text: 'Reichweite in Systemen = Stufe² − 1',
-      fn: (level) => level! * level! - 1,
-      rule: phalanxRange,
-      samples: [[1], [2], [3], [5], [10]],
-    }),
-    table(
-      'Reichweite der Auspex-Phalanx',
-      ['Stufe', 'Reichweite in Systemen'],
-      LEVELS.map((level) => [level, phalanxRange(level)]),
+      'Die [[phalanx|Auspex-Phalanx]] steht nur auf einem Mond und erfasst von dort die Flüge fremder Planeten. Was ein Scan kostet, was er zeigt und wie weit er reicht, steht unter [[rule-scan]].',
     ),
   );
 

@@ -4,7 +4,7 @@
 // as [[id]] or [[id|text]] (B7) and values as {name}, filled from the rules,
 // so no number is typed into a text (#285, „Texts“).
 import type { RoundRules } from '../round.ts';
-import type { Levels, Planet, Universe } from '../types.ts';
+import type { Cost, Levels, Planet, Universe } from '../types.ts';
 
 /** The kinds of articles of stage 1: the catalog entries and the missions. */
 export type EntryKind =
@@ -30,8 +30,16 @@ export interface Formula {
   samples: readonly (readonly number[])[];
 }
 
-/** A cell of a table: a text, a number shown with the German format, or a link. */
-export type Cell = string | number | { text: string; link: string };
+/**
+ * A cell of a table: a text, a number shown with the German format, a link,
+ * or a cost, drawn with the resource icons of the level table; `text` says it
+ * in words.
+ */
+export type Cell =
+  | string
+  | number
+  | { text: string; link: string }
+  | { text: string; cost: Cost };
 
 /** One row of a computed table; `mark` is the row that applies to the player (B5). */
 interface Row {

@@ -53,6 +53,8 @@ export const CORE = {
     'guide-next',
     // Moons with the debris are core (owner, 2026-12-10, #465).
     'rule-moons',
+    // The Auspex-Phalanx is a building of the moons, without a switch.
+    'rule-scan',
     // The points: the noob protection reads them (core); the page stays
     // while the highscore shows nothing (#422).
     'rule-highscore',

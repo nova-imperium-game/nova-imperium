@@ -647,7 +647,7 @@ src/core/lexicon/pages/faq-mine.ts 4
 src/core/lexicon/pages/faq-resources.ts 1
 src/core/lexicon/pages/faq-slots.ts 3
 src/core/lexicon/pages/flight.ts 42
-src/core/lexicon/pages/gates.ts 4
+src/core/lexicon/pages/gates.ts 3
 src/core/lexicon/pages/guide-colony.ts 3
 src/core/lexicon/pages/guide-defense.ts 6
 src/core/lexicon/pages/guide-fleet.ts 3
@@ -659,7 +659,7 @@ src/core/lexicon/pages/index.test.ts 6
 src/core/lexicon/pages/index.ts 2
 src/core/lexicon/pages/market.ts 11
 src/core/lexicon/pages/missiles.ts 16
-src/core/lexicon/pages/moons.ts 24
+src/core/lexicon/pages/moons.ts 23
 src/core/lexicon/pages/planets.ts 16
 src/core/lexicon/pages/production.ts 7
 src/core/lexicon/pages/protection.ts 1

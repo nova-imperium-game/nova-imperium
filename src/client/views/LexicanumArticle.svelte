@@ -137,7 +137,12 @@
                             </a>{:else}{c.text}{/if}
                         </th>
                       {:else}
-                        <td class:n={c.num || k > 0}>{c.text}</td>
+                        <td class:n={c.num || k > 0}>
+                          {#if c.cost}<Cost
+                              cost={c.cost}
+                              {P}
+                            />{:else}{c.text}{/if}
+                        </td>
                       {/if}
                     {/each}
                   </tr>
